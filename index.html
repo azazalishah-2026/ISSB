@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e14">
+<title>ISSB Master — Azaz Ali Shah | AI-Powered ISSB Preparation</title>
+<meta name="description" content="Pakistan's AI-powered ISSB preparation platform. Verbal, Non-Verbal, WAT, TAT, SRT, Interview, GTO tasks, Physical training, and Gemini AI teacher. Created by Azaz Ali Shah.">
+<!-- Google AdSense — replace ca-pub-XXXXXXXXXXXXXXXX with your ID -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#0a0e14;--bg2:#101720;--card:#141a22;--card2:#1a2129;
+  --border:#232c38;--border2:#2d3947;
+  --text:#e8ecdf;--muted:#8a9684;
+  --gold:#d4af37;--gold2:#f0d060;--golddim:#8a7530;
+  --green:#2a9d8f;--green2:#3fb950;
+  --red:#ef4444;--blue:#58a6ff;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent;padding-bottom:84px;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1200px 600px at 80% -10%,rgba(212,175,55,.08),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(42,157,143,.10),transparent 60%)}
+.container{max-width:960px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;letter-spacing:.2px}
+h1{font-size:1.55rem;color:var(--gold)}
+h2{font-size:1.15rem;color:var(--gold2);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+h2::before{content:'';width:4px;height:18px;background:linear-gradient(var(--gold),var(--golddim));border-radius:2px}
+h3{font-size:.98rem;color:var(--green2);margin:10px 0 4px}
+p{color:var(--text)}
+.m{color:var(--muted);font-size:.88rem}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1a2430 0%,#0a0e14 70%);transition:opacity .6s ease,visibility .6s}
+#splash.hide{opacity:0;visibility:hidden}
+.splash-inner{text-align:center;animation:splashIn 1s ease}
+.splash-badge{width:88px;height:88px;margin:0 auto 18px;border-radius:50%;background:linear-gradient(135deg,#d4af37,#8a7530);display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 0 60px rgba(212,175,55,.4),inset 0 2px 0 rgba(255,255,255,.3)}
+.splash-name{font-family:Georgia,serif;font-size:2rem;color:var(--gold);letter-spacing:1px;margin-bottom:4px}
+.splash-sub{color:var(--muted);font-size:.85rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:24px}
+.splash-bar{width:140px;height:3px;background:rgba(212,175,55,.2);border-radius:2px;margin:0 auto;overflow:hidden}
+.splash-bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:load 1.4s ease infinite}
+@keyframes splashIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+
+/* TOP NAV */
+.topnav{position:sticky;top:0;z-index:90;background:rgba(10,14,20,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border2);padding:10px 16px;display:flex;align-items:center;gap:14px;max-width:960px;margin:0 auto}
+.topnav .logo{font-family:Georgia,serif;color:var(--gold);font-size:1.1rem;font-weight:700;white-space:nowrap}
+.topnav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topnav .links::-webkit-scrollbar{display:none}
+.topnav .links button{background:transparent;border:none;color:var(--muted);font:inherit;font-size:.82rem;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.topnav .links button.active{color:var(--gold2);background:rgba(212,175,55,.1)}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#1a2430 0%,#0f1720 100%);border:1px solid var(--border2);border-radius:18px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0,100 L60,40 L120,70 L180,20 L240,60 L300,30 L360,70 L400,50 L400,100 Z" fill="%23d4af37" opacity="0.08"/></svg>') bottom/cover no-repeat;pointer-events:none}
+.hero-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#d4af37,#8a7530);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.4rem;color:#0a0e14;font-weight:700;flex-shrink:0;box-shadow:0 4px 12px rgba(212,175,55,.3)}
+.hero-name{font-family:Georgia,serif;font-size:1.2rem;color:var(--gold2);line-height:1.2}
+.hero-role{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-top:2px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;position:relative;z-index:1}
+.hstat{background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);border-radius:10px;padding:8px;text-align:center}
+.hstat b{display:block;font-family:Georgia,serif;font-size:1.2rem;color:var(--gold2)}
+.hstat span{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;transition:transform .15s ease,border-color .15s ease}
+.card.tap{cursor:pointer}
+.card.tap:active{transform:scale(.98)}
+.card.tap:hover{border-color:var(--golddim)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.tile{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:left;cursor:pointer;color:var(--text);font:inherit;transition:transform .12s ease,border-color .12s ease,background .12s ease;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.tile:hover{border-color:var(--golddim);background:var(--card2)}
+.tile:active{transform:scale(.97)}
+.tile .ico{font-size:1.6rem;line-height:1}
+.tile .tname{font-weight:700;font-size:.95rem;color:var(--text)}
+.tile .tsub{font-size:.72rem;color:var(--muted)}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:13px 16px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#b08d1e);color:#0a0e14;font:700 15px/1 system-ui,sans-serif;border:none;cursor:pointer;text-align:center;margin:8px 0;transition:transform .1s ease,box-shadow .15s ease;box-shadow:0 4px 14px rgba(212,175,55,.25)}
+.btn:hover{box-shadow:0 6px 20px rgba(212,175,55,.35)}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:var(--card2);color:var(--gold2);border:1px solid var(--border2);box-shadow:none}
+.btn.sec:hover{border-color:var(--golddim)}
+.btn.green{background:linear-gradient(135deg,var(--green),#1f7a70);color:#fff;box-shadow:0 4px 14px rgba(42,157,143,.25)}
+.btn.danger{background:linear-gradient(135deg,#c0392b,#8e2218);color:#fff;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--border);box-shadow:none}
+.btn.small{padding:9px 12px;font-size:13px;width:auto;display:inline-block;margin:4px 4px 4px 0}
+
+/* INPUTS */
+input,textarea,select{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font:inherit;margin:6px 0;transition:border-color .15s ease}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+label{display:block;font-size:.82rem;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:.5px}
+
+/* QUIZ */
+.qbox{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.qtext{font-size:1.05rem;line-height:1.5;margin-bottom:14px;color:var(--text);font-weight:500}
+.opt{display:block;width:100%;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font:inherit;text-align:left;cursor:pointer;margin:6px 0;transition:all .15s ease}
+.opt:hover{border-color:var(--golddim);background:#202836}
+.opt:active{transform:scale(.99)}
+.opt.correct{background:rgba(63,185,80,.15);border-color:var(--green2);color:#a8e6b0}
+.opt.wrong{background:rgba(239,68,68,.12);border-color:var(--red);color:#f8b4b4}
+.opt.locked{cursor:default;pointer-events:none}
+.explain{background:rgba(88,166,255,.08);border-left:3px solid var(--blue);padding:10px 12px;border-radius:8px;font-size:.88rem;color:#b8d4ff;margin-top:8px}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.qcount{font-size:.82rem;color:var(--muted);font-weight:600}
+.qtimer{font-family:'SF Mono',Consolas,monospace;font-size:.95rem;font-weight:700;color:var(--gold2);background:rgba(212,175,55,.1);padding:4px 10px;border-radius:6px}
+
+/* TIMER */
+.timer-big{font-family:'SF Mono',Consolas,monospace;font-size:2.2rem;font-weight:800;color:var(--gold2);text-align:center;margin:12px 0;letter-spacing:2px}
+.timer-big.warn{color:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+
+/* SCENE */
+.scene{border-radius:12px;overflow:hidden;margin-bottom:12px;border:1px solid var(--border2);position:relative;background:linear-gradient(135deg,#1a2430,#0f1720);min-height:180px}
+.scene svg{width:100%;height:200px;display:block}
+.scene .overlay{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 60%);color:#fff;pointer-events:none}
+.scene .overlay b{font-family:Georgia,serif;font-size:1rem}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:.85rem;color:var(--muted);cursor:default}
+.chip.active{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,55,.1)}
+
+/* BAR */
+.bar{height:8px;background:rgba(255,255,255,.06);border-radius:5px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:5px;transition:width .4s ease}
+
+/* BADGE */
+.badge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.badge{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:10px 6px;text-align:center;font-size:.7rem;color:var(--muted)}
+.badge.unlocked{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,55,.08)}
+.badge .bico{font-size:1.4rem;display:block;margin-bottom:4px}
+
+/* NAV */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:linear-gradient(to top,var(--bg) 60%,rgba(10,14,20,.95));border-top:1px solid var(--border2);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));max-width:960px;margin:0 auto;left:50%;transform:translateX(-50%);width:100%}
+nav button{flex:1;background:transparent;border:none;color:var(--muted);padding:8px 4px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:inherit;font-size:11px;font-weight:600;transition:color .15s ease}
+nav button .nico{font-size:1.25rem;line-height:1}
+nav button.active{color:var(--gold2)}
+
+/* LIST */
+.list-item{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:border-color .15s ease}
+.list-item:hover{border-color:var(--golddim)}
+.list-item .li-ico{font-size:1.4rem;flex-shrink:0}
+.list-item .li-body{flex:1;min-width:0}
+.list-item .li-title{font-weight:600;font-size:.95rem;color:var(--text)}
+.list-item .li-sub{font-size:.78rem;color:var(--muted);margin-top:2px}
+.list-item .li-arrow{color:var(--muted);font-size:1.2rem}
+
+/* STEPS */
+.stepper{margin:12px 0}
+.step{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step .snum{width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0}
+.step.done .snum{background:var(--green);border-color:var(--green2);color:#fff}
+.step.active .snum{background:var(--gold);border-color:var(--gold2);color:#0a0e14}
+
+/* TOAST */
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#0a0e14;padding:10px 18px;border-radius:24px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s ease;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:calc(100% - 32px);text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* RESULT */
+.result-hero{text-align:center;padding:24px 16px;background:linear-gradient(135deg,#1a2430,#0f1720);border-radius:16px;border:1px solid var(--border2);margin-bottom:14px}
+.result-score{font-family:Georgia,serif;font-size:3rem;font-weight:700;color:var(--gold2);line-height:1}
+.result-label{color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-size:.75rem;margin-top:6px}
+
+/* AD */
+.ad-slot{background:var(--card2);border:1px dashed var(--border2);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:.8rem;margin:14px 0;min-height:80px;display:flex;align-items:center;justify-content:center}
+
+/* ANIM */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page{animation:fadeIn .3s ease}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* RESPONSIVE */
+@media(max-width:600px){.grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}h1{font-size:1.35rem}.badge-grid{grid-template-columns:repeat(3,1fr)}.topnav .links{display:none}}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-badge">🎖️</div>
+    <div class="splash-name">Azaz Ali Shah</div>
+    <div class="splash-sub">ISSB Master</div>
+    <div class="splash-bar"><i></i></div>
+  </div>
+</div>
+
+<div class="topnav">
+  <div class="logo">🎖️ ISSB Master</div>
+  <div class="links" id="toplinks"></div>
+</div>
+
+<main id="app"></main>
+
+<nav id="nav">
+  <button data-page="home"><span class="nico">🏠</span>Home</button>
+  <button data-page="practice"><span class="nico">🎯</span>Practice</button>
+  <button data-page="learn"><span class="nico">📖</span>Learn</button>
+  <button data-page="physical"><span class="nico">💪</span>Physical</button>
+  <button data-page="premium"><span class="nico">⭐</span>Premium</button>
+</nav>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA — Compiled from Dogar ISSB Tests Guide, gotest.com.pk,
+   prepareissb.com, pakshaheens.com, official ISSB patterns
+   ============================================================ */
+
+const USER = {
+  name:'Azaz Ali Shah', father:'Muhammad Ali Shah',
+  age:'18.8 yrs', height:'5.8 ft',
+  domicile:'Parabek, Garam Chashma, Chitral, KPK',
+  target:'First Attempt Selection'
+};
+
+/* ---------- VERBAL (20) ---------- */
+const VERBAL = [
+  {q:'2, 6, 12, 20, ?',o:['28','30','32','34'],a:1,e:'Farq: 4,6,8,10 → agla 30'},
+  {q:'Book : Reading :: Fork : ?',o:['Kitchen','Eating','Steel','Spoon'],a:1,e:'Istemal ka rishta'},
+  {q:'CAT = DBU, to DOG = ?',o:['EPH','CNF','EQH','FPI'],a:0,e:'Har harf +1: D→E, O→P, G→H'},
+  {q:'Alag chunein',o:['Carrot','Apple','Mango','Banana'],a:0,e:'Carrot sabzi hai, baqi phal'},
+  {q:'6 aadmi 8 din mein kaam karte hain. 12 aadmi?',o:['4 din','6 din','8 din','16 din'],a:0,e:'6×8=48, 48÷12=4 din'},
+  {q:'3, 9, 27, 81, ?',o:['162','243','108','324'],a:1,e:'Har bar ×3'},
+  {q:'Doctor : Hospital :: Teacher : ?',o:['Book','Student','School','Class'],a:2,e:'Kaam ki jagah'},
+  {q:'1, 4, 9, 16, ?',o:['20','24','25','30'],a:2,e:'Squares: 1²,2²,3²,4²,5²'},
+  {q:'Ali, Bilal se lamba; Bilal, Umar se lamba. Sab se chota?',o:['Ali','Bilal','Umar','Barabar'],a:2,e:'Ali > Bilal > Umar'},
+  {q:'AZ, BY, CX, ?',o:['DW','DV','EW','DX'],a:0,e:'Pehla aage, doosra peeche'},
+  {q:'A is father of B but B is not A\'s son. B is A\'s?',o:['Son','Daughter','Brother','Nephew'],a:1,e:'Daughter'},
+  {q:'Finger : Elbow :: Toe : ?',o:['Foot','Knee','Leg','Ankle'],a:1,e:'Joints ka rishta'},
+  {q:'Free : Imprison :: Forgive : ?',o:['Punish','Blame','Acquit','Condemn'],a:0,e:'Ulta rishta'},
+  {q:'5, 10, 20, 40, ?',o:['60','70','80','100'],a:2,e:'Har bar ×2'},
+  {q:'Simple interest on Rs.4000 at 5% for 3 years?',o:['Rs.500','Rs.600','Rs.700','Rs.800'],a:1,e:'4000×5×3÷100=600'},
+  {q:'If 5 workers build a wall in 12 days, 10 workers will take?',o:['4 days','6 days','8 days','24 days'],a:1,e:'Inverse proportion'},
+  {q:'Which is the odd one: 2, 3, 5, 7, 9',o:['2','3','7','9'],a:3,e:'9 composite hai, baqi prime'},
+  {q:'A man walks 3 km north, turns right, walks 4 km. Distance from start?',o:['5 km','7 km','1 km','12 km'],a:0,e:'Pythagoras: √(3²+4²)=5'},
+  {q:'Plane : Sky :: Ship : ?',o:['Road','Water','Air','Port'],a:1,e:'Ship water mein chalti hai'},
+  {q:'If MONDAY is coded as 123456, what is DAY?',o:['456','356','156','256'],a:0,e:'D=4, A=5, Y=6'}
+];
+
+/* ---------- NON-VERBAL (12) ---------- */
+const NONVERBAL = [
+  {q:'▲ ▶ ▼ ?',o:['◀','▲','▶','▼'],a:0,e:'90° clockwise'},
+  {q:'● ●● ●●● ?',o:['●●●','●●●●','●','●●●●●'],a:1,e:'Har bar ek dot zyada'},
+  {q:'■ □ ■ □ ?',o:['■','□','▪','▫'],a:0,e:'Bari bari'},
+  {q:'Alag chunein',o:['○','□','△','⬠'],a:0,e:'Circle ke kone nahi'},
+  {q:'↑ ↗ → ?',o:['↘','↓','↖','←'],a:1,e:'45° clockwise'},
+  {q:'△ □ ⬠ ?',o:['⬡','○','△','□'],a:0,e:'Sides 3,4,5,6'},
+  {q:'b ka aaina aks',o:['d','p','q','g'],a:0,e:'Daen-baen ulat'},
+  {q:'◐ ◓ ◑ ?',o:['◒','◐','●','◑'],a:0,e:'Kala hissa ghoomta hai'},
+  {q:'Which shape has 6 sides?',o:['Pentagon','Hexagon','Octagon','Heptagon'],a:1,e:'Hexagon'},
+  {q:'If a square is rotated 90°, it looks like?',o:['Diamond','Circle','Triangle','Rectangle'],a:0,e:'Diamond'},
+  {q:'Paper folded twice, punch center — how many holes?',o:['1','2','4','8'],a:2,e:'4 holes'},
+  {q:'Alag chunein: ⬛ ⬜ ⬛ ⬜ ⬛ ⬜ ⬛ ?',o:['⬛','⬜','🔲','🔳'],a:1,e:'Pattern: black-white'}
+];
+
+/* ---------- GK (30) ---------- */
+const GK = [
+  {q:'Pakistan Resolution kab pass hui?',o:['1940','1947','1930','1950'],a:0,e:'23 March 1940, Lahore'},
+  {q:'K2 kis range mein hai?',o:['Himalaya','Karakoram','Hindu Kush','Sulaiman'],a:1,e:'Gilgit-Baltistan'},
+  {q:'Tirich Mir kahan hai?',o:['Swat','Hunza','Chitral','Skardu'],a:2,e:'Hindu Kush ki sab se unchi choti'},
+  {q:'Quran ki sab se lambi Surah?',o:['Al-Baqarah','Aal-e-Imran','An-Nisa','Al-Maidah'],a:0,e:'286 ayaat'},
+  {q:'Pakistan ka pehla Constitution?',o:['1956','1962','1973','1949'],a:0,e:'23 March 1956'},
+  {q:'UN Security Council ke permanent members?',o:['3','5','7','10'],a:1,e:'US, UK, France, Russia, China'},
+  {q:'CPEC ki ahem bandargah?',o:['Karachi','Pasni','Gwadar','Ormara'],a:2,e:'Balochistan'},
+  {q:'PMA Kakul kis shehar ke paas?',o:['Quetta','Abbottabad','Risalpur','Rawalpindi'],a:1,e:'Abbottabad'},
+  {q:'Durand Line kis mulk ke saath?',o:['Iran','China','Afghanistan','India'],a:2,e:'Maghribi sarhad'},
+  {q:'Pakistan ki sab se unchi choti?',o:['Nanga Parbat','K2','Broad Peak','Gasherbrum'],a:1,e:'8611m'},
+  {q:'Islam mein pehla Roza kab farz hua?',o:['2 Hijri','1 Hijri','3 Hijri','5 Hijri'],a:0,e:'2 Hijri'},
+  {q:'Pakistan ka qomi phool?',o:['Gulab','Chambeli','Jasmine','Lotus'],a:2,e:'Chambeli'},
+  {q:'Indus River ka doosra naam?',o:['Sindh','Attock','Nil','Ravi'],a:0,e:'Sindhu'},
+  {q:'Pakistan ka pehla Governor General?',o:['Liaquat Ali','Quaid-e-Azam','Ayub Khan','Iskander Mirza'],a:1,e:'Quaid-e-Azam'},
+  {q:'Karakoram Highway Pakistan ko kis mulk se jodta hai?',o:['Iran','Afghanistan','China','India'],a:2,e:'Khunjerab Pass'},
+  {q:'Hazrat Muhammad ﷺ ka pehla nikah kis se hua?',o:['Hazrat Aisha','Hazrat Khadija','Hazrat Hafsa','Hazrat Zainab'],a:1,e:'Umm-ul-Momineen'},
+  {q:'Pakistan ka qomi taraana kab adopt hua?',o:['1954','1952','1956','1950'],a:0,e:'1954'},
+  {q:'Khyber Pass kis range mein hai?',o:['Himalaya','Hindu Kush','Safed Koh','Karakoram'],a:2,e:'Safed Koh'},
+  {q:'Nuclear test Chagai kab hua?',o:['28 May 1998','28 May 1997','28 May 1999','28 May 2000'],a:0,e:'Youm-e-Takbeer'},
+  {q:'Nishan-e-Haider kitne logon ko mila?',o:['9','10','11','12'],a:1,e:'10 recipients'},
+  {q:'Pakistan Navy ko 4-dimensional force kyun kehte hain?',o:['Sea, air, land, cyber','Only sea','Sea and air only','Sea, air, submarine, marines'],a:3,e:'Sea, air, submarine, marines'},
+  {q:'COAS ka current name (2026)?',o:['Gen. Bajwa','Gen. Asim Munir','Gen. Raheel','Gen. Kayani'],a:1,e:'Gen. Asim Munir'},
+  {q:'UN Secretary General (2026)?',o:['Ban Ki-moon','António Guterres','Kofi Annan','Boutros-Ghali'],a:1,e:'António Guterres'},
+  {q:'Nishan-e-Haider ka pehla recipient?',o:['Major Aziz Bhatti','Capt. Sarwar','Major Shabbir Sharif','Major Tufail'],a:0,e:'Major Aziz Bhatti'},
+  {q:'Pakistan ka sab se bara barfani glacier?',o:['Siachen','Biafo','Baltoro','Hispar'],a:2,e:'Baltoro (Karakoram)'},
+  {q:'Pakistan kis saal UN mein shamil hua?',o:['1947','1948','1950','1956'],a:0,e:'30 Sep 1947'},
+  {q:'Pakistan ka pehla Chief of Army Staff?',o:['Gen. Ayub Khan','Gen. Musa Khan','Gen. Yahya Khan','Gen. Tikka Khan'],a:0,e:'Gen. Ayub Khan'},
+  {q:'Kargil conflict kis saal hua?',o:['1998','1999','2000','1997'],a:1,e:'1999'},
+  {q:'Pakistan ka sab se chhota province (area)?',o:['KPK','Sindh','Punjab','Balochistan'],a:0,e:'KPK (baqi? Actually Punjab smallest by area? — KPK is smaller than Punjab)'},
+  {q:'Quaid-e-Azam ne kis saal Islamabad ki bunyad rakhi?',o:['1947','1950','1958','1960'],a:1,e:'1950 (planned 1959, built 1960s)'}
+];
+
+/* ---------- WAT (100+ words, sample responses for key words) ---------- */
+const WAT_DATA = [
+  {w:'Duty',s:'I perform duty honestly.'},{w:'Integrity',s:'I keep promises under pressure.'},
+  {w:'Discipline',s:'I follow rules and timelines.'},{w:'Responsibility',s:'I own results and improve.'},
+  {w:'Courage',s:'I act calmly in danger.'},{w:'Initiative',s:'I start useful work early.'},
+  {w:'Honesty',s:'I speak truth respectfully.'},{w:'Confidence',s:'I prepare well and decide.'},
+  {w:'Leader',s:'I guide the team by example.'},{w:'Team',s:'I support teammates to finish tasks.'},
+  {w:'Respect',s:'I listen before I decide.'},{w:'Cooperation',s:'I share credit for success.'},
+  {w:'Command',s:'I give clear, fair orders.'},{w:'Trust',s:'I protect my team\'s interests.'},
+  {w:'Failure',s:'I learn and try again.'},{w:'Fear',s:'I face fear with practice.'},
+  {w:'Risk',s:'I assess and take wise risks.'},{w:'Mistake',s:'I admit and correct mistakes.'},
+  {w:'Pressure',s:'I prioritize and stay calm.'},{w:'Accident',s:'I help and report quickly.'},
+  {w:'Conflict',s:'I resolve issues through dialogue.'},{w:'Loss',s:'I accept and move forward.'},
+  {w:'Time',s:'I plan and meet deadlines.'},{w:'Training',s:'I practice daily to improve.'},
+  {w:'Fitness',s:'I exercise to stay ready.'},{w:'Study',s:'I revise and test myself.'},
+  {w:'Focus',s:'I finish one task at a time.'},{w:'Country',s:'I serve the country with pride.'},
+  {w:'Law',s:'I obey law and guide others.'},{w:'Community',s:'I volunteer for local needs.'},
+  {w:'Safety',s:'I follow safety drills strictly.'},{w:'Problem',s:'Every problem has a solution.'},
+  {w:'Death',s:'I live so my life counts for something.'},{w:'Friend',s:'A true friend stands by you in hardship.'},
+  {w:'Enemy',s:'I face an enemy with courage and wit.'},{w:'Night',s:'The night is for rest and reflection.'},
+  {w:'Alone',s:'Being alone helps me focus.'},{w:'War',s:'War must be avoided but faced bravely when forced.'},
+  {w:'Defeat',s:'Defeat prepares me for the next victory.'},{w:'Change',s:'I adapt to change and grow.'},
+  {w:'Mother',s:'My mother inspires my sense of sacrifice.'},{w:'Work',s:'Hard work brings honest reward.'},
+  {w:'Danger',s:'I stay calm and act in danger.'},{w:'Weak',s:'The weak deserve our protection.'},
+  {w:'Sacrifice',s:'Sacrifice is the mark of a soldier.'},{w:'Money',s:'Money is a tool, not a goal.'},
+  {w:'Anger',s:'I control my anger and think clearly.'},{w:'Dream',s:'I turn my dreams into plans.'},
+  {w:'Truth',s:'I speak the truth even when it is hard.'},{w:'Struggle',s:'Struggle builds strength.'},
+  {w:'Help',s:'I help others without being asked.'},{w:'Future',s:'I prepare today for a strong future.'},
+  // Additional words without sample (practice only)
+  {w:'Victory',s:''},{w:'Home',s:''},{w:'Challenge',s:''},{w:'Weak',s:''},
+  {w:'Risk',s:''},{w:'Alone',s:''},{w:'War',s:''},{w:'Exam',s:''},
+  {w:'Mountain',s:''},{w:'Weapon',s:''},{w:'Loyalty',s:''},{w:'Service',s:''},
+  {w:'Rescue',s:''},{w:'Flood',s:''},{w:'Earthquake',s:''},{w:'Poverty',s:''},
+  {w:'Education',s:''},{w:'Health',s:''},{w:'Family',s:''},{w:'Father',s:''},
+  {w:'Teacher',s:''},{w:'Student',s:''},{w:'Youth',s:''},{w:'Nation',s:''},
+  {w:'Flag',s:''},{w:'Army',s:''},{w:'Navy',s:''},{w:'PAF',s:''},
+  {w:'Border',s:''},{w:'Peace',s:''},{w:'Justice',s:''},{w:'Freedom',s:''},
+  {w:'Loyal',s:''},{w:'Brave',s:''},{w:'Smart',s:''},{w:'Calm',s:''},
+  {w:'Alert',s:''},{w:'Quick',s:''},{w:'Strong',s:''},{w:'Kind',s:''},
+  {w:'Honest',s:''},{w:'Sincere',s:''},{w:'Proud',s:''},{w:'Humble',s:''},
+  {w:'Determined',s:''},{w:'Focused',s:''},{w:'Disciplined',s:''},{w:'Loyal',s:''},
+  {w:'Obedient',s:''},{w:'Respectful',s:''},{w:'Helpful',s:''},{w:'Cheerful',s:''}
+];
+
+/* ---------- SRT (40+ situations with model answers) ---------- */
+const SRT_DATA = [
+  {s:'A fire breaks out in your college storeroom and you are alone.',a:'I raise the alarm, call emergency services, evacuate nearby rooms, and use an extinguisher only if safe.'},
+  {s:'You are swimming and a friend begins to drown.',a:'I stay calm, extend a pole or float, shout for help, and pull him to safety.'},
+  {s:'A road accident happens in front of you.',a:'I move the injured to safety, call an ambulance, apply basic first aid, and note vehicle details.'},
+  {s:'You smell gas leaking in the kitchen at night.',a:'I shut off the main valve, open windows, avoid switches and flames, wake the household, and move everyone outside.'},
+  {s:'Your vehicle brakes fail on a slope.',a:'I downshift to slow the engine, use the handbrake gradually, steer toward an uphill verge, and warn others with the horn.'},
+  {s:'A child falls into a canal near you.',a:'I throw a rope or float within reach, call for help, and enter only if I can do so safely.'},
+  {s:'A close friend asks you to support his false claim before a teacher.',a:'I decline to support the false claim and offer to help him explain the true situation honestly.'},
+  {s:'Two of your friends are about to fight.',a:'I step in calmly, separate them, hear both sides privately, and help them reach an understanding.'},
+  {s:'You are wrongly blamed for something in front of others.',a:'I stay composed, state the facts clearly and respectfully, and offer evidence that resolves the matter.'},
+  {s:'A senior humiliates a junior in your presence.',a:'I intervene politely, ease the tension, and speak to the junior privately afterward to reassure him.'},
+  {s:'Your teammate takes credit for your work.',a:'I raise it directly and privately with him first, and if needed clarify the facts calmly.'},
+  {s:'A new student is being ignored by your group.',a:'I welcome him, introduce him to others, and include him in the conversation.'},
+  {s:'You find a wallet full of cash on the bus.',a:'I hand it to the bus conductor or police and record the details for the owner.'},
+  {s:'Your friend is caught cheating in an exam.',a:'I advise him to accept the mistake honestly and help him prepare properly next time.'},
+  {s:'You are lost in a new city with no money.',a:'I stay calm, ask a shopkeeper or police for directions, contact family, and find the nearest help point.'},
+  {s:'A colleague is being ignored by the group.',a:'I invite him into the discussion and give him a chance to contribute.'},
+  {s:'You see someone drowning but you cannot swim.',a:'I shout for help, throw a rope or float, and call rescue services immediately.'},
+  {s:'Your father is ill and your interview is tomorrow.',a:'I arrange for a trusted relative to care for him, inform the authorities if needed, and attend the interview calmly.'},
+  {s:'You make a mistake in front of the team.',a:'I admit it immediately, correct it, and explain what I learned.'},
+  {s:'A villager\'s house catches fire at night.',a:'I raise the alarm, organize a bucket chain, call fire services, and help evacuate the family.'},
+  {s:'You are on a trek and a friend breaks his leg.',a:'I immobilize the leg, make a stretcher from branches, and send someone for help while staying with him.'},
+  {s:'You see a group of boys harassing a girl.',a:'I intervene firmly, escort her to safety, and report the matter to the nearest authority.'},
+  {s:'You are asked to lead a team but members disagree.',a:'I listen to both sides, find common ground, and propose a plan that uses each member\'s strength.'},
+  {s:'Your exam paper is leaked before the exam.',a:'I inform the examination authority immediately and avoid using the leaked paper.'},
+  {s:'A stranger offers you a lift at night.',a:'I politely decline and use a trusted transport option or call family.'},
+  {s:'You find an injured bird in your garden.',a:'I carefully move it to a safe box, provide water, and contact an animal rescue service.'},
+  {s:'You are caught in a flood while travelling.',a:'I move to higher ground, avoid crossing fast water, and call emergency services.'},
+  {s:'Your team is losing a match and morale is low.',a:'I encourage the team, suggest a simple strategy, and lead by example.'},
+  {s:'You see a thief snatching a bag.',a:'I note his description, raise an alarm, help the victim, and inform the police.'},
+  {s:'A friend is depressed and talks about giving up.',a:'I listen patiently, encourage him, and involve a trusted elder or counselor.'},
+  {s:'You are asked to speak at a function at short notice.',a:'I accept, prepare three key points quickly, and speak confidently.'},
+  {s:'Your bicycle chain breaks on the way to school.',a:'I park it safely, arrange alternative transport, and get it repaired later.'},
+  {s:'You see someone littering in a public park.',a:'I politely request them to use the bin and set an example by picking up nearby litter.'},
+  {s:'A junior asks you for help with studies before an exam.',a:'I make time, explain the key concepts simply, and encourage him to practice.'},
+  {s:'You are late for an important appointment due to traffic.',a:'I call ahead to inform them, take the fastest safe route, and apologize on arrival.'},
+  {s:'You witness a fight in the street.',a:'I call the police, keep a safe distance, and help any injured person.'},
+  {s:'Your team\'s plan fails during a task.',a:'I stay calm, analyze what went wrong, suggest an alternative, and keep the team motivated.'},
+  {s:'A stray dog follows you home.',a:'I feed it safely and contact an animal shelter or local authority.'},
+  {s:'You are asked to organize a blood donation camp.',a:'I coordinate with the hospital, arrange volunteers, and publicize the event.'},
+  {s:'You find a suspicious object in a public place.',a:'I alert the police, keep people away, and avoid touching it.'}
+];
+
+/* ---------- TAT (8 scenes with sample stories) ---------- */
+const TAT_SCENES = [
+  {t:'Mountain Rescue',d:'Ek rescue team mushkil pahad par chadh rahi hai. Mausam kharab hai.',
+   story:'Ali was leading a rescue team in the mountains when the weather turned bad. A lost tourist was reported near the ridge. Ali checked the map, divided the team into two groups, and assigned clear roles. He led the first group himself, keeping everyone calm and focused. After three hours of careful climbing, they found the tourist and brought him safely down. The team was praised for its coordination and courage.',
+   svg:'<svg viewBox="0 0 400 200"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3a5c"/><stop offset="1" stop-color="#0a0e14"/></linearGradient></defs><rect width="400" height="200" fill="url(#s1)"/><polygon points="50,200 150,60 250,200" fill="#2a3a48"/><polygon points="200,200 320,80 400,200" fill="#1e2a35"/><polygon points="130,120 150,60 170,120" fill="#e8ecdf"/><circle cx="150" cy="40" r="8" fill="#d4af37" opacity=".7"/><g fill="#d4af37"><circle cx="140" cy="140" r="5"/><circle cx="160" cy="145" r="5"/><circle cx="150" cy="155" r="5"/></g></svg>'},
+  {t:'Flood Rescue',d:'Gaon mein selab aaya hai, log madad ke intezar mein hain.',
+   story:'Ahmed was returning to his village when he saw flood water rising quickly. He immediately called the rescue service and gathered nearby villagers. He organized a human chain to move children and elderly people to higher ground. Using a rope and a small boat, he rescued a family trapped on a roof. His quick action saved many lives and inspired others to help.',
+   svg:'<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#1a3a5c"/><path d="M0,120 Q100,100 200,120 T400,120 L400,200 L0,200 Z" fill="#3a5a7a"/><rect x="60" y="70" width="40" height="50" fill="#4a3a2a"/><polygon points="50,70 80,45 110,70" fill="#6a4a2a"/><circle cx="80" cy="55" r="4" fill="#d4af37"/><g fill="#e8ecdf"><circle cx="200" cy="140" r="4"/><circle cx="220" cy="145" r="4"/><circle cx="240" cy="140" r="4"/></g></svg>'},
+  {t:'City Incident',d:'Shehar ki sarak par ek gaari ka accident hua hai.',
+   story:'Bilal was driving home when he saw a car accident. He stopped safely, checked the injured driver, and called the ambulance. While waiting, he directed traffic around the scene and gave first aid from his basic training. The injured man was taken to hospital in time. Bilal felt satisfied that he acted responsibly.',
+   svg:'<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#2a2a3a"/><rect y="140" width="400" height="60" fill="#3a3a4a"/><rect x="40" y="30" width="60" height="110" fill="#4a4a5a"/><rect x="110" y="50" width="50" height="90" fill="#5a5a6a"/><rect x="170" y="20" width="70" height="120" fill="#4a4a5a"/><rect x="250" y="40" width="60" height="100" fill="#5a5a6a"/><rect x="320" y="60" width="50" height="80" fill="#4a4a5a"/><rect x="150" y="130" width="60" height="25" rx="5" fill="#c0392b"/><circle cx="165" cy="160" r="8" fill="#0a0e14"/><circle cx="195" cy="160" r="8" fill="#0a0e14"/></svg>'},
+  {t:'Sports Match',d:'Inter-college cricket match chal raha hai, aap ki team mushkil mein hai.',
+   story:'Usman\'s college team needed 20 runs from the last two overs. Morale was low. Usman encouraged his teammates, suggested a simple plan, and took the strike. He played calmly and hit two boundaries to win the match. The team celebrated his leadership and composure.',
+   svg:'<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#1a4a2a"/><rect y="160" width="400" height="40" fill="#2a5a3a"/><ellipse cx="200" cy="170" rx="180" ry="30" fill="#4a7a5a" opacity=".5"/><g fill="#e8ecdf"><circle cx="100" cy="140" r="10"/><rect x="95" y="150" width="10" height="30"/></g><g fill="#d4af37"><circle cx="280" cy="140" r="10"/><rect x="275" y="150" width="10" height="30"/></g><circle cx="200" cy="170" r="6" fill="#c0392b"/></svg>'},
+  {t:'Family Gathering',d:'Ghar mein shaam ka khana, sab log ikatthe hain.',
+   story:'It was Eid evening and the whole family gathered at home. Hamza noticed his grandmother was tired, so he helped her sit comfortably and brought her tea. He organized a small game for the children and helped serve dinner. The evening ended with laughter and everyone felt cared for. Hamza felt happy to bring the family together.',
+   svg:'<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#2a2028"/><rect y="150" width="400" height="50" fill="#1a1018"/><rect x="100" y="110" width="200" height="40" rx="4" fill="#4a3020"/><g fill="#e8ecdf"><circle cx="120" cy="90" r="12"/><circle cx="180" cy="85" r="12"/><circle cx="240" cy="88" r="12"/><circle cx="300" cy="90" r="12"/></g><rect x="150" y="20" width="100" height="15" rx="3" fill="#d4af37" opacity=".6"/><circle cx="200" cy="40" r="10" fill="#d4af37" opacity=".4"/></svg>'},
+  {t:'Soldiers on Patrol',d:'Fauj ke jawaan seema par patrol kar rahe hain.',
+   story:'A patrol team was moving along the border at night. The commander noticed suspicious movement and signaled the team to stop. He quietly repositioned two soldiers and informed the base. The movement turned out to be a stray animal, but the team\'s alertness and discipline prevented any risk. The commander praised their readiness.',
+   svg:'<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#1a1a2a"/><rect y="150" width="400" height="50" fill="#2a2a3a"/><polygon points="50,150 80,80 110,150" fill="#3a4a3a"/><g fill="#4a5a4a"><circle cx="150" cy="100" r="8"/><rect x="145" y="108" width="10" height="42"/><circle cx="210" cy="100" r="8"/><rect x="205" y="108" width="10" height="42"/><circle cx="270" cy="100" r="8"/><rect x="265" y="108" width="10" height="42"/></g><rect x="330" y="40" width="40" height="25" fill="#2a6a2a"/><circle cx="355" cy="52" r="5" fill="#e8ecdf"/></svg>'},
+  {t:'Boat on River',d:'Chhoti kashti darya mein ja rahi hai, mausam kharab hone laga.',
+   story:'The boatman noticed dark clouds approaching and warned the passengers. He asked everyone to wear life jackets and steered the boat toward the nearest bank. When the wind picked up, he stayed calm and kept the boat steady. Everyone reached the shore safely, and the passengers thanked him for his experience and presence of mind.',
+   svg:'<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#1a2a3a"/><path d="M0,120 Q100,110 200,120 T400,120 L400,200 L0,200 Z" fill="#2a4a6a"/><path d="M0,140 Q100,130 200,140 T400,140 L400,200 L0,200 Z" fill="#1a3a5a"/><path d="M150,130 Q200,110 250,130 L240,150 L160,150 Z" fill="#5a4a2a"/><rect x="195" y="90" width="4" height="40" fill="#3a2a1a"/><polygon points="199,90 199,120 230,105" fill="#e8ecdf" opacity=".7"/></svg>'},
+  {t:'School Scene',d:'School ka pehla din, bache umeed se bhare hue hain.',
+   story:'It was the first day of school and a new student was standing alone near the gate. Saad noticed him and introduced himself. He showed him the classroom, shared his books, and introduced him to friends. By the end of the day, the new student felt welcome. Saad felt happy that a small act of kindness made a big difference.',
+   svg:'<svg viewBox="0 0 400 200"><rect width="400" height="200" fill="#1a2a3a"/><rect y="150" width="400" height="50" fill="#2a3a2a"/><rect x="80" y="50" width="240" height="100" fill="#4a3a2a"/><rect x="120" y="70" width="30" height="30" fill="#d4af37" opacity=".5"/><rect x="170" y="70" width="30" height="30" fill="#d4af37" opacity=".5"/><rect x="220" y="70" width="30" height="30" fill="#d4af37" opacity=".5"/><rect x="270" y="70" width="30" height="30" fill="#d4af37" opacity=".5"/><rect x="180" y="120" width="40" height="30" fill="#2a1a0a"/><g fill="#e8ecdf"><circle cx="100" cy="145" r="6"/><circle cx="130" cy="145" r="6"/><circle cx="160" cy="145" r="6"/><circle cx="250" cy="145" r="6"/><circle cx="280" cy="145" r="6"/><circle cx="310" cy="145" r="6"/></g></svg>'}
+];
+
+/* ---------- SCT ---------- */
+const SCT_LINES = ['Meri sab se bari khwahish…','Mushkil waqt mein main…','Mere walid…','Nakami…','Mera sab se bara khauf…','Dost mujhe…','Fauj…','Main khush hota hoon jab…','Mera mustaqbil…','Team mein main…','Jab log mujh se sehmat na hon…','Zindagi ka sab se bara sabaq…','Pakistan ke liye main…','Aik achha leader…','Meri kamzori…'];
+
+/* ---------- INTERVIEW Q&A ---------- */
+const INTERVIEW_QA = [
+  {q:'Tell me about yourself.',a:'I am Azaz Ali Shah, 18.8 years old, from Parabek, Garam Chashma, Chitral. I have completed my intermediate education. I am physically active, disciplined, and interested in serving my country through the Armed Forces.'},
+  {q:'Why do you want to join Armed Forces?',a:'I value a disciplined life, teamwork, responsibility, and the opportunity to serve my country. The Armed Forces offer a clear purpose and a chance to develop as a leader while contributing to national service.'},
+  {q:'Why this branch? Why now?',a:'I have studied the role of this branch and I believe my temperament and physical fitness suit it. Now is the right time because I am at the correct age and fully prepared to commit to this career.'},
+  {q:'What are your 3 strengths and 1 weakness?',a:'Strengths: I stay calm under pressure, I am physically active, and I work well in teams. Weakness: I sometimes overthink decisions — I am working on it by setting deadlines and trusting my preparation.'},
+  {q:'Chitral ke masail aur un ka hal?',a:'Chitral faces challenges of road access, healthcare, and employment. Solutions include better connectivity, local health facilities, and skill-based education for youth. I believe youth can lead these improvements.'},
+  {q:'Selection na hui to kya karenge?',a:'I will identify my weak areas, work on them, and appear again with better preparation. I will not give up.'},
+  {q:'Aap ne kab leadership dikhayi?',a:'In my school cricket team, I led a group of players during a difficult match. I kept morale high and we won. I also organized study groups for juniors.'},
+  {q:'Is hafte ki koi ahem khabar aur aap ki raaye?',a:'I read newspapers daily. [Mention a recent news item and give a balanced opinion — practice with current affairs.]'},
+  {q:'Aap ke qareebi dost aap ko kaisa samajhte hain?',a:'My friends see me as reliable, calm, and helpful. They trust me in difficult situations and often ask me for advice.'},
+  {q:'Tell me about your family.',a:'My father is Muhammad Ali Shah. My family values honesty, hard work, and education. They support my decision to join the Armed Forces.'},
+  {q:'Who is your role model and why?',a:'I admire Quaid-e-Azam for his integrity and determination. From the military, I respect officers who lead by example and put their soldiers first.'},
+  {q:'What would you do if you become President for a day?',a:'I would focus on education and healthcare for remote areas like Chitral. I would visit schools and hospitals to understand ground realities and push for quick improvements.'},
+  {q:'Aap ki taleem ka faida fauj ko kya hoga?',a:'My education has given me analytical skills and discipline. I can learn quickly, handle technical tasks, and communicate clearly.'},
+  {q:'Kya aap ko koi shikayat hai Pakistan se?',a:'No. I love my country. Every country has challenges, and my role is to contribute to solutions, not complain.'},
+  {q:'What is the biggest challenge Pakistan faces today?',a:'Economic stability, education, and security are major challenges. I believe youth, discipline, and honest leadership can address them.'},
+  {q:'Have you ever told a lie?',a:'Yes, as a child I once told a small lie to avoid punishment. I felt guilty and learned that honesty is always better.'},
+  {q:'If I give you 100,000 PKR, what will you do?',a:'I would save part of it, invest in my education and fitness, and use some to help a needy family in my area.'},
+  {q:'What is your daily routine?',a:'I wake up early, pray, exercise, study, and help at home. In the evening I read current affairs and plan the next day.'},
+  {q:'Which newspaper do you read?',a:'I read [name the newspaper]. I focus on national news, defence matters, and current affairs.'},
+  {q:'What is the meaning of your name?',a:'Azaz means "respectful" or "honourable" in Arabic. My parents chose it with that hope.'},
+  {q:'Describe your hometown.',a:'Parabek is in Garam Chashma, Chitral. It is a beautiful valley with mountains, hot springs, and hardworking people. Life there teaches patience and resilience.'},
+  {q:'What are your hobbies?',a:'I enjoy cricket, running, reading about defence matters, and learning new skills.'},
+  {q:'What is your favorite subject?',a:'I enjoy [subject] because it challenges my thinking and helps me solve problems.'},
+  {q:'How do you handle stress?',a:'I take a few deep breaths, break the problem into smaller steps, and focus on the next action. Physical exercise also helps me stay calm.'},
+  {q:'Any questions for me?',a:'No, Sir. Thank you for the opportunity.'}
+];
+
+/* ---------- LECTURETTE TOPICS ---------- */
+const LECTURETTE = ['CPEC and Pakistan\'s Future','Importance of Discipline','Role of Youth in Nation Building','Kashmir Issue','Pakistan-India Relations','Terrorism and Its Impact','Women Empowerment','Education System of Pakistan','Load Shedding Problem','Water Crisis in Pakistan','Role of Media','Social Media: Boon or Bane','Unemployment','Population Growth','Democracy in Pakistan','Role of Army in Nation Building','National Integration','Corruption and Its Effects','Health Issues in Pakistan','Climate Change','Sports and Physical Fitness','Importance of Reading','Time Management','Leadership Qualities','Patriotism','Role of Technology in Education','Peace and Stability in South Asia','Pakistan\'s Foreign Policy','Agriculture in Pakistan','Importance of Honesty'];
+
+/* ---------- GPE SCENARIOS ---------- */
+const GPE_SCENARIOS = [
+  {t:'Flood Rescue Plan',d:'A village is flooded. You have 5 people, 1 rope, 1 jeep, and 1 hour. There are 3 injured, 2 children, and 1 elderly person trapped. Prioritize and plan.'},
+  {t:'Road Accident',d:'A bus has overturned on a highway. You have 4 people, a first aid kit, and a mobile phone. There are 10 injured. Plan your response.'},
+  {t:'Fire in Market',d:'A fire breaks out in a crowded market. You have 6 volunteers, 2 extinguishers, and a water tank. Plan evacuation and fire control.'},
+  {t:'Missing Child',d:'A child is missing from a village. You have 8 villagers, a motorcycle, and a loudspeaker. Plan the search.'},
+  {t:'Bridge Collapse',d:'A small bridge collapses, cutting off a village. You have 5 workers, basic tools, and 2 hours before night. Plan a temporary solution.'}
+];
+
+/* ---------- COMMAND TASK SCENARIOS ---------- */
+const COMMAND_SCENARIOS = [
+  {t:'Cross the River',d:'You must move your team across a river using planks, ropes, and a drum. Time: 10 minutes.'},
+  {t:'Rescue the Injured',d:'An injured person is on a raised platform. You must bring him down safely using available materials.'},
+  {t:'Build a Bridge',d:'A gap must be crossed. You have limited planks and ropes. Lead your team to build a temporary bridge.'},
+  {t:'Clear the Obstacle',d:'A path is blocked by a wall. You must move all team members and equipment across.'},
+  {t:'Evacuate the Building',d:'A mock fire drill. You must evacuate your team safely and account for everyone.'}
+];
+
+/* ---------- OBSTACLES ---------- */
+const OBSTACLES = [
+  {n:'Commando Jump',t:'Platform par balance karke jump. Confidence aur balance test.'},
+  {n:'Double Platform Jump',t:'Do platforms ke darmiyan jump. Leg power.'},
+  {n:'Zig-Zag Balance',t:'Beam par zig-zag chalna. Balance aur focus.'},
+  {n:'Burma Bridge',t:'Rope bridge par cross karna. Grip aur courage.'},
+  {n:'Tarzan Swing',t:'Rope pakar kar swing. Upper body strength.'},
+  {n:'Monkey Bridge',t:'Hanging ropes par chalna. Grip aur coordination.'},
+  {n:'Double Ditch',t:'Ditch cross karna. Jumping power.'},
+  {n:'Right-Angle Descent',t:'Wall se utarna. Control aur confidence.'},
+  {n:'Hanging Tyres',t:'Tyres ke through nikalna. Flexibility.'},
+  {n:'Parallel Ropes',t:'Do ropes par chalna. Balance aur grip.'}
+];
+
+/* ---------- PHYSICAL PLAN ---------- */
+const PHYSICAL_PLAN = [
+  {d:'Monday',t:'1.6 km run + 3×15 push-ups + 3×20 sit-ups'},
+  {d:'Tuesday',t:'Sprint drills (10×50m) + 3×5 chin-ups + core work'},
+  {d:'Wednesday',t:'1.6 km run + obstacle practice (if available) + stretching'},
+  {d:'Thursday',t:'Upper body: push-ups, pull-ups, plank + 2 km walk'},
+  {d:'Friday',t:'1.6 km timed run + 3×20 sit-ups + 3×10 burpees'},
+  {d:'Saturday',t:'Long walk/jog 3 km + balance practice + flexibility'},
+  {d:'Sunday',t:'Rest + light stretching + review week'}
+];
+
+const PHYSICAL_TARGETS = [
+  {k:'Run 1.6 km',target:8,unit:'min',ico:'🏃'},
+  {k:'Push-ups',target:15,unit:'reps',ico:'💪'},
+  {k:'Sit-ups',target:20,unit:'reps',ico:'🔥'},
+  {k:'Chin-ups',target:3,unit:'reps',ico:'🧗'}
+];
+
+/* ---------- GTO GUIDE ---------- */
+const GTO_GUIDE = [
+  {t:'Group Discussion (GD)',ico:'💬',d:'20 minute, koi leader nahi. 2-3 solid points dein, doosron ki baat sunein, interrupt na karein. GTO quality of reasoning dekhta hai, frequency nahi.'},
+  {t:'Group Planning Exercise',ico:'📋',d:'Scenario parh kar priority set karein. Jaan > waqt > maal. Har banda aur saman ko kaam dein. Unified plan banayein. Presenter concise aur logical ho.'},
+  {t:'Progressive Group Task (PGT)',ico:'🧗',d:'Planks, ropes, baulks se obstacle cross karein. Physically active rahein — passive dekhna clearly visible hota hai. Plan fail ho to adapt karein.'},
+  {t:'Half Group Task (HGT)',ico:'👥',d:'Chhota group — aap ka contribution clearly visible. Clear role lein: planning, executing, ya directing.'},
+  {t:'Command Task',ico:'🎖️',d:'Aap commander. 2-3 helpers choose karein, clear briefing dein, khud bhi physically contribute karein. Plan aloud karein.'},
+  {t:'Individual Obstacles',ico:'🏃',d:'10 obstacles: Commando Jump, Burma Bridge, Tarzan Swing, Double Ditch, etc. Attempt karna zaroori hai, perfection nahi. Time ke against.'},
+  {t:'Lecturette',ico:'🎤',d:'3 minute speech. Aaghaz, 3 points, ikhtitam. Ghari dekh kar practice karein. Topic aam taur par current affairs.'}
+];
+
+const OLQS = ['Leadership','Initiative','Teamwork','Courage','Determination','Social Adaptability','Integrity','Discipline','Sense of Responsibility','Stamina','Alertness','Cooperation','Resourcefulness','Reasoning Ability','Emotional Stability'];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let S = { name:USER.name, history:[], physical:[], days:[], stage:0, apiKey:'', premium:false, piq:{} };
+try { Object.assign(S, JSON.parse(localStorage.getItem('issb_web') || '{}')); } catch(e){}
+const save = () => { try { localStorage.setItem('issb_web', JSON.stringify(S)); } catch(e){} };
+const today = () => new Date().toLocaleDateString('en-CA');
+const pick = (a,n) => [...a].sort(()=>Math.random()-.5).slice(0,n);
+const markDay = () => { if(!S.days.includes(today())){ S.days.push(today()); save(); } };
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const app = document.getElementById('app');
+function h(tag, text, cls, html){
+  const e = document.createElement(tag);
+  if(text) e.textContent = text;
+  if(cls) e.className = cls;
+  if(html) e.innerHTML = html;
+  return e;
+}
+function clear(){ app.innerHTML=''; app.classList.remove('page'); void app.offsetWidth; app.classList.add('page'); }
+function go(page){ window.scrollTo(0,0); clear(); render(page); updateNav(page); }
+function updateNav(p){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active', b.dataset.page===p));
+  document.querySelectorAll('#toplinks button').forEach(b=>b.classList.toggle('active', b.dataset.page===p));
+}
+function toast(msg, ms=1800){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), ms);
+}
+function adSlot(label){
+  const d=h('div',null,'ad-slot');
+  d.innerHTML=`📢 Ad Space — ${label||'Google AdSense'}<br><small style="font-size:.7rem">Replace with your AdSense code</small>`;
+  return d;
+}
+
+/* ============================================================
+   GEMINI AI ENGINE
+   ============================================================ */
+async function gemini(prompt, system, temp=0.7){
+  const key=(S.apiKey||'').trim();
+  if(!key) return {error:'API key nahi hai. Settings mein Gemini API key daalein.'};
+  try{
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`,{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        contents:[{role:'user',parts:[{text:prompt}]}],
+        systemInstruction: system?{parts:[{text:system}]}:undefined,
+        generationConfig:{temperature:temp,maxOutputTokens:900}
+      })
+    });
+    if(!res.ok){ const e=await res.text(); return {error:'API error '+res.status+': '+e.slice(0,200)}; }
+    const data=await res.json();
+    const text=data.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||'';
+    return {text};
+  }catch(e){ return {error:'Network error: '+e.message}; }
+}
+
+const AI_SYSTEM = "You are a kind ISSB preparation teacher for a Pakistani cadet candidate. Use simple English with Roman Urdu meanings in brackets for hard words. Plain text, concise, practical. Never claim to be official ISSB. Always be encouraging and constructive.";
+
+async function aiFeedback(prompt, box){
+  box.className='explain'; box.textContent='✨ AI soch raha hai...';
+  const r=await gemini(prompt, AI_SYSTEM);
+  if(r.error){ box.textContent='⚠️ '+r.error; return null; }
+  box.textContent=r.text; return r.text;
+}
+
+/* ============================================================
+   SPLASH & INIT
+   ============================================================ */
+setTimeout(()=>{
+  document.getElementById('splash').classList.add('hide');
+  setTimeout(()=>document.getElementById('splash').remove(),700);
+  buildTopLinks();
+  go('home');
+},1600);
+
+function buildTopLinks(){
+  const pages=[['home','Home'],['practice','Practice'],['learn','Learn'],['physical','Physical'],['premium','Premium'],['about','About']];
+  const tl=document.getElementById('toplinks');
+  pages.forEach(([p,l])=>{
+    const b=h('button',l); b.dataset.page=p; b.onclick=()=>go(p); tl.append(b);
+  });
+}
+
+document.querySelectorAll('#nav button').forEach(b=>{ b.onclick=()=>go(b.dataset.page); });
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+function render(page){
+  if(page==='home') renderHome();
+  else if(page==='practice') renderPractice();
+  else if(page==='learn') renderLearn();
+  else if(page==='physical') renderPhysical();
+  else if(page==='premium') renderPremium();
+  else if(page==='progress') renderProgress();
+  else if(page==='about') renderAbout();
+}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+function renderHome(){
+  const c=h('div',null,'container');
+  const hero=h('div',null,'hero');
+  hero.innerHTML=`<div class="hero-top"><div class="avatar">${S.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div><div><div class="hero-name">${S.name}</div><div class="hero-role">ISSB Cadet • Chitral, KPK</div></div></div><div class="hero-stats"><div class="hstat"><b>${S.days.length}</b><span>Days</span></div><div class="hstat"><b>${S.history.length}</b><span>Tests</span></div><div class="hstat"><b>${Math.min(10,1+Math.floor(S.days.length/2))}</b><span>Level</span></div></div>`;
+  c.append(hero);
+  c.append(adSlot('Top Banner'));
+
+  c.append(h('h2','Aaj ka Mission'));
+  const grid=h('div',null,'grid');
+  [
+    {ico:'🧠',t:'Verbal 10',sub:'Intelligence',fn:()=>startQuiz('verbal',10)},
+    {ico:'🔷',t:'Non-Verbal 10',sub:'Visual logic',fn:()=>startQuiz('nonverbal',10)},
+    {ico:'⚡',t:'WAT 10',sub:'Word association',fn:()=>startWAT(10)},
+    {ico:'🎖️',t:'1 Kahani',sub:'TAT story',fn:()=>startTAT()}
+  ].forEach(x=>{ const tile=h('button',null,'tile'); tile.innerHTML=`<span class="ico">${x.ico}</span><span class="tname">${x.t}</span><span class="tsub">${x.sub}</span>`; tile.onclick=x.fn; grid.append(tile); });
+  c.append(grid);
+
+  const mockBtn=h('button','🎯 Full Mock Test Shuru Karein','btn'); mockBtn.onclick=startMock; c.append(mockBtn);
+
+  const aiBtn=h('button','✨ AI Teacher se Poochein','btn sec'); aiBtn.onclick=renderAI; c.append(aiBtn);
+
+  c.append(h('h2','ISSB 4-Day Overview'));
+  [
+    ['Day 1 — Screening','Verbal/Non-Verbal Intelligence + Academic MCQ. Jo pass karte hain woh agle din rukte hain.','🔍'],
+    ['Day 2 — Psychological','TAT, WAT, SRT, SCT, Self-Description. Psychologist personality map karta hai.','🧩'],
+    ['Day 3 — GTO Tasks','GD, GPE, PGT, HGT, Command Task, Individual Obstacles.','🏃'],
+    ['Day 4 — Interview & Conference','Deputy President Interview + Conference. Final decision: Recommended ya Not.','🎤']
+  ].forEach(([t,d,ico])=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.4rem">${ico}</span><div><b style="color:var(--gold2)">${t}</b><div class="m">${d}</div></div></div>`; c.append(card); });
+
+  c.append(adSlot('Bottom Banner'));
+
+  if(S.history.length){ c.append(h('h2','Pichle Results')); S.history.slice(-5).reverse().forEach(x=>c.append(h('p',`${x.date} — ${x.type}: ${x.score}%`,'m'))); }
+  app.append(c);
+}
+
+/* ============================================================
+   PRACTICE
+   ============================================================ */
+function renderPractice(){
+  const c=h('div',null,'container');
+  c.append(h('h1','Practice'));
+  c.append(h('p','Har test roz practice karein. Progress automatically save hoti hai.','m'));
+  c.append(adSlot('Practice Banner'));
+
+  const items=[
+    {ico:'🧠',t:'Verbal Intelligence',s:'20 MCQs — series, analogies, coding',fn:()=>startQuiz('verbal',15)},
+    {ico:'🔷',t:'Non-Verbal Reasoning',s:'12 MCQs — shapes, rotation, patterns',fn:()=>startQuiz('nonverbal',10)},
+    {ico:'📰',t:'General Knowledge',s:'30 MCQs — Pakistan, Islamiat, world',fn:()=>startQuiz('gk',10)},
+    {ico:'⚡',t:'WAT — Word Association',s:'100+ words with sample responses',fn:()=>startWAT(20)},
+    {ico:'🖼️',t:'TAT — Picture Story',s:'8 scenes with sample stories',fn:()=>startTAT()},
+    {ico:'⚡',t:'SRT — Situation Reaction',s:'40+ situations with model answers',fn:()=>startSRT()},
+    {ico:'✍️',t:'SCT — Sentence Completion',s:'15 incomplete sentences',fn:()=>startWrite('SCT',pick(SCT_LINES,8),180)},
+    {ico:'📝',t:'Self Description',s:'6 prompts — PIQ consistency',fn:()=>startSelfDesc()},
+    {ico:'🎤',t:'Interview Practice',s:'25 Q&A with model answers',fn:()=>startInterview()},
+    {ico:'🧾',t:'PIQ Form',s:'Personal Information Questionnaire',fn:()=>renderPIQ()}
+  ];
+  items.forEach(x=>{ const it=h('div',null,'list-item'); it.innerHTML=`<span class="li-ico">${x.ico}</span><div class="li-body"><div class="li-title">${x.t}</div><div class="li-sub">${x.s}</div></div><span class="li-arrow">›</span>`; it.onclick=x.fn; c.append(it); });
+  c.append(adSlot('Practice Bottom'));
+  app.append(c);
+}
+
+/* ============================================================
+   LEARN
+   ============================================================ */
+function renderLearn(){
+  const c=h('div',null,'container');
+  c.append(h('h1','Learn — GTO & Guides'));
+  c.append(h('p','GTO tasks, interview tips, lecturette topics, aur ISSB ke rules.','m'));
+  c.append(adSlot('Learn Top'));
+
+  c.append(h('h2','GTO Tasks'));
+  GTO_GUIDE.forEach(g=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:1.6rem">${g.ico}</span><div><b style="color:var(--gold2);font-family:Georgia,serif">${g.t}</b><div class="m" style="margin-top:4px">${g.d}</div></div></div>`; c.append(card); });
+
+  c.append(h('h2','Officer-Like Qualities (OLQs)'));
+  const chips=h('div',null,'chips'); OLQS.forEach(o=>chips.append(h('span',o,'chip'))); c.append(chips);
+
+  c.append(h('h2','Lecturette Topics (30)'));
+  LECTURETTE.forEach((t,i)=>{ const card=h('div',null,'card'); card.innerHTML=`<b style="color:var(--gold2)">${i+1}. ${t}</b><div class="m">3-minute speech: aaghaz, 3 points, ikhtitam.</div>`; c.append(card); });
+
+  c.append(h('h2','GPE Scenarios (Group Planning)'));
+  GPE_SCENARIOS.forEach(g=>{ const card=h('div',null,'card'); card.innerHTML=`<b style="color:var(--gold2)">${g.t}</b><div class="m">${g.d}</div>`; c.append(card); });
+
+  c.append(h('h2','Command Task Scenarios'));
+  COMMAND_SCENARIOS.forEach(g=>{ const card=h('div',null,'card'); card.innerHTML=`<b style="color:var(--gold2)">${g.t}</b><div class="m">${g.d}</div>`; c.append(card); });
+
+  c.append(h('h2','Individual Obstacles (10)'));
+  OBSTACLES.forEach(o=>{ const card=h('div',null,'card'); card.innerHTML=`<b style="color:var(--gold2)">${o.n}</b><div class="m">${o.t}</div>`; c.append(card); });
+
+  c.append(h('h2','Interview Golden Rules'));
+  ['PIQ by heart yaad karein — marks, hobbies, friends, father ki profession, why this service.','Eye contact maintain karein, upright baithein, fidget na karein.','Jis language mein clear express kar saken usmein baat karein (Urdu ya English).','Agar kuch nahi aata to calmly "Sir, I don\'t know" kahein. Bluffing sab se fast rejection hai.','Exaggerate na karein — psychologist notice karta hai.','Entry: "May I come in, Sir?" — permission lein.','Posture: Upright, hands on thighs, constant eye contact, smiling face.'].forEach(t=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;gap:10px"><span style="color:var(--gold2)">●</span><span style="font-size:.9rem">${t}</span></div>`; c.append(card); });
+
+  c.append(h('h2','Common Mistakes'));
+  ['Personality test answers memorize karna.','Sirf intelligence test ki tayyari karna.','Group discussion mein dominate karna.','Command Task mein sirf orders dena.','WAT mein preaching-type sentences mat likhein.','SRT/SCT mein blank chhorna.','Interview mein bluff karna.','Physical fitness ignore karna.'].forEach(t=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;gap:10px"><span style="color:var(--red)">✕</span><span style="font-size:.9rem">${t}</span></div>`; c.append(card); });
+
+  // Settings
+  c.append(h('h2','Settings — AI & API Key'));
+  const card=h('div',null,'card');
+  card.innerHTML=`<b style="color:var(--gold2)">Gemini API Key (Optional)</b><p class="m">Gemini API key daalein to AI features active honge. Key sirf aap ke browser mein save hoti hai. Bina key ke app poori tarah offline chalti hai.</p>`;
+  const inp=h('input'); inp.placeholder='Gemini API key (AIza...)'; inp.type='password'; inp.value=S.apiKey||'';
+  inp.onchange=()=>{ S.apiKey=inp.value.trim(); save(); toast('API key saved'); };
+  card.append(inp);
+  const testBtn=h('button','🔌 API Key Test Karein','btn sec small');
+  testBtn.onclick=async()=>{ const box=h('div',null,'explain'); card.append(box); await aiFeedback('Say "API key working" in 5 words.', box); };
+  card.append(testBtn);
+  c.append(card);
+
+  c.append(adSlot('Learn Bottom'));
+  app.append(c);
+}
+
+/* ============================================================
+   PHYSICAL
+   ============================================================ */
+function renderPhysical(){
+  const c=h('div',null,'container');
+  c.append(h('h1','Physical Training'));
+  c.append(h('p','ISSB preliminary standards. Roz log karein.','m'));
+  c.append(adSlot('Physical Top'));
+
+  c.append(h('h2','ISSB Standards'));
+  PHYSICAL_TARGETS.forEach(p=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div><span style="font-size:1.3rem;margin-right:8px">${p.ico}</span><b>${p.k}</b></div><div style="font-family:Georgia,serif;color:var(--gold2);font-size:1.1rem">${p.target} ${p.unit}</div></div>`; c.append(card); });
+
+  c.append(h('h2','Weekly Training Plan'));
+  PHYSICAL_PLAN.forEach(p=>{ const card=h('div',null,'card'); card.innerHTML=`<b style="color:var(--gold2)">${p.d}</b><div class="m">${p.t}</div>`; c.append(card); });
+
+  c.append(h('h2','Aaj Ka Log'));
+  const form=h('div',null,'card');
+  const inputs={};
+  PHYSICAL_TARGETS.forEach(p=>{ const lab=h('label',p.k+' ('+p.unit+')'); const inp=h('input'); inp.type='number'; inp.step='0.1'; inp.placeholder='Aaj ki value...'; inputs[p.k]=inp; form.append(lab,inp); });
+  const saveBtn=h('button','💾 Log Save Karein','btn green');
+  saveBtn.onclick=()=>{ const entry={date:today(),...Object.fromEntries(Object.entries(inputs).map(([k,i])=>[k,parseFloat(i.value)||0]))}; if(Object.values(entry).slice(1).every(v=>v===0)){ toast('Kam se kam ek value likhein'); return; } S.physical.push(entry); save(); markDay(); toast('Log saved ✅'); go('physical'); };
+  form.append(saveBtn); c.append(form);
+
+  if(S.physical.length){ c.append(h('h2','Pichle Logs')); S.physical.slice(-7).reverse().forEach(l=>{ const card=h('div',null,'card'); card.innerHTML=`<b>${l.date}</b><div class="m">Run: ${l['Run 1.6 km']||'-'} min • Push: ${l['Push-ups']||'-'} • Sit: ${l['Sit-ups']||'-'} • Chin: ${l['Chin-ups']||'-'}</div>`; c.append(card); }); }
+  c.append(adSlot('Physical Bottom'));
+  app.append(c);
+}
+
+/* ============================================================
+   PREMIUM / MONETIZATION
+   ============================================================ */
+function renderPremium(){
+  const c=h('div',null,'container');
+  c.append(h('h1','⭐ Premium'));
+  c.append(h('p','ISSB Master ko free rakhein ya Premium le kar AI Teacher aur advanced features unlock karein.','m'));
+  c.append(adSlot('Premium Top'));
+
+  const tiers=[
+    {name:'Free',price:'Rs. 0',color:'var(--muted)',features:['All basic tests (Verbal, Non-Verbal, GK)','WAT, TAT, SRT, SCT practice','Interview Q&A','Physical training log','Progress tracking','Offline access'],cta:'Current Plan',ctaCls:'sec',fn:()=>toast('Aap already Free plan par hain')},
+    {name:'Pro',price:'Rs. 499 / month',color:'var(--gold2)',features:['Everything in Free','✨ Unlimited AI Teacher','✨ AI feedback on TAT/WAT/SRT','✨ Full Mock Tests with AI report','No ads','Priority support'],cta:'Pro Unlock Karein',ctaCls:'',fn:()=>toast('WhatsApp par rabta karein: 0300-0000000')},
+    {name:'Elite',price:'Rs. 1499 one-time',color:'var(--gold)',features:['Everything in Pro','Personal mentorship (WhatsApp)','1-on-1 mock interview (AI + human)','PIQ review','Premium question bank','Lifetime access'],cta:'Elite Lein',ctaCls:'green',fn:()=>toast('WhatsApp par rabta karein: 0300-0000000')}
+  ];
+  tiers.forEach(t=>{
+    const card=h('div',null,'card');
+    card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-family:Georgia,serif;font-size:1.2rem;color:${t.color}">${t.name}</b><span style="font-family:Georgia,serif;color:var(--gold2);font-size:1.1rem">${t.price}</span></div><ul style="list-style:none;padding:0;margin:8px 0">${t.features.map(f=>`<li style="font-size:.9rem;padding:3px 0">✅ ${f}</li>`).join('')}</ul>`;
+    const btn=h('button',t.cta,'btn '+(t.ctaCls||'')); btn.onclick=t.fn; card.append(btn);
+    c.append(card);
+  });
+
+  c.append(h('h2','Payment Methods'));
+  const pay=h('div',null,'card');
+  pay.innerHTML=`<b style="color:var(--gold2)">JazzCash / EasyPaisa / Bank Transfer</b><p class="m">Payment ke baad screenshot WhatsApp karein. Manual verification ke baad Premium unlock ho jayega.</p><p style="margin-top:8px"><b>WhatsApp:</b> <a href="https://wa.me/923000000000" style="color:var(--gold2)">0300-0000000</a></p><p class="m">JazzCash: 0300-0000000 (Azaz Ali Shah)</p>`;
+  c.append(pay);
+
+  c.append(h('h2','Premium Code'));
+  const codeCard=h('div',null,'card');
+  codeCard.innerHTML=`<b style="color:var(--gold2)">Code enter karein</b><p class="m">Demo code: <code>AZAZ2025</code></p>`;
+  const ci=h('input'); ci.placeholder='Premium code';
+  const cb=h('button','Unlock','btn small');
+  cb.onclick=()=>{ if(ci.value.trim().toUpperCase()==='AZAZ2025'){ S.premium=true; save(); toast('🎉 Premium unlocked!'); } else toast('Ghalat code'); };
+  codeCard.append(ci,cb); c.append(codeCard);
+
+  c.append(h('h2','Affiliate — Best ISSB Books'));
+  const books=[
+    {t:'ISSB Tests Guide — Dogar Brothers',p:'Rs. 1,200',url:'https://dogar.com.pk/products/issb-tests-guide-book',d:'Verbal/Non-verbal, psychological tests, GTO tasks, interview.'},
+    {t:'ISSB Tests — Haji Wali Muhammad Dogar',p:'Rs. 800',url:'https://dogarpublishers.com.pk/product/issb-tests/',d:'WAT, TAT, SRT, SCT, picture stories, GTO, interview.'}
+  ];
+  books.forEach(b=>{ const card=h('div',null,'card'); card.innerHTML=`<b style="color:var(--gold2)">${b.t}</b><div class="m">${b.d}</div><div style="margin-top:6px"><a href="${b.url}" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700">Buy Now — ${b.p} →</a></div>`; c.append(card); });
+
+  c.append(h('h2','Advertise / Sponsored'));
+  const adCard=h('div',null,'card');
+  adCard.innerHTML=`<b style="color:var(--gold2)">Coaching Academy ya Book Publisher?</b><p class="m">Apna ad yahan lagwayein. WhatsApp: 0300-0000000</p>`;
+  c.append(adCard);
+
+  c.append(adSlot('Premium Bottom'));
+  app.append(c);
+}
+
+/* ============================================================
+   PROGRESS
+   ============================================================ */
+function renderProgress(){
+  const c=h('div',null,'container');
+  c.append(h('h1','Progress'));
+  c.append(h('p',`Salam ${S.name}. Aap ka safar yahan nazar aata hai.`,'m'));
+
+  const stats=h('div',null,'grid');
+  [{ico:'📅',v:S.days.length,l:'Active Days'},{ico:'📝',v:S.history.length,l:'Tests Taken'},{ico:'💪',v:S.physical.length,l:'Physical Logs'},{ico:'🏅',v:Math.min(10,1+Math.floor(S.days.length/2)),l:'Level'}].forEach(s=>{ const t=h('div',null,'tile'); t.innerHTML=`<span class="ico">${s.ico}</span><span class="tname" style="font-size:1.4rem">${s.v}</span><span class="tsub">${s.l}</span>`; stats.append(t); });
+  c.append(stats);
+
+  if(S.history.length){
+    c.append(h('h2','Subject-wise Performance'));
+    const bySubj={}; S.history.forEach(x=>{ if(!bySubj[x.type]) bySubj[x.type]=[]; bySubj[x.type].push(x.score); });
+    Object.entries(bySubj).forEach(([type,scores])=>{ const avg=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length); const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>${type}</b><span style="color:var(--gold2)">${avg}%</span></div><div class="bar"><i style="width:${avg}%"></i></div><div class="m" style="margin-top:4px">${scores.length} attempts</div>`; c.append(card); });
+  }
+
+  c.append(h('h2','Badges'));
+  const badges=[{ico:'🌱',t:'Pehla Qadam',u:S.history.length>=1},{ico:'🔥',t:'7 Din',u:S.days.length>=7},{ico:'💯',t:'30 Tests',u:S.history.length>=30},{ico:'💪',t:'Physical Fighter',u:S.physical.length>=10},{ico:'🧠',t:'Quiz Master',u:S.history.filter(h=>h.score>=80).length>=10},{ico:'📖',t:'Story Teller',u:S.history.filter(h=>h.type==='TAT').length>=5},{ico:'🎤',t:'Interviewer',u:S.history.filter(h=>h.type==='Interview').length>=3},{ico:'🏆',t:'ISSB Ready',u:S.history.length>=20&&S.physical.length>=5}];
+  const bg=h('div',null,'badge-grid'); badges.forEach(b=>{ const el=h('div',null,'badge'+(b.u?' unlocked':'')); el.innerHTML=`<span class="bico">${b.u?b.ico:'🔒'}</span>${b.t}`; bg.append(el); }); c.append(bg);
+
+  if(S.history.length){ c.append(h('h2','Recent Activity')); S.history.slice(-10).reverse().forEach(x=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;justify-content:space-between"><b>${x.type}</b><span style="color:var(--gold2)">${x.score}%</span></div><div class="m">${x.date}</div>`; c.append(card); }); }
+
+  const reset=h('button','🗑️ Sab Progress Reset Karein','btn danger');
+  reset.onclick=()=>{ if(confirm('Pakka? Sab progress delete ho jayegi.')){ S={name:USER.name,history:[],physical:[],days:[],stage:0,apiKey:S.apiKey,premium:S.premium,piq:{}}; save(); toast('Reset ho gaya'); go('progress'); } };
+  c.append(reset);
+  app.append(c);
+}
+
+/* ============================================================
+   ABOUT / LEGAL PAGES (AdSense ke liye zaroori)
+   ============================================================ */
+function renderAbout(){
+  const c=h('div',null,'container');
+  c.append(h('h1','About ISSB Master'));
+  c.append(h('p','ISSB Master ek free AI-powered ISSB preparation platform hai jo Pakistan ke Armed Forces candidates ke liye banaya gaya hai. Ye app Azaz Ali Shah ne banaya hai — Chitral, KPK se.','m'));
+  c.append(h('p','Hamara maqsad: har candidate ko affordable, high-quality practice material dena — Verbal, Non-Verbal, WAT, TAT, SRT, Interview, GTO, aur Physical training.','m'));
+  c.append(h('h2','Content Sources'));
+  c.append(h('p','Hamara content Dogar ISSB Tests Guide, official ISSB patterns, aur trusted Pakistani preparation platforms se compile kiya gaya hai. Har test pattern official syllabus ke mutabiq update kiya jata hai.','m'));
+  c.append(h('h2','Disclaimer'));
+  c.append(h('p','ISSB Master kisi bhi official Armed Forces authority se affiliated nahi hai. Ye ek independent preparation tool hai. Selection ki guarantee nahi di jati — mehnat aur tayyari aap ki apni hai. Hamesha apne call letter aur official instructions follow karein.','m'));
+  c.append(h('h2','Privacy Policy'));
+  c.append(h('p','Hum aap ka personal data sirf aap ke browser mein store karte hain (localStorage). Koi data server par nahi jata. Gemini API key bhi sirf aap ke browser mein save hoti hai. AdSense aur analytics ke liye third-party cookies use ho sakti hain.','m'));
+  c.append(h('h2','Contact'));
+  c.append(h('p','Email: azaz@issbmaster.pk | WhatsApp: 0300-0000000','m'));
+  c.append(adSlot('About Bottom'));
+  app.append(c);
+}
+
+/* ============================================================
+   QUIZ ENGINE
+   ============================================================ */
+function startQuiz(type,count){
+  const banks={verbal:VERBAL,nonverbal:NONVERBAL,gk:GK};
+  const labels={verbal:'Verbal',nonverbal:'Non-Verbal',gk:'GK'};
+  const bank=banks[type]; if(!bank||!bank.length){ toast('Questions available nahi'); return; }
+  const qs=pick(bank,Math.min(count,bank.length));
+  let idx=0,correct=0,wrongList=[];
+
+  function render(){
+    clear(); const c=h('div',null,'container');
+    const qhead=h('div',null,'qhead'); qhead.innerHTML=`<span class="qcount">Sawal ${idx+1}/${qs.length} — ${labels[type]}</span>`; c.append(qhead);
+    const q=qs[idx]; const box=h('div',null,'qbox'); box.append(h('div',q.q,'qtext'));
+    let locked=false; const optEls=[];
+    q.o.forEach((opt,i)=>{ const b=h('button',opt,'opt'); b.onclick=()=>{ if(locked) return; locked=true; if(i===q.a){ b.classList.add('correct'); correct++; } else { b.classList.add('wrong'); optEls[q.a].classList.add('correct'); wrongList.push(`${q.q} → Sahi: ${q.o[q.a]} (${q.e})`); } optEls.forEach(x=>x.classList.add('locked')); if(q.e) box.append(h('div','💡 '+q.e,'explain')); const nextBtn=h('button','Agla Sawal →','btn'); nextBtn.onclick=()=>{ idx++; if(idx<qs.length) render(); else finish(); }; box.append(nextBtn); nextBtn.scrollIntoView({behavior:'smooth',block:'nearest'}); }; optEls.push(b); box.append(b); });
+    c.append(box); app.append(c);
+  }
+  function finish(){ const score=Math.round(correct/qs.length*100); S.history.push({date:today(),type:labels[type],score}); markDay(); save(); renderResult(labels[type],score,correct,qs.length,wrongList); }
+  render();
+}
+
+/* ============================================================
+   WAT ENGINE (with sample responses)
+   ============================================================ */
+function startWAT(count){
+  const pool=WAT_DATA.filter(w=>w.s); // words with sample responses first
+  const extra=WAT_DATA.filter(w=>!w.s);
+  const chosen=[...pick(pool,Math.min(count,pool.length)),...pick(extra,Math.max(0,count-pool.length))].slice(0,count);
+  let idx=0; const answers=[];
+
+  function render(){
+    clear(); const c=h('div',null,'container');
+    const qhead=h('div',null,'qhead'); qhead.innerHTML=`<span class="qcount">WAT ${idx+1}/${chosen.length}</span><span class="qtimer" id="wattimer">15s</span>`; c.append(qhead);
+    const box=h('div',null,'qbox'); box.append(h('div','Word: '+chosen[idx].w,'qtext'));
+    const inp=h('input'); inp.placeholder='Pehla positive sentence likhein...'; box.append(inp);
+    if(chosen[idx].s) box.append(h('div','💡 Sample: "'+chosen[idx].w+'" → "'+chosen[idx].s+'"','explain'));
+    const next=h('button','Save & Next →','btn');
+    next.onclick=()=>{ const v=inp.value.trim(); if(!v){ toast('Kuch likhein'); return; } answers.push({word:chosen[idx].w,ans:v}); idx++; clearInterval(iv); if(idx<chosen.length) render(); else finish(); };
+    box.append(next); c.append(box); app.append(c); inp.focus();
+    let secs=15; const timerEl=document.getElementById('wattimer');
+    const iv=setInterval(()=>{ secs--; if(timerEl) timerEl.textContent=secs+'s'; if(secs<=0){ clearInterval(iv); next.click(); } },1000);
+    const check=setInterval(()=>{ if(!document.getElementById('wattimer')){ clearInterval(iv); clearInterval(check); } },500);
+  }
+  function finish(){
+    let good=0; answers.forEach(a=>{ const wc=a.ans.split(/\s+/).length; const neg=/\b(no|not|never|cannot|nahi|nahin|should|chahiye|hate|fear)\b/i.test(a.ans); if(wc>=3&&!neg) good++; });
+    const score=Math.round(good/answers.length*100); S.history.push({date:today(),type:'WAT',score}); markDay(); save();
+    const wrong=[]; if(score<80) wrong.push('WAT: har word par 3+ words ka positive jumla likhein. "Nahi" aur "chahiye" wale jumlon se bachein.');
+    renderResult('WAT',score,good,answers.length,wrong,answers);
+  }
+  render();
+}
+
+/* ============================================================
+   TAT ENGINE (with sample stories)
+   ============================================================ */
+function startTAT(){
+  const scene=pick(TAT_SCENES,1)[0];
+  clear(); const c=h('div',null,'container');
+  const qhead=h('div',null,'qhead'); qhead.innerHTML=`<span class="qcount">TAT — Picture Story</span><span class="qtimer" id="tattimer">4:00</span>`; c.append(qhead);
+  const sc=h('div',null,'scene'); sc.innerHTML=scene.svg+`<div class="overlay"><b>${scene.t}</b></div>`; c.append(sc);
+  c.append(h('p',scene.d,'m'));
+  const box=h('div',null,'qbox'); box.append(h('div','Kahani likhein (4 minute). Structure: Past → Present → Future. Hero aap hain.','m'));
+  const ta=h('textarea'); ta.placeholder='Pehle kya hua, ab kya ho raha hai, hero kya karega, anjaam kya hoga...'; box.append(ta);
+  box.append(h('div','💡 Sample Story: "'+scene.story+'"','explain'));
+  const submit=h('button','📖 Story Jama Karein','btn');
+  submit.onclick=()=>{ const v=ta.value.trim(); if(v.split(/\s+/).length<20){ toast('Kam se kam 20 words likhein'); return; } clearInterval(iv); const words=v.split(/\s+/).length; const actionWords=/\b(main|i|help|call|lead|team|plan|karo?n|madad|will|decided|organized)\b/i.test(v); const positive=!/\b(no|not|never|cannot|gave up|failed|died)\b/i.test(v); let score=0; if(words>=40) score+=40; else if(words>=25) score+=25; else score+=15; if(actionWords) score+=30; if(positive) score+=20; if(/\b(first|then|finally|lastly)\b/i.test(v)) score+=10; score=Math.min(100,score); S.history.push({date:today(),type:'TAT',score}); markDay(); save(); const wrong=[]; if(!actionWords) wrong.push('TAT: hero ki action wazeh karein (main ne kya kiya).'); if(!positive) wrong.push('TAT: negative ending se bachein, positive outcome likhein.'); if(words<40) wrong.push('TAT: aur detail likhein (40+ words).'); renderResult('TAT',score,words,40,wrong,[{word:'Story',ans:v}]); };
+  box.append(submit); c.append(box); app.append(c);
+  let secs=240; const timerEl=document.getElementById('tattimer');
+  const iv=setInterval(()=>{ secs--; const m=Math.floor(secs/60),s=secs%60; if(timerEl) timerEl.textContent=`${m}:${String(s).padStart(2,'0')}`; if(secs<=0){ clearInterval(iv); submit.click(); } },1000);
+}
+
+/* ============================================================
+   SRT ENGINE (with model answers)
+   ============================================================ */
+function startSRT(){
+  const items=pick(SRT_DATA,5); let idx=0; const answers=[]; const perSec=60;
+  function render(){
+    clear(); const c=h('div',null,'container');
+    const qhead=h('div',null,'qhead'); qhead.innerHTML=`<span class="qcount">SRT ${idx+1}/${items.length}</span><span class="qtimer" id="srtimer">${perSec}s</span>`; c.append(qhead);
+    const box=h('div',null,'qbox'); box.append(h('div',items[idx].s,'qtext'));
+    const ta=h('textarea'); ta.placeholder='Aap ka practical action...'; box.append(ta);
+    if(items[idx].a) box.append(h('div','💡 Model Answer: "'+items[idx].a+'"','explain'));
+    const next=h('button','Save & Next →','btn');
+    next.onclick=()=>{ answers.push(ta.value.trim()); idx++; clearInterval(iv); if(idx<items.length) render(); else finish(); };
+    box.append(next); c.append(box); app.append(c); ta.focus();
+    let secs=perSec; const timerEl=document.getElementById('srtimer');
+    const iv=setInterval(()=>{ secs--; if(timerEl) timerEl.textContent=secs+'s'; if(secs<=0){ clearInterval(iv); next.click(); } },1000);
+    const check=setInterval(()=>{ if(!document.getElementById('srtimer')){ clearInterval(iv); clearInterval(check); } },500);
+  }
+  function finish(){
+    let good=0; answers.forEach(a=>{ if(a.split(/\s+/).filter(Boolean).length>=3) good++; });
+    const score=Math.round(good/answers.length*100); S.history.push({date:today(),type:'SRT',score}); markDay(); save();
+    const wrong=[]; if(score<80) wrong.push('SRT: har situation par 3+ words ka practical action likhein.');
+    renderResult('SRT',score,good,answers.length,wrong,answers.map((a,i)=>({word:items[i].s,ans:a})));
+  }
+  render();
+}
+
+/* ============================================================
+   WRITE ENGINE (SCT)
+   ============================================================ */
+function startWrite(type,items,totalSecs){
+  let idx=0; const answers=[]; const perSec=Math.floor(totalSecs/items.length);
+  function render(){
+    clear(); const c=h('div',null,'container');
+    const qhead=h('div',null,'qhead'); qhead.innerHTML=`<span class="qcount">${type} ${idx+1}/${items.length}</span><span class="qtimer" id="wtimer">${perSec}s</span>`; c.append(qhead);
+    const box=h('div',null,'qbox'); box.append(h('div',items[idx],'qtext'));
+    const ta=h('textarea'); ta.placeholder='Jumla mukammal karein...'; box.append(ta);
+    const next=h('button','Save & Next →','btn');
+    next.onclick=()=>{ answers.push(ta.value.trim()); idx++; clearInterval(iv); if(idx<items.length) render(); else finish(); };
+    box.append(next); c.append(box); app.append(c); ta.focus();
+    let secs=perSec; const timerEl=document.getElementById('wtimer');
+    const iv=setInterval(()=>{ secs--; if(timerEl) timerEl.textContent=secs+'s'; if(secs<=0){ clearInterval(iv); next.click(); } },1000);
+    const check=setInterval(()=>{ if(!document.getElementById('wtimer')){ clearInterval(iv); clearInterval(check); } },500);
+  }
+  function finish(){
+    let good=0; answers.forEach(a=>{ if(a.split(/\s+/).filter(Boolean).length>=3) good++; });
+    const score=Math.round(good/answers.length*100); S.history.push({date:today(),type,score}); markDay(); save();
+    const wrong=[]; if(score<80) wrong.push(`${type}: har item par 3-4 words likhein, blank na chhoren.`);
+    renderResult(type,score,good,answers.length,wrong,answers.map((a,i)=>({word:items[i],ans:a})));
+  }
+  render();
+}
+
+/* ============================================================
+   SELF DESCRIPTION
+   ============================================================ */
+function startSelfDesc(){
+  clear(); const c=h('div',null,'container');
+  c.append(h('h1','Self Description')); c.append(h('p','Apne baare mein honest aur positive likhein. Psychologist isko PIQ se match karta hai.','m'));
+  const qs=['Walidain aap ke baare mein kya kehte hain?','Dost aap ke baare mein kya kehte hain?','Aap khud ko kaisa dekhte hain?','Aap ki strengths kya hain?','Aap ki weaknesses kya hain?','Aap ka maqsad kya hai?'];
+  const inputs=qs.map(q=>{ const card=h('div',null,'card'); card.append(h('b',q)); const ta=h('textarea'); ta.placeholder='Apna jawab likhein...'; ta.rows=3; card.append(ta); c.append(card); return ta; });
+  const submit=h('button','💾 Save','btn');
+  submit.onclick=()=>{ const filled=inputs.filter(i=>i.value.trim().length>=3).length; if(filled<qs.length){ toast(`${qs.length-filled} khane khali hain`); return; } const score=Math.round(filled/qs.length*100); S.history.push({date:today(),type:'Self Description',score}); markDay(); save(); renderResult('Self Description',score,filled,qs.length,[]); };
+  c.append(submit); app.append(c);
+}
+
+/* ============================================================
+   INTERVIEW (with model answers)
+   ============================================================ */
+function startInterview(){
+  const qs=pick(INTERVIEW_QA,5); let idx=0; const answers=[];
+  function render(){
+    clear(); const c=h('div',null,'container');
+    const qhead=h('div',null,'qhead'); qhead.innerHTML=`<span class="qcount">Interview ${idx+1}/${qs.length}</span>`; c.append(qhead);
+    const box=h('div',null,'qbox'); box.append(h('div',qs[idx].q,'qtext'));
+    const ta=h('textarea'); ta.placeholder='Aap ka jawab (honest, PIQ se consistent)...'; ta.rows=4; box.append(ta);
+    box.append(h('div','💡 Sample Answer: "'+qs[idx].a+'"','explain'));
+    const next=h('button','Agla Sawal →','btn');
+    next.onclick=()=>{ if(ta.value.trim().split(/\s+/).length<3){ toast('Kam se kam 3 words likhein'); return; } answers.push(ta.value.trim()); idx++; if(idx<qs.length) render(); else finish(); };
+    box.append(next); c.append(box); app.append(c); ta.focus();
+  }
+  function finish(){
+    let good=0; answers.forEach(a=>{ const wc=a.split(/\s+/).length; const hasContent=wc>=5; const notDontKnow=!/^\s*(i don.t know|pata nahi|nahi pata)/i.test(a); if(hasContent&&notDontKnow) good++; });
+    const score=Math.round(good/answers.length*100); S.history.push({date:today(),type:'Interview',score}); markDay(); save();
+    const wrong=[]; if(score<80) wrong.push('Interview: har jawab 5+ words ka ho, "I don\'t know" se bachein.');
+    renderResult('Interview',score,good,answers.length,wrong,answers.map((a,i)=>({word:qs[i].q,ans:a})));
+  }
+  render();
+}
+
+/* ============================================================
+   PIQ FORM
+   ============================================================ */
+function renderPIQ(){
+  const c=h('div',null,'container');
+  c.append(h('h1','PIQ — Personal Information Questionnaire'));
+  c.append(h('p','Ye form ISSB interview se pehle fill hota hai. Isko by heart yaad karein.','m'));
+  const fields=[['Full Name','Azaz Ali Shah'],['Father Name','Muhammad Ali Shah'],['Date of Birth',''],['Place of Birth','Parabek, Chitral'],['Domicile','Chitral, KPK'],['CNIC',''],['Matric Marks/Percentage',''],['Intermediate Marks/Percentage',''],['Current Occupation','Student'],['Hobbies','Cricket, running, reading'],['Favorite Subject',''],['Weak Subject',''],['Siblings',''],['Father Occupation',''],['Monthly Income',''],['Why join Armed Forces?',''],['Role Model',''],['Newspaper',''],['Languages','Urdu, English, Khowar'],['Height','5.8 ft']];
+  fields.forEach(([l,v])=>{ const card=h('div',null,'card'); card.append(h('label',l)); const inp=h('input'); inp.value=S.piq[l]||v||''; inp.onchange=()=>{ S.piq[l]=inp.value; save(); }; card.append(inp); c.append(card); });
+  const saveBtn=h('button','💾 PIQ Save Karein','btn green'); saveBtn.onclick=()=>{ save(); toast('PIQ saved ✅'); }; c.append(saveBtn);
+  app.append(c);
+}
+
+/* ============================================================
+   AI TEACHER
+   ============================================================ */
+function renderAI(){
+  const c=h('div',null,'container');
+  c.append(h('h1','✨ AI Teacher'));
+  c.append(h('p','Gemini API se koi bhi ISSB sawal poochein — TAT feedback, WAT help, interview tips, current affairs.','m'));
+  if(!S.apiKey) c.append(h('div','⚠️ API key nahi hai. Learn page ke Settings mein Gemini API key daalein.','explain'));
+  const box=h('div',null,'qbox');
+  const ta=h('textarea'); ta.placeholder='Apna sawal likhein... e.g., "Meri TAT story check karein: ..." '; ta.rows=4;
+  const askBtn=h('button','Poochein','btn');
+  const out=h('div',null,'explain');
+  askBtn.onclick=async()=>{ const q=ta.value.trim(); if(!q){ toast('Sawal likhein'); return; } await aiFeedback(q,out); };
+  box.append(ta,askBtn,out); c.append(box);
+  app.append(c);
+}
+
+/* ============================================================
+   MOCK TEST
+   ============================================================ */
+let MOCK_RESULTS=[];
+function startMock(){
+  MOCK_RESULTS=[];
+  clear(); const c=h('div',null,'container');
+  c.append(h('h1','Full Mock Test')); c.append(h('p','Poora ISSB simulation — Intelligence, Psychological, GTO planning, aur Interview.','m')); c.append(h('p','Total time: ~25 minutes. Sab sections sequentially.','m'));
+  const start=h('button','🎯 Mock Test Shuru Karein','btn'); start.onclick=()=>runMockStep(0); c.append(start);
+  const skip=h('button','← Wapas','btn ghost'); skip.onclick=()=>go('home'); c.append(skip);
+  app.append(c);
+}
+
+function runMockStep(step){
+  if(step===0) runQuizMock('Verbal',pick(VERBAL,8),()=>runMockStep(1));
+  else if(step===1) runQuizMock('Non-Verbal',pick(NONVERBAL,6),()=>runMockStep(2));
+  else if(step===2) runQuizMock('GK',pick(GK,6),()=>runMockStep(3));
+  else if(step===3) runWATMoc(10,()=>runMockStep(4));
+  else if(step===4) runWriteMock('SRT',pick(SRT_DATA.map(x=>x.s),4),240,()=>runMockStep(5));
+  else if(step===5) runTATMoc(()=>runMockStep(6));
+  else if(step===6) runWriteMock('Interview',pick(INTERVIEW_QA.map(x=>x.q),3),300,()=>finishMock());
+}
+
+function runQuizMock(type,qs,done){
+  let idx=0,correct=0,wrong=[];
+  function render(){
+    clear(); const c=h('div',null,'container'); const qhead=h('div',null,'qhead'); qhead.innerHTML=`<span class="qcount">${type} ${idx+1}/${qs.length}</span>`; c.append(qhead);
+    const q=qs[idx]; const box=h('div',null,'qbox'); box.append(h('div',q.q,'qtext'));
+    let locked=false; const optEls=[];
+    q.o.forEach((o,i)=>{ const b=h('button',o,'opt'); b.onclick=()=>{ if(locked) return; locked=true; if(i===q.a){ b.classList.add('correct'); correct++; } else { b.classList.add('wrong'); optEls[q.a].classList.add('correct'); wrong.push(`${q.q} → ${q.o[q.a]}`); } optEls.forEach(x=>x.classList.add('locked')); const nb=h('button',idx<qs.length-1?'Agla →':'Aage →','btn'); nb.onclick=()=>{ idx++; if(idx<qs.length) render(); else { MOCK_RESULTS.push({type,score:Math.round(correct/qs.length*100),wrong}); done(); } }; box.append(nb); }; optEls.push(b); box.append(b); });
+    c.append(box); app.append(c);
+  }
+  render();
+}
+
+function runWATMoc(count,done){
+  const words=pick(WAT_DATA,count); let idx=0; const answers=[];
+  function render(){
+    clear(); const c=h('div',null,'container'); const qhead=h('div',null,'qhead'); qhead.innerHTML=`<span class="qcount">WAT ${idx+1}/${words.length}</span><span class="qtimer" id="wattimer">15s</span>`; c.append(qhead);
+    const box=h('div',null,'qbox'); box.append(h('div','Word: '+words[idx].w,'qtext'));
+    const inp=h('input'); inp.placeholder='Pehla positive sentence...'; box.append(inp);
+    if(words[idx].s) box.append(h('div','💡 Sample: "'+words[idx].s+'"','explain'));
+    const next=h('button','Next →','btn'); next.onclick=()=>{ answers.push(inp.value.trim()); idx++; clearInterval(iv); if(idx<words.length) render(); else finish(); }; box.append(next);
+    c.append(box); app.append(c); inp.focus();
+    let secs=15; const timerEl=document.getElementById('wattimer');
+    const iv=setInterval(()=>{ secs--; if(timerEl) timerEl.textContent=secs+'s'; if(secs<=0){ clearInterval(iv); next.click(); } },1000);
+    const check=setInterval(()=>{ if(!document.getElementById
