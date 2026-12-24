@@ -492,9 +492,10 @@ const OLQS = ['Leadership','Initiative','Teamwork','Courage','Determination','So
 /* ============================================================
    STATE
    ============================================================ */
-let S = { name:USER.name, history:[], physical:[], days:[], stage:0, apiKey:'', premium:false, piq:{} };
+let S = { name:USER.name, history:[], physical:[], days:[], stage:0, piq:{}, feedbackDrafts:[] };
 try { Object.assign(S, JSON.parse(localStorage.getItem('issb_web') || '{}')); } catch(e){}
 const save = () => { try { localStorage.setItem('issb_web', JSON.stringify(S)); } catch(e){} };
+S.apiKey = ''; S.premium = false;
 const today = () => new Date().toLocaleDateString('en-CA');
 const pick = (a,n) => [...a].sort(()=>Math.random()-.5).slice(0,n);
 const markDay = () => { if(!S.days.includes(today())){ S.days.push(today()); save(); } };
@@ -525,33 +526,7 @@ function toast(msg, ms=1800){
 /* ============================================================
    GEMINI AI ENGINE
    ============================================================ */
-async function gemini(prompt, system, temp=0.7){
-  const key=(S.apiKey||'').trim();
-  if(!key) return {error:'API key nahi hai. Settings mein Gemini API key daalein.'};
-  try{
-    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`,{
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        contents:[{role:'user',parts:[{text:prompt}]}],
-        systemInstruction: system?{parts:[{text:system}]}:undefined,
-        generationConfig:{temperature:temp,maxOutputTokens:900}
-      })
-    });
-    if(!res.ok){ const e=await res.text(); return {error:'API error '+res.status+': '+e.slice(0,200)}; }
-    const data=await res.json();
-    const text=data.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||'';
-    return {text};
-  }catch(e){ return {error:'Network error: '+e.message}; }
-}
-
-const AI_SYSTEM = "You are a kind ISSB preparation teacher for a Pakistani cadet candidate. Use simple English with Roman Urdu meanings in brackets for hard words. Plain text, concise, practical. Never claim to be official ISSB. Always be encouraging and constructive.";
-
-async function aiFeedback(prompt, box){
-  box.className='explain'; box.textContent='✨ AI soch raha hai...';
-  const r=await gemini(prompt, AI_SYSTEM);
-  if(r.error){ box.textContent='⚠️ '+r.error; return null; }
-  box.textContent=r.text; return r.text;
-}
+/* External AI API calls are disabled in this free static build. */
 
 /* ============================================================
    SPLASH & INIT
@@ -682,18 +657,8 @@ function renderLearn(){
   c.append(h('h2','Common Mistakes'));
   ['Personality test answers memorize karna.','Sirf intelligence test ki tayyari karna.','Group discussion mein dominate karna.','Command Task mein sirf orders dena.','WAT mein preaching-type sentences mat likhein.','SRT/SCT mein blank chhorna.','Interview mein bluff karna.','Physical fitness ignore karna.'].forEach(t=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;gap:10px"><span style="color:var(--red)">✕</span><span style="font-size:.9rem">${t}</span></div>`; c.append(card); });
 
-  // Settings
-  c.append(h('h2','Settings — AI & API Key'));
-  const card=h('div',null,'card');
-  card.innerHTML=`<b style="color:var(--gold2)">Gemini API Key (Optional)</b><p class="m">Gemini API key daalein to AI features active honge. Key sirf aap ke browser mein save hoti hai. Bina key ke app poori tarah offline chalti hai.</p>`;
-  const inp=h('input'); inp.placeholder='Gemini API key (AIza...)'; inp.type='password'; inp.value=S.apiKey||'';
-  inp.onchange=()=>{ S.apiKey=inp.value.trim(); save(); toast('API key saved'); };
-  card.append(inp);
-  const testBtn=h('button','🔌 API Key Test Karein','btn sec small');
-  testBtn.onclick=async()=>{ const box=h('div',null,'explain'); card.append(box); await aiFeedback('Say "API key working" in 5 words.', box); };
-  card.append(testBtn);
-  c.append(card);
-
+  c.append(h('h2','Free and private by design'));
+  c.append(h('p','No ads, no paid plans and no browser-stored AI API key setup. Practice history stays in this browser.','m'));
   app.append(c);
 }
 
@@ -754,7 +719,7 @@ function renderProgress(){
   if(S.history.length){ c.append(h('h2','Recent Activity')); S.history.slice(-10).reverse().forEach(x=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;justify-content:space-between"><b>${x.type}</b><span style="color:var(--gold2)">${x.score}%</span></div><div class="m">${x.date}</div>`; c.append(card); }); }
 
   const reset=h('button','🗑️ Sab Progress Reset Karein','btn danger');
-  reset.onclick=()=>{ if(confirm('Pakka? Sab progress delete ho jayegi.')){ S={name:USER.name,history:[],physical:[],days:[],stage:0,apiKey:S.apiKey,premium:S.premium,piq:{}}; save(); toast('Reset ho gaya'); go('progress'); } };
+  reset.onclick=()=>{ if(confirm('Pakka? Sab progress delete ho jayegi.')){ S={name:USER.name,history:[],physical:[],days:[],stage:0,piq:{}}; save(); toast('Reset ho gaya'); go('progress'); } };
   c.append(reset);
   app.append(c);
 }
