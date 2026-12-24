@@ -485,7 +485,7 @@ const OLQS = ['Leadership','Initiative','Teamwork','Courage','Determination','So
 let S = { name:USER.name, history:[], physical:[], days:[], stage:0, piq:{}, feedbackDrafts:[] };
 try { Object.assign(S, JSON.parse(localStorage.getItem('issb_web') || '{}')); } catch(e){}
 const save = () => { try { localStorage.setItem('issb_web', JSON.stringify(S)); } catch(e){} };
-S.apiKey = ''; S.premium = false;
+S.apiKey = ''; S.premium = false; save();
 const today = () => new Date().toLocaleDateString('en-CA');
 const pick = (a,n) => [...a].sort(()=>Math.random()-.5).slice(0,n);
 const markDay = () => { if(!S.days.includes(today())){ S.days.push(today()); save(); } };
@@ -577,7 +577,7 @@ function renderHome(){
   const knowledgeBtn=h('button','🌍 General Knowledge Library kholein','btn sec'); knowledgeBtn.onclick=()=>go('knowledge'); c.append(knowledgeBtn);
   const feedbackBtn=h('button','💬 App ke liye suggestion dein','btn ghost'); feedbackBtn.onclick=()=>go('feedback'); c.append(feedbackBtn);
 
-  c.append(h('h2','ISSB 4-Day Overview'));
+  c.append(h('h2','ISSB Assessment Overview'));
   [
     ['Screening & aptitude','Reasoning, academic foundations and clear thinking. Exact arrangements can vary by entry and call letter.','🔍'],
     ['Psychological assessment','Exercises may explore responses, self-awareness and consistency. Be genuine; do not memorise a fake personality.','🧩'],
