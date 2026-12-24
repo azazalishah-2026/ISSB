@@ -340,7 +340,7 @@ const SRT_DATA = [
   {s:'You are swimming and a friend begins to drown.',a:'I stay calm, extend a pole or float, shout for help, and pull him to safety.'},
   {s:'A road accident happens in front of you.',a:'I move the injured to safety, call an ambulance, apply basic first aid, and note vehicle details.'},
   {s:'You smell gas leaking in the kitchen at night.',a:'I shut off the main valve, open windows, avoid switches and flames, wake the household, and move everyone outside.'},
-  {s:'Your vehicle brakes fail on a slope.',a:'I downshift to slow the engine, use the handbrake gradually, steer toward an uphill verge, and warn others with the horn.'},
+  {s:'You notice a vehicle moving dangerously out of control nearby.',a:'I move to a safe place, warn people nearby without approaching the vehicle, and contact emergency services.'},
   {s:'A child falls into a canal near you.',a:'I throw a rope or float within reach, call for help, and enter only if I can do so safely.'},
   {s:'A close friend asks you to support his false claim before a teacher.',a:'I decline to support the false claim and offer to help him explain the true situation honestly.'},
   {s:'Two of your friends are about to fight.',a:'I step in calmly, separate them, hear both sides privately, and help them reach an understanding.'},
@@ -446,44 +446,34 @@ const COMMAND_SCENARIOS = [
 
 /* ---------- OBSTACLES ---------- */
 const OBSTACLES = [
-  {n:'Commando Jump',t:'Platform par balance karke jump. Confidence aur balance test.'},
-  {n:'Double Platform Jump',t:'Do platforms ke darmiyan jump. Leg power.'},
-  {n:'Zig-Zag Balance',t:'Beam par zig-zag chalna. Balance aur focus.'},
-  {n:'Burma Bridge',t:'Rope bridge par cross karna. Grip aur courage.'},
-  {n:'Tarzan Swing',t:'Rope pakar kar swing. Upper body strength.'},
-  {n:'Monkey Bridge',t:'Hanging ropes par chalna. Grip aur coordination.'},
-  {n:'Double Ditch',t:'Ditch cross karna. Jumping power.'},
-  {n:'Right-Angle Descent',t:'Wall se utarna. Control aur confidence.'},
-  {n:'Hanging Tyres',t:'Tyres ke through nikalna. Flexibility.'},
-  {n:'Parallel Ropes',t:'Do ropes par chalna. Balance aur grip.'}
+  {n:'Supervised physical activities',t:'Only participate in activities arranged and supervised by authorised staff. Never recreate obstacle tasks or equipment independently.'}
 ];
 
-/* ---------- PHYSICAL PLAN ---------- */
+/* ---------- PHYSICAL PLAN/* ---------- PHYSICAL PLAN ---------- */
 const PHYSICAL_PLAN = [
-  {d:'Monday',t:'1.6 km run + 3×15 push-ups + 3×20 sit-ups'},
-  {d:'Tuesday',t:'Sprint drills (10×50m) + 3×5 chin-ups + core work'},
-  {d:'Wednesday',t:'1.6 km run + obstacle practice (if available) + stretching'},
-  {d:'Thursday',t:'Upper body: push-ups, pull-ups, plank + 2 km walk'},
-  {d:'Friday',t:'1.6 km timed run + 3×20 sit-ups + 3×10 burpees'},
-  {d:'Saturday',t:'Long walk/jog 3 km + balance practice + flexibility'},
-  {d:'Sunday',t:'Rest + light stretching + review week'}
+  {d:'Monday',t:'Comfortable walk or easy recreational activity. Keep a pace where you can talk.'},
+  {d:'Tuesday',t:'Light, supervised strength and balance practice using safe technique. Do not train to exhaustion.'},
+  {d:'Wednesday',t:'Rest day or gentle mobility if you feel comfortable.'},
+  {d:'Thursday',t:'Enjoyable moderate activity such as walking or a team sport.'},
+  {d:'Friday',t:'Light strength and flexibility practice. Leave recovery time between sessions.'},
+  {d:'Saturday',t:'Optional recreational activity with friends, family or a coach; skip it if tired.'},
+  {d:'Sunday',t:'Rest and review the week. Recovery is part of preparation.'}
 ];
 
 const PHYSICAL_TARGETS = [
-  {k:'Run 1.6 km',target:8,unit:'min',ico:'🏃'},
-  {k:'Push-ups',target:15,unit:'reps',ico:'💪'},
-  {k:'Sit-ups',target:20,unit:'reps',ico:'🔥'},
-  {k:'Chin-ups',target:3,unit:'reps',ico:'🧗'}
+  {k:'Moderate activity',target:'No fixed target',unit:'',ico:'🏃'},
+  {k:'Strength / balance practice',target:'Comfortable effort',unit:'',ico:'💪'},
+  {k:'Mobility / stretching',target:'Gentle',unit:'',ico:'🧘'}
 ];
 
-/* ---------- GTO GUIDE ---------- */
+/* ---------- GTO GUIDE/* ---------- GTO GUIDE ---------- */
 const GTO_GUIDE = [
   {t:'Group Discussion (GD)',ico:'💬',d:'20 minute, koi leader nahi. 2-3 solid points dein, doosron ki baat sunein, interrupt na karein. GTO quality of reasoning dekhta hai, frequency nahi.'},
   {t:'Group Planning Exercise',ico:'📋',d:'Scenario parh kar priority set karein. Jaan > waqt > maal. Har banda aur saman ko kaam dein. Unified plan banayein. Presenter concise aur logical ho.'},
-  {t:'Progressive Group Task (PGT)',ico:'🧗',d:'Planks, ropes, baulks se obstacle cross karein. Physically active rahein — passive dekhna clearly visible hota hai. Plan fail ho to adapt karein.'},
+  {t:'Progressive Group Task (PGT)',ico:'🧗',d:'Focus on listening, teamwork, calm communication and adapting your ideas. Physical activities are supervised assessments; never recreate obstacle tasks or equipment outside an authorised facility.'},
   {t:'Half Group Task (HGT)',ico:'👥',d:'Chhota group — aap ka contribution clearly visible. Clear role lein: planning, executing, ya directing.'},
   {t:'Command Task',ico:'🎖️',d:'Aap commander. 2-3 helpers choose karein, clear briefing dein, khud bhi physically contribute karein. Plan aloud karein.'},
-  {t:'Individual Obstacles',ico:'🏃',d:'10 obstacles: Commando Jump, Burma Bridge, Tarzan Swing, Double Ditch, etc. Attempt karna zaroori hai, perfection nahi. Time ke against.'},
+  {t:'Individual Obstacles',ico:'🏃',d:'These are supervised assessment activities. Do not build or attempt obstacle courses, climbing structures or improvised equipment yourself. Follow trained staff instructions.'},
   {t:'Lecturette',ico:'🎤',d:'3 minute speech. Aaghaz, 3 points, ikhtitam. Ghari dekh kar practice karein. Topic aam taur par current affairs.'}
 ];
 
@@ -648,8 +638,8 @@ function renderLearn(){
   c.append(h('h2','Command Task Scenarios'));
   COMMAND_SCENARIOS.forEach(g=>{ const card=h('div',null,'card'); card.innerHTML=`<b style="color:var(--gold2)">${g.t}</b><div class="m">${g.d}</div>`; c.append(card); });
 
-  c.append(h('h2','Individual Obstacles (10)'));
-  OBSTACLES.forEach(o=>{ const card=h('div',null,'card'); card.innerHTML=`<b style="color:var(--gold2)">${o.n}</b><div class="m">${o.t}</div>`; c.append(card); });
+  c.append(h('h2','Physical-task safety'));
+  c.append(h('p','Any outdoor or obstacle activity must take place only at an authorised facility under trained staff supervision. Do not recreate these tasks at home, on roads, or in public spaces.','m'));
 
   c.append(h('h2','Interview Golden Rules'));
   ['Apni education, interests and experiences accurately jaanein. Scripted answers ratne ke bajaye honest, consistent responses dein.','Eye contact maintain karein, upright baithein, fidget na karein.','Jis language mein clear express kar saken usmein baat karein (Urdu ya English).','Agar kuch nahi aata to calmly "Sir, I don\'t know" kahein. Bluffing sab se fast rejection hai.','Exaggerate na karein — psychologist notice karta hai.','Entry: "May I come in, Sir?" — permission lein.','Posture: Upright, hands on thighs, constant eye contact, smiling face.'].forEach(t=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;gap:10px"><span style="color:var(--gold2)">●</span><span style="font-size:.9rem">${t}</span></div>`; c.append(card); });
@@ -666,32 +656,21 @@ function renderLearn(){
    PHYSICAL
    ============================================================ */
 function renderPhysical(){
-  const c=h('div',null,'container');
-  c.append(h('h1','Physical Training'));
-  c.append(h('p','ISSB preliminary standards. Roz log karein.','m'));
-
-  c.append(h('h2','ISSB Standards'));
-  PHYSICAL_TARGETS.forEach(p=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div><span style="font-size:1.3rem;margin-right:8px">${p.ico}</span><b>${p.k}</b></div><div style="font-family:Georgia,serif;color:var(--gold2);font-size:1.1rem">${p.target} ${p.unit}</div></div>`; c.append(card); });
-
-  c.append(h('h2','Weekly Training Plan'));
-  PHYSICAL_PLAN.forEach(p=>{ const card=h('div',null,'card'); card.innerHTML=`<b style="color:var(--gold2)">${p.d}</b><div class="m">${p.t}</div>`; c.append(card); });
-
-  c.append(h('h2','Aaj Ka Log'));
-  const form=h('div',null,'card');
-  const inputs={};
-  PHYSICAL_TARGETS.forEach(p=>{ const lab=h('label',p.k+' ('+p.unit+')'); const inp=h('input'); inp.type='number'; inp.step='0.1'; inp.placeholder='Aaj ki value...'; inputs[p.k]=inp; form.append(lab,inp); });
-  const saveBtn=h('button','💾 Log Save Karein','btn green');
-  saveBtn.onclick=()=>{ const entry={date:today(),...Object.fromEntries(Object.entries(inputs).map(([k,i])=>[k,parseFloat(i.value)||0]))}; if(Object.values(entry).slice(1).every(v=>v===0)){ toast('Kam se kam ek value likhein'); return; } S.physical.push(entry); save(); markDay(); toast('Log saved ✅'); go('physical'); };
-  form.append(saveBtn); c.append(form);
-
-  if(S.physical.length){ c.append(h('h2','Pichle Logs')); S.physical.slice(-7).reverse().forEach(l=>{ const card=h('div',null,'card'); card.innerHTML=`<b>${l.date}</b><div class="m">Run: ${l['Run 1.6 km']||'-'} min • Push: ${l['Push-ups']||'-'} • Sit: ${l['Sit-ups']||'-'} • Chin: ${l['Chin-ups']||'-'}</div>`; c.append(card); }); }
-
-  app.append(c);
+ const c=h('div',null,'container');c.append(h('h1','Physical Activity Log'));
+ c.append(h('p','General activity log — these are not official ISSB standards. Follow age-appropriate guidance from a qualified coach and your current official call letter.','m'));
+ c.append(h('div','Keep activity comfortable and balanced. Do not chase speed or maximum repetitions. Stop if you feel pain, dizziness or unusual breathlessness, and tell a trusted adult or coach.','explain'));
+ c.append(h('h2','Balanced weekly routine'));
+ PHYSICAL_PLAN.forEach(p=>{const card=h('div',null,'card');card.append(h('b',p.d),h('p',p.t,'m'));c.append(card);});
+ c.append(h('h2','Today’s optional log'));
+ const form=h('div',null,'card'),inputs={};
+ PHYSICAL_TARGETS.forEach(p=>{const lab=h('label',p.k+' (minutes, optional)');const inp=h('input');inp.type='number';inp.min='0';inp.step='1';inp.placeholder='Leave blank if not applicable';inputs[p.k]=inp;form.append(lab,inp);});
+ const saveBtn=h('button','Save activity log','btn green');
+ saveBtn.onclick=()=>{const vals=Object.fromEntries(Object.entries(inputs).map(([k,i])=>[k,Math.max(0,parseInt(i.value,10)||0)]));if(Object.values(vals).every(v=>v===0)){toast('Enter an activity duration if you want to save a log');return;}S.physical.push({date:today(),...vals});save();markDay();toast('Activity log saved');go('physical');};
+ form.append(saveBtn);c.append(form);
+ if(S.physical.length){c.append(h('h2','Recent activity'));S.physical.slice(-7).reverse().forEach(entry=>{const card=h('div',null,'card');card.append(h('b',entry.date));Object.entries(entry).filter(([k])=>k!=='date').forEach(([k,v])=>card.append(h('p',k+': '+v+' min','m')));c.append(card);});}
+ app.append(c);
 }
 
-/* ============================================================
-   PREMIUM / MONETIZATION
-   ============================================================ */
 function renderPremium(){ renderKnowledge('all'); }
 
 /* ============================================================
