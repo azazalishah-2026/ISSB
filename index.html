@@ -4,10 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e14">
-<title>ISSB Master — Azaz Ali Shah | AI-Powered ISSB Preparation</title>
-<meta name="description" content="Pakistan's AI-powered ISSB preparation platform. Verbal, Non-Verbal, WAT, TAT, SRT, Interview, GTO tasks, Physical training, and Gemini AI teacher. Created by Azaz Ali Shah.">
-<!-- Google AdSense — replace ca-pub-XXXXXXXXXXXXXXXX with your ID -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+<title>ISSB Master — Free Preparation & Knowledge Hub</title>
+<meta name="description" content="Free ISSB preparation: reasoning, psychology practice, interview preparation, Pakistan affairs, country capitals, oceans, science and progress tracking.">
 <style>
 :root{
   --bg:#0a0e14;--bg2:#101720;--card:#141a22;--card2:#1a2129;
@@ -171,6 +169,7 @@ nav button.active{color:var(--gold2)}
 /* AD */
 .ad-slot{background:var(--card2);border:1px dashed var(--border2);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:.8rem;margin:14px 0;min-height:80px;display:flex;align-items:center;justify-content:center}
 
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.topic-card{min-height:122px}.fact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.fact-row{margin:0}.fact-row b{display:block;color:var(--gold2);margin-bottom:5px}.fact-row .chip{display:inline-block;margin-top:8px;font-size:.72rem}@media(max-width:560px){.topic-grid,.fact-list{grid-template-columns:1fr}.topnav{gap:8px;padding:8px}.topnav .logo{font-size:.95rem}.topnav .links button{padding:6px 8px;font-size:.78rem}}
 /* ANIM */
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .page{animation:fadeIn .3s ease}
@@ -185,7 +184,7 @@ nav button.active{color:var(--gold2)}
 <div id="splash">
   <div class="splash-inner">
     <div class="splash-badge">🎖️</div>
-    <div class="splash-name">Azaz Ali Shah</div>
+    <div class="splash-name">ISSB Master</div>
     <div class="splash-sub">ISSB Master</div>
     <div class="splash-bar"><i></i></div>
   </div>
@@ -203,23 +202,19 @@ nav button.active{color:var(--gold2)}
   <button data-page="practice"><span class="nico">🎯</span>Practice</button>
   <button data-page="learn"><span class="nico">📖</span>Learn</button>
   <button data-page="physical"><span class="nico">💪</span>Physical</button>
-  <button data-page="premium"><span class="nico">⭐</span>Premium</button>
+  <button data-page="knowledge"><span class="nico">🌍</span>Knowledge</button>
+  <button data-page="progress"><span class="nico">📊</span>Progress</button>
 </nav>
 
 <div id="toast"></div>
 
 <script>
 /* ============================================================
-   DATA — Compiled from Dogar ISSB Tests Guide, gotest.com.pk,
-   prepareissb.com, pakshaheens.com, official ISSB patterns
+   DATA — Independent practice questions and general educational facts.
+   Official ISSB guidance is linked separately; this is not an official syllabus.
    ============================================================ */
 
-const USER = {
-  name:'Azaz Ali Shah', father:'Muhammad Ali Shah',
-  age:'18.8 yrs', height:'5.8 ft',
-  domicile:'Parabek, Garam Chashma, Chitral, KPK',
-  target:'First Attempt Selection'
-};
+const USER = { name:'ISSB Candidate' };
 
 /* ---------- VERBAL (20) ---------- */
 const VERBAL = [
@@ -263,36 +258,36 @@ const NONVERBAL = [
 
 /* ---------- GK (30) ---------- */
 const GK = [
-  {q:'Pakistan Resolution kab pass hui?',o:['1940','1947','1930','1950'],a:0,e:'23 March 1940, Lahore'},
-  {q:'K2 kis range mein hai?',o:['Himalaya','Karakoram','Hindu Kush','Sulaiman'],a:1,e:'Gilgit-Baltistan'},
-  {q:'Tirich Mir kahan hai?',o:['Swat','Hunza','Chitral','Skardu'],a:2,e:'Hindu Kush ki sab se unchi choti'},
-  {q:'Quran ki sab se lambi Surah?',o:['Al-Baqarah','Aal-e-Imran','An-Nisa','Al-Maidah'],a:0,e:'286 ayaat'},
-  {q:'Pakistan ka pehla Constitution?',o:['1956','1962','1973','1949'],a:0,e:'23 March 1956'},
-  {q:'UN Security Council ke permanent members?',o:['3','5','7','10'],a:1,e:'US, UK, France, Russia, China'},
-  {q:'CPEC ki ahem bandargah?',o:['Karachi','Pasni','Gwadar','Ormara'],a:2,e:'Balochistan'},
-  {q:'PMA Kakul kis shehar ke paas?',o:['Quetta','Abbottabad','Risalpur','Rawalpindi'],a:1,e:'Abbottabad'},
-  {q:'Durand Line kis mulk ke saath?',o:['Iran','China','Afghanistan','India'],a:2,e:'Maghribi sarhad'},
-  {q:'Pakistan ki sab se unchi choti?',o:['Nanga Parbat','K2','Broad Peak','Gasherbrum'],a:1,e:'8611m'},
-  {q:'Islam mein pehla Roza kab farz hua?',o:['2 Hijri','1 Hijri','3 Hijri','5 Hijri'],a:0,e:'2 Hijri'},
-  {q:'Pakistan ka qomi phool?',o:['Gulab','Chambeli','Jasmine','Lotus'],a:2,e:'Chambeli'},
-  {q:'Indus River ka doosra naam?',o:['Sindh','Attock','Nil','Ravi'],a:0,e:'Sindhu'},
-  {q:'Pakistan ka pehla Governor General?',o:['Liaquat Ali','Quaid-e-Azam','Ayub Khan','Iskander Mirza'],a:1,e:'Quaid-e-Azam'},
-  {q:'Karakoram Highway Pakistan ko kis mulk se jodta hai?',o:['Iran','Afghanistan','China','India'],a:2,e:'Khunjerab Pass'},
-  {q:'Hazrat Muhammad ﷺ ka pehla nikah kis se hua?',o:['Hazrat Aisha','Hazrat Khadija','Hazrat Hafsa','Hazrat Zainab'],a:1,e:'Umm-ul-Momineen'},
-  {q:'Pakistan ka qomi taraana kab adopt hua?',o:['1954','1952','1956','1950'],a:0,e:'1954'},
-  {q:'Khyber Pass kis range mein hai?',o:['Himalaya','Hindu Kush','Safed Koh','Karakoram'],a:2,e:'Safed Koh'},
-  {q:'Nuclear test Chagai kab hua?',o:['28 May 1998','28 May 1997','28 May 1999','28 May 2000'],a:0,e:'Youm-e-Takbeer'},
-  {q:'Nishan-e-Haider kitne logon ko mila?',o:['9','10','11','12'],a:1,e:'10 recipients'},
-  {q:'Pakistan Navy ko 4-dimensional force kyun kehte hain?',o:['Sea, air, land, cyber','Only sea','Sea and air only','Sea, air, submarine, marines'],a:3,e:'Sea, air, submarine, marines'},
-  {q:'COAS ka current name (2026)?',o:['Gen. Bajwa','Gen. Asim Munir','Gen. Raheel','Gen. Kayani'],a:1,e:'Gen. Asim Munir'},
-  {q:'UN Secretary General (2026)?',o:['Ban Ki-moon','António Guterres','Kofi Annan','Boutros-Ghali'],a:1,e:'António Guterres'},
-  {q:'Nishan-e-Haider ka pehla recipient?',o:['Major Aziz Bhatti','Capt. Sarwar','Major Shabbir Sharif','Major Tufail'],a:0,e:'Major Aziz Bhatti'},
-  {q:'Pakistan ka sab se bara barfani glacier?',o:['Siachen','Biafo','Baltoro','Hispar'],a:2,e:'Baltoro (Karakoram)'},
-  {q:'Pakistan kis saal UN mein shamil hua?',o:['1947','1948','1950','1956'],a:0,e:'30 Sep 1947'},
-  {q:'Pakistan ka pehla Chief of Army Staff?',o:['Gen. Ayub Khan','Gen. Musa Khan','Gen. Yahya Khan','Gen. Tikka Khan'],a:0,e:'Gen. Ayub Khan'},
-  {q:'Kargil conflict kis saal hua?',o:['1998','1999','2000','1997'],a:1,e:'1999'},
-  {q:'Pakistan ka sab se chhota province (area)?',o:['KPK','Sindh','Punjab','Balochistan'],a:0,e:'KPK (baqi? Actually Punjab smallest by area? — KPK is smaller than Punjab)'},
-  {q:'Quaid-e-Azam ne kis saal Islamabad ki bunyad rakhi?',o:['1947','1950','1958','1960'],a:1,e:'1950 (planned 1959, built 1960s)'}
+{q:'Pakistan became independent on which date?',o:['14 August 1947','15 August 1947','23 March 1940','26 January 1950'],a:0,e:'14 August 1947.'},
+{q:'The Pakistan Resolution was passed in which city?',o:['Karachi','Lahore','Dhaka','Peshawar'],a:1,e:'Lahore, 23 March 1940.'},
+{q:'What is Pakistan’s federal capital?',o:['Karachi','Lahore','Islamabad','Quetta'],a:2,e:'Islamabad.'},
+{q:'Which is Pakistan’s largest province by area?',o:['Punjab','Sindh','Khyber Pakhtunkhwa','Balochistan'],a:3,e:'Balochistan.'},
+{q:'What is the capital of Khyber Pakhtunkhwa?',o:['Mardan','Abbottabad','Peshawar','Swat'],a:2,e:'Peshawar.'},
+{q:'Which river is Pakistan’s main river system?',o:['Ravi','Indus','Sutlej','Hub'],a:1,e:'The Indus River system.'},
+{q:'K2 belongs to which mountain range?',o:['Himalaya','Karakoram','Hindu Kush','Sulaiman'],a:1,e:'Karakoram.'},
+{q:'Tirich Mir is in which region?',o:['Chitral','Skardu','Murree','Thar'],a:0,e:'Chitral; it is the highest peak of the Hindu Kush.'},
+{q:'Which sea lies south of Pakistan?',o:['Red Sea','Arabian Sea','Black Sea','Baltic Sea'],a:1,e:'Arabian Sea.'},
+{q:'What is Pakistan’s national flower?',o:['Rose','Jasmine','Tulip','Sunflower'],a:1,e:'Jasmine.'},
+{q:'What is the capital of Afghanistan?',o:['Kabul','Herat','Kandahar','Mazar-i-Sharif'],a:0,e:'Kabul.'},
+{q:'What is the capital of China?',o:['Shanghai','Beijing','Guangzhou','Wuhan'],a:1,e:'Beijing.'},
+{q:'What is the capital of Türkiye?',o:['Istanbul','Izmir','Ankara','Antalya'],a:2,e:'Ankara.'},
+{q:'What is the capital of Saudi Arabia?',o:['Jeddah','Riyadh','Makkah','Dammam'],a:1,e:'Riyadh.'},
+{q:'What is the capital of Australia?',o:['Sydney','Melbourne','Canberra','Perth'],a:2,e:'Canberra.'},
+{q:'Which is the largest ocean?',o:['Atlantic','Indian','Pacific','Arctic'],a:2,e:'Pacific Ocean.'},
+{q:'How many oceans are commonly recognised?',o:['3','4','5','7'],a:2,e:'Pacific, Atlantic, Indian, Southern and Arctic.'},
+{q:'The Red Sea lies between which continents?',o:['Europe and Asia','Africa and Asia','Asia and Australia','Africa and Europe'],a:1,e:'Africa and Asia.'},
+{q:'The Strait of Gibraltar connects the Atlantic Ocean with the:',o:['Red Sea','Mediterranean Sea','Black Sea','Baltic Sea'],a:1,e:'Mediterranean Sea.'},
+{q:'The Suez Canal connects the Mediterranean Sea with the:',o:['Arabian Sea','Red Sea','Black Sea','Caspian Sea'],a:1,e:'Red Sea.'},
+{q:'Where is the United Nations headquarters?',o:['Geneva','New York City','Paris','Rome'],a:1,e:'New York City.'},
+{q:'Where is the World Health Organization headquartered?',o:['Geneva','London','New York','Vienna'],a:0,e:'Geneva, Switzerland.'},
+{q:'Where is the OIC headquarters?',o:['Islamabad','Jeddah','Cairo','Doha'],a:1,e:'Jeddah, Saudi Arabia.'},
+{q:'What is the chemical formula of water?',o:['CO2','H2O','O2','NaCl'],a:1,e:'H2O.'},
+{q:'Which organelle is known as the powerhouse of the cell?',o:['Nucleus','Mitochondrion','Ribosome','Cell wall'],a:1,e:'Mitochondria produce much of the cell’s usable energy.'},
+{q:'Which gas do plants absorb for photosynthesis?',o:['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],a:2,e:'Carbon dioxide.'},
+{q:'Approximate acceleration due to gravity near Earth’s surface?',o:['3.8 m/s²','6.2 m/s²','9.8 m/s²','12.5 m/s²'],a:2,e:'Approximately 9.8 m/s².'},
+{q:'Which planet is known as the Red Planet?',o:['Venus','Mars','Jupiter','Mercury'],a:1,e:'Mars.'},
+{q:'Which instrument measures atmospheric pressure?',o:['Thermometer','Barometer','Hygrometer','Ammeter'],a:1,e:'Barometer.'},
+{q:'What does DNA stand for?',o:['Deoxyribonucleic acid','Dinitrogen acid','Dynamic nuclear atom','Deoxyribose nitrogen array'],a:0,e:'Deoxyribonucleic acid.'}
 ];
 
 /* ---------- WAT (100+ words, sample responses for key words) ---------- */
@@ -345,7 +340,7 @@ const SRT_DATA = [
   {s:'You are swimming and a friend begins to drown.',a:'I stay calm, extend a pole or float, shout for help, and pull him to safety.'},
   {s:'A road accident happens in front of you.',a:'I move the injured to safety, call an ambulance, apply basic first aid, and note vehicle details.'},
   {s:'You smell gas leaking in the kitchen at night.',a:'I shut off the main valve, open windows, avoid switches and flames, wake the household, and move everyone outside.'},
-  {s:'Your vehicle brakes fail on a slope.',a:'I downshift to slow the engine, use the handbrake gradually, steer toward an uphill verge, and warn others with the horn.'},
+  {s:'You notice a vehicle moving dangerously out of control nearby.',a:'I move to a safe place, warn people nearby without approaching the vehicle, and contact emergency services.'},
   {s:'A child falls into a canal near you.',a:'I throw a rope or float within reach, call for help, and enter only if I can do so safely.'},
   {s:'A close friend asks you to support his false claim before a teacher.',a:'I decline to support the false claim and offer to help him explain the true situation honestly.'},
   {s:'Two of your friends are about to fight.',a:'I step in calmly, separate them, hear both sides privately, and help them reach an understanding.'},
@@ -416,31 +411,16 @@ const SCT_LINES = ['Meri sab se bari khwahish…','Mushkil waqt mein main…','M
 
 /* ---------- INTERVIEW Q&A ---------- */
 const INTERVIEW_QA = [
-  {q:'Tell me about yourself.',a:'I am Azaz Ali Shah, 18.8 years old, from Parabek, Garam Chashma, Chitral. I have completed my intermediate education. I am physically active, disciplined, and interested in serving my country through the Armed Forces.'},
-  {q:'Why do you want to join Armed Forces?',a:'I value a disciplined life, teamwork, responsibility, and the opportunity to serve my country. The Armed Forces offer a clear purpose and a chance to develop as a leader while contributing to national service.'},
-  {q:'Why this branch? Why now?',a:'I have studied the role of this branch and I believe my temperament and physical fitness suit it. Now is the right time because I am at the correct age and fully prepared to commit to this career.'},
-  {q:'What are your 3 strengths and 1 weakness?',a:'Strengths: I stay calm under pressure, I am physically active, and I work well in teams. Weakness: I sometimes overthink decisions — I am working on it by setting deadlines and trusting my preparation.'},
-  {q:'Chitral ke masail aur un ka hal?',a:'Chitral faces challenges of road access, healthcare, and employment. Solutions include better connectivity, local health facilities, and skill-based education for youth. I believe youth can lead these improvements.'},
-  {q:'Selection na hui to kya karenge?',a:'I will identify my weak areas, work on them, and appear again with better preparation. I will not give up.'},
-  {q:'Aap ne kab leadership dikhayi?',a:'In my school cricket team, I led a group of players during a difficult match. I kept morale high and we won. I also organized study groups for juniors.'},
-  {q:'Is hafte ki koi ahem khabar aur aap ki raaye?',a:'I read newspapers daily. [Mention a recent news item and give a balanced opinion — practice with current affairs.]'},
-  {q:'Aap ke qareebi dost aap ko kaisa samajhte hain?',a:'My friends see me as reliable, calm, and helpful. They trust me in difficult situations and often ask me for advice.'},
-  {q:'Tell me about your family.',a:'My father is Muhammad Ali Shah. My family values honesty, hard work, and education. They support my decision to join the Armed Forces.'},
-  {q:'Who is your role model and why?',a:'I admire Quaid-e-Azam for his integrity and determination. From the military, I respect officers who lead by example and put their soldiers first.'},
-  {q:'What would you do if you become President for a day?',a:'I would focus on education and healthcare for remote areas like Chitral. I would visit schools and hospitals to understand ground realities and push for quick improvements.'},
-  {q:'Aap ki taleem ka faida fauj ko kya hoga?',a:'My education has given me analytical skills and discipline. I can learn quickly, handle technical tasks, and communicate clearly.'},
-  {q:'Kya aap ko koi shikayat hai Pakistan se?',a:'No. I love my country. Every country has challenges, and my role is to contribute to solutions, not complain.'},
-  {q:'What is the biggest challenge Pakistan faces today?',a:'Economic stability, education, and security are major challenges. I believe youth, discipline, and honest leadership can address them.'},
-  {q:'Have you ever told a lie?',a:'Yes, as a child I once told a small lie to avoid punishment. I felt guilty and learned that honesty is always better.'},
-  {q:'If I give you 100,000 PKR, what will you do?',a:'I would save part of it, invest in my education and fitness, and use some to help a needy family in my area.'},
-  {q:'What is your daily routine?',a:'I wake up early, pray, exercise, study, and help at home. In the evening I read current affairs and plan the next day.'},
-  {q:'Which newspaper do you read?',a:'I read [name the newspaper]. I focus on national news, defence matters, and current affairs.'},
-  {q:'What is the meaning of your name?',a:'Azaz means "respectful" or "honourable" in Arabic. My parents chose it with that hope.'},
-  {q:'Describe your hometown.',a:'Parabek is in Garam Chashma, Chitral. It is a beautiful valley with mountains, hot springs, and hardworking people. Life there teaches patience and resilience.'},
-  {q:'What are your hobbies?',a:'I enjoy cricket, running, reading about defence matters, and learning new skills.'},
-  {q:'What is your favorite subject?',a:'I enjoy [subject] because it challenges my thinking and helps me solve problems.'},
-  {q:'How do you handle stress?',a:'I take a few deep breaths, break the problem into smaller steps, and focus on the next action. Physical exercise also helps me stay calm.'},
-  {q:'Any questions for me?',a:'No, Sir. Thank you for the opportunity.'}
+{q:'Tell me about yourself.',a:'Introduce your education, interests and experiences in your own words. Keep it accurate and concise.'},
+{q:'Why are you interested in this service?',a:'Explain your genuine motivation and what you have learned about the service. Avoid memorised slogans.'},
+{q:'What are your strengths?',a:'Name strengths you can support with real examples from study, teamwork or daily responsibilities.'},
+{q:'What is one area you are improving?',a:'Choose a genuine development area and explain the practical steps you are taking.'},
+{q:'Describe a time you worked in a team.',a:'Describe the situation, your contribution, how you listened to others and what the team achieved.'},
+{q:'How do you respond to disagreement?',a:'Listen carefully, stay respectful, explain your reasoning and work toward a practical solution.'},
+{q:'What have you learned from a recent news story?',a:'Summarise a verified recent story, explain why it matters and distinguish facts from your opinion.'},
+{q:'What does leadership mean to you?',a:'Leadership means responsibility, clear communication, fairness and helping a group work toward a shared goal.'},
+{q:'What would you do if you were not selected?',a:'Reflect honestly on the experience, continue education and personal development, and consider future options.'},
+{q:'Who is your role model and why?',a:'Choose someone you genuinely respect and explain the specific qualities or actions you admire.'}
 ];
 
 /* ---------- LECTURETTE TOPICS ---------- */
@@ -466,44 +446,34 @@ const COMMAND_SCENARIOS = [
 
 /* ---------- OBSTACLES ---------- */
 const OBSTACLES = [
-  {n:'Commando Jump',t:'Platform par balance karke jump. Confidence aur balance test.'},
-  {n:'Double Platform Jump',t:'Do platforms ke darmiyan jump. Leg power.'},
-  {n:'Zig-Zag Balance',t:'Beam par zig-zag chalna. Balance aur focus.'},
-  {n:'Burma Bridge',t:'Rope bridge par cross karna. Grip aur courage.'},
-  {n:'Tarzan Swing',t:'Rope pakar kar swing. Upper body strength.'},
-  {n:'Monkey Bridge',t:'Hanging ropes par chalna. Grip aur coordination.'},
-  {n:'Double Ditch',t:'Ditch cross karna. Jumping power.'},
-  {n:'Right-Angle Descent',t:'Wall se utarna. Control aur confidence.'},
-  {n:'Hanging Tyres',t:'Tyres ke through nikalna. Flexibility.'},
-  {n:'Parallel Ropes',t:'Do ropes par chalna. Balance aur grip.'}
+  {n:'Supervised physical activities',t:'Only participate in activities arranged and supervised by authorised staff. Never recreate obstacle tasks or equipment independently.'}
 ];
 
-/* ---------- PHYSICAL PLAN ---------- */
+/* ---------- PHYSICAL PLAN/* ---------- PHYSICAL PLAN ---------- */
 const PHYSICAL_PLAN = [
-  {d:'Monday',t:'1.6 km run + 3×15 push-ups + 3×20 sit-ups'},
-  {d:'Tuesday',t:'Sprint drills (10×50m) + 3×5 chin-ups + core work'},
-  {d:'Wednesday',t:'1.6 km run + obstacle practice (if available) + stretching'},
-  {d:'Thursday',t:'Upper body: push-ups, pull-ups, plank + 2 km walk'},
-  {d:'Friday',t:'1.6 km timed run + 3×20 sit-ups + 3×10 burpees'},
-  {d:'Saturday',t:'Long walk/jog 3 km + balance practice + flexibility'},
-  {d:'Sunday',t:'Rest + light stretching + review week'}
+  {d:'Monday',t:'Comfortable walk or easy recreational activity. Keep a pace where you can talk.'},
+  {d:'Tuesday',t:'Light, supervised strength and balance practice using safe technique. Do not train to exhaustion.'},
+  {d:'Wednesday',t:'Rest day or gentle mobility if you feel comfortable.'},
+  {d:'Thursday',t:'Enjoyable moderate activity such as walking or a team sport.'},
+  {d:'Friday',t:'Light strength and flexibility practice. Leave recovery time between sessions.'},
+  {d:'Saturday',t:'Optional recreational activity with friends, family or a coach; skip it if tired.'},
+  {d:'Sunday',t:'Rest and review the week. Recovery is part of preparation.'}
 ];
 
 const PHYSICAL_TARGETS = [
-  {k:'Run 1.6 km',target:8,unit:'min',ico:'🏃'},
-  {k:'Push-ups',target:15,unit:'reps',ico:'💪'},
-  {k:'Sit-ups',target:20,unit:'reps',ico:'🔥'},
-  {k:'Chin-ups',target:3,unit:'reps',ico:'🧗'}
+  {k:'Moderate activity',target:'No fixed target',unit:'',ico:'🏃'},
+  {k:'Strength / balance practice',target:'Comfortable effort',unit:'',ico:'💪'},
+  {k:'Mobility / stretching',target:'Gentle',unit:'',ico:'🧘'}
 ];
 
-/* ---------- GTO GUIDE ---------- */
+/* ---------- GTO GUIDE/* ---------- GTO GUIDE ---------- */
 const GTO_GUIDE = [
   {t:'Group Discussion (GD)',ico:'💬',d:'20 minute, koi leader nahi. 2-3 solid points dein, doosron ki baat sunein, interrupt na karein. GTO quality of reasoning dekhta hai, frequency nahi.'},
   {t:'Group Planning Exercise',ico:'📋',d:'Scenario parh kar priority set karein. Jaan > waqt > maal. Har banda aur saman ko kaam dein. Unified plan banayein. Presenter concise aur logical ho.'},
-  {t:'Progressive Group Task (PGT)',ico:'🧗',d:'Planks, ropes, baulks se obstacle cross karein. Physically active rahein — passive dekhna clearly visible hota hai. Plan fail ho to adapt karein.'},
+  {t:'Progressive Group Task (PGT)',ico:'🧗',d:'Focus on listening, teamwork, calm communication and adapting your ideas. Physical activities are supervised assessments; never recreate obstacle tasks or equipment outside an authorised facility.'},
   {t:'Half Group Task (HGT)',ico:'👥',d:'Chhota group — aap ka contribution clearly visible. Clear role lein: planning, executing, ya directing.'},
   {t:'Command Task',ico:'🎖️',d:'Aap commander. 2-3 helpers choose karein, clear briefing dein, khud bhi physically contribute karein. Plan aloud karein.'},
-  {t:'Individual Obstacles',ico:'🏃',d:'10 obstacles: Commando Jump, Burma Bridge, Tarzan Swing, Double Ditch, etc. Attempt karna zaroori hai, perfection nahi. Time ke against.'},
+  {t:'Individual Obstacles',ico:'🏃',d:'These are supervised assessment activities. Do not build or attempt obstacle courses, climbing structures or improvised equipment yourself. Follow trained staff instructions.'},
   {t:'Lecturette',ico:'🎤',d:'3 minute speech. Aaghaz, 3 points, ikhtitam. Ghari dekh kar practice karein. Topic aam taur par current affairs.'}
 ];
 
@@ -512,9 +482,10 @@ const OLQS = ['Leadership','Initiative','Teamwork','Courage','Determination','So
 /* ============================================================
    STATE
    ============================================================ */
-let S = { name:USER.name, history:[], physical:[], days:[], stage:0, apiKey:'', premium:false, piq:{} };
+let S = { name:USER.name, history:[], physical:[], days:[], stage:0, piq:{}, feedbackDrafts:[] };
 try { Object.assign(S, JSON.parse(localStorage.getItem('issb_web') || '{}')); } catch(e){}
 const save = () => { try { localStorage.setItem('issb_web', JSON.stringify(S)); } catch(e){} };
+S.apiKey = ''; S.premium = false; save();
 const today = () => new Date().toLocaleDateString('en-CA');
 const pick = (a,n) => [...a].sort(()=>Math.random()-.5).slice(0,n);
 const markDay = () => { if(!S.days.includes(today())){ S.days.push(today()); save(); } };
@@ -540,42 +511,12 @@ function toast(msg, ms=1800){
   const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'), ms);
 }
-function adSlot(label){
-  const d=h('div',null,'ad-slot');
-  d.innerHTML=`📢 Ad Space — ${label||'Google AdSense'}<br><small style="font-size:.7rem">Replace with your AdSense code</small>`;
-  return d;
-}
+/* Ads are intentionally absent in this free build. */
 
 /* ============================================================
    GEMINI AI ENGINE
    ============================================================ */
-async function gemini(prompt, system, temp=0.7){
-  const key=(S.apiKey||'').trim();
-  if(!key) return {error:'API key nahi hai. Settings mein Gemini API key daalein.'};
-  try{
-    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`,{
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        contents:[{role:'user',parts:[{text:prompt}]}],
-        systemInstruction: system?{parts:[{text:system}]}:undefined,
-        generationConfig:{temperature:temp,maxOutputTokens:900}
-      })
-    });
-    if(!res.ok){ const e=await res.text(); return {error:'API error '+res.status+': '+e.slice(0,200)}; }
-    const data=await res.json();
-    const text=data.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||'';
-    return {text};
-  }catch(e){ return {error:'Network error: '+e.message}; }
-}
-
-const AI_SYSTEM = "You are a kind ISSB preparation teacher for a Pakistani cadet candidate. Use simple English with Roman Urdu meanings in brackets for hard words. Plain text, concise, practical. Never claim to be official ISSB. Always be encouraging and constructive.";
-
-async function aiFeedback(prompt, box){
-  box.className='explain'; box.textContent='✨ AI soch raha hai...';
-  const r=await gemini(prompt, AI_SYSTEM);
-  if(r.error){ box.textContent='⚠️ '+r.error; return null; }
-  box.textContent=r.text; return r.text;
-}
+/* External AI API calls are disabled in this free static build. */
 
 /* ============================================================
    SPLASH & INIT
@@ -588,7 +529,7 @@ setTimeout(()=>{
 },1600);
 
 function buildTopLinks(){
-  const pages=[['home','Home'],['practice','Practice'],['learn','Learn'],['physical','Physical'],['premium','Premium'],['about','About']];
+  const pages=[['home','Home'],['practice','Practice'],['learn','Learn'],['knowledge','Knowledge'],['physical','Physical'],['progress','Progress'],['feedback','Feedback'],['about','About']];
   const tl=document.getElementById('toplinks');
   pages.forEach(([p,l])=>{
     const b=h('button',l); b.dataset.page=p; b.onclick=()=>go(p); tl.append(b);
@@ -604,8 +545,10 @@ function render(page){
   if(page==='home') renderHome();
   else if(page==='practice') renderPractice();
   else if(page==='learn') renderLearn();
+  else if(page==='knowledge') renderKnowledge('all');
+  else if(page==='feedback') renderFeedback();
   else if(page==='physical') renderPhysical();
-  else if(page==='premium') renderPremium();
+  else if(page==='premium') renderKnowledge('all');
   else if(page==='progress') renderProgress();
   else if(page==='about') renderAbout();
 }
@@ -616,9 +559,8 @@ function render(page){
 function renderHome(){
   const c=h('div',null,'container');
   const hero=h('div',null,'hero');
-  hero.innerHTML=`<div class="hero-top"><div class="avatar">${S.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div><div><div class="hero-name">${S.name}</div><div class="hero-role">ISSB Cadet • Chitral, KPK</div></div></div><div class="hero-stats"><div class="hstat"><b>${S.days.length}</b><span>Days</span></div><div class="hstat"><b>${S.history.length}</b><span>Tests</span></div><div class="hstat"><b>${Math.min(10,1+Math.floor(S.days.length/2))}</b><span>Level</span></div></div>`;
+  hero.innerHTML=`<div class="hero-top"><div class="avatar">${S.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div><div><div class="hero-name">${S.name}</div><div class="hero-role">Free preparation workspace</div></div></div><div class="hero-stats"><div class="hstat"><b>${S.days.length}</b><span>Days</span></div><div class="hstat"><b>${S.history.length}</b><span>Tests</span></div><div class="hstat"><b>${Math.min(10,1+Math.floor(S.days.length/2))}</b><span>Level</span></div></div>`;
   c.append(hero);
-  c.append(adSlot('Top Banner'));
 
   c.append(h('h2','Aaj ka Mission'));
   const grid=h('div',null,'grid');
@@ -632,17 +574,16 @@ function renderHome(){
 
   const mockBtn=h('button','🎯 Full Mock Test Shuru Karein','btn'); mockBtn.onclick=startMock; c.append(mockBtn);
 
-  const aiBtn=h('button','✨ AI Teacher se Poochein','btn sec'); aiBtn.onclick=renderAI; c.append(aiBtn);
+  const knowledgeBtn=h('button','🌍 General Knowledge Library kholein','btn sec'); knowledgeBtn.onclick=()=>go('knowledge'); c.append(knowledgeBtn);
+  const feedbackBtn=h('button','💬 App ke liye suggestion dein','btn ghost'); feedbackBtn.onclick=()=>go('feedback'); c.append(feedbackBtn);
 
-  c.append(h('h2','ISSB 4-Day Overview'));
+  c.append(h('h2','ISSB Assessment Overview'));
   [
-    ['Day 1 — Screening','Verbal/Non-Verbal Intelligence + Academic MCQ. Jo pass karte hain woh agle din rukte hain.','🔍'],
-    ['Day 2 — Psychological','TAT, WAT, SRT, SCT, Self-Description. Psychologist personality map karta hai.','🧩'],
-    ['Day 3 — GTO Tasks','GD, GPE, PGT, HGT, Command Task, Individual Obstacles.','🏃'],
-    ['Day 4 — Interview & Conference','Deputy President Interview + Conference. Final decision: Recommended ya Not.','🎤']
+    ['Screening & aptitude','Reasoning, academic foundations and clear thinking. Exact arrangements can vary by entry and call letter.','🔍'],
+    ['Psychological assessment','Exercises may explore responses, self-awareness and consistency. Be genuine; do not memorise a fake personality.','🧩'],
+    ['Group assessment','Communication, cooperation, planning and constructive participation.','🏃'],
+    ['Interview & conference','Motivation, education, general awareness and personal background. Follow the latest official instructions.','🎤']
   ].forEach(([t,d,ico])=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:1.4rem">${ico}</span><div><b style="color:var(--gold2)">${t}</b><div class="m">${d}</div></div></div>`; c.append(card); });
-
-  c.append(adSlot('Bottom Banner'));
 
   if(S.history.length){ c.append(h('h2','Pichle Results')); S.history.slice(-5).reverse().forEach(x=>c.append(h('p',`${x.date} — ${x.type}: ${x.score}%`,'m'))); }
   app.append(c);
@@ -655,7 +596,6 @@ function renderPractice(){
   const c=h('div',null,'container');
   c.append(h('h1','Practice'));
   c.append(h('p','Har test roz practice karein. Progress automatically save hoti hai.','m'));
-  c.append(adSlot('Practice Banner'));
 
   const items=[
     {ico:'🧠',t:'Verbal Intelligence',s:'20 MCQs — series, analogies, coding',fn:()=>startQuiz('verbal',15)},
@@ -670,7 +610,7 @@ function renderPractice(){
     {ico:'🧾',t:'PIQ Form',s:'Personal Information Questionnaire',fn:()=>renderPIQ()}
   ];
   items.forEach(x=>{ const it=h('div',null,'list-item'); it.innerHTML=`<span class="li-ico">${x.ico}</span><div class="li-body"><div class="li-title">${x.t}</div><div class="li-sub">${x.s}</div></div><span class="li-arrow">›</span>`; it.onclick=x.fn; c.append(it); });
-  c.append(adSlot('Practice Bottom'));
+
   app.append(c);
 }
 
@@ -680,8 +620,8 @@ function renderPractice(){
 function renderLearn(){
   const c=h('div',null,'container');
   c.append(h('h1','Learn — GTO & Guides'));
-  c.append(h('p','GTO tasks, interview tips, lecturette topics, aur ISSB ke rules.','m'));
-  c.append(adSlot('Learn Top'));
+  c.append(h('p','GTO concepts, communication, interview reflection and candidate guidance. Selection activities can vary; use current official instructions.','m'));
+  c.append(h('div','Official ISSB guidance emphasises clear thinking, calmness under stress, teamwork, willingness to participate, sound English and Mathematics, communication skills, motivation and general awareness. Be honest and avoid false projection.','explain'));
 
   c.append(h('h2','GTO Tasks'));
   GTO_GUIDE.forEach(g=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;gap:12px;align-items:flex-start"><span style="font-size:1.6rem">${g.ico}</span><div><b style="color:var(--gold2);font-family:Georgia,serif">${g.t}</b><div class="m" style="margin-top:4px">${g.d}</div></div></div>`; c.append(card); });
@@ -698,28 +638,17 @@ function renderLearn(){
   c.append(h('h2','Command Task Scenarios'));
   COMMAND_SCENARIOS.forEach(g=>{ const card=h('div',null,'card'); card.innerHTML=`<b style="color:var(--gold2)">${g.t}</b><div class="m">${g.d}</div>`; c.append(card); });
 
-  c.append(h('h2','Individual Obstacles (10)'));
-  OBSTACLES.forEach(o=>{ const card=h('div',null,'card'); card.innerHTML=`<b style="color:var(--gold2)">${o.n}</b><div class="m">${o.t}</div>`; c.append(card); });
+  c.append(h('h2','Physical-task safety'));
+  c.append(h('p','Any outdoor or obstacle activity must take place only at an authorised facility under trained staff supervision. Do not recreate these tasks at home, on roads, or in public spaces.','m'));
 
   c.append(h('h2','Interview Golden Rules'));
-  ['PIQ by heart yaad karein — marks, hobbies, friends, father ki profession, why this service.','Eye contact maintain karein, upright baithein, fidget na karein.','Jis language mein clear express kar saken usmein baat karein (Urdu ya English).','Agar kuch nahi aata to calmly "Sir, I don\'t know" kahein. Bluffing sab se fast rejection hai.','Exaggerate na karein — psychologist notice karta hai.','Entry: "May I come in, Sir?" — permission lein.','Posture: Upright, hands on thighs, constant eye contact, smiling face.'].forEach(t=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;gap:10px"><span style="color:var(--gold2)">●</span><span style="font-size:.9rem">${t}</span></div>`; c.append(card); });
+  ['Apni education, interests and experiences accurately jaanein. Scripted answers ratne ke bajaye honest, consistent responses dein.','Eye contact maintain karein, upright baithein, fidget na karein.','Jis language mein clear express kar saken usmein baat karein (Urdu ya English).','Agar kuch nahi aata to calmly "Sir, I don\'t know" kahein. Bluffing sab se fast rejection hai.','Exaggerate na karein — psychologist notice karta hai.','Entry: "May I come in, Sir?" — permission lein.','Posture: Upright, hands on thighs, constant eye contact, smiling face.'].forEach(t=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;gap:10px"><span style="color:var(--gold2)">●</span><span style="font-size:.9rem">${t}</span></div>`; c.append(card); });
 
   c.append(h('h2','Common Mistakes'));
   ['Personality test answers memorize karna.','Sirf intelligence test ki tayyari karna.','Group discussion mein dominate karna.','Command Task mein sirf orders dena.','WAT mein preaching-type sentences mat likhein.','SRT/SCT mein blank chhorna.','Interview mein bluff karna.','Physical fitness ignore karna.'].forEach(t=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;gap:10px"><span style="color:var(--red)">✕</span><span style="font-size:.9rem">${t}</span></div>`; c.append(card); });
 
-  // Settings
-  c.append(h('h2','Settings — AI & API Key'));
-  const card=h('div',null,'card');
-  card.innerHTML=`<b style="color:var(--gold2)">Gemini API Key (Optional)</b><p class="m">Gemini API key daalein to AI features active honge. Key sirf aap ke browser mein save hoti hai. Bina key ke app poori tarah offline chalti hai.</p>`;
-  const inp=h('input'); inp.placeholder='Gemini API key (AIza...)'; inp.type='password'; inp.value=S.apiKey||'';
-  inp.onchange=()=>{ S.apiKey=inp.value.trim(); save(); toast('API key saved'); };
-  card.append(inp);
-  const testBtn=h('button','🔌 API Key Test Karein','btn sec small');
-  testBtn.onclick=async()=>{ const box=h('div',null,'explain'); card.append(box); await aiFeedback('Say "API key working" in 5 words.', box); };
-  card.append(testBtn);
-  c.append(card);
-
-  c.append(adSlot('Learn Bottom'));
+  c.append(h('h2','Free and private by design'));
+  c.append(h('p','No ads, no paid plans and no browser-stored AI API key setup. Practice history stays in this browser.','m'));
   app.append(c);
 }
 
@@ -727,79 +656,22 @@ function renderLearn(){
    PHYSICAL
    ============================================================ */
 function renderPhysical(){
-  const c=h('div',null,'container');
-  c.append(h('h1','Physical Training'));
-  c.append(h('p','ISSB preliminary standards. Roz log karein.','m'));
-  c.append(adSlot('Physical Top'));
-
-  c.append(h('h2','ISSB Standards'));
-  PHYSICAL_TARGETS.forEach(p=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div><span style="font-size:1.3rem;margin-right:8px">${p.ico}</span><b>${p.k}</b></div><div style="font-family:Georgia,serif;color:var(--gold2);font-size:1.1rem">${p.target} ${p.unit}</div></div>`; c.append(card); });
-
-  c.append(h('h2','Weekly Training Plan'));
-  PHYSICAL_PLAN.forEach(p=>{ const card=h('div',null,'card'); card.innerHTML=`<b style="color:var(--gold2)">${p.d}</b><div class="m">${p.t}</div>`; c.append(card); });
-
-  c.append(h('h2','Aaj Ka Log'));
-  const form=h('div',null,'card');
-  const inputs={};
-  PHYSICAL_TARGETS.forEach(p=>{ const lab=h('label',p.k+' ('+p.unit+')'); const inp=h('input'); inp.type='number'; inp.step='0.1'; inp.placeholder='Aaj ki value...'; inputs[p.k]=inp; form.append(lab,inp); });
-  const saveBtn=h('button','💾 Log Save Karein','btn green');
-  saveBtn.onclick=()=>{ const entry={date:today(),...Object.fromEntries(Object.entries(inputs).map(([k,i])=>[k,parseFloat(i.value)||0]))}; if(Object.values(entry).slice(1).every(v=>v===0)){ toast('Kam se kam ek value likhein'); return; } S.physical.push(entry); save(); markDay(); toast('Log saved ✅'); go('physical'); };
-  form.append(saveBtn); c.append(form);
-
-  if(S.physical.length){ c.append(h('h2','Pichle Logs')); S.physical.slice(-7).reverse().forEach(l=>{ const card=h('div',null,'card'); card.innerHTML=`<b>${l.date}</b><div class="m">Run: ${l['Run 1.6 km']||'-'} min • Push: ${l['Push-ups']||'-'} • Sit: ${l['Sit-ups']||'-'} • Chin: ${l['Chin-ups']||'-'}</div>`; c.append(card); }); }
-  c.append(adSlot('Physical Bottom'));
-  app.append(c);
+ const c=h('div',null,'container');c.append(h('h1','Physical Activity Log'));
+ c.append(h('p','General activity log — these are not official ISSB standards. Follow age-appropriate guidance from a qualified coach and your current official call letter.','m'));
+ c.append(h('div','Keep activity comfortable and balanced. Do not chase speed or maximum repetitions. Stop if you feel pain, dizziness or unusual breathlessness, and tell a trusted adult or coach.','explain'));
+ c.append(h('h2','Balanced weekly routine'));
+ PHYSICAL_PLAN.forEach(p=>{const card=h('div',null,'card');card.append(h('b',p.d),h('p',p.t,'m'));c.append(card);});
+ c.append(h('h2','Today’s optional log'));
+ const form=h('div',null,'card'),inputs={};
+ PHYSICAL_TARGETS.forEach(p=>{const lab=h('label',p.k+' (minutes, optional)');const inp=h('input');inp.type='number';inp.min='0';inp.step='1';inp.placeholder='Leave blank if not applicable';inputs[p.k]=inp;form.append(lab,inp);});
+ const saveBtn=h('button','Save activity log','btn green');
+ saveBtn.onclick=()=>{const vals=Object.fromEntries(Object.entries(inputs).map(([k,i])=>[k,Math.max(0,parseInt(i.value,10)||0)]));if(Object.values(vals).every(v=>v===0)){toast('Enter an activity duration if you want to save a log');return;}S.physical.push({date:today(),...vals});save();markDay();toast('Activity log saved');go('physical');};
+ form.append(saveBtn);c.append(form);
+ if(S.physical.length){c.append(h('h2','Recent activity'));S.physical.slice(-7).reverse().forEach(entry=>{const card=h('div',null,'card');card.append(h('b',entry.date));Object.entries(entry).filter(([k])=>k!=='date').forEach(([k,v])=>card.append(h('p',k+': '+v+' min','m')));c.append(card);});}
+ app.append(c);
 }
 
-/* ============================================================
-   PREMIUM / MONETIZATION
-   ============================================================ */
-function renderPremium(){
-  const c=h('div',null,'container');
-  c.append(h('h1','⭐ Premium'));
-  c.append(h('p','ISSB Master ko free rakhein ya Premium le kar AI Teacher aur advanced features unlock karein.','m'));
-  c.append(adSlot('Premium Top'));
-
-  const tiers=[
-    {name:'Free',price:'Rs. 0',color:'var(--muted)',features:['All basic tests (Verbal, Non-Verbal, GK)','WAT, TAT, SRT, SCT practice','Interview Q&A','Physical training log','Progress tracking','Offline access'],cta:'Current Plan',ctaCls:'sec',fn:()=>toast('Aap already Free plan par hain')},
-    {name:'Pro',price:'Rs. 499 / month',color:'var(--gold2)',features:['Everything in Free','✨ Unlimited AI Teacher','✨ AI feedback on TAT/WAT/SRT','✨ Full Mock Tests with AI report','No ads','Priority support'],cta:'Pro Unlock Karein',ctaCls:'',fn:()=>toast('WhatsApp par rabta karein: 0300-0000000')},
-    {name:'Elite',price:'Rs. 1499 one-time',color:'var(--gold)',features:['Everything in Pro','Personal mentorship (WhatsApp)','1-on-1 mock interview (AI + human)','PIQ review','Premium question bank','Lifetime access'],cta:'Elite Lein',ctaCls:'green',fn:()=>toast('WhatsApp par rabta karein: 0300-0000000')}
-  ];
-  tiers.forEach(t=>{
-    const card=h('div',null,'card');
-    card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-family:Georgia,serif;font-size:1.2rem;color:${t.color}">${t.name}</b><span style="font-family:Georgia,serif;color:var(--gold2);font-size:1.1rem">${t.price}</span></div><ul style="list-style:none;padding:0;margin:8px 0">${t.features.map(f=>`<li style="font-size:.9rem;padding:3px 0">✅ ${f}</li>`).join('')}</ul>`;
-    const btn=h('button',t.cta,'btn '+(t.ctaCls||'')); btn.onclick=t.fn; card.append(btn);
-    c.append(card);
-  });
-
-  c.append(h('h2','Payment Methods'));
-  const pay=h('div',null,'card');
-  pay.innerHTML=`<b style="color:var(--gold2)">JazzCash / EasyPaisa / Bank Transfer</b><p class="m">Payment ke baad screenshot WhatsApp karein. Manual verification ke baad Premium unlock ho jayega.</p><p style="margin-top:8px"><b>WhatsApp:</b> <a href="https://wa.me/923000000000" style="color:var(--gold2)">0300-0000000</a></p><p class="m">JazzCash: 0300-0000000 (Azaz Ali Shah)</p>`;
-  c.append(pay);
-
-  c.append(h('h2','Premium Code'));
-  const codeCard=h('div',null,'card');
-  codeCard.innerHTML=`<b style="color:var(--gold2)">Code enter karein</b><p class="m">Demo code: <code>AZAZ2025</code></p>`;
-  const ci=h('input'); ci.placeholder='Premium code';
-  const cb=h('button','Unlock','btn small');
-  cb.onclick=()=>{ if(ci.value.trim().toUpperCase()==='AZAZ2025'){ S.premium=true; save(); toast('🎉 Premium unlocked!'); } else toast('Ghalat code'); };
-  codeCard.append(ci,cb); c.append(codeCard);
-
-  c.append(h('h2','Affiliate — Best ISSB Books'));
-  const books=[
-    {t:'ISSB Tests Guide — Dogar Brothers',p:'Rs. 1,200',url:'https://dogar.com.pk/products/issb-tests-guide-book',d:'Verbal/Non-verbal, psychological tests, GTO tasks, interview.'},
-    {t:'ISSB Tests — Haji Wali Muhammad Dogar',p:'Rs. 800',url:'https://dogarpublishers.com.pk/product/issb-tests/',d:'WAT, TAT, SRT, SCT, picture stories, GTO, interview.'}
-  ];
-  books.forEach(b=>{ const card=h('div',null,'card'); card.innerHTML=`<b style="color:var(--gold2)">${b.t}</b><div class="m">${b.d}</div><div style="margin-top:6px"><a href="${b.url}" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700">Buy Now — ${b.p} →</a></div>`; c.append(card); });
-
-  c.append(h('h2','Advertise / Sponsored'));
-  const adCard=h('div',null,'card');
-  adCard.innerHTML=`<b style="color:var(--gold2)">Coaching Academy ya Book Publisher?</b><p class="m">Apna ad yahan lagwayein. WhatsApp: 0300-0000000</p>`;
-  c.append(adCard);
-
-  c.append(adSlot('Premium Bottom'));
-  app.append(c);
-}
+function renderPremium(){ renderKnowledge('all'); }
 
 /* ============================================================
    PROGRESS
@@ -826,7 +698,7 @@ function renderProgress(){
   if(S.history.length){ c.append(h('h2','Recent Activity')); S.history.slice(-10).reverse().forEach(x=>{ const card=h('div',null,'card'); card.innerHTML=`<div style="display:flex;justify-content:space-between"><b>${x.type}</b><span style="color:var(--gold2)">${x.score}%</span></div><div class="m">${x.date}</div>`; c.append(card); }); }
 
   const reset=h('button','🗑️ Sab Progress Reset Karein','btn danger');
-  reset.onclick=()=>{ if(confirm('Pakka? Sab progress delete ho jayegi.')){ S={name:USER.name,history:[],physical:[],days:[],stage:0,apiKey:S.apiKey,premium:S.premium,piq:{}}; save(); toast('Reset ho gaya'); go('progress'); } };
+  reset.onclick=()=>{ if(confirm('Pakka? Sab progress delete ho jayegi.')){ S={name:USER.name,history:[],physical:[],days:[],stage:0,piq:{}}; save(); toast('Reset ho gaya'); go('progress'); } };
   c.append(reset);
   app.append(c);
 }
@@ -835,20 +707,13 @@ function renderProgress(){
    ABOUT / LEGAL PAGES (AdSense ke liye zaroori)
    ============================================================ */
 function renderAbout(){
-  const c=h('div',null,'container');
-  c.append(h('h1','About ISSB Master'));
-  c.append(h('p','ISSB Master ek free AI-powered ISSB preparation platform hai jo Pakistan ke Armed Forces candidates ke liye banaya gaya hai. Ye app Azaz Ali Shah ne banaya hai — Chitral, KPK se.','m'));
-  c.append(h('p','Hamara maqsad: har candidate ko affordable, high-quality practice material dena — Verbal, Non-Verbal, WAT, TAT, SRT, Interview, GTO, aur Physical training.','m'));
-  c.append(h('h2','Content Sources'));
-  c.append(h('p','Hamara content Dogar ISSB Tests Guide, official ISSB patterns, aur trusted Pakistani preparation platforms se compile kiya gaya hai. Har test pattern official syllabus ke mutabiq update kiya jata hai.','m'));
-  c.append(h('h2','Disclaimer'));
-  c.append(h('p','ISSB Master kisi bhi official Armed Forces authority se affiliated nahi hai. Ye ek independent preparation tool hai. Selection ki guarantee nahi di jati — mehnat aur tayyari aap ki apni hai. Hamesha apne call letter aur official instructions follow karein.','m'));
-  c.append(h('h2','Privacy Policy'));
-  c.append(h('p','Hum aap ka personal data sirf aap ke browser mein store karte hain (localStorage). Koi data server par nahi jata. Gemini API key bhi sirf aap ke browser mein save hoti hai. AdSense aur analytics ke liye third-party cookies use ho sakti hain.','m'));
-  c.append(h('h2','Contact'));
-  c.append(h('p','Email: azaz@issbmaster.pk | WhatsApp: 0300-0000000','m'));
-  c.append(adSlot('About Bottom'));
-  app.append(c);
+ const c=h('div',null,'container');c.append(h('h1','About ISSB Master'));
+ c.append(h('p','ISSB Master is an independent, free practice and learning website. It is not owned by, operated by, or officially affiliated with ISSB or any Armed Forces department.','m'));
+ c.append(h('h2','Official information'));c.append(h('p','The official ISSB website explains its selection system and candidate guidance. Activities may be adjusted, so always follow your current call letter and official instructions.','m'));
+ [['ISSB Selection System','https://www.issb.gov.pk/selection-system'],['ISSB Candidate Guidelines','https://www.issb.gov.pk/guidelines'],['ISSB Official Website','https://issb.gov.pk/']].forEach(x=>{const a=h('a',x[0]);a.href=x[1];a.target='_blank';a.rel='noopener noreferrer';a.style='display:block;color:var(--gold2);padding:8px 0';c.append(a);});
+ c.append(h('h2','Privacy'));c.append(h('p','Practice history, physical logs and PIQ notes are stored in localStorage on this device. This static version does not send them to a server. Feedback opens an email draft only if you choose to send it. Do not enter sensitive identifiers or passwords.','m'));
+ c.append(h('h2','Free version'));c.append(h('p','No advertisements, subscriptions, payment forms or paid AI API calls are included.','m'));
+ const mail=h('a','Email the app team');mail.href='mailto:azazalishah167@gmail.com?subject=ISSB%20Master%20feedback';mail.style='color:var(--gold2)';c.append(mail);app.append(c);
 }
 
 /* ============================================================
@@ -1017,32 +882,93 @@ function startInterview(){
    PIQ FORM
    ============================================================ */
 function renderPIQ(){
-  const c=h('div',null,'container');
-  c.append(h('h1','PIQ — Personal Information Questionnaire'));
-  c.append(h('p','Ye form ISSB interview se pehle fill hota hai. Isko by heart yaad karein.','m'));
-  const fields=[['Full Name','Azaz Ali Shah'],['Father Name','Muhammad Ali Shah'],['Date of Birth',''],['Place of Birth','Parabek, Chitral'],['Domicile','Chitral, KPK'],['CNIC',''],['Matric Marks/Percentage',''],['Intermediate Marks/Percentage',''],['Current Occupation','Student'],['Hobbies','Cricket, running, reading'],['Favorite Subject',''],['Weak Subject',''],['Siblings',''],['Father Occupation',''],['Monthly Income',''],['Why join Armed Forces?',''],['Role Model',''],['Newspaper',''],['Languages','Urdu, English, Khowar'],['Height','5.8 ft']];
-  fields.forEach(([l,v])=>{ const card=h('div',null,'card'); card.append(h('label',l)); const inp=h('input'); inp.value=S.piq[l]||v||''; inp.onchange=()=>{ S.piq[l]=inp.value; save(); }; card.append(inp); c.append(card); });
-  const saveBtn=h('button','💾 PIQ Save Karein','btn green'); saveBtn.onclick=()=>{ save(); toast('PIQ saved ✅'); }; c.append(saveBtn);
-  app.append(c);
+ const c=h('div',null,'container');c.append(h('h1','PIQ — Personal Preparation Notes'));
+ c.append(h('p','Apni taleem, interests aur motivation ko sachai ke saath organise karein. Yeh practice notes hain, official form nahi.','m'));
+ c.append(h('div','CNIC, phone number, home address, passwords ya sensitive personal details yahan enter na karein. Notes sirf isi browser mein save hotay hain.','explain'));
+ const fields=['Name (optional)','Education / current class','Favourite subjects','Hobbies and interests','Activities or responsibilities','Personal strengths with examples','One area I am improving','Why I am interested in service','What I know about the service','Languages I can communicate in'];
+ fields.forEach(l=>{const card=h('div',null,'card');card.append(h('label',l));const inp=h('textarea');inp.rows=2;inp.placeholder='Apna genuine jawab likhein...';inp.value=S.piq[l]||'';inp.onchange=()=>{S.piq[l]=inp.value;save();};card.append(inp);c.append(card);});
+ const b=h('button','💾 Notes save karein','btn green');b.onclick=()=>{save();toast('Notes isi device par save ho gaye');};c.append(b);app.append(c);
 }
 
 /* ============================================================
    AI TEACHER
    ============================================================ */
 function renderAI(){
-  const c=h('div',null,'container');
-  c.append(h('h1','✨ AI Teacher'));
-  c.append(h('p','Gemini API se koi bhi ISSB sawal poochein — TAT feedback, WAT help, interview tips, current affairs.','m'));
-  if(!S.apiKey) c.append(h('div','⚠️ API key nahi hai. Learn page ke Settings mein Gemini API key daalein.','explain'));
-  const box=h('div',null,'qbox');
-  const ta=h('textarea'); ta.placeholder='Apna sawal likhein... e.g., "Meri TAT story check karein: ..." '; ta.rows=4;
-  const askBtn=h('button','Poochein','btn');
-  const out=h('div',null,'explain');
-  askBtn.onclick=async()=>{ const q=ta.value.trim(); if(!q){ toast('Sawal likhein'); return; } await aiFeedback(q,out); };
-  box.append(ta,askBtn,out); c.append(box);
-  app.append(c);
+ const c=h('div',null,'container');c.append(h('h1','AI Teacher — coming later'));
+ c.append(h('p','External AI calls are disabled in this free static version. This avoids exposing API keys in the browser or creating unexpected API costs.','m'));
+ c.append(h('div','Quizzes, lessons, knowledge library, progress and feedback work without an API key.','explain'));app.append(c);
 }
 
+
+const GK_LIBRARY=[
+{id:'countries',title:'Countries & Capitals',icon:'🌍',desc:'Common countries and their capital cities.',facts:[
+['Pakistan','Islamabad','South Asia'],['Afghanistan','Kabul','South Asia'],['Bangladesh','Dhaka','South Asia'],['Bhutan','Thimphu','South Asia'],['India','New Delhi','South Asia'],['Maldives','Malé','South Asia'],['Nepal','Kathmandu','South Asia'],['Sri Lanka','Sri Jayawardenepura Kotte','Legislative capital'],['China','Beijing','East Asia'],['Japan','Tokyo','East Asia'],['South Korea','Seoul','East Asia'],['Saudi Arabia','Riyadh','Middle East'],['United Arab Emirates','Abu Dhabi','Middle East'],['Qatar','Doha','Middle East'],['Kuwait','Kuwait City','Middle East'],['Oman','Muscat','Middle East'],['Iran','Tehran','Middle East'],['Iraq','Baghdad','Middle East'],['Türkiye','Ankara','West Asia / Europe'],['United Kingdom','London','Europe'],['France','Paris','Europe'],['Germany','Berlin','Europe'],['Italy','Rome','Europe'],['Spain','Madrid','Europe'],['Portugal','Lisbon','Europe'],['Russia','Moscow','Europe / Asia'],['Egypt','Cairo','Africa'],['Nigeria','Abuja','Africa'],['Kenya','Nairobi','Africa'],['South Africa','Pretoria','Executive capital'],['United States','Washington, D.C.','North America'],['Canada','Ottawa','North America'],['Mexico','Mexico City','North America'],['Brazil','Brasília','South America'],['Argentina','Buenos Aires','South America'],['Australia','Canberra','Oceania'],['New Zealand','Wellington','Oceania'],['Malaysia','Kuala Lumpur','Southeast Asia'],['Singapore','Singapore','Southeast Asia'],['Thailand','Bangkok','Southeast Asia'],['Vietnam','Hanoi','Southeast Asia']
+],questions:[
+{q:'What is the capital of Afghanistan?',o:['Kabul','Herat','Kandahar','Kunduz'],a:0,e:'Kabul.'},{q:'What is the capital of Türkiye?',o:['Istanbul','Ankara','Izmir','Bursa'],a:1,e:'Ankara; Istanbul is the largest city.'},{q:'What is the capital of Australia?',o:['Sydney','Canberra','Melbourne','Perth'],a:1,e:'Canberra.'},{q:'What is the capital of Canada?',o:['Toronto','Vancouver','Ottawa','Montreal'],a:2,e:'Ottawa.'},{q:'What is the capital of Brazil?',o:['Rio de Janeiro','São Paulo','Brasília','Salvador'],a:2,e:'Brasília.'},{q:'What is the capital of Saudi Arabia?',o:['Jeddah','Riyadh','Makkah','Medina'],a:1,e:'Riyadh.'},{q:'What is the capital of Japan?',o:['Kyoto','Osaka','Tokyo','Nagoya'],a:2,e:'Tokyo.'},{q:'What is the capital of Germany?',o:['Munich','Hamburg','Frankfurt','Berlin'],a:3,e:'Berlin.'}
+]},
+{id:'oceans',title:'Oceans, Seas & Waterways',icon:'🌊',desc:'Oceans, seas, straits and canals.',facts:[
+['Pacific Ocean','Largest ocean by area','Ocean'],['Atlantic Ocean','Second-largest ocean by area','Ocean'],['Indian Ocean','Ocean south of Asia; Pakistan faces it through the Arabian Sea','Ocean'],['Southern Ocean','Ocean surrounding Antarctica','Ocean'],['Arctic Ocean','Smallest and shallowest ocean','Ocean'],['Arabian Sea','Part of the northern Indian Ocean; south of Pakistan','Sea'],['Red Sea','Between northeast Africa and the Arabian Peninsula','Sea'],['Mediterranean Sea','Between Europe, Africa and Asia','Sea'],['Black Sea','Between southeastern Europe and western Asia','Sea'],['Baltic Sea','In northern Europe','Sea'],['Caribbean Sea','In the tropical western Atlantic region','Sea'],['South China Sea','Marginal sea of the western Pacific','Sea'],['North Sea','Between Great Britain and mainland northern Europe','Sea'],['Caspian Sea','Large inland saltwater lake, despite its name','Inland water body'],['Strait of Hormuz','Connects Persian Gulf with Gulf of Oman','Strait'],['Strait of Malacca','Between Malay Peninsula and Sumatra','Strait'],['Strait of Gibraltar','Connects Atlantic Ocean and Mediterranean Sea','Strait'],['Bab el-Mandeb','Connects Red Sea with Gulf of Aden','Strait'],['Bering Strait','Separates Alaska and Russia','Strait'],['Suez Canal','Connects Mediterranean Sea and Red Sea','Canal'],['Panama Canal','Connects Atlantic and Pacific ocean routes','Canal']
+],questions:[
+{q:'Which is the largest ocean?',o:['Atlantic','Indian','Pacific','Arctic'],a:2,e:'Pacific Ocean.'},{q:'Pakistan’s coastline lies along which sea?',o:['Red Sea','Arabian Sea','Baltic Sea','Black Sea'],a:1,e:'Arabian Sea.'},{q:'The Suez Canal connects which seas?',o:['Black and Baltic','Red and Mediterranean','Arabian and Red','North and Baltic'],a:1,e:'Red Sea and Mediterranean Sea.'},{q:'The Strait of Gibraltar links the Atlantic with the:',o:['Mediterranean','Red Sea','Black Sea','Arabian Sea'],a:0,e:'Mediterranean Sea.'},{q:'Which ocean surrounds Antarctica?',o:['Arctic','Southern','Indian','Atlantic'],a:1,e:'Southern Ocean.'},{q:'The Strait of Malacca lies between the Malay Peninsula and:',o:['Java','Sumatra','Borneo','Sri Lanka'],a:1,e:'Sumatra.'}
+]},
+{id:'pakistan',title:'Pakistan Affairs & Geography',icon:'🇵🇰',desc:'History, provinces, geography and national facts.',facts:[
+['Independence Day','14 August 1947','History'],['Pakistan Resolution','Passed in Lahore on 23 March 1940','History'],['First Governor-General','Muhammad Ali Jinnah','History'],['First Constitution','1956','Constitution'],['Current Constitution','1973 Constitution','Constitution'],['Federal capital','Islamabad','Civics'],['Punjab capital','Lahore','Provinces'],['Sindh capital','Karachi','Provinces'],['Khyber Pakhtunkhwa capital','Peshawar','Provinces'],['Balochistan capital','Quetta','Provinces'],['Largest province by area','Balochistan','Provinces'],['Main river system','Indus River system','Geography'],['Highest mountain','K2 (8,611 m)','Geography'],['K2 mountain range','Karakoram','Geography'],['Tirich Mir','Highest peak of the Hindu Kush, in Chitral','Geography'],['National flower','Jasmine','National symbols'],['National animal','Markhor','National symbols'],['Southern coastline','Arabian Sea','Geography'],['Thar Desert','Mainly in southeastern Pakistan and India','Geography'],['Khunjerab Pass','Mountain pass on Pakistan–China border','Geography']
+],questions:[
+{q:'What is Pakistan’s federal capital?',o:['Karachi','Lahore','Islamabad','Peshawar'],a:2,e:'Islamabad.'},{q:'Which province is largest by area?',o:['Punjab','Sindh','Balochistan','Khyber Pakhtunkhwa'],a:2,e:'Balochistan.'},{q:'What is the capital of Khyber Pakhtunkhwa?',o:['Swat','Peshawar','Mardan','Abbottabad'],a:1,e:'Peshawar.'},{q:'Tirich Mir is part of which range?',o:['Himalaya','Karakoram','Hindu Kush','Salt Range'],a:2,e:'Hindu Kush.'},{q:'The Pakistan Resolution was passed in:',o:['1940','1947','1956','1973'],a:0,e:'23 March 1940.'},{q:'Which is Pakistan’s highest mountain?',o:['Nanga Parbat','K2','Rakaposhi','Tirich Mir'],a:1,e:'K2, 8,611 metres.'}
+]},
+{id:'geography',title:'World Geography',icon:'🗺️',desc:'Continents, mountains, rivers, deserts and map skills.',facts:[
+['Continents','Seven: Asia, Africa, North America, South America, Antarctica, Europe and Australia','Basics'],['Largest continent','Asia','Continents'],['Smallest continent','Australia','Continents'],['Largest hot desert','Sahara Desert','Deserts'],['Largest desert overall','Antarctica — a cold desert','Deserts'],['Highest mountain above sea level','Mount Everest','Mountains'],['Himalayas','Major mountain range in Asia','Mountains'],['Andes','Major mountain range along western South America','Mountains'],['Rocky Mountains','Major range in western North America','Mountains'],['Nile River','Major river flowing north through northeastern Africa','Rivers'],['Amazon River','Major river system in South America','Rivers'],['Equator','0° latitude','Map skills'],['Prime Meridian','0° longitude','Map skills'],['Tropic of Cancer','Approximately 23.5° north latitude','Map skills']
+],questions:[
+{q:'How many continents are commonly taught?',o:['Five','Six','Seven','Eight'],a:2,e:'Seven continents.'},{q:'Which is the largest continent?',o:['Africa','Asia','Europe','North America'],a:1,e:'Asia.'},{q:'Which is the largest hot desert?',o:['Gobi','Sahara','Kalahari','Arabian'],a:1,e:'Sahara.'},{q:'What is the latitude of the Equator?',o:['0°','23.5° N','66.5° N','90°'],a:0,e:'0 degrees latitude.'},{q:'Which mountain is highest above sea level?',o:['K2','Kangchenjunga','Everest','Lhotse'],a:2,e:'Mount Everest.'}
+]},
+{id:'organisations',title:'International Organisations',icon:'🏛️',desc:'Full names, roles and headquarters.',facts:[
+['United Nations (UN)','Headquarters: New York City, USA','Organisation'],['World Health Organization (WHO)','Headquarters: Geneva, Switzerland','Organisation'],['UNESCO','Headquarters: Paris, France','Organisation'],['International Monetary Fund (IMF)','Headquarters: Washington, D.C., USA','Organisation'],['World Bank','Headquarters: Washington, D.C., USA','Organisation'],['Organisation of Islamic Cooperation (OIC)','Headquarters: Jeddah, Saudi Arabia','Organisation'],['SAARC','Secretariat: Kathmandu, Nepal','Organisation'],['Shanghai Cooperation Organisation (SCO)','Secretariat: Beijing, China','Organisation'],['ASEAN','Secretariat: Jakarta, Indonesia','Organisation'],['NATO','Headquarters: Brussels, Belgium','Organisation'],['International Labour Organization (ILO)','Headquarters: Geneva, Switzerland','Organisation']
+],questions:[
+{q:'Where is the UN headquarters?',o:['Geneva','New York City','Paris','Brussels'],a:1,e:'New York City.'},{q:'Where is WHO headquartered?',o:['Rome','Geneva','Vienna','London'],a:1,e:'Geneva.'},{q:'Where is the OIC headquarters?',o:['Jeddah','Cairo','Doha','Islamabad'],a:0,e:'Jeddah.'},{q:'Where is the SAARC Secretariat?',o:['Dhaka','Kathmandu','Colombo','New Delhi'],a:1,e:'Kathmandu.'},{q:'Where is UNESCO headquartered?',o:['Paris','New York','Geneva','Madrid'],a:0,e:'Paris.'}
+]},
+{id:'science',title:'Everyday Science',icon:'🔬',desc:'Basic physics, chemistry, biology and environment.',facts:[
+['Water formula','H₂O','Chemistry'],['Carbon dioxide formula','CO₂','Chemistry'],['Common salt formula','NaCl','Chemistry'],['Gravity near Earth','Approximately 9.8 m/s²','Physics'],['Speed of light in vacuum','Approximately 300,000 km/s','Physics'],['Sound','Needs a material medium; it cannot travel through a vacuum','Physics'],['Barometer','Measures atmospheric pressure','Physics'],['Thermometer','Measures temperature','Physics'],['Mitochondria','Produce much of a cell’s usable energy','Biology'],['DNA','Stores hereditary information','Biology'],['Photosynthesis','Plants use light energy to make sugars from carbon dioxide and water','Biology'],['Red blood cells','Carry oxygen using haemoglobin','Biology'],['Human heart','Has four chambers','Biology'],['Earth','The third planet from the Sun','Space']
+],questions:[
+{q:'What is the chemical formula of water?',o:['H₂O','CO₂','O₂','NaCl'],a:0,e:'Two hydrogen atoms and one oxygen atom.'},{q:'Which instrument measures atmospheric pressure?',o:['Thermometer','Barometer','Ammeter','Hygrometer'],a:1,e:'Barometer.'},{q:'Which cell structure produces much of the usable energy?',o:['Nucleus','Mitochondrion','Cell wall','Chloroplast'],a:1,e:'Mitochondria.'},{q:'Which gas is used by plants during photosynthesis?',o:['Oxygen','Carbon dioxide','Helium','Hydrogen'],a:1,e:'Carbon dioxide.'},{q:'Can sound travel through a vacuum?',o:['Yes','No','Only at night','Only at high temperature'],a:1,e:'Sound needs a material medium.'}
+]}
+];
+
+function renderKnowledge(topicId){
+ const c=h('div',null,'container');c.append(h('h1','General Knowledge Library'));c.append(h('p','Topic-wise notes, quick facts and practice quizzes. Search karke topic tak pohanchein.','m'));
+ const search=h('input');search.type='search';search.placeholder='Search country, capital, sea, river, organisation, science...';c.append(search);
+ const chosen=GK_LIBRARY.find(t=>t.id===topicId);
+ if(chosen){
+  const back=h('button','← All knowledge topics','btn sec small');back.onclick=()=>{clear();renderKnowledge('all');updateNav('knowledge');};c.append(back);
+  c.append(h('h2',chosen.icon+' '+chosen.title));c.append(h('p',chosen.desc,'m'));
+  const list=h('div');list.className='fact-list';
+  function draw(){list.innerHTML='';const q=search.value.trim().toLowerCase();chosen.facts.filter(f=>f.join(' ').toLowerCase().includes(q)).forEach(f=>{const row=h('div',null,'card fact-row');row.append(h('b',f[0]),h('p',f[1],'m'),h('span',f[2],'chip'));list.append(row);});if(!list.children.length)list.append(h('p','No matching facts found.','m'));}
+  search.oninput=draw;draw();const quiz=h('button','🧠 Practice this topic','btn');quiz.onclick=()=>startKnowledgeQuiz(chosen.id);c.append(quiz);c.append(list);
+ }else{
+  const grid=h('div');grid.className='topic-grid';GK_LIBRARY.forEach(t=>{const b=h('button',null,'tile topic-card');b.innerHTML='<span class="ico">'+t.icon+'</span><span class="tname">'+t.title+'</span><span class="tsub">'+t.facts.length+' quick facts · '+t.questions.length+' quiz questions</span>';b.onclick=()=>{clear();renderKnowledge(t.id);updateNav('knowledge');};grid.append(b);});c.append(grid);
+  const all=[];GK_LIBRARY.forEach(t=>t.facts.forEach(f=>all.push({topic:t,record:f})));const results=h('div');results.className='fact-list';
+  function drawAll(){results.innerHTML='';const q=search.value.trim().toLowerCase();if(!q){results.append(h('p','Search above to find a country, capital, sea, organisation or science fact.','m'));return;}all.filter(x=>(x.record.join(' ')+' '+x.topic.title).toLowerCase().includes(q)).slice(0,60).forEach(x=>{const row=h('div',null,'card fact-row');row.append(h('b',x.record[0]),h('p',x.record[1],'m'),h('span',x.topic.title+' · '+x.record[2],'chip'));results.append(row);});if(!results.children.length)results.append(h('p','No matching facts found. Try another spelling.','m'));}
+  search.oninput=drawAll;drawAll();c.append(results);
+  c.append(h('h2','Current Affairs — Read & Record'));c.append(h('p','Current affairs change frequently. Check publication dates and compare important claims with more than one reliable source.','m'));
+  [['ISSB official updates','https://www.issb.gov.pk/'],['Associated Press of Pakistan','https://www.app.com.pk/'],['Dawn — Pakistan & World','https://www.dawn.com/'],['UN News','https://news.un.org/'],['WHO news','https://www.who.int/news'],['World Bank news','https://www.worldbank.org/en/news']].forEach(x=>{const a=h('a',x[0]);a.href=x[1];a.target='_blank';a.rel='noopener noreferrer';a.style='display:block;color:var(--gold2);padding:7px 0';c.append(a);});
+  c.append(h('div','Daily notes: Date · What happened? · Where? · Why does it matter? · Source link.','explain'));
+ }
+ app.append(c);
+}
+function startKnowledgeQuiz(topicId){
+ const topic=GK_LIBRARY.find(t=>t.id===topicId);if(!topic)return;const qs=pick(topic.questions,Math.min(10,topic.questions.length));let idx=0,correct=0,wrong=[];
+ function show(){clear();const c=h('div',null,'container');c.append(h('div','GK · '+topic.title+' · '+(idx+1)+'/'+qs.length,'qhead'));const q=qs[idx],box=h('div',null,'qbox');box.append(h('div',q.q,'qtext'));let locked=false;const opts=[];q.o.forEach((v,i)=>{const b=h('button',v,'opt');opts.push(b);b.onclick=()=>{if(locked)return;locked=true;if(i===q.a){correct++;b.classList.add('correct');}else{b.classList.add('wrong');opts[q.a].classList.add('correct');wrong.push(q.q+' → '+q.o[q.a]);}opts.forEach(x=>x.classList.add('locked'));box.append(h('div','💡 '+q.e,'explain'));const n=h('button',idx===qs.length-1?'See result':'Next question →','btn');n.onclick=()=>{idx++;if(idx<qs.length)show();else finish();};box.append(n);};box.append(b);});c.append(box);app.append(c);}
+ function finish(){const score=Math.round(correct/qs.length*100);S.history.push({date:today(),type:'GK: '+topic.title,score:score});markDay();save();renderResult('GK: '+topic.title,score,correct,qs.length,wrong);}
+ show();
+}
+function renderFeedback(){
+ const c=h('div',null,'container');c.append(h('h1','Help improve ISSB Master'));c.append(h('p','Aap bata sakte hain ke app mein kaunsa topic, feature ya correction add honi chahiye.','m'));c.append(h('div','CNIC, phone number, passwords, API keys ya private personal details share na karein.','explain'));
+ const form=h('div',null,'card'),category=h('select'),message=h('textarea');['Choose a category','New topic request','Incorrect fact / correction','Quiz question request','Bug or technical issue','Design or accessibility','Other suggestion'].forEach((x,i)=>{const o=h('option',x);o.value=i?x:'';category.append(o);});message.rows=7;message.placeholder='Describe the improvement. Example: add more country-capital questions, a map quiz or explain a difficult topic...';form.append(h('label','Suggestion type'),category,h('label','Your suggestion'),message);
+ const send=h('button','✉️ Send suggestion by email','btn');send.onclick=()=>{const body=message.value.trim();if(!category.value||body.length<10){toast('Category select karein aur detail likhein');return;}window.location.href='mailto:azazalishah167@gmail.com?subject='+encodeURIComponent('ISSB Master — '+category.value)+'&body='+encodeURIComponent(body);toast('Email draft open ho raha hai. Send karna aap ke control mein hai.');};form.append(send);c.append(form);c.append(h('p','Feedback automatically upload nahi hota. Email draft aap ke email app mein khulta hai; message sirf tab send hoga jab aap Send press karein.','m'));app.append(c);
+}
+
+/* ============================================================
+   MOCK TEST
+   ============================================================ */
 /* ============================================================
    MOCK TEST
    ============================================================ */
@@ -1079,14 +1005,21 @@ function runQuizMock(type,qs,done){
 }
 
 function runWATMoc(count,done){
-  const words=pick(WAT_DATA,count); let idx=0; const answers=[];
-  function render(){
-    clear(); const c=h('div',null,'container'); const qhead=h('div',null,'qhead'); qhead.innerHTML=`<span class="qcount">WAT ${idx+1}/${words.length}</span><span class="qtimer" id="wattimer">15s</span>`; c.append(qhead);
-    const box=h('div',null,'qbox'); box.append(h('div','Word: '+words[idx].w,'qtext'));
-    const inp=h('input'); inp.placeholder='Pehla positive sentence...'; box.append(inp);
-    if(words[idx].s) box.append(h('div','💡 Sample: "'+words[idx].s+'"','explain'));
-    const next=h('button','Next →','btn'); next.onclick=()=>{ answers.push(inp.value.trim()); idx++; clearInterval(iv); if(idx<words.length) render(); else finish(); }; box.append(next);
-    c.append(box); app.append(c); inp.focus();
-    let secs=15; const timerEl=document.getElementById('wattimer');
-    const iv=setInterval(()=>{ secs--; if(timerEl) timerEl.textContent=secs+'s'; if(secs<=0){ clearInterval(iv); next.click(); } },1000);
-    const check=setInterval(()=>{ if(!document.getElementById
+ const words=pick(WAT_DATA,count);let idx=0,answers=[];
+ function show(){clear();const c=h('div',null,'container');c.append(h('div','WAT '+(idx+1)+'/'+words.length,'qhead'));const box=h('div',null,'qbox');box.append(h('div','Word: '+words[idx].w,'qtext'));const input=h('input');input.placeholder='Write your first natural response...';box.append(input);const next=h('button','Save & next →','btn');next.onclick=()=>{answers.push(input.value.trim());idx++;if(idx<words.length)show();else{MOCK_RESULTS.push({type:'WAT',score:Math.round(answers.filter(x=>x.length>0).length/answers.length*100),wrong:[]});done();}};box.append(next);c.append(box);app.append(c);input.focus();}
+ show();
+}
+function runWriteMock(type,items,totalSecs,done){
+ let idx=0,answers=[];
+ function show(){clear();const c=h('div',null,'container');c.append(h('div',type+' '+(idx+1)+'/'+items.length,'qhead'));const box=h('div',null,'qbox');box.append(h('div',items[idx],'qtext'));const ta=h('textarea');ta.placeholder='Write a concise, honest response...';box.append(ta);const next=h('button','Save & next →','btn');next.onclick=()=>{answers.push(ta.value.trim());idx++;if(idx<items.length)show();else{MOCK_RESULTS.push({type:type,score:Math.round(answers.filter(x=>x.length>0).length/answers.length*100),wrong:[]});done();}};box.append(next);c.append(box);app.append(c);ta.focus();}
+ show();
+}
+function runTATMoc(done){
+ const scene=pick(TAT_SCENES,1)[0];clear();const c=h('div',null,'container');c.append(h('h1','Picture story practice'));const visual=h('div',null,'scene');visual.innerHTML=scene.svg+'<div class="overlay"><b>'+scene.t+'</b></div>';c.append(visual);c.append(h('p',scene.d,'m'));const ta=h('textarea');ta.rows=8;ta.placeholder='Write a realistic story with a clear situation, practical action and outcome...';c.append(ta);const next=h('button','Save and continue →','btn');next.onclick=()=>{MOCK_RESULTS.push({type:'TAT',score:ta.value.trim().split(/\s+/).filter(Boolean).length>=20?100:0,wrong:[]});done();};c.append(next);app.append(c);
+}
+function finishMock(){
+ const score=MOCK_RESULTS.length?Math.round(MOCK_RESULTS.reduce((a,x)=>a+x.score,0)/MOCK_RESULTS.length):0;S.history.push({date:today(),type:'Full Mock',score:score});markDay();save();const c=h('div',null,'container');c.append(h('h1','Mock test complete'));const hero=h('div',null,'result-hero');hero.innerHTML='<div class="result-score">'+score+'%</div><div class="result-label">Practice completion score</div>';c.append(hero);c.append(h('p','This score measures completion of these practice activities only. It is not an ISSB score or a prediction of selection.','m'));MOCK_RESULTS.forEach(x=>{const row=h('div',null,'card');row.innerHTML='<b>'+x.type+'</b><div class="bar"><i style="width:'+x.score+'%"></i></div><span class="m">'+x.score+'%</span>';c.append(row);});const back=h('button','Back to home','btn');back.onclick=()=>go('home');c.append(back);app.append(c);
+}
+</script>
+</body>
+</html>
