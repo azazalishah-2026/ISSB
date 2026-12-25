@@ -445,7 +445,7 @@ KNOWLEDGE_TOPICS.push(
   },
 );
 
-export type CourseLesson = { key: string; title: string; summary: string; points: string[] };
+export type CourseLesson = { key: string; title: string; summary: string; points: string[]; practiceKind?: string };
 export type CourseCurriculum = { slug: string; outcomes: string[]; lessons: CourseLesson[] };
 
 /** Original course content. Lessons are authored for this app and are not copied from commercial books. */
