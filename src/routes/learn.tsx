@@ -8,7 +8,7 @@ export const Route = createFileRoute("/learn")({ component: LearnGated });
 
 function Learn() {
   return <div className="space-y-8">
-    <PageTitle kicker="STUDY LIBRARY" title="Learn the subject, not just the answer" lede="Original notes and topic references to help you understand the broad preparation areas. Current instructions and the official ISSB website always take priority." action={<Link to="/knowledge" className="btn-primary"><Globe2 className="size-4" /> Knowledge atlas</Link>} />
+    <PageTitle kicker="STUDY LIBRARY" title="Learn the subject, not just the answer" lede="Original notes and topic references to help you understand the broad preparation areas. Current instructions and the official ISSB website always take priority." action={<Link to="/knowledge" search={{ topic: undefined }} className="btn-primary"><Globe2 className="size-4" /> Knowledge atlas</Link>} />
     <section>
       <SectionHeading title="General knowledge atlas" description="Browse topic-wise notes, reference facts and original quiz questions." />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
