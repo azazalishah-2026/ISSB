@@ -5,6 +5,7 @@ import { KNOWLEDGE_TOPICS, type KnowledgeQuestion } from "@/data/academy";
 import { useMe } from "@/components/me";
 import { Card, FeatureGate, PageTitle } from "@/components/shell";
 import { saveAttempt } from "@/lib/issb/api";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 
 export const Route = createFileRoute("/knowledge")({
   validateSearch: (search: Record<string, unknown>) => ({ topic: typeof search.topic === "string" ? search.topic : undefined }),
@@ -18,10 +19,11 @@ function Knowledge() {
   const { signedIn } = useMe();
   const [topicSlug, setTopicSlug] = useState(topicParam ?? "");
   const [query, setQuery] = useState("");
+  const debouncedQuery = useDebouncedValue(query, 180);
   const [quiz, setQuiz] = useState<QuizState | null>(null);
   const [saveMessage, setSaveMessage] = useState("");
   const selectedTopic = KNOWLEDGE_TOPICS.find((topic) => topic.slug === topicSlug);
-  const filteredTopics = useMemo(() => KNOWLEDGE_TOPICS.filter((topic) => `${topic.title} ${topic.category} ${topic.summary} ${topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ")}`.toLowerCase().includes(query.toLowerCase())), [query]);
+  const filteredTopics = useMemo(() => KNOWLEDGE_TOPICS.filter((topic) => `${topic.title} ${topic.category} ${topic.summary} ${topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ")}`.toLowerCase().includes(debouncedQuery.toLowerCase())), [debouncedQuery]);
   const activeQuizTopic = quiz ? KNOWLEDGE_TOPICS.find((topic) => topic.slug === quiz.topicSlug) : undefined;
   const currentQuestion: KnowledgeQuestion | undefined = activeQuizTopic?.questions[quiz?.index ?? 0];
 
