@@ -1,6 +1,7 @@
 import { getSql } from "@/lib/db";
 import {
   CURRENT_AFFAIRS_FEEDS,
+  classifyCurrentAffairsCategory,
   parseRssFeed,
   type ParsedCurrentAffairsItem,
 } from "@/lib/current-affairs";
@@ -143,12 +144,6 @@ export async function listCurrentAffairs(options: {
   };
 }
 
-function classifyArticle(item: ParsedCurrentAffairsItem): string {
-  const content = `${item.title} ${item.excerpt}`.toLowerCase();
-  if (/\\b(economy|economic|inflation|currency|rupee|budget|fiscal|trade deficit|exports|imports|interest rate|central bank|state bank|finance ministry)\\b/.test(content)) return "Economy";
-  return item.category;
-}
-
 async function fetchFeed(feed: (typeof CURRENT_AFFAIRS_FEEDS)[number]): Promise<ParsedCurrentAffairsItem[]> {
   const response = await fetch(feed.url, {
     method: "GET",
@@ -252,7 +247,7 @@ export async function syncCurrentAffairs(): Promise<{
       if (result.status !== "fulfilled") continue;
       for (const item of result.value) unique.set(item.canonicalUrl, item);
     }
-    const items = [...unique.values()].map((item) => ({ ...item, category: classifyArticle(item) }));
+    const items = [...unique.values()].map((item) => ({ ...item, category: classifyCurrentAffairsCategory(item) }));
     if (!items.length && feedErrors.length === CURRENT_AFFAIRS_FEEDS.length) {
       throw new Error("All approved news feeds were unavailable during this sync.");
     }
