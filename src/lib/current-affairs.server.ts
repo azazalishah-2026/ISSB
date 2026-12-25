@@ -171,7 +171,7 @@ async function summariseWithAi(rows: Array<{ id: number; title: string; source_n
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
     signal: AbortSignal.timeout(12_000),
     body: JSON.stringify({
-      model: "grok-4.5",
+      model: "grok-4.7",
       temperature: 0.15,
       max_tokens: 2200,
       response_format: { type: "json_object" },
