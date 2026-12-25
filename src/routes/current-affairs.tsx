@@ -28,7 +28,7 @@ type PageResponse = {
 
 export const Route = createFileRoute("/current-affairs")({ component: CurrentAffairs });
 
-const CATEGORIES = ["All", "Pakistan", "World", "Health & Science"] as const;
+const CATEGORIES = ["All", "Pakistan", "World", "Economy", "Health & Science"] as const;
 
 function dateLabel(value: string | null): string {
   if (!value) return "Not independently identified";
