@@ -1,0 +1,40 @@
+import { useEffect, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { BookOpenCheck, Save, ShieldCheck } from "lucide-react";
+import { getPiq, savePiq } from "@/lib/issb/api";
+import { useMe } from "@/components/me";
+import { FeatureGate, Btn, Card, Field, PageTitle, inputCls } from "@/components/shell";
+
+export const Route = createFileRoute("/piq")({ component: PiqPageGated });
+const FIELDS: { key: string; label: string; prompt: string; long?: boolean }[] = [
+  { key: "education", label: "Education and learning", prompt: "Summarise your studies and subjects you enjoy." },
+  { key: "interests", label: "Interests and hobbies", prompt: "Describe activities you genuinely enjoy and what you learn from them.", long: true },
+  { key: "responsibilities", label: "Responsibilities and experiences", prompt: "Give one or two examples of helping, organising or contributing." , long: true },
+  { key: "strengths", label: "Strengths with real examples", prompt: "Which qualities have you demonstrated, and when?", long: true },
+  { key: "growth", label: "One area you are developing", prompt: "What are you learning to improve, and what practical steps are you taking?", long: true },
+  { key: "motivation", label: "Why this service interests you", prompt: "Explain your genuine motivation in your own words.", long: true },
+  { key: "serviceknowledge", label: "What you know about the service", prompt: "Summarise its responsibilities and what you have researched.", long: true },
+  { key: "communication", label: "Languages and communication", prompt: "Which languages do you use comfortably and in what settings?", long: true },
+  { key: "news", label: "A recent issue you followed", prompt: "Record the date, source, key facts and why the issue matters.", long: true },
+];
+
+function PiqPage() {
+  const { authPending, signedIn } = useMe();
+  const [form, setForm] = useState<Record<string, string>>({});
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { if (!signedIn) return; getPiq().then((result) => { if (result.payload) { try { setForm(JSON.parse(result.payload) as Record<string, string>); } catch { setForm({}); } } }).catch(() => undefined); }, [signedIn]);
+  if (authPending) return <div className="skeleton h-52 rounded-3xl" />;
+  if (!signedIn) return <div><PageTitle kicker="PERSONAL REFLECTION" title="Your preparation notes" lede="Sign in to save private reflection notes for your own revision." /><Link to="/login" className="text-primary">Sign in</Link></div>;
+  async function save(e: React.FormEvent) { e.preventDefault(); setBusy(true); setError(""); setMessage(""); try { await savePiq({ data: { payload: JSON.stringify(form) } }); setMessage("Your preparation notes are saved."); } catch (reason) { setError(reason instanceof Error ? reason.message : "Notes could not be saved."); } finally { setBusy(false); } }
+  return <div className="space-y-6"><PageTitle kicker="PERSONAL REFLECTION" title="Your own preparation profile" lede="Use this as a private reflection workbook, not a government PIQ form. Keep every answer truthful and consistent with your real experiences." />
+    <Card className="flex items-start gap-3"><ShieldCheck className="mt-0.5 size-5 shrink-0 text-primary" /><div><p className="font-semibold">Privacy by design</p><p className="mt-1 text-sm text-muted">Do not enter CNIC, date of birth, home address, phone numbers, family income, passwords or another person's private details. This page only needs learning and reflection notes.</p></div></Card>
+    <form onSubmit={save} className="space-y-3">{FIELDS.map((field) => <Card key={field.key}><Field label={field.label} hint={field.prompt}>{field.long ? <textarea className={`${inputCls} min-h-28`} maxLength={1200} value={form[field.key] ?? ""} onChange={(e) => setForm((current) => ({ ...current, [field.key]: e.target.value }))} /> : <input className={inputCls} maxLength={500} value={form[field.key] ?? ""} onChange={(e) => setForm((current) => ({ ...current, [field.key]: e.target.value }))} />}</Field></Card>)}
+      <div className="flex flex-wrap items-center justify-between gap-3"><span className="flex items-center gap-2 text-xs text-muted"><BookOpenCheck className="size-4" /> Review these notes before interview practice.</span><Btn type="submit" disabled={busy}>{busy ? "Saving…" : "Save my notes"} <Save className="size-4" /></Btn></div>
+    </form>
+    {error ? <p role="alert" className="text-sm text-bad">{error}</p> : null}{message ? <p role="status" className="text-sm text-good">{message}</p> : null}
+  </div>;
+}
+
+function PiqPageGated() { return <FeatureGate feature="piq"><PiqPage /></FeatureGate>; }
