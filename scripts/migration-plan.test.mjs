@@ -59,7 +59,7 @@ test("non-.sql entries are dropped (readdir also yields the auth/ directory)", (
 test("the auth-on app ships its schema copy with the ISSB migration", () => {
   const migrationsDir = join(projectRoot(), "migrations");
   const pending = pendingMigrations(readdirSync(migrationsDir), []);
-  assert.deepEqual(pending.map((entry) => entry.name), ["0001_auth.sql", "0002_issb.sql", "0003_academy_accounts_courses.sql"]);
+  assert.deepEqual(pending.map((entry) => entry.name), ["0001_auth.sql", "0002_issb.sql", "0003_academy_accounts_courses.sql", "0004_current_affairs.sql"]);
   assert.ok(readdirSync(join(migrationsDir, "auth")).includes("0001_auth.sql"));
 });
 

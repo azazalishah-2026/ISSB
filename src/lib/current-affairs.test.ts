@@ -1,0 +1,64 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { CURRENT_AFFAIRS_FEEDS, classifyCurrentAffairsCategory, cleanFeedText, parseRssFeed } from "./current-affairs.ts";
+
+test("RSS items are reduced to clean, dated headlines and short excerpts", () => {
+  const feed = CURRENT_AFFAIRS_FEEDS.find((item) => item.key === "dawn")!;
+  const xml = `<?xml version="1.0"?>
+    <rss><channel><item>
+      <title>Pakistan &amp; regional update</title>
+      <link>https://www.dawn.com/news/12345?utm_source=rss</link>
+      <guid>https://www.dawn.com/news/12345</guid>
+      <pubDate>Fri, 25 Dec 2026 07:00:00 GMT</pubDate>
+      <description><![CDATA[<p>Officials released a <strong>public statement</strong>.</p><script>bad()</script>]]></description>
+    </item></channel></rss>`;
+  const result = parseRssFeed(xml, feed);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].title, "Pakistan & regional update");
+  assert.equal(result[0].canonicalUrl, "https://www.dawn.com/news/12345");
+  assert.equal(result[0].publishedAt, "2026-12-25T07:00:00.000Z");
+  assert.equal(result[0].excerpt, "Officials released a public statement.");
+  assert.equal(result[0].category, "Pakistan");
+});
+
+test("Atom links are accepted only from the reviewed feed host", () => {
+  const feed = CURRENT_AFFAIRS_FEEDS.find((item) => item.key === "un-news")!;
+  const xml = `<feed>
+    <entry><title>UN report</title><link rel="alternate" href="https://news.un.org/en/story/2026/12/123"/>
+      <updated>2026-12-25T08:30:00Z</updated><summary>Short report text</summary></entry>
+    <entry><title>External redirect</title><link href="https://example.com/redirect"/>
+      <summary>Must be ignored</summary></entry>
+  </feed>`;
+  const result = parseRssFeed(xml, feed);
+  assert.equal(result.length, 1);
+  assert.equal(result[0].title, "UN report");
+  assert.equal(result[0].canonicalUrl, "https://news.un.org/en/story/2026/12/123");
+});
+
+test("duplicate links are ignored and hostile markup is removed", () => {
+  const feed = CURRENT_AFFAIRS_FEEDS.find((item) => item.key === "app")!;
+  const xml = `<rss><channel>
+    <item><title>Same story</title><link>https://www.app.com.pk/story/1</link><description>First</description></item>
+    <item><title>Same story duplicate</title><link>https://www.app.com.pk/story/1</link><description>Second</description></item>
+  </channel></rss>`;
+  assert.equal(parseRssFeed(xml, feed).length, 1);
+  assert.equal(cleanFeedText("<p>Hello <b>world</b></p><script>evil()</script> &amp; all"), "Hello world & all");
+});
+
+test("oversized feeds are rejected before parsing", () => {
+  const feed = CURRENT_AFFAIRS_FEEDS[0]!;
+  assert.throws(() => parseRssFeed("x".repeat(1_000_001), feed), /1 MB/);
+});
+
+
+test("economy headlines are categorised without inventing event dates", () => {
+  const feed = CURRENT_AFFAIRS_FEEDS.find((item) => item.key === "app")!;
+  const xml = `<rss><channel><item>
+    <title>Central bank updates its interest rate outlook</title>
+    <link>https://www.app.com.pk/economy/123</link>
+    <description>Officials discussed inflation and the national budget.</description>
+  </item></channel></rss>`;
+  const item = parseRssFeed(xml, feed)[0]!;
+  assert.equal(item.publishedAt, null);
+  assert.equal(classifyCurrentAffairsCategory(item), "Economy");
+});

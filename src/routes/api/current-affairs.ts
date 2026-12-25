@@ -1,0 +1,56 @@
+import { timingSafeEqual } from "node:crypto";
+import { createFileRoute } from "@tanstack/react-router";
+import { listCurrentAffairs, syncCurrentAffairs } from "@/lib/current-affairs.server";
+
+function matchesCronSecret(header: string | null, secret: string): boolean {
+  if (!header) return false;
+  const received = Buffer.from(header);
+  const expected = Buffer.from(`Bearer ${secret}`);
+  return received.length === expected.length && timingSafeEqual(received, expected);
+}
+
+export const Route = createFileRoute("/api/current-affairs")({
+  server: {
+    handlers: {
+      GET: async ({ request }) => {
+        const url = new URL(request.url);
+        const category = url.searchParams.get("category");
+        const cursor = url.searchParams.get("cursor");
+        const limit = Number(url.searchParams.get("limit") ?? 20);
+        try {
+          const result = await listCurrentAffairs({ category, cursor, limit });
+          return Response.json(result, {
+            headers: { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" },
+          });
+        } catch {
+          return Response.json({
+            error: "archive_not_ready",
+            message: "The Current Affairs archive is waiting for its reviewed database migration.",
+            articles: [],
+            nextCursor: null,
+            lastSync: null,
+          }, { status: 503 });
+        }
+      },
+      POST: async ({ request }) => {
+        // The schedule is deliberately held inactive until migration 0004 is
+        // backed up, reviewed and applied to the intended production database.
+        if (process.env.CURRENT_AFFAIRS_SYNC_ENABLED !== "true") {
+          return Response.json({ status: "disabled", message: "Current Affairs sync is waiting for database setup." });
+        }
+        const secret = process.env.CRON_SECRET?.trim();
+        if (!secret) {
+          return Response.json({ error: "cron_secret_not_configured" }, { status: 503 });
+        }
+        if (!matchesCronSecret(request.headers.get("authorization"), secret)) {
+          return Response.json({ error: "unauthorized" }, { status: 401 });
+        }
+        try {
+          return Response.json(await syncCurrentAffairs());
+        } catch {
+          return Response.json({ error: "current_affairs_sync_failed" }, { status: 500 });
+        }
+      },
+    },
+  },
+});
