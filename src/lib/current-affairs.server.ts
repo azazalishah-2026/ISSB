@@ -54,7 +54,7 @@ export type CurrentAffairsArticle = {
 export type CurrentAffairsPage = {
   articles: CurrentAffairsArticle[];
   nextCursor: string | null;
-  lastSync: { status: string; finishedAt: string | null; itemsSaved: number; aiStatus: string } | null;
+  lastSync: { status: string; finishedAt: string | null; itemsSaved: number; aiStatus: string; errorMessage: string } | null;
 };
 
 function toArticle(row: DbArticle): CurrentAffairsArticle {
