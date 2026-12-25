@@ -23,7 +23,7 @@ type Article = {
 type PageResponse = {
   articles: Article[];
   nextCursor: string | null;
-  lastSync: { status: string; finishedAt: string | null; itemsSaved: number; aiStatus: string } | null;
+  lastSync: { status: string; finishedAt: string | null; itemsSaved: number; aiStatus: string; errorMessage: string } | null;
 };
 
 export const Route = createFileRoute("/current-affairs")({ component: CurrentAffairs });
@@ -152,6 +152,11 @@ function CurrentAffairs() {
         <p className="mt-2 text-xs text-muted">
           AI summaries are optional. They appear only after an owner enables the server-side AI setting and configures a provider key; source headlines and links remain available without AI.
         </p>
+        {lastSync?.errorMessage ? (
+          <p className="mt-3 rounded-lg border border-warn/20 bg-warn/10 p-2 text-xs text-warn">
+            Feed health note: {lastSync.errorMessage}
+          </p>
+        ) : null}
       </Card>
 
       <div className="flex flex-wrap gap-2" aria-label="Filter current affairs by category">
