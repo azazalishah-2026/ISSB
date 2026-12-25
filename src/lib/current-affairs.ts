@@ -181,9 +181,11 @@ export function parseRssFeed(
 
 /** Classify economy-related headlines without attempting to infer missing facts. */
 export function classifyCurrentAffairsCategory(item: ParsedCurrentAffairsItem): string {
-  const content = \`\${item.title} \${item.excerpt}\`.toLowerCase();
-  if (/\b(economy|economic|inflation|currency|rupee|budget|fiscal|trade deficit|exports|imports|interest rate|central bank|state bank|finance ministry)\b/.test(content)) {
-    return "Economy";
-  }
-  return item.category;
+  const content = (item.title + " " + item.excerpt).toLowerCase();
+  const economyTerms = [
+    "economy", "economic", "inflation", "currency", "rupee", "budget",
+    "fiscal", "trade deficit", "exports", "imports", "interest rate",
+    "central bank", "state bank", "finance ministry",
+  ];
+  return economyTerms.some((term) => content.includes(term)) ? "Economy" : item.category;
 }
