@@ -300,7 +300,7 @@ export function DrillRunner({ kind }: { kind: Kind }) {
             value={text}
             onChange={(e) => setText(e.target.value)}
             className="mt-4 min-h-24 w-full rounded-xl border border-line bg-bg px-3 py-3 text-sm outline-none focus:border-gold"
-            placeholder="For example: "I learn from careful preparation.""
+            placeholder='For example: "I learn from careful preparation."'
           />
           <div className="mt-3">
             <Btn
