@@ -98,10 +98,11 @@ export async function listCurrentAffairs(options: {
   cursor?: string | null;
   limit?: number;
 } = {}): Promise<CurrentAffairsPage> {
-  const categories = new Set(["Pakistan", "World", "Health & Science"]);
+  const categories = new Set(["Pakistan", "World", "Economy", "Health & Science"]);
   const category = options.category && categories.has(options.category) ? options.category : null;
   const cursor = decodeCursor(options.cursor ?? null);
-  const limit = Math.max(1, Math.min(50, Math.round(options.limit ?? 20)));
+  const requestedLimit = Number.isFinite(options.limit) ? Number(options.limit) : 20;
+  const limit = Math.max(1, Math.min(50, Math.round(requestedLimit)));
   const sql = await getSql();
   const rows = await sql.query<DbArticle>(
     `select id, source_key, source_name, title, canonical_url,
@@ -138,6 +139,12 @@ export async function listCurrentAffairs(options: {
       aiStatus: sync.ai_status,
     } : null,
   };
+}
+
+function classifyArticle(item: ParsedCurrentAffairsItem): string {
+  const content = `${item.title} ${item.excerpt}`.toLowerCase();
+  if (/\\b(economy|economic|inflation|currency|rupee|budget|fiscal|trade deficit|exports|imports|interest rate|central bank|state bank|finance ministry)\\b/.test(content)) return "Economy";
+  return item.category;
 }
 
 async function fetchFeed(feed: (typeof CURRENT_AFFAIRS_FEEDS)[number]): Promise<ParsedCurrentAffairsItem[]> {
@@ -243,7 +250,7 @@ export async function syncCurrentAffairs(): Promise<{
       if (result.status !== "fulfilled") continue;
       for (const item of result.value) unique.set(item.canonicalUrl, item);
     }
-    const items = [...unique.values()];
+    const items = [...unique.values()].map((item) => ({ ...item, category: classifyArticle(item) }));
     if (!items.length && feedErrors.length === CURRENT_AFFAIRS_FEEDS.length) {
       throw new Error("All approved news feeds were unavailable during this sync.");
     }
