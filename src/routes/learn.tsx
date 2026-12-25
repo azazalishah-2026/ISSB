@@ -33,9 +33,13 @@ function Learn() {
     <section>
       <SectionHeading title="Official video & candidate resources" description="Start with ISSB-published guidance, then return to the original lessons in this app." />
       <div className="grid gap-3 md:grid-cols-2">
-        <a href="https://www.youtube.com/watch?v=1v4qgQkLyf8" target="_blank" rel="noopener noreferrer" className="action-card flex items-start gap-3 p-4">
+        <a href="https://www.youtube.com/watch?v=1Gm4USHbUOE" target="_blank" rel="noopener noreferrer" className="action-card flex items-start gap-3 p-4">
           <IconBadge><PlayCircle className="size-5" /></IconBadge>
-          <span className="min-w-0"><span className="block font-display font-extrabold">ISSB selection documentary</span><span className="mt-1 block text-xs leading-relaxed text-muted">Educational documentary published by ISPR. Watch for broad context; follow your current call letter for instructions.</span><span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary">Watch on YouTube <ExternalLink className="size-3.5" /></span></span>
+          <span className="min-w-0"><span className="block font-display font-extrabold">An Official Guide to Join the Armed Forces</span><span className="mt-1 block text-xs leading-relaxed text-muted">An official documentary linked from the ISSB website. Use it for general context; follow your current call letter for instructions.</span><span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary">Watch on YouTube <ExternalLink className="size-3.5" /></span></span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=c-j5H7fv5aE" target="_blank" rel="noopener noreferrer" className="action-card flex items-start gap-3 p-4">
+          <IconBadge><PlayCircle className="size-5" /></IconBadge>
+          <span className="min-w-0"><span className="block font-display font-extrabold">ISSB Educational Documentary</span><span className="mt-1 block text-xs leading-relaxed text-muted">A second official documentary linked from the ISSB website.</span><span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary">Watch on YouTube <ExternalLink className="size-3.5" /></span></span>
         </a>
         <a href="https://www.issb.gov.pk/guidelines" target="_blank" rel="noopener noreferrer" className="action-card flex items-start gap-3 p-4">
           <IconBadge><BookOpen className="size-5" /></IconBadge>
