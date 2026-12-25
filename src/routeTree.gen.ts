@@ -8,6 +8,8 @@ import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as CoursesSlugRouteImport } from './routes/courses.$slug'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
+import { Route as CurrentAffairsRouteImport } from './routes/current-affairs'
+import { Route as ApiCurrentAffairsRouteImport } from './routes/api/current-affairs'
 import { Route as PlanRouteImport } from './routes/plan'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccountRouteImport } from './routes/account'
@@ -30,6 +32,8 @@ const CoursesRoute = CoursesRouteImport.update({ id: '/courses', path: '/courses
 const CoursesSlugRoute = CoursesSlugRouteImport.update({ id: '/$slug', path: '/$slug', getParentRoute: () => CoursesRoute } as any)
 const FeedbackRoute = FeedbackRouteImport.update({ id: '/feedback', path: '/feedback', getParentRoute: () => rootRouteImport } as any)
 const KnowledgeRoute = KnowledgeRouteImport.update({ id: '/knowledge', path: '/knowledge', getParentRoute: () => rootRouteImport } as any)
+const CurrentAffairsRoute = CurrentAffairsRouteImport.update({ id: '/current-affairs', path: '/current-affairs', getParentRoute: () => rootRouteImport } as any)
+const ApiCurrentAffairsRoute = ApiCurrentAffairsRouteImport.update({ id: '/api/current-affairs', path: '/api/current-affairs', getParentRoute: () => rootRouteImport } as any)
 const PlanRoute = PlanRouteImport.update({ id: '/plan', path: '/plan', getParentRoute: () => rootRouteImport } as any)
 const AboutRoute = AboutRouteImport.update({ id: '/about', path: '/about', getParentRoute: () => rootRouteImport } as any)
 const AccountRoute = AccountRouteImport.update({ id: '/account', path: '/account', getParentRoute: () => rootRouteImport } as any)
@@ -65,6 +69,8 @@ export interface FileRoutesByFullPath {
   '/drill': typeof DrillRoute
   '/feedback': typeof FeedbackRoute
   '/knowledge': typeof KnowledgeRoute
+  '/current-affairs': typeof CurrentAffairsRoute
+  '/api/current-affairs': typeof ApiCurrentAffairsRoute
   '/learn': typeof LearnRouteWithChildren
   '/learn/$slug': typeof LearnSlugRoute
   '/login': typeof LoginRoute
@@ -90,6 +96,8 @@ export interface FileRoutesById {
   '/drill': typeof DrillRoute
   '/feedback': typeof FeedbackRoute
   '/knowledge': typeof KnowledgeRoute
+  '/current-affairs': typeof CurrentAffairsRoute
+  '/api/current-affairs': typeof ApiCurrentAffairsRoute
   '/learn': typeof LearnRouteWithChildren
   '/learn/$slug': typeof LearnSlugRoute
   '/login': typeof LoginRoute
@@ -115,6 +123,8 @@ export interface RootRouteChildren {
   CoursesRoute: typeof CoursesRouteWithChildren
   FeedbackRoute: typeof FeedbackRoute
   KnowledgeRoute: typeof KnowledgeRoute
+  CurrentAffairsRoute: typeof CurrentAffairsRoute
+  ApiCurrentAffairsRoute: typeof ApiCurrentAffairsRoute
   PlanRoute: typeof PlanRoute
   AboutRoute: typeof AboutRoute
   AccountRoute: typeof AccountRoute
@@ -139,6 +149,8 @@ declare module '@tanstack/react-router' {
     '/courses/$slug': { id: '/courses/$slug'; path: '/$slug'; fullPath: '/courses/$slug'; preLoaderRoute: typeof CoursesSlugRouteImport; parentRoute: typeof CoursesRoute }
     '/feedback': { id: '/feedback'; path: '/feedback'; fullPath: '/feedback'; preLoaderRoute: typeof FeedbackRouteImport; parentRoute: typeof rootRouteImport }
     '/knowledge': { id: '/knowledge'; path: '/knowledge'; fullPath: '/knowledge'; preLoaderRoute: typeof KnowledgeRouteImport; parentRoute: typeof rootRouteImport }
+    '/current-affairs': { id: '/current-affairs'; path: '/current-affairs'; fullPath: '/current-affairs'; preLoaderRoute: typeof CurrentAffairsRouteImport; parentRoute: typeof rootRouteImport }
+    '/api/current-affairs': { id: '/api/current-affairs'; path: '/api/current-affairs'; fullPath: '/api/current-affairs'; preLoaderRoute: typeof ApiCurrentAffairsRouteImport; parentRoute: typeof rootRouteImport }
     '/plan': { id: '/plan'; path: '/plan'; fullPath: '/plan'; preLoaderRoute: typeof PlanRouteImport; parentRoute: typeof rootRouteImport }
     '/about': { id: '/about'; path: '/about'; fullPath: '/about'; preLoaderRoute: typeof AboutRouteImport; parentRoute: typeof rootRouteImport }
     '/account': { id: '/account'; path: '/account'; fullPath: '/account'; preLoaderRoute: typeof AccountRouteImport; parentRoute: typeof rootRouteImport }
@@ -163,6 +175,8 @@ const rootRouteChildren: RootRouteChildren = {
   CoursesRoute: CoursesRouteWithChildren,
   FeedbackRoute,
   KnowledgeRoute,
+  CurrentAffairsRoute,
+  ApiCurrentAffairsRoute,
   PlanRoute,
   AboutRoute,
   AccountRoute,
