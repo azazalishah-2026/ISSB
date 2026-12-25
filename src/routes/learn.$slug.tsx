@@ -11,9 +11,9 @@ function ChapterPage() {
   if (!ch) {
     return (
       <div>
-        <PageTitle kicker="MANUAL" title="Chapter nahi mila" />
+        <PageTitle kicker="MANUAL" title="Chapter not found" />
         <Link to="/learn" className="text-gold">
-          Wapas manual
+          Back to study library
         </Link>
       </div>
     );
@@ -47,11 +47,11 @@ function ChapterPage() {
             search={{ kind: drill as Kind }}
             className="min-h-11 rounded-xl bg-gold px-4 py-3 text-center text-sm font-semibold text-gold-ink"
           >
-            Isi par practice
+            Practice this topic
           </Link>
         ) : null}
         <Link to="/learn" className="min-h-11 rounded-xl border border-line px-4 py-3 text-center text-sm">
-          Saare chapters
+          All chapters
         </Link>
       </div>
     </article>

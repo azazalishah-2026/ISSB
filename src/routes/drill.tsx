@@ -18,7 +18,7 @@ function DrillPage() {
   const { kind } = Route.useSearch();
   return (
     <div>
-      <PageTitle kicker="DRILL" title={kind.toUpperCase()} lede="Waqt par rukna bhi practice hai. Khali chhorna bhi aik jawab hai." />
+      <PageTitle kicker="DRILL" title={kind.toUpperCase()} lede="Read each prompt carefully. Choose an answer you can explain and review the feedback before continuing." />
       <DrillRunner key={kind} kind={kind} />
     </div>
   );

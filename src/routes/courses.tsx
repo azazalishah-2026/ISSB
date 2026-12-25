@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, CheckCircle2, LockKeyhole } from "lucide-react";
 import { useMe } from "@/components/me";
 import { FeatureGate, Btn, Card, IconBadge, PageTitle } from "@/components/shell";
@@ -9,6 +9,7 @@ export const Route = createFileRoute("/courses")({ component: CoursesGated });
 
 function Courses() {
   const { signedIn, authPending } = useMe();
+  const navigate = useNavigate();
   const [items, setItems] = useState<Course[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -25,7 +26,10 @@ function Courses() {
 
   async function enroll(slug: string) {
     setBusySlug(slug); setError("");
-    try { await enrollCourse({ data: { slug } }); await load(); }
+    try {
+      await enrollCourse({ data: { slug } });
+      await navigate({ to: "/courses/$slug", params: { slug } });
+    }
     catch (issue) { setError(issue instanceof Error ? issue.message : "Course access could not be started."); }
     finally { setBusySlug(""); }
   }
@@ -34,14 +38,14 @@ function Courses() {
   if (!signedIn) return <div><PageTitle kicker="COURSES" title="Create an account to save your courses" lede="Your enrollments and lesson progress are private to your account." /><Link to="/login" className="btn-primary">Sign in / create account</Link></div>;
 
   return <div>
-    <PageTitle kicker="ACADEMY COURSES" title="Structured learning paths" lede="All listed courses are free in this version. Some courses may require an owner to assign access to your account." />
+    <PageTitle kicker="ACADEMY COURSES" title="Structured learning paths" lede="Choose a course, join free and continue directly into its lessons. Every course includes original study notes and progress tracking." />
     {error ? <p role="alert" className="mb-4 rounded-xl border border-bad/30 bg-bad/10 p-3 text-sm text-bad">{error}</p> : null}
     {loading ? <div className="skeleton h-36 rounded-2xl" /> : <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {items.map((course) => <Card key={course.slug} className="flex h-full flex-col">
         <div className="flex items-start justify-between gap-3"><IconBadge><BookOpen className="size-5" /></IconBadge><span className="pill">{course.level}</span></div>
         <h2 className="mt-5 font-display text-xl font-extrabold">{course.title}</h2>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{course.description}</p>
-        {course.enrolled ? <p className="mt-4 flex items-center gap-2 text-xs font-bold text-good"><CheckCircle2 className="size-4" /> Enrolled{course.assignedBy && course.assignedBy !== "self" ? " · Assigned to you" : ""}</p> : course.selfEnroll ? <button type="button" disabled={busySlug === course.slug} onClick={() => void enroll(course.slug)} className="btn-primary mt-4 w-full">{busySlug === course.slug ? "Opening…" : "Join free course"} <ArrowRight className="size-4" /></button> : <p className="mt-4 flex items-center gap-2 text-xs font-semibold text-muted"><LockKeyhole className="size-4" /> Owner assignment required</p>}
+        {course.enrolled ? <p className="mt-4 flex items-center gap-2 text-xs font-bold text-good"><CheckCircle2 className="size-4" /> Enrolled{course.assignedBy && course.assignedBy !== "self" ? " · Assigned to you" : ""}</p> : course.selfEnroll ? <button type="button" disabled={busySlug === course.slug} onClick={() => void enroll(course.slug)} className="btn-primary mt-4 w-full">{busySlug === course.slug ? "Joining…" : "Join free course"} <ArrowRight className="size-4" /></button> : <p className="mt-4 flex items-center gap-2 text-xs font-semibold text-muted"><LockKeyhole className="size-4" /> Owner assignment required</p>}
         {course.enrolled ? <Link to="/courses/$slug" params={{ slug: course.slug }} className="btn-secondary mt-3 w-full">Open course <ArrowRight className="size-4" /></Link> : null}
       </Card>)}
     </div>}

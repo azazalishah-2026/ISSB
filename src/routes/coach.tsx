@@ -18,7 +18,7 @@ function Coach() {
   if (!signedIn) {
     return (
       <div>
-        <PageTitle kicker="COACH" title="Sign in ke baad review" />
+        <PageTitle kicker="COACH" title="Sign in to use writing feedback" />
         <Link to="/login" className="text-gold">
           Login
         </Link>
@@ -30,7 +30,7 @@ function Coach() {
     <div>
       <PageTitle
         kicker="COACH"
-        title="Apna jawab dikhao"
+        title="Review your response"
         lede="Up to 3 short reviews per day. The coach comments on clarity, relevance and structure. It does not assess personality or predict selection."
       />
       <select
@@ -48,7 +48,7 @@ function Coach() {
         value={text}
         onChange={(e) => setText(e.target.value)}
         className="min-h-40 w-full rounded-xl border border-line bg-bg px-3 py-3 text-sm outline-none focus:border-gold"
-        placeholder="Apna jumla ya kahani yahan..."
+        placeholder="Write your response or story here..."
       />
       <div className="mt-3">
         <Btn
@@ -62,11 +62,11 @@ function Coach() {
                 if (r.ok) setReply(r.text);
                 else setErr(r.error);
               })
-              .catch((error: unknown) => setErr(error instanceof Error ? error.message : "Coach fail"))
+              .catch((error: unknown) => setErr(error instanceof Error ? error.message : "The writing coach is unavailable."))
               .finally(() => setBusy(false));
           }}
         >
-          {busy ? "Padh raha hai…" : "Review mango"}
+          {busy ? "Reviewing…" : "Review response"}
         </Btn>
       </div>
       {err ? <p className="mt-3 text-sm text-bad">{err}</p> : null}
