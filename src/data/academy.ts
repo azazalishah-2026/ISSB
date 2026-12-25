@@ -12,6 +12,7 @@ export type KnowledgeTopic = {
   summary: string;
   facts: { term: string; detail: string }[];
   questions: KnowledgeQuestion[];
+  sources?: { label: string; url: string }[];
 };
 
 /** Original reference notes and questions. Changing facts are intentionally kept out of static banks. */
