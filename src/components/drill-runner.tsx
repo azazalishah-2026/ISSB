@@ -11,6 +11,7 @@ import {
   NONVERBAL,
   SCT,
   SRT,
+  SCIENCE,
   TAT,
   VERBAL,
   WAT,
@@ -43,7 +44,8 @@ function buildSteps(kind: Kind): Step[] {
   if (kind === "nonverbal") return shuffle(NONVERBAL).slice(0, 8).map((q) => ({ mode: "mcq", title: "Non-verbal", q }));
   if (kind === "gk") return shuffle(GK).slice(0, 10).map((q) => ({ mode: "mcq", title: "General knowledge", q }));
   if (kind === "english") return shuffle(ENGLISH).map((q) => ({ mode: "mcq", title: "English", q }));
-  if (kind === "maths") return shuffle(MATHS).map((q) => ({ mode: "mcq", title: "Maths", q }));
+  if (kind === "maths") return shuffle(MATHS).map((q) => ({ mode: "mcq", title: "Mathematics", q }));
+  if (kind === "science") return shuffle(SCIENCE).map((q) => ({ mode: "mcq", title: "Everyday science", q }));
   if (kind === "wat")
     return shuffle(WAT)
       .slice(0, 10)
@@ -59,7 +61,7 @@ function buildSteps(kind: Kind): Step[] {
   if (kind === "sct")
     return shuffle(SCT)
       .slice(0, 6)
-      .map((s) => ({ mode: "write", title: "Sentence", prompt: s, teach: "Jumla khud complete karo. PIQ se takraane wala jhoot mat likho.", seconds: 40, minWords: 4, scorer: "srt" }));
+      .map((s) => ({ mode: "write", title: "Sentence", prompt: s, teach: "Complete the sentence naturally and accurately. Use your own experience; do not invent a story.", seconds: 40, minWords: 4, scorer: "srt" }));
   if (kind === "interview") {
     const q = shuffle(INTERVIEW)[0]!;
     return [{ mode: "write", title: q.title, prompt: q.prompt, teach: q.teach, seconds: 90, minWords: 12, scorer: "lines" }];
@@ -77,20 +79,77 @@ function buildSteps(kind: Kind): Step[] {
     return [{ mode: "write", title: q.title, prompt: q.prompt, teach: q.teach, seconds: 180, minWords: 20, scorer: "lines" }];
   }
   const verbal = shuffle(VERBAL).slice(0, 5).map((q) => ({ mode: "mcq" as const, title: "Mock · Verbal", q }));
-  const gk = shuffle(GK).slice(0, 4).map((q) => ({ mode: "mcq" as const, title: "Mock · GK", q }));
+  const gk = shuffle(GK).slice(0, 3).map((q) => ({ mode: "mcq" as const, title: "Mock · General knowledge", q }));
+  const science = shuffle(SCIENCE).slice(0, 2).map((q) => ({ mode: "mcq" as const, title: "Mock · Science", q }));
   const wat = shuffle(WAT)
     .slice(0, 4)
     .map((w) => ({ mode: "wat" as const, title: "Mock · WAT", word: w.w, hint: w.hint, seconds: 20 }));
   const srt = shuffle(SRT)
     .slice(0, 2)
     .map((s) => ({ mode: "write" as const, title: "Mock · SRT", prompt: s.s, teach: s.teach, seconds: 40, minWords: 4, scorer: "srt" as const }));
-  return [...verbal, ...gk, ...wat, ...srt];
+  return [...verbal, ...gk, ...science, ...wat, ...srt];
 }
 
 function fmt(sec: number) {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
   return m > 0 ? `${m}:${String(s).padStart(2, "0")}` : `${s}s`;
+}
+
+function StoryIllustration({ title }: { title: string }) {
+  const scene = title.toLowerCase();
+  const library = scene.includes("library") || scene.includes("heritage");
+  const science = scene.includes("science") || scene.includes("project");
+  const sports = scene.includes("sports") || scene.includes("team");
+  const caption = library ? "A shared learning space" : science ? "A student project" : sports ? "A team planning a next step" : "A collaborative learning activity";
+  return (
+    <figure className="mb-4 overflow-hidden rounded-2xl border border-line bg-surface-2">
+      <svg viewBox="0 0 720 260" role="img" aria-label={`Original illustration: ${caption}`} className="block w-full">
+        <rect width="720" height="260" rx="22" fill="#e9f0ee" />
+        <circle cx="620" cy="48" r="22" fill="#f3cf83" />
+        <path d="M0 190 Q150 142 290 188 T720 176 V260 H0Z" fill="#cbded7" />
+        <rect x="0" y="224" width="720" height="36" fill="#b6cec5" />
+        {library ? (
+          <g>
+            <rect x="48" y="48" width="158" height="142" rx="10" fill="#faf7ee" stroke="#8ca79b" strokeWidth="5"/>
+            {[0,1,2].map((row) => <g key={row}><path d={`M62 ${88+row*42} H190`} stroke="#8ca79b" strokeWidth="5"/>{[0,1,2,3,4].map((book) => <rect key={book} x={66+book*24} y={56+row*42} width="17" height="28" rx="3" fill={["#6f9b8d","#d9a85e","#7a91b7","#bd806d","#8aa3a0"][book]} />)}</g>)}
+          </g>
+        ) : science ? (
+          <g>
+            <rect x="68" y="64" width="150" height="88" rx="9" fill="#fbfaf5" stroke="#8ca79b" strokeWidth="4"/>
+            <path d="M92 124 L124 96 L150 110 L180 78" fill="none" stroke="#6b8fa0" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
+            <circle cx="124" cy="96" r="6" fill="#dba75e"/><circle cx="180" cy="78" r="6" fill="#dba75e"/>
+            <rect x="238" y="130" width="64" height="64" rx="10" fill="#f7f4e9" stroke="#8ca79b" strokeWidth="4"/>
+            <path d="M252 141 H288 M261 142 L261 160 L248 181 Q270 195 292 181 L278 160 V142" fill="#b9d7e2" stroke="#6b8fa0" strokeWidth="4" strokeLinejoin="round"/>
+          </g>
+        ) : sports ? (
+          <g>
+            <rect x="65" y="58" width="150" height="116" rx="10" fill="#f9f7ef" stroke="#8ca79b" strokeWidth="4"/>
+            <path d="M88 146 L116 113 L143 131 L184 85" fill="none" stroke="#6b8fa0" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M95 158 H188" stroke="#9bb2a8" strokeWidth="4"/>
+          </g>
+        ) : (
+          <g>
+            <rect x="78" y="75" width="150" height="96" rx="10" fill="#faf7ee" stroke="#8ca79b" strokeWidth="4"/>
+            <path d="M99 104 H207 M99 128 H190 M99 151 H174" stroke="#a4b9ae" strokeWidth="6" strokeLinecap="round"/>
+          </g>
+        )}
+        <rect x="260" y="174" width="245" height="15" rx="7" fill="#8ca79b"/>
+        <path d="M286 189 L278 226 M480 189 L490 226" stroke="#8ca79b" strokeWidth="9" strokeLinecap="round"/>
+        <g>
+          <circle cx="330" cy="100" r="21" fill="#bd896d"/><path d="M302 163 Q305 124 330 124 Q357 124 360 163Z" fill="#527f77"/>
+          <path d="M315 137 L298 165 M344 137 L365 164" stroke="#bd896d" strokeWidth="10" strokeLinecap="round"/>
+          <circle cx="552" cy="103" r="21" fill="#d1a184"/><path d="M525 167 Q528 127 552 127 Q580 127 581 167Z" fill="#6685a0"/>
+          <path d="M537 140 L519 167 M568 140 L586 165" stroke="#d1a184" strokeWidth="10" strokeLinecap="round"/>
+          <circle cx="440" cy="85" r="18" fill="#bd896d"/><path d="M416 140 Q419 108 440 108 Q465 108 466 140Z" fill="#d5a45c"/>
+        </g>
+        <rect x="366" y="154" width="70" height="13" rx="4" fill="#d8b879"/>
+        <path d="M376 153 V130 Q400 118 424 130 V153" fill="#f7f4e9" stroke="#b4a27e" strokeWidth="3"/>
+        <path d="M400 130 V153" stroke="#b4a27e" strokeWidth="2"/>
+      </svg>
+      <figcaption className="px-3 py-2 text-xs font-semibold text-muted">{caption} · Original academy artwork</figcaption>
+    </figure>
+  );
 }
 
 export function DrillRunner({ kind }: { kind: Kind }) {
@@ -136,16 +195,16 @@ export function DrillRunner({ kind }: { kind: Kind }) {
     saved.current = true;
     const avg = all.length ? Math.round(all.reduce((a, b) => a + b, 0) / all.length) : 0;
     if (!signedIn) {
-      setSaveMsg("Score yahin hai. Save ke liye phone se sign in karein.");
+      setSaveMsg("Your score is shown here. Sign in to save it to your learning record.");
       return;
     }
     try {
       await saveAttempt({
         data: { kind, score: avg, total: all.length, detail: notes.slice(0, 6).join(" ") },
       });
-      setSaveMsg("Record mein save ho gaya.");
+      setSaveMsg("Your result has been saved to your learning record.");
     } catch {
-      setSaveMsg("Save nahi hua. Dobara sign in karke try karein.");
+      setSaveMsg("Your result could not be saved. Please sign in and try again.");
     }
   }
 
@@ -156,7 +215,7 @@ export function DrillRunner({ kind }: { kind: Kind }) {
         <p className="text-xs tracking-widest text-gold">RESULT</p>
         <p className="mt-2 font-display text-4xl">{avg}%</p>
         <p className="mt-2 text-sm text-muted">
-          {scores.length} qadam. Ye official ISSB score nahi — ye aap ki aaj ki practice hai.
+          {scores.length} questions completed. This is a practice result, not an official ISSB score.
         </p>
         {notes.length ? (
           <ul className="mt-4 space-y-2 text-sm text-muted">
@@ -226,7 +285,7 @@ export function DrillRunner({ kind }: { kind: Kind }) {
             <>
               <p className="mt-4 text-sm text-muted">{step.q.why}</p>
               <div className="mt-4">
-                <Btn onClick={() => pushScore(picked === step.q.answer ? 100 : 0)}>Agla</Btn>
+                <Btn onClick={() => pushScore(picked === step.q.answer ? 100 : 0)}>Next</Btn>
               </div>
             </>
           ) : null}
@@ -235,13 +294,13 @@ export function DrillRunner({ kind }: { kind: Kind }) {
 
       {step.mode === "wat" ? (
         <Card>
-          <p className="text-xs text-muted">Pehla positive jumla. 5–12 alfaaz.</p>
+          <p className="text-xs text-muted">Write one clear sentence that connects to the word.</p>
           <p className="mt-2 font-display text-3xl">{step.word}</p>
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             className="mt-4 min-h-24 w-full rounded-xl border border-line bg-bg px-3 py-3 text-sm outline-none focus:border-gold"
-            placeholder="Main ..."
+            placeholder="For example: "I learn from careful preparation.""
           />
           <div className="mt-3">
             <Btn
@@ -251,7 +310,7 @@ export function DrillRunner({ kind }: { kind: Kind }) {
                 pushScore(text.trim() ? r.score : 0);
               }}
             >
-              {left === 0 ? "Waqt khatam — save" : "Save jumla"}
+              {left === 0 ? "Time is up — save response" : "Save sentence"}
             </Btn>
           </div>
           <p className="mt-3 text-xs text-muted">{step.hint}</p>
@@ -261,12 +320,13 @@ export function DrillRunner({ kind }: { kind: Kind }) {
       {step.mode === "write" ? (
         <Card>
           <p className="font-display text-xl">{step.title}</p>
+          {kind === "tat" ? <StoryIllustration title={step.title} /> : null}
           <p className="mt-3 text-sm leading-relaxed">{step.prompt}</p>
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             className="mt-4 min-h-36 w-full rounded-xl border border-line bg-bg px-3 py-3 text-sm outline-none focus:border-gold"
-            placeholder="Yahan likhein..."
+            placeholder="Write your response here..."
           />
           {teach ? <p className="mt-3 text-sm text-muted">{teach}</p> : null}
           <div className="mt-3">
@@ -287,11 +347,11 @@ export function DrillRunner({ kind }: { kind: Kind }) {
                   pushScore(text.trim() ? r.score : 0);
                 } else {
                   const score = words >= step.minWords ? 80 : words >= 8 ? 55 : 30;
-                  pushScore(score, words < step.minWords ? "Thora aur likhein agle round mein." : undefined);
+                  pushScore(score, words < step.minWords ? "Add a little more detail in your next response." : undefined);
                 }
               }}
             >
-              {teach ? "Score save karein" : "Coaching dekhein, phir save"}
+              {teach ? "Save response score" : "Review guidance, then submit"}
             </Btn>
           </div>
         </Card>
