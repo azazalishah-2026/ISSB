@@ -12,6 +12,7 @@ const ITEMS: PracticeItem[] = [
   { kind: "nonverbal", title: "Non-verbal reasoning", description: "Rotation, mirror views, sequences and visual patterns.", category: "Reasoning", minutes: "10–15 min", icon: Compass },
   { kind: "english", title: "English foundations", description: "Grammar, vocabulary, sentence structure and comprehension.", category: "Academics", minutes: "10 min", icon: BookOpen },
   { kind: "maths", title: "Mathematics foundations", description: "Percentages, ratios, averages, speed and basic geometry.", category: "Academics", minutes: "10–15 min", icon: Calculator },
+  { kind: "science", title: "Everyday science", description: "Physics, chemistry, biology, environment and technology concepts.", category: "Science", minutes: "10–12 min", icon: BookOpen },
   { kind: "gk", title: "General knowledge quiz", description: "Pakistan affairs, geography and stable general facts.", category: "Awareness", minutes: "10 min", icon: Compass },
   { kind: "wat", title: "Word association writing", description: "Original word prompts with clarity-focused feedback.", category: "Writing", minutes: "5–8 min", icon: FileText },
   { kind: "tat", title: "Picture/story writing", description: "Structure a realistic story with a clear outcome.", category: "Writing", minutes: "5 min", icon: FileText },
@@ -23,7 +24,7 @@ const ITEMS: PracticeItem[] = [
   { kind: "command", title: "Coordination scenarios", description: "Practise task ownership, respectful instructions and review.", category: "Communication", minutes: "8–12 min", icon: Target },
   { kind: "mock", title: "Mixed mini mock", description: "A mix of reasoning, knowledge and short written responses.", category: "Mock", minutes: "15–20 min", icon: Target },
 ];
-const CATEGORIES = ["All", "Reasoning", "Academics", "Awareness", "Writing", "Communication", "Mock"];
+const CATEGORIES = ["All", "Reasoning", "Academics", "Science", "Awareness", "Writing", "Communication", "Mock"];
 
 function Practice() {
   const [query, setQuery] = useState("");
