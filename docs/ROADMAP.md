@@ -86,13 +86,13 @@
 - [ ] Add cursor pagination to growing result sets.
 
 ### Phase 2 — Current Affairs Centre and archival pipeline
-- [ ] Add a dedicated Current Affairs route with Pakistan, regional, world, economy, science/technology and international-organisation filters.
-- [ ] Add a server-side, allowlisted RSS importer. Initial candidate feeds: APP (`https://www.app.com.pk/feed/`), Dawn (`https://www.dawn.com/feeds/home`), UN News (`https://news.un.org/feed/subscribe/en/news/all/rss.xml`) and WHO (`https://www.who.int/rss-feeds/news-english.xml`).
-- [ ] Store headline, source, canonical URL, publication timestamp, optional event date, a short excerpt, original AI summary, key points, tags and ingestion timestamp. Keep article links visible and archive records idempotently.
-- [ ] Display a source label and both publication/event dates; mark uncertain event dates as unknown instead of guessing.
-- [ ] Add an optional one-request-per-day AI batch summariser. It must use a server-only provider key, strict source-grounding, bounded tokens and a safe fallback when no key is configured.
-- [ ] Add timeout, failure backoff, feed-level health and a daily idempotent schedule.
-- [ ] Keep current affairs readable even when RSS, database or AI services are unavailable.
+- [x] Add a dedicated Current Affairs route with Pakistan, world and health/science filters, source links, publication/event dates and a search box.
+- [x] Add a server-side, allowlisted RSS importer for APP, Dawn, UN News and WHO. Initial candidate feeds: APP (`https://www.app.com.pk/feed/`), Dawn (`https://www.dawn.com/feeds/home`), UN News (`https://news.un.org/feed/subscribe/en/news/all/rss.xml`) and WHO (`https://www.who.int/rss-feeds/news-english.xml`).
+- [x] Add additive migration 0004 for headlines, source, canonical URL, publication timestamp, optional event date, excerpt, original AI summary, key points, tags and ingestion timestamps; archive upserts are idempotent. Migration application remains pending.
+- [x] Display source, publication date and event date separately; unknown event dates are never guessed.
+- [x] Add an optional bounded AI batch summariser using a server-only provider key, strict source-grounding and excerpt fallback. AI remains disabled until its server setting/key are configured.
+- [x] Add feed timeouts, per-feed failure reporting, daily idempotent sync ledger and Vercel daily schedule. Actual sync remains disabled until migration 0004 is reviewed/applied and the owner enables the server-only flag.
+- [x] Keep the page usable with a clear archive-not-ready state; RSS partial failures do not hide successfully imported sources, and AI failure falls back to source excerpts.
 - [ ] Add an owner review queue for possible changes to office-holder facts. Do not silently replace a Prime Minister, service chief or other office-holder from an unverified news headline.
 
 **Scheduling/cost note:** the linked Vercel team is on the Hobby plan. Vercel's current Schedules guidance supports daily schedules on Hobby, with plan usage limits; a scheduled function still consumes function usage. Keep it to one run per day, monitor usage and do not upgrade or enable paid services automatically. See [Vercel Schedules migration and limits](https://vercel.com/changelog/vercel-cron-jobs-will-migrate-to-schedules).
