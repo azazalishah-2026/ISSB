@@ -4,6 +4,7 @@ import { Activity, BookOpen, Check, CircleAlert, Database, Lock, MessageSquareTe
 import { useMe } from "@/components/me";
 import { Btn, Card, Field, PageTitle, inputCls } from "@/components/shell";
 import { adminAssignCourse, adminOverview, adminRecentAudit, adminSetCourse, adminSetEnrollmentStatus, adminSetFeature, adminSetUserStatus, adminUpdateFeedback } from "@/lib/issb/api";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 
 type Overview = Awaited<ReturnType<typeof adminOverview>>;
 type AuditRows = Awaited<ReturnType<typeof adminRecentAudit>>;
@@ -17,6 +18,7 @@ function AdminConsole() {
   const [audit, setAudit] = useState<AuditRows>([]);
   const [tab, setTab] = useState<Tab>("overview");
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 180);
   const [username, setUsername] = useState("");
   const [slug, setSlug] = useState("");
   const [reason, setReason] = useState("");
@@ -42,7 +44,7 @@ function AdminConsole() {
     finally { setBusy(false); }
   }
 
-  const filteredUsers = useMemo(() => (data?.users ?? []).filter((user) => `${user.username} ${user.fullName} ${user.email}`.toLowerCase().includes(search.toLowerCase())), [data?.users, search]);
+  const filteredUsers = useMemo(() => (data?.users ?? []).filter((user) => `${user.username} ${user.fullName} ${user.email}`.toLowerCase().includes(debouncedSearch.toLowerCase())), [data?.users, debouncedSearch]);
   if (authPending) return <div className="skeleton h-52 rounded-3xl" />;
   if (!signedIn) return <div><PageTitle kicker="ACADEMY CONTROL" title="Sign in required" /><Link to="/login" className="text-primary">Sign in</Link></div>;
   if (me?.role !== "owner" && me?.role !== "admin") return <div><PageTitle kicker="ACADEMY CONTROL" title="Restricted area" lede="Owner and authorised support roles only. Owner actions are protected by server-side allowlists." /><Link to="/" className="text-primary">Return home</Link></div>;
