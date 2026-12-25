@@ -39,16 +39,24 @@ function CourseDetail() {
   }, [signedIn, slug, curriculum]);
 
   async function toggleLesson(lessonKey: string, completed: boolean) {
-    setBusy(lessonKey); setError("");
+    if (busy) return;
+    const previous = progress;
+    const updatedAt = new Date().toISOString();
+    setBusy(lessonKey);
+    setError("");
+    setProgress((current) => {
+      const next = current.filter((item) => item.lessonKey !== lessonKey);
+      if (completed) next.push({ lessonKey, completed: true, completedAt: updatedAt });
+      return next;
+    });
     try {
       await setCourseLessonProgress({ data: { slug, lessonKey, completed } });
-      setProgress((current) => {
-        const next = current.filter((item) => item.lessonKey !== lessonKey);
-        next.push({ lessonKey, completed, completedAt: new Date().toISOString() });
-        return next;
-      });
-    } catch (issue) { setError(issue instanceof Error ? issue.message : "Progress could not be saved."); }
-    finally { setBusy(""); }
+    } catch (issue) {
+      setProgress(previous);
+      setError(issue instanceof Error ? issue.message : "Progress could not be saved. Your previous progress has been restored.");
+    } finally {
+      setBusy("");
+    }
   }
 
   if (authPending || loading) return <div className="skeleton h-48 rounded-2xl" />;
@@ -74,7 +82,7 @@ function CourseDetail() {
           <div className="flex items-start gap-3"><span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface-2 text-xs font-extrabold text-primary">{String(index + 1).padStart(2, "0")}</span><div className="min-w-0 flex-1"><h2 className="font-display text-lg font-extrabold">{lesson.title}</h2><p className="mt-1 text-sm text-muted">{lesson.summary}</p></div><span className="text-primary">{complete ? <CheckCircle2 className="size-5" /> : <Circle className="size-5" />}</span></div>
           <ul className="mt-4 space-y-2 border-l border-line pl-4 text-sm leading-relaxed text-muted">{lesson.points.map((point) => <li key={point}>{point}</li>)}</ul>
           {lesson.practiceKind && (KINDS as readonly string[]).includes(lesson.practiceKind) ? <Link to="/drill" search={{ kind: lesson.practiceKind as Kind }} className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-primary/25 bg-primary/5 px-3 text-sm font-bold text-primary">Practice this topic <span className="ml-2" aria-hidden="true">→</span></Link> : null}
-          <button type="button" disabled={busy === lesson.key} onClick={() => void toggleLesson(lesson.key, !complete)} className={`mt-4 min-h-10 rounded-xl px-3 text-sm font-bold ${complete ? "btn-secondary" : "btn-primary"}`}>{busy === lesson.key ? "Saving…" : complete ? "Mark as not complete" : "Mark lesson complete"}</button>
+          <button type="button" disabled={busy !== ""} onClick={() => void toggleLesson(lesson.key, !complete)} className={`mt-4 min-h-10 rounded-xl px-3 text-sm font-bold ${complete ? "btn-secondary" : "btn-primary"}`}>{busy === lesson.key ? "Saving…" : complete ? "Mark as not complete" : "Mark lesson complete"}</button>
         </Card>;
       })}
     </div>
