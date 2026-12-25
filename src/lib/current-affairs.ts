@@ -86,7 +86,7 @@ export function cleanFeedText(value: string, maxLength = 700): string {
       .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
       .replace(/<[^>]*>/g, " ")
       .replace(/\s+/g, " "),
-  ).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  ).replace(/<[^>]*>/g, " ").replace(/\s+([,.;:!?])/g, "$1").replace(/\s+/g, " ").trim();
   return plain.slice(0, maxLength);
 }
 
