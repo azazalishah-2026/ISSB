@@ -1,6 +1,6 @@
 # ISSB Master Academy — Verified Roadmap
 
-**Baseline:** `main` at `cf818c96efd9344a99dea96e1b8cd0586e687c18`  
+**Baseline:** `main` at `b6d4eb3d2f2e857ccc52f4e97ca060ec966742e5`  
 **Roadmap created:** 2026-12-25  
 **Product:** Independent, English-first ISSB learning and general-knowledge academy. This is not an official ISSB product and cannot predict selection or guarantee CSS/PMS results.
 
@@ -98,6 +98,7 @@
 **Scheduling/cost note:** the linked Vercel team is on the Hobby plan. Vercel's current Schedules guidance supports daily schedules on Hobby, with plan usage limits; a scheduled function still consumes function usage. Keep it to one run per day, monitor usage and do not upgrade or enable paid services automatically. See [Vercel Schedules migration and limits](https://vercel.com/changelog/vercel-cron-jobs-will-migrate-to-schedules).
 
 ### Phase 3 — Structured Pakistan and world knowledge
+- [x] Add an original Pakistan history and major-events topic to the Knowledge Atlas, with chronological milestones, 12 original MCQs and National Assembly/Senate/PIPS source links. (Branch implementation; pending PR review.)
 - [ ] Build a country/territory dataset with a clear count convention: 193 UN Member States plus the two UN Observer States are not the same thing as every country/territory list.
 - [ ] Store capital, region, official languages, currency and area only with an authoritative reference and as-of date; handle multiple/administrative capitals explicitly.
 - [ ] Add Pakistan's provinces, capital territory, administrative regions, area, census population, divisions/districts/tehsils, rivers, dams, deserts, mountain ranges and peaks.
@@ -147,3 +148,57 @@
 - The Scribd guide and Taleem360 listing are used to understand subject coverage only; their page layouts, book text, answer banks and illustrations are not copied into the app.
 - The exact Noor Forces Academy ISSB PDF was not found in the accessible conversation files or Library search. The provided Scribd and Taleem360 links are available; the Noor PDF-specific contents remain unverified until its actual URL or file is available.
 - This app is an independent study aid. Official candidate call letters, current ISSB instructions and official syllabi take precedence.
+
+
+## Requested platform expansion — implementation specification
+
+This section captures the next requested product capabilities. It is a design and delivery contract, not a claim that these features are already live.
+
+### Knowledge library structure
+- [x] Add a separate **Pakistan history** category in the Knowledge Atlas, with a chronological overview and original practice questions.
+- [ ] Expand Pakistan Studies into distinct topic collections: Pakistan Movement; independence and founding leadership; constitutional development; democratic and political history; geography and natural resources; provinces and administrative structure; economy and development; culture, languages and heritage; science, education and national institutions; sports and notable achievements.
+- [ ] Add source, publication/effective date, last-verified date and confidence/status metadata to each fact. Keep contested historical interpretation clearly attributed rather than presented as a single uncontested conclusion.
+- [ ] Build event timelines with filters by era, subject and decade. Keep current office holders and current-affairs stories in a separate frequently refreshed collection.
+- [ ] Expand original MCQs, explanations, short-answer prompts, flashcards and mixed revision sets. Every question must have an answer rationale and source where it tests a factual claim.
+- [ ] Add original diagrams and maps. Use public-domain, openly licensed or commissioned imagery only; show attribution/licence and do not scrape copyrighted book illustrations or publisher question plates.
+
+### PDF learning workspace
+- [ ] Add a private PDF upload workspace with file-size/page limits, progress, cancel/retry and clear extraction status.
+- [ ] Extract text and OCR scanned pages using a bounded, approved processing path. Preserve page references so every generated note or quiz can be traced back to the learner's document.
+- [ ] Let the learner choose actions: searchable notes, chapter outline, glossary, revision cards, original MCQs and question explanations. Preview before saving anything into the personal library.
+- [ ] Treat uploads as private user material by default. Do not publish, share between accounts or add uploaded book content to the global academy dataset.
+- [ ] Require the uploader to confirm they have permission to process the document. Do not reproduce or redistribute copyrighted books, paid question banks or illustrations; provide summaries and study aids within applicable rights.
+- [ ] Add deletion controls and a retention policy for original files, extracted text and generated derivatives. Do not send PDFs to external AI providers unless the user is told which provider and explicitly approves that processing.
+
+### AI learning assistant and personal API keys
+- [ ] Add a dedicated AI Study Assistant with subject-aware chat for Pakistan Studies, world knowledge, English, mathematics, science, current affairs and ISSB preparation.
+- [ ] Use conversation context safely: retain the last messages in the active thread, persist a user's own history, and expire chat records after 30 days by default. Show the expiry date and provide a delete-now control.
+- [ ] Use retrieval from the academy's approved knowledge collections and the user's own permitted documents. Cite the relevant source or uploaded page in answers; say when evidence is missing instead of inventing facts.
+- [ ] Support optional user-provided API keys only through encrypted server-side storage or a supported browser-local design that never exposes the key to other users, analytics, logs or public APIs. Never put a user's key in a shared server environment or client bundle. Explain provider charges and data handling before a connection is saved.
+- [ ] Separate the free tier from paid-provider features. Free access can include a small daily allowance for text feedback on WAT/story/short responses and a modest number of general study questions. Enforce quotas server-side, show remaining usage, and avoid surprise charges.
+- [ ] Allow the user to disconnect a key and erase the stored credential. Never use one user's key to serve another user.
+
+### Interview practice studio
+- [ ] Add structured interview modes: introductory, academic, personal-information-form (PIQ), service awareness, Pakistan/world knowledge, current affairs and follow-up questioning.
+- [ ] Make interviews adaptive: ask one question at a time, use the learner's previous answer to form a relevant follow-up, vary difficulty and produce a final evidence-based feedback report.
+- [ ] Offer text-first practice and optional voice input/output. Natural voice requires a selected speech provider; compare privacy, supported languages, latency and cost before enabling. No paid voice provider or billing is enabled by default.
+- [ ] Label the feature as an independent practice simulation. Do not claim to reproduce confidential board questions, official assessors or an official selection result. Feedback should cover clarity, relevance, factual accuracy and answer structure—not diagnose personality or predict selection.
+
+### Premium access, admin controls and WhatsApp enquiries
+- [ ] Extend the existing owner console with an entitlement manager: grant/revoke Premium to a selected account, choose a start/end date, record a reason, and write an immutable audit event.
+- [ ] Model access as server-side entitlements and feature/lesson permissions. Do not rely on hiding buttons or client-side locks as security.
+- [ ] Support free previews for locked lessons/sections (default proposal: show the first quarter of a lesson or content unit, then explain the restriction). The owner can set preview rules per feature; never partially expose private account data or paid source documents.
+- [ ] Display a Premium enquiry action with the configured official WhatsApp contact and a prefilled enquiry message. This is an enquiry workflow only; no automated payment collection, billing or subscription activation is implied.
+- [ ] Show upgrade information only where a feature is locked or a user requests it. Admin-granted access must take effect immediately after server verification and must be reversible.
+- [ ] Keep the existing free learning path useful. Do not make basic safety, account security, privacy controls or deletion tools Premium-only.
+
+### Delivery order and safeguards
+1. Complete and test the Pakistan history/knowledge content increment.
+2. Build the data model and owner entitlement controls before adding Premium UI.
+3. Build private PDF ingestion and page-cited personal study outputs.
+4. Build the AI assistant with chat history expiry, quota controls and private-key handling.
+5. Build the interview studio in text mode, then evaluate optional voice separately.
+6. Add WhatsApp enquiry display after the owner confirms the correct contact number and wording.
+7. Run migration review, backup, non-production test, access-control tests and privacy checks before any production schema change.
+
+**Not activated:** no new database migration, payment gateway, subscription charge, paid AI model, external voice provider or PDF-processing provider is enabled by this specification. These require explicit review and approval. Existing learner accounts, enrolments and progress must remain intact.
