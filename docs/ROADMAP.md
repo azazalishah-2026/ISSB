@@ -79,8 +79,8 @@
 - [ ] Configure email verification/password-reset delivery before opening registration widely.
 
 ### Phase 1 — Immediate learner UX and code quality
-- [ ] Debounce Knowledge Atlas and Admin searches.
-- [ ] Make course lesson completion optimistic with rollback.
+- [x] Debounce Knowledge Atlas and Admin searches (180 ms, shared cancellable hook).
+- [x] Make course lesson completion optimistic with rollback; serialize per-page writes to avoid overlapping rollback races.
 - [ ] Add actionable empty states and route-specific skeletons where missing.
 - [ ] Add Playwright route smoke tests and keyboard/mobile checks.
 - [ ] Add cursor pagination to growing result sets.
