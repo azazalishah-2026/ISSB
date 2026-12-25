@@ -8,128 +8,166 @@ export type Chapter = {
   drill?: string;
 };
 
-/** Original academy notes. They explain broad preparation areas, not official test scripts. */
+/** Original English learning notes. This is an independent study guide, not an official ISSB syllabus. */
 export const CHAPTERS: Chapter[] = [
   {
-    slug: "overview", num: "01", title: "ISSB ka overview", kicker: "Process samjho, assumptions nahi",
+    slug: "overview", num: "01", title: "Understanding ISSB", kicker: "Purpose, scope and reliable information",
     paras: [
-      "ISSB Pakistan ki Armed Forces ke officer-candidate selection mein assessment karta hai. Selection process ki activities, timings aur requirements entry aur current instructions ke mutabiq adjust ho sakti hain. Is liye apna call letter aur official ISSB guidance hamesha pehle dekhein.",
-      "Preparation ko chaar learning areas mein organise kar sakte hain: reasoning aur academics, self-reflection, communication aur teamwork, aur interview/general awareness. Ye app ka study structure hai, official fixed timetable nahi.",
-      "ISSB Master ek independent learning tool hai. Iske practice questions aur feedback official paper, selection result ya recommendation predict nahi karte. App ka maqsad concepts samjhana aur regular learning ko asaan banana hai."
+      "The Inter Services Selection Board (ISSB) assesses candidates for commissioning in the Pakistan Army, Pakistan Navy and Pakistan Air Force. Its purpose is to consider a broad picture of a candidate rather than a single quiz result.",
+      "The official board describes a flexible selection system using individual and group assessment methods. Activities may be adjusted to meet service requirements, so an old timetable or a private app should never be treated as a guaranteed sequence.",
+      "Use this academy for general learning, original practice and reflection. Your current call letter, official joining instructions and the ISSB website always take priority."
     ],
-    points: ["Call letter and official instructions always take priority.", "Use original practice questions and explain your reasoning.", "Be honest; do not memorise a false personality or scripted biography."]
+    points: ["Read the current official candidate guidance before relying on third-party notes.", "Separate factual knowledge from advice, personal opinion and rumours.", "No app score can predict an official recommendation."],
   },
   {
-    slug: "reasoning", num: "02", title: "Reasoning foundations", kicker: "Pattern ko samjho",
+    slug: "selection-areas", num: "02", title: "What the board says it values", kicker: "Understand qualities without memorising a script",
     paras: [
-      "Verbal reasoning mein number series, word relationships, classification, coding patterns, directions aur basic logic aa sakte hain. Har sawal mein pehle rule identify karo, phir options check karo.",
-      "Number series mein differences, multiplication/division, alternating patterns aur squares/cubes examine karo. Analogy mein relationship ko ek sentence mein define karo: tool and use, place and role, part and whole, cause and effect.",
-      "Non-verbal reasoning mein shape rotation, mirror position, sequence, counting sides, grids aur paper-folding concepts samjho. Sawal ko chhote visual steps mein todna guessing se behtar hai."
+      "The official guidance highlights clear thinking, composure, teamwork, participation, honesty and straightforward communication. It also advises candidates not to show aggression, false projection or superficial behaviour.",
+      "Academic ability matters because officer training requires continued learning. Keep English and mathematics strong, and develop general awareness by reading carefully and checking facts.",
+      "Self-confidence is built through experience and responsibility. Look for ordinary opportunities to contribute in school, community activities, sport or group projects; reflect on what you learned rather than collecting slogans."
     ],
-    points: ["Write the rule before selecting an option.", "After a wrong answer, explain why each distractor is wrong.", "Track accuracy and time separately; do not confuse speed with understanding."],
-    drill: "verbal"
+    points: ["Explain ideas clearly and calmly.", "Listen, participate and share responsibility.", "Use genuine examples; do not invent achievements or rehearse a false personality."],
   },
   {
-    slug: "academics", num: "03", title: "Academic foundations", kicker: "English, maths and science",
+    slug: "reasoning", num: "03", title: "Reasoning and problem solving", kicker: "Find the rule, then verify it",
     paras: [
-      "English preparation mein sentence structure, subject-verb agreement, tenses, prepositions, vocabulary, comprehension aur concise writing shamil karo. Grammar rule ko ek correct example ke saath yaad rakho.",
-      "Mathematics mein fractions, percentages, ratio, average, speed-distance-time, simple interest, algebra, area aur basic geometry revise karo. Formula likhne se pehle units aur given values identify karo.",
-      "Everyday science mein matter, energy, motion, pressure, electricity, cells, human body basics, environment aur scientific instruments cover karo. Scientific fact ko simple language mein explain karne ki practice karo."
+      "Verbal reasoning may involve number sequences, analogies, classification, coding, directions and logical statements. Before choosing an answer, describe the relationship or rule in one sentence.",
+      "For number sequences, compare differences, ratios, alternating terms, squares or cubes. For analogies, identify whether the link is function, category, location, cause and effect, part and whole, or an opposite.",
+      "Non-verbal reasoning uses visual relationships. Track one feature at a time: orientation, number of sides, position, shading, reflection or rotation. A reflection reverses left and right; a rotation turns the whole figure."
     ],
-    points: ["Show calculation steps instead of memorising answers.", "Check units and estimate whether the result is reasonable.", "Use short revision sessions with mixed practice."],
-    drill: "maths"
+    points: ["Write down the rule before selecting an option.", "Check that the rule explains every term, not only the last two.", "Review the explanation after both correct and incorrect answers."],
+    drill: "verbal",
   },
   {
-    slug: "general-knowledge", num: "04", title: "General knowledge method", kicker: "Facts ko topic-wise organise karo",
+    slug: "english", num: "04", title: "English language skills", kicker: "Accuracy, vocabulary and comprehension",
     paras: [
-      "General knowledge ko categories mein padho: Pakistan affairs, countries and capitals, continents, oceans and seas, major waterways, mountains and rivers, international organisations, everyday science aur basic civics.",
-      "Stable facts aur current affairs ko alag rakho. Country capitals ya geography comparatively stable hoti hai; office holders, appointments, economic figures aur breaking news change hote rehte hain. Current fact ke saath source aur publication date note karo.",
-      "Ek short note format use karo: question, verified answer, one-line explanation, source, date checked. Do reliable sources mein difference ho to disagreement note karo; guess ko fact na banao."
+      "Build a reliable foundation in sentence structure, subject–verb agreement, tenses, articles, prepositions, punctuation and common vocabulary. A correct short sentence is usually clearer than a complicated sentence with errors.",
+      "For comprehension, read the question first, identify the passage's main idea, then locate the sentence that supports the answer. Do not select an option simply because it repeats a word from the passage.",
+      "Practise speaking with a clear opening, connected points and a short conclusion. When a word is unfamiliar, use context and confirm its meaning in a trusted dictionary."
     ],
-    points: ["Search the General Knowledge Atlas for topic-wise facts.", "Read the date and source before using current-affairs information.", "Revise by retrieval: close the note and answer from memory."],
-    drill: "gk"
+    points: ["Check the subject and verb in every sentence.", "Learn synonyms and antonyms with example sentences.", "Support comprehension answers with evidence from the passage."],
+    drill: "english",
   },
   {
-    slug: "psychology", num: "05", title: "Self-reflection exercises", kicker: "Authenticity over memorisation",
+    slug: "mathematics", num: "05", title: "Mathematics and quantitative reasoning", kicker: "Show the method, not just the result",
     paras: [
-      "Psychological preparation ka safe aur useful tareeqa self-reflection hai: apne real experiences, decisions, learning habits, strengths aur areas for improvement ko samjho. Practice prompts ko kisi hidden personality formula ya guaranteed score ke taur par use na karo.",
-      "Word association, sentence completion aur picture/story writing ko clear communication practice samjho. Stimulus ko samjho, natural response likho, aur story mein realistic context, relevant action aur sensible outcome rakho.",
-      "Aik response se personality, fitness, leadership ya selection outcome diagnose nahi hota. App ke feedback points sirf writing clarity, structure aur relevance improve karne ke liye hain."
+      "Revise fractions, decimals, percentages, ratios, averages, simple interest, speed–distance–time, basic algebra and geometry. These topics build useful numerical confidence for general academic tests.",
+      "Write the formula first, list the known values, convert units where necessary and substitute carefully. Estimate the answer before finalising it; this can reveal a misplaced decimal or an unreasonable result.",
+      "For word problems, translate the wording into a small equation or diagram. If a question has several steps, solve one step at a time and keep the working organised."
     ],
-    points: ["Use experiences that genuinely happened to you.", "Avoid memorised slogans and exaggerated claims.", "Keep personal reflections private; never enter passwords or sensitive identifiers."],
-    drill: "wat"
+    points: ["Percentage = (part ÷ whole) × 100.", "Average = sum of values ÷ number of values.", "Speed = distance ÷ time; use consistent units."],
+    drill: "maths",
   },
   {
-    slug: "communication", num: "06", title: "Communication and teamwork", kicker: "Clear baat, active listening",
+    slug: "general-knowledge", num: "06", title: "General knowledge and Pakistan studies", kicker: "Organise facts by subject",
     paras: [
-      "Effective communication mein concise language, relevant examples, respectful tone aur active listening shamil hain. Group discussion mein point ko evidence se support karo, doosron ko mukammal baat karne do, aur disagreement ko personal na banao.",
-      "Teamwork ka matlab role clarity, shared responsibility aur timely updates hai. Agar team ke paas limited time ho to goal define karo, tasks ko manageable parts mein baanto aur progress review karo.",
-      "Lecturette ya short presentation ke liye structure banao: opening, two or three connected points, example, conclusion. Fact yaad na ho to clearly uncertainty batao; invented number use na karo."
+      "Build a topic map for Pakistan's geography, history, constitutional development, provinces, rivers, mountains, neighbouring countries and important national institutions. Learn relationships and context rather than memorising isolated lists.",
+      "For world knowledge, study continents, regions, countries and capitals, major oceans, seas, straits, canals, rivers, mountain ranges and international organisations. Some countries use more than one city for different capital functions; keep those distinctions in your notes.",
+      "Separate stable facts from changing information. Office holders, economic statistics, appointments and current events can change, so verify them close to the date you need them."
     ],
-    points: ["Listen first, then summarise the other person's point fairly.", "Use a simple opening, supporting points and conclusion.", "Invite quieter members to contribute without putting them on the spot."],
-    drill: "lecturette"
+    points: ["Revise one geographical region at a time.", "Explain why a location or institution matters.", "Record a source and date beside changing facts."],
+    drill: "gk",
   },
   {
-    slug: "group-planning", num: "07", title: "Group planning concepts", kicker: "Priorities and coordination",
+    slug: "science-technology", num: "07", title: "Everyday science and technology", kicker: "Understand the principle behind the fact",
     paras: [
-      "Group planning practice ko everyday coordination scenarios ke zariye samjho: school event schedule, shared study resources, community learning day ya team presentation. Pehle objective aur constraints identify karo.",
-      "Phir information ko categories mein rakho: available people, time, location, resources, dependencies aur communication. Possible options compare karo aur reason ke saath ek fair plan choose karo.",
-      "Real assessment activities centre aur call letter ke mutabiq change ho sakti hain. Outdoor tasks ya obstacle equipment ko ghar par recreate na karo. Physical assessment sirf authorised facility mein trained staff ki supervision ke under hota hai."
+      "Cover basic physics, chemistry, biology, environmental science and computing. Useful foundations include force and motion, energy, pressure, electricity, matter, mixtures, cells, body systems, ecosystems and the scientific method.",
+      "In technology, understand hardware and software, operating systems, memory and storage, computer networks, the internet, browsers, data and everyday cybersecurity. Learn what a term means and how it is used.",
+      "When studying a scientific claim, distinguish an observation from an explanation. Ask what evidence supports it and whether the result can be repeated."
     ],
-    points: ["State the goal before discussing methods.", "Make roles clear and distribute work fairly.", "Check assumptions and communicate changes early."],
-    drill: "gpe"
+    points: ["Define each term in one clear sentence.", "Use a simple everyday example to test your understanding.", "Do not treat a social-media claim as scientific evidence."],
+    drill: "science",
   },
   {
-    slug: "interview", num: "08", title: "Interview preparation", kicker: "Apni zindagi ko samjho",
+    slug: "psychological-writing", num: "08", title: "Psychological writing exercises", kicker: "Original responses and self-reflection",
     paras: [
-      "Interview practice mein apni education, genuine interests, learning experiences, team contributions aur service ke bare mein researched understanding organise karo. Har jawab mein seedha response aur ek relevant example kaafi hota hai.",
-      "Agar sawal ka jawab nahi aata, uncertainty ko respectfully acknowledge karo. Guess ko fact ki tarah present karne se trust kam hota hai. Apni baat call letter, documents aur real experience ke mutabiq rakho.",
-      "Practice prompts learning ke liye hain. Sample responses ko apni biography bana kar yaad mat karo. Apni actual history se answer tayar karo, aur sensitive information public forms mein enter na karo."
+      "Word association, sentence completion and story-writing exercises are useful ways to practise concise written communication. Treat each prompt as an invitation to express a clear thought, not as a secret code with a guaranteed answer.",
+      "Use ordinary language, keep the response relevant and make sure it reflects your genuine experience or a realistic situation. Avoid memorised slogans, exaggerated claims and copied sample responses.",
+      "Automated comments in this app can help with structure and clarity only. They are not a psychological diagnosis, an official assessment or a personality score."
     ],
-    points: ["Use a concise point-example-reflection structure.", "Research the service from official sources.", "Do not share CNIC, passwords, private contact details or other sensitive records in the app."],
-    drill: "interview"
+    points: ["Write naturally and stay connected to the prompt.", "Review clarity, relevance, grammar and realistic detail.", "Never claim an experience that did not happen."],
+    drill: "wat",
   },
   {
-    slug: "current-affairs", num: "09", title: "Current affairs research", kicker: "Verify before you revise",
+    slug: "story-writing", num: "09", title: "Picture story and narrative writing", kicker: "A coherent story from an original scene",
     paras: [
-      "Current affairs ke liye one-line headline par depend na karo. Article ki publication date, event date, named source, geography aur context check karo. Breaking story ko confirmed fact ke saath mix na karo.",
-      "Ek simple research note banao: What happened? When did it happen? Where? Which reliable sources confirm it? Why does it matter? What remains uncertain? Fact aur personal opinion ko separate rakho.",
-      "Official announcements, recognised news organisations aur primary reports ko preference do. Old Scribd/guidebook notes current office holders ya statistics ke liye reliable source nahi hote."
+      "A short story can be organised into four parts: setting, situation, practical action and outcome. Introduce the people and context briefly, identify the central issue, describe a sensible response and finish with a believable result.",
+      "Keep the main character active but realistic. A useful story shows observation, communication, cooperation, planning or learning. Avoid dramatic events that are not supported by the scene.",
+      "The app uses its own simple illustrations and original prompts. They are practice material created for this academy, not official test plates or reproductions of a publisher's book."
     ],
-    points: ["Compare at least two trustworthy reports for major claims.", "Keep source links and dates in your notes.", "Update changing facts close to your assessment date."],
-    drill: "gk"
+    points: ["Describe what can reasonably be inferred from the scene.", "Give each character a believable role.", "Use a clear beginning, middle and ending."],
+    drill: "tat",
   },
   {
-    slug: "wellbeing", num: "10", title: "Healthy learning routine", kicker: "Consistency with recovery",
+    slug: "communication", num: "10", title: "Communication and lecturette", kicker: "Clear speech, active listening",
     paras: [
-      "A practical study routine short and repeatable hota hai: focused learning block, short break, practice questions, explanations, and a small review. School, sleep, family time aur recreation ko bhi schedule ka hissa rakho.",
-      "Physical preparation ke liye age-appropriate, enjoyable activity choose karo aur qualified coach ya trusted adult ki guidance follow karo. Fixed run-time ya maximum repetitions chase karna zaroori nahi. Pain, dizziness ya unusual breathlessness ho to ruk kar trusted adult ko batao.",
-      "Progress ko learning milestones se measure karo: topics understood, questions reviewed, feedback applied, and plan tasks completed. App ka progress meter official readiness score nahi."
+      "Good communication means using accurate words, a suitable pace and a respectful tone. Make one point at a time, support it with a reason or example and check whether the listener has understood.",
+      "For a short talk, use a simple structure: introduction, two or three connected points, one example and a conclusion. Do not overload the talk with facts you have not verified.",
+      "In a discussion, listen without interrupting, summarise another person's point fairly and then add your own view. Disagreement should focus on ideas, not on a person's character."
     ],
-    points: ["Choose sustainable study blocks.", "Recovery and regular sleep support learning.", "Never recreate assessment equipment or risky tasks independently."],
-    drill: "mock"
+    points: ["Use a clear opening and a short conclusion.", "Speak in both English and Urdu when the setting calls for it.", "Invite other people to contribute and acknowledge useful ideas."],
+    drill: "lecturette",
   },
   {
-    slug: "piq", num: "11", title: "Personal preparation notes", kicker: "Private, accurate and useful",
+    slug: "group-planning", num: "11", title: "Teamwork and group planning", kicker: "Goals, constraints and fair roles",
     paras: [
-      "Apni education, interests, responsibilities aur meaningful experiences ke short notes rakho. Agar aap kisi experience ka zikr karte ho to us mein aap ka actual role, what you learned aur next improvement note karo.",
-      "PIQ preparation ke liye CNIC, full home address, family income, phone numbers, passwords ya kisi aur ki private identity details is app mein store na karo. Official form apne current instructions aur secure official channel par hi complete karo.",
-      "Consistency ka matlab scripted answers nahi. Is ka matlab hai ke aap apni real experience ko har sawal par accurately explain kar sako."
+      "A planning exercise is easier when the group first agrees on the objective. List the available time, people, location, resources and any dependencies before selecting an approach.",
+      "Compare options against the same criteria. Assign manageable roles, confirm who will communicate updates and leave time to review whether the plan is working.",
+      "A good contribution is not simply speaking the most. It includes listening, helping the group stay organised, adapting when new information appears and sharing credit fairly."
     ],
-    points: ["Keep personal notes minimal and private.", "Use examples you can explain honestly.", "Never send sensitive records through feedback forms."],
+    points: ["State the shared objective.", "Distribute tasks clearly and fairly.", "Check assumptions and communicate changes early."],
+    drill: "gpe",
   },
   {
-    slug: "revision", num: "12", title: "Revision and mock practice", kicker: "Mistakes se seekho",
+    slug: "interview", num: "12", title: "Interview preparation", kicker: "Accurate answers grounded in your experience",
     paras: [
-      "Har practice ke baad sirf score mat dekho. Galat sawal ki category identify karo: concept gap, reading error, calculation, rushed answer, ya unclear wording. Us concept ko short note mein likho.",
-      "Mini mock mein mixed topics rakho. Attempt ke baad explanation read karo, weak area choose karo, aur agle session mein usay revise karo. Practice result official test pattern ya selection prediction nahi hota.",
-      "Study plan ko apni school schedule aur available time ke mutabiq choose karo. Agar plan bohat heavy lag raha ho to workload kam karo; missed tasks ko ek din mein cram mat karo."
+      "Prepare to explain your education, interests, responsibilities, learning experiences and reasons for exploring a service career. A strong answer is direct, specific and consistent with your real history.",
+      "Use a simple structure: answer the question, give one relevant example and explain what you learned. Do not turn every response into a speech or repeat memorised lines.",
+      "If you do not know a fact, say so respectfully. Guessing confidently can create confusion; it is better to identify what you know and what you would verify."
     ],
-    points: ["Review mistakes before taking another mock.", "Use the plan tracker to mark tasks you genuinely completed.", "Follow your current official call letter over any generic app timetable."],
-    drill: "mock"
+    points: ["Keep answers relevant and concise.", "Use genuine examples you can explain in detail.", "Research each service from its official public information."],
+    drill: "interview",
+  },
+  {
+    slug: "current-affairs", num: "13", title: "Current affairs and source checking", kicker: "Date the event and verify the claim",
+    paras: [
+      "A current-affairs note should separate the date an event happened from the date an article was published. Check the author, publisher, location, named sources and whether the report has been updated.",
+      "For important claims, prefer primary documents and official statements, then compare reporting from more than one recognised news organisation. A headline alone is not enough evidence.",
+      "Summarise what is confirmed, what remains uncertain and why the issue matters. Keep facts, analysis and personal opinion in separate sentences."
+    ],
+    points: ["Record the event date and publication date separately.", "Keep a link to the source and the date you checked it.", "Update changing facts instead of relying on old static notes."],
+    drill: "gk",
+  },
+  {
+    slug: "leadership-qualities", num: "14", title: "Leadership and personal qualities", kicker: "Responsibility in everyday situations",
+    paras: [
+      "Leadership can appear in ordinary settings: taking responsibility for a task, communicating a plan, asking for help when needed and supporting the people involved. It is not the same as controlling every decision.",
+      "Reliability means completing an agreed task or communicating early when circumstances change. Integrity means being truthful, giving fair credit and correcting mistakes.",
+      "Reflect on one real example at a time. Explain the situation, your responsibility, what you did and what you would improve next time."
+    ],
+    points: ["Show responsibility through actions, not slogans.", "Accept feedback and correct mistakes.", "Share credit and treat others fairly."],
+  },
+  {
+    slug: "service-awareness", num: "15", title: "Service awareness and motivation", kicker: "Research before explaining your interest",
+    paras: [
+      "Learn the broad public responsibilities of the Army, Navy and Air Force from their official websites. Understand their different environments and the types of public service they perform without relying on rumours or unverified social posts.",
+      "Motivation is personal. Explain what interests you, what you understand about the responsibilities and which qualities you are working to develop. Avoid copied speeches or statements that do not reflect your own reasons.",
+      "Eligibility, recruitment routes and application dates can change. Use the relevant official recruitment portal for current entry requirements."
+    ],
+    points: ["Use current official service information.", "Compare roles respectfully; do not claim one service is superior.", "Separate your own motivation from facts about eligibility."],
+  },
+  {
+    slug: "healthy-routine", num: "16", title: "A balanced preparation routine", kicker: "Consistency without overloading yourself",
+    paras: [
+      "A useful routine combines short learning sessions, active recall, review and breaks. Choose a workload that fits your school, family responsibilities and available time.",
+      "For learning, rotate subjects so that reasoning, English, mathematics, general knowledge and communication all receive attention. After a quiz, review the explanation and note one concept to revisit.",
+      "Physical activity should remain age-appropriate, comfortable and supervised where needed. Do not recreate assessment equipment, chase extreme targets or train through pain or exhaustion."
+    ],
+    points: ["Choose realistic daily tasks.", "Protect sleep, breaks and time for school.", "Measure learning by understanding and review, not by an app's readiness score."],
+    drill: "mock",
   },
 ];
 
 export function chapterBySlug(slug: string): Chapter | undefined {
-  return CHAPTERS.find((c) => c.slug === slug);
+  return CHAPTERS.find((chapter) => chapter.slug === slug);
 }
