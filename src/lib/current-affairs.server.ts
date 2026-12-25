@@ -125,7 +125,8 @@ export async function listCurrentAffairs(options: {
     finished_at: string | null;
     items_saved: number;
     ai_status: string;
-  }>`select status, finished_at::text as finished_at, items_saved, ai_status
+    error_message: string;
+  }>`select status, finished_at::text as finished_at, items_saved, ai_status, error_message
       from current_affairs_sync_runs order by sync_date desc limit 1`;
 
   const sync = syncRows[0];
@@ -137,6 +138,7 @@ export async function listCurrentAffairs(options: {
       finishedAt: sync.finished_at,
       itemsSaved: Number(sync.items_saved),
       aiStatus: sync.ai_status,
+      errorMessage: sync.error_message,
     } : null,
   };
 }
@@ -282,7 +284,9 @@ export async function syncCurrentAffairs(): Promise<{
     }
 
     let aiStatus = "not_configured";
-    const aiCandidates = stored.slice(0, 12);
+    const aiCandidates = [...stored]
+      .sort((left, right) => (Date.parse(right.published_at ?? "") || 0) - (Date.parse(left.published_at ?? "") || 0))
+      .slice(0, 12);
     try {
       const summaries = await summariseWithAi(aiCandidates);
       if (summaries?.length) {
