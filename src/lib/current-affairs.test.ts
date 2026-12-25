@@ -53,11 +53,11 @@ test("oversized feeds are rejected before parsing", () => {
 
 test("economy headlines are categorised without inventing event dates", () => {
   const feed = CURRENT_AFFAIRS_FEEDS.find((item) => item.key === "app")!;
-  const xml = \`<rss><channel><item>
+  const xml = `<rss><channel><item>
     <title>Central bank updates its interest rate outlook</title>
     <link>https://www.app.com.pk/economy/123</link>
     <description>Officials discussed inflation and the national budget.</description>
-  </item></channel></rss>\`;
+  </item></channel></rss>`;
   const item = parseRssFeed(xml, feed)[0]!;
   assert.equal(item.publishedAt, null);
   assert.equal(classifyCurrentAffairsCategory(item), "Economy");
