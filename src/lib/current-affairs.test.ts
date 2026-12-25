@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CURRENT_AFFAIRS_FEEDS, cleanFeedText, parseRssFeed } from "./current-affairs.ts";
+import { CURRENT_AFFAIRS_FEEDS, classifyCurrentAffairsCategory, cleanFeedText, parseRssFeed } from "./current-affairs.ts";
 
 test("RSS items are reduced to clean, dated headlines and short excerpts", () => {
   const feed = CURRENT_AFFAIRS_FEEDS.find((item) => item.key === "dawn")!;
@@ -48,4 +48,17 @@ test("duplicate links are ignored and hostile markup is removed", () => {
 test("oversized feeds are rejected before parsing", () => {
   const feed = CURRENT_AFFAIRS_FEEDS[0]!;
   assert.throws(() => parseRssFeed("x".repeat(1_000_001), feed), /1 MB/);
+});
+
+
+test("economy headlines are categorised without inventing event dates", () => {
+  const feed = CURRENT_AFFAIRS_FEEDS.find((item) => item.key === "app")!;
+  const xml = \`<rss><channel><item>
+    <title>Central bank updates its interest rate outlook</title>
+    <link>https://www.app.com.pk/economy/123</link>
+    <description>Officials discussed inflation and the national budget.</description>
+  </item></channel></rss>\`;
+  const item = parseRssFeed(xml, feed)[0]!;
+  assert.equal(item.publishedAt, null);
+  assert.equal(classifyCurrentAffairsCategory(item), "Economy");
 });
