@@ -45,7 +45,7 @@ function Practice() {
         {CATEGORIES.map((item) => <button key={item} type="button" onClick={() => setCategory(item)} className={`min-h-9 rounded-full border px-3 text-xs font-bold ${category === item ? "border-primary bg-primary/10 text-primary" : "border-line bg-surface-2 text-muted"}`}>{item}</button>)}
       </div>
     </div>
-    <div className="mb-3 flex items-center justify-between"><p className="text-sm font-bold">{visible.length} practice sets</p><Link to="/knowledge" className="text-sm font-bold text-primary">Open knowledge atlas <BookOpen className="ml-1 inline size-4" /></Link></div>
+    <div className="mb-3 flex items-center justify-between"><p className="text-sm font-bold">{visible.length} practice sets</p><Link to="/knowledge" search={{ topic: undefined }} className="text-sm font-bold text-primary">Open knowledge atlas <BookOpen className="ml-1 inline size-4" /></Link></div>
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {visible.map((item) => {
         const Icon = item.icon;
