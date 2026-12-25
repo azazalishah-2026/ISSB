@@ -86,7 +86,7 @@
 - [ ] Add cursor pagination to growing result sets.
 
 ### Phase 2 — Current Affairs Centre and archival pipeline
-- [x] Add a dedicated Current Affairs route with Pakistan, world and health/science filters, source links, publication/event dates and a search box.
+- [x] Add a dedicated Current Affairs route with Pakistan, world, economy and health/science filters, source links, publication/event dates and a search box.
 - [x] Add a server-side, allowlisted RSS importer for APP, Dawn, UN News and WHO. Initial candidate feeds: APP (`https://www.app.com.pk/feed/`), Dawn (`https://www.dawn.com/feeds/home`), UN News (`https://news.un.org/feed/subscribe/en/news/all/rss.xml`) and WHO (`https://www.who.int/rss-feeds/news-english.xml`).
 - [x] Add additive migration 0004 for headlines, source, canonical URL, publication timestamp, optional event date, excerpt, original AI summary, key points, tags and ingestion timestamps; archive upserts are idempotent. Migration application remains pending.
 - [x] Display source, publication date and event date separately; unknown event dates are never guessed.
