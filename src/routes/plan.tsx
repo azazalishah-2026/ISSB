@@ -1,0 +1,101 @@
+import { useEffect, useMemo, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, CalendarDays, CheckCircle2, Circle, Clock3, RefreshCw, Sparkles } from "lucide-react";
+import { FeatureGate, Card, PageTitle, SectionHeading } from "@/components/shell";
+import { useMe } from "@/components/me";
+import { PLAN_OPTIONS, buildPlanDays } from "@/data/plans";
+import { getStudyPlan, listPlanCheckins, saveStudyPlan, setPlanCheckin, type PlanCheckin } from "@/lib/issb/api";
+
+export const Route = createFileRoute("/plan")({ component: StudyPlanPageGated });
+
+function StudyPlanPage() {
+  const { signedIn, authPending } = useMe();
+  const [code, setCode] = useState("14-day");
+  const [activeCode, setActiveCode] = useState<string | null>(null);
+  const [checkins, setCheckins] = useState<PlanCheckin[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!signedIn) return;
+    let cancelled = false;
+    Promise.all([getStudyPlan(), listPlanCheckins()])
+      .then(([plan, rows]) => {
+        if (cancelled) return;
+        setActiveCode(plan?.code ?? null);
+        setCode(plan?.code ?? "14-day");
+        setCheckins(rows);
+      })
+      .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Plan could not load."));
+    return () => { cancelled = true; };
+  }, [signedIn]);
+
+  const activePlan = PLAN_OPTIONS.find((item) => item.code === activeCode);
+  const days = useMemo(() => activeCode ? buildPlanDays(activeCode) : [], [activeCode]);
+  const done = checkins.filter((item) => item.completed).length;
+  const total = days.reduce((sum, day) => sum + day.tasks.length, 0);
+  const percent = total ? Math.round((done / total) * 100) : 0;
+
+  async function choosePlan() {
+    setBusy(true); setError(""); setMessage("");
+    try {
+      await saveStudyPlan({ data: { code } });
+      const rows = await listPlanCheckins();
+      setActiveCode(code); setCheckins(rows); setMessage("Your new study plan is saved.");
+    } catch (reason) { setError(reason instanceof Error ? reason.message : "Plan could not be saved."); }
+    finally { setBusy(false); }
+  }
+
+  async function toggle(dayNumber: number, taskKey: string, completed: boolean) {
+    setError("");
+    const previous = checkins;
+    setCheckins((current) => [...current.filter((x) => !(x.dayNumber === dayNumber && x.taskKey === taskKey)), { dayNumber, taskKey, completed }]);
+    try { await setPlanCheckin({ data: { dayNumber, taskKey, completed } }); }
+    catch (reason) { setCheckins(previous); setError(reason instanceof Error ? reason.message : "Progress could not save."); }
+  }
+
+  if (authPending) return <div className="skeleton h-56 rounded-3xl" />;
+  if (!signedIn) return <div><PageTitle kicker="YOUR ROUTINE" title="Build a study plan" lede="Sign in to save a personal 7, 14 or 30-day schedule and its check-ins." /><Link to="/login" className="btn-primary">Sign in to save your plan <ArrowRight className="size-4" /></Link></div>;
+
+  return <div className="space-y-7">
+    <PageTitle kicker="PERSONAL LEARNING PATH" title="A plan you can actually follow" lede="Choose a time horizon, then complete short learning tasks at your own pace. This is a study planner, not an official ISSB timetable." />
+    {error ? <p role="alert" className="rounded-xl border border-bad/30 bg-bad/10 p-3 text-sm text-bad">{error}</p> : null}
+    {message ? <p className="rounded-xl border border-good/30 bg-good/10 p-3 text-sm text-good">{message}</p> : null}
+    <section className="grid gap-3 md:grid-cols-3">
+      {PLAN_OPTIONS.map((option) => <button key={option.code} type="button" onClick={() => setCode(option.code)} className={`action-card p-4 text-left ${code === option.code ? "border-primary/60 bg-primary/5" : ""}`}>
+        <div className="flex items-center justify-between"><span className="rounded-xl bg-primary/10 p-2 text-primary"><CalendarDays className="size-5" /></span>{code === option.code ? <CheckCircle2 className="size-5 text-primary" /> : null}</div>
+        <p className="mt-4 font-display text-lg font-extrabold">{option.title}</p>
+        <p className="mt-1 text-sm text-muted">{option.subtitle}</p>
+        <p className="mt-3 flex items-center gap-2 text-xs font-semibold text-primary"><Clock3 className="size-3.5" /> {option.workload}</p>
+      </button>)}
+    </section>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div><p className="font-display text-lg font-extrabold">{activePlan ? `Active: ${activePlan.title}` : "Choose your plan"}</p><p className="text-sm text-muted">{activePlan ? `${done} of ${total} learning tasks completed` : "Your selection is saved to your account."}</p></div>
+      <button type="button" className="btn-primary" onClick={choosePlan} disabled={busy}>{busy ? "Saving…" : activeCode === code ? "Restart with this plan" : "Start this plan"} <RefreshCw className="size-4" /></button>
+    </div>
+    {activeCode ? <>
+      <Card>
+        <div className="flex items-end justify-between gap-4"><div><p className="eyebrow">PLAN PROGRESS</p><p className="metric-value mt-1">{percent}%</p></div><p className="text-sm text-muted">{done}/{total} tasks</p></div>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-2"><div className="h-full rounded-full bg-primary transition-all" style={{ width: `${percent}%` }} /></div>
+      </Card>
+      <section className="space-y-3">
+        <SectionHeading title="Your learning calendar" description="Each day has short tasks with links to the relevant study area." />
+        {days.map((day) => <Card key={day.day}>
+          <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="eyebrow">DAY {String(day.day).padStart(2, "0")}</p><h2 className="mt-1 font-display text-lg font-extrabold">{day.title}</h2><p className="mt-1 text-sm text-muted">{day.focus}</p></div><span className="rounded-full border border-line px-3 py-1 text-xs font-semibold text-muted">{day.tasks.filter((task) => checkins.some((row) => row.dayNumber === day.day && row.taskKey === task.key && row.completed)).length}/{day.tasks.length}</span></div>
+          <div className="mt-4 space-y-2">{day.tasks.map((task) => {
+            const completed = checkins.some((row) => row.dayNumber === day.day && row.taskKey === task.key && row.completed);
+            return <div key={task.key} className="flex items-center gap-3 rounded-xl border border-line bg-bg-soft p-3">
+              <button type="button" aria-label={completed ? "Mark task incomplete" : "Mark task complete"} onClick={() => toggle(day.day, task.key, !completed)} className="shrink-0 text-primary">{completed ? <CheckCircle2 className="size-5" /> : <Circle className="size-5" />}</button>
+              <div className="min-w-0 flex-1"><p className={`text-sm font-semibold ${completed ? "text-muted line-through" : ""}`}>{task.label}</p><p className="mt-1 text-xs text-muted">{task.minutes} min · {task.kind}</p></div>
+              <a href={task.href} className="btn-secondary min-h-9 px-3 text-xs">Open <ArrowRight className="size-3.5" /></a>
+            </div>;
+          })}</div>
+        </Card>)}
+      </section>
+      <p className="flex items-center gap-2 text-xs text-muted"><Sparkles className="size-4 text-primary" /> Missed days are fine. Continue from where you left off; consistency matters more than perfection.</p>
+    </> : null}
+  </div>;
+}
+
+function StudyPlanPageGated() { return <FeatureGate feature="plans"><StudyPlanPage /></FeatureGate>; }
