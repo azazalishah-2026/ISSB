@@ -400,8 +400,8 @@ export const adminOverview = createServerFn({ method: "GET" })
         (select avg(score) from attempts a where a.user_id = p.user_id) as avg_score
       from profiles p order by p.created_at desc limit 200
     `;
-    const courses = await sql<{ id: number; slug: string; title: string; description: string; is_published: boolean; self_enroll: boolean; enrollments: number }>`
-      select c.id, c.slug, c.title, c.description, c.is_published, c.self_enroll,
+    const courses = await sql<{ id: number; slug: string; title: string; description: string; level: string; is_published: boolean; self_enroll: boolean; enrollments: number }>`
+      select c.id, c.slug, c.title, c.description, c.level, c.is_published, c.self_enroll,
       (select count(*) from course_enrollments e where e.course_id = c.id and e.status = 'active') as enrollments
       from courses c order by c.id
     `;
@@ -412,7 +412,7 @@ export const adminOverview = createServerFn({ method: "GET" })
     const flags = await sql<{ feature_key: string; enabled: boolean; lock_message: string }>`select feature_key, enabled, lock_message from feature_controls order by feature_key`;
     return {
       users: users.map((u) => ({ userId: u.user_id, email: u.email, username: u.username, fullName: u.full_name, city: u.city, service: u.service, role: u.role, status: u.status, createdAt: asText(u.created_at), tests: Number(u.tests) || 0, avgScore: u.avg_score == null ? 0 : Math.round(Number(u.avg_score)) })),
-      courses: courses.map((c) => ({ id: Number(c.id), slug: c.slug, title: c.title, description: c.description, published: c.is_published, selfEnroll: c.self_enroll, enrollments: Number(c.enrollments) || 0 })),
+      courses: courses.map((c) => ({ id: Number(c.id), slug: c.slug, title: c.title, description: c.description, level: c.level, published: c.is_published, selfEnroll: c.self_enroll, enrollments: Number(c.enrollments) || 0 })),
       feedback: feedback.map((f) => ({ id: Number(f.id), category: f.category, message: f.message, status: f.status, createdAt: asText(f.created_at), username: f.username ?? "candidate" })),
       flags: flags.map((f) => ({ key: f.feature_key, enabled: f.enabled, message: f.lock_message })),
     };
