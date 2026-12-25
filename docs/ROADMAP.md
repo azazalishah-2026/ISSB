@@ -1,0 +1,149 @@
+# ISSB Master Academy — Verified Roadmap
+
+**Baseline:** `main` at `cf818c96efd9344a99dea96e1b8cd0586e687c18`  
+**Roadmap created:** 2026-12-25  
+**Product:** Independent, English-first ISSB learning and general-knowledge academy. This is not an official ISSB product and cannot predict selection or guarantee CSS/PMS results.
+
+## Delivery rules
+
+1. Preserve existing learner accounts, course enrolments, attempts and study records.
+2. Never run a production database migration as part of a normal build. Review the SQL, confirm the exact database, take a backup/snapshot and test a non-production branch first.
+3. Keep all API keys, database credentials, cron secrets and model credentials server-side. No secret may use a `VITE_` prefix or be committed to Git.
+4. News and changing office-holder facts must carry a source URL, publication/effective date and last-verified timestamp. Keep the **event date** separate from the **article publication date**.
+5. Store only headlines, short excerpts, original summaries, factual key points and source links. Do not republish full copyrighted articles, commercial guidebook pages, answer banks or book illustrations.
+6. Treat official ISSB candidate guidance as authoritative. Third-party books are topic maps, not official policy. Physical or outdoor activities must remain at the level of safe, supervised candidate guidance; this app will not provide weapon, tactical or dangerous-obstacle instructions.
+7. Keep the app usable without an AI key. AI summaries are optional and fail closed when the server-side key is absent.
+8. Make no paid-service subscription or automatic billing change. Use free-tier-compatible, bounded schedules and disclose service limits before enabling anything that could create usage charges.
+
+## Baseline product already in the repository
+
+- React 19 / TanStack Start / TypeScript / Tailwind.
+- Email/password sign-in through Better Auth; profile, course, plan, progress and feedback data are designed for PostgreSQL.
+- Dashboard, Practice Centre, reasoning and writing drills, WAT/TAT/SRT/SCT, interview prompts, coach, study library, knowledge atlas, eight courses, study plans, progress, account and owner/support console.
+- Eight courses with six original lessons each (48 lessons), 16 study-library chapters and an expanded English practice bank are on `main`.
+- Course enrolment now navigates directly to the selected course. Lesson-to-practice links and original SVG story scenes are included.
+- SQL is issued through the tagged `getSql()` helper, which converts interpolated values to PostgreSQL placeholders.
+- Normal Vercel build does not apply database migrations. Migration 0003 is documented as an explicit, reviewed database operation.
+
+## Checklist audit — the user's 25 performance/security/reliability items
+
+| # | Requested improvement | Baseline finding | Status / decision |
+|---:|---|---|---|
+| 1 | Redis caching | No Redis dependency, connection or cache configuration found. The app already has a shared PostgreSQL store; most knowledge content is bundled static data. | **Missing.** Measure latency first. Add Redis only for a demonstrated hot path and only after a free/approved provider is chosen; in-memory serverless cache is not a cross-instance substitute. |
+| 2 | Debounce search | Knowledge Atlas and Admin account search filter on each keystroke. | **Missing.** Implement a shared 180 ms debounce for these local searches. |
+| 3 | Lazy-load images | The audited screens use CSS, icons and inline SVG; no content `<img>` pipeline was found. | **Not currently applicable.** Apply native lazy loading and fixed dimensions when raster/article images are introduced. |
+| 4 | Convert photos to WebP | No learner photo-upload pipeline or stored photo asset workflow was found in this repository. | **Not currently applicable.** Define conversion, size caps, metadata stripping and fallback formats when uploads are introduced. |
+| 5 | Paginate API results | Several endpoints return fixed windows (for example 100 attempts, 40 activity logs, 200 Admin users, 60 feedback rows and 50 audit rows). | **Missing.** Add cursor pagination and matching UI before the dataset grows; do not silently increase limits. |
+| 6 | Fix N+1 queries | The inspected Admin overview aggregates attempts and enrolments in SQL subqueries and joins; course listing is one join. No per-row query loop was found in the reviewed paths. | **No confirmed N+1 defect.** Keep query-count tests and re-audit new ingestion/reporting paths. |
+| 7 | Brotli compression | A live Vercel HTML response was observed with `Content-Encoding: br`. | **Present via Vercel.** Platform-managed; no duplicate compression middleware. |
+| 8 | Skeleton loaders | Skeleton states exist in the shell and several pages. | **Present, partial coverage.** Add route-specific loaders where data is still shown as plain “Loading…”. |
+| 9 | Prevent layout shifts | Responsive containers, minimum card heights and skeleton placeholders exist; there is no full browser/device CLS measurement yet. | **Partial / unmeasured.** Reserve dimensions for future images and measure CLS in a browser test. |
+| 10 | Optimistic updates | Study-plan check-ins already update locally and roll back on error. Course lesson completion currently waits for the server before updating. | **Partial.** Make lesson progress optimistic with rollback and prevent conflicting writes. |
+| 11 | Responsive layouts | Desktop sidebar, mobile bottom navigation, flexible grids and mobile CSS breakpoints exist. | **Present at source level.** Full device smoke testing remains outstanding. |
+| 12 | Proper empty states | Course catalogue and feedback include empty messages. | **Partial.** Audit all list and result pages for actionable empty states. |
+| 13 | Smooth page transitions | `.page-enter`, button transitions and reduced-motion support exist. | **Present.** Preserve reduced-motion accessibility. |
+| 14 | Argon2id password hashing | Better Auth is configured with its default password hasher; the project does not depend on or configure Argon2id. Better Auth v1.6 defaults to scrypt. | **Argon2id not present; scrypt is present.** Scrypt is memory-hard and an OWASP fallback when Argon2id is unavailable. Do not switch blindly: add dual verification / re-hash-on-success migration so existing users are not locked out. |
+| 15 | Keep API keys server-side | The AI coach reads `XAI_API_KEY` from server-only `process.env`; Admin API status does not return secret values. | **Present in code.** The current Vercel environment listing did not include an `XAI_API_KEY`; AI remains unavailable until an owner configures one. |
+| 16 | RBAC | Exact server-side owner/admin allowlists guard privileged handlers; owner-only operations are checked again on the server. | **Present in code.** Verify the actual owner user ID is provisioned before relying on the Owner Console. |
+| 17 | Prevent SQL injection | The shared SQL helper turns tagged-template interpolations into positional parameters; reviewed calls use that interface. | **Present in reviewed query paths.** Continue banning interpolated raw SQL strings. |
+| 18 | Rate limiting | AI Coach uses an atomic database upsert to cap a user's reviews at three per day. No general request/login/API limiter was found. | **Partial.** Add endpoint-specific limits for auth, feedback and sync triggers without blocking ordinary study use. |
+| 19 | Secure cookies | Better Auth sets Secure, SameSite=Lax, Path=/ and host-prefixed session cookies. | **Present in source.** Keep the origin/CSRF checks and re-test deployment behaviour. |
+| 20 | Horizontal scaling | The app is deployed on Vercel and production persistence is designed for shared PostgreSQL, not process-local state. No custom horizontal-scaling configuration exists. | **Platform-managed / partial.** Verify production DB connectivity and pool sizing; avoid process memory as durable state. |
+| 21 | Job queue | No queue provider, worker, or queue schema was found. | **Missing.** Start with a single daily scheduled ingestion (one bounded run, idempotent writes); add a queue only if workload proves it necessary. |
+| 22 | Stateless servers | Learner records live in PostgreSQL; PGlite is the local/preview fallback. Vercel functions are not intended to own durable learner state. | **Mostly present.** Ensure all production paths use the configured database, not preview fallback. |
+| 23 | Load balancing | The app is hosted on Vercel; balancing is platform-managed. No custom load balancer is configured. | **Platform-managed.** No duplicate infrastructure required. |
+| 24 | Circuit breakers | No circuit-breaker or bounded retry helper was found. | **Missing.** Add per-source timeout, failure backoff and circuit state to news ingestion; never let one unavailable feed break the whole page. |
+| 25 | Idempotency keys | Unique constraints and `ON CONFLICT` upserts protect course enrolments, lesson progress and plan check-ins. No generic API idempotency-key contract was found. | **Partial.** Add a source GUID/canonical-URL uniqueness rule and daily-sync idempotency before scheduled ingestion. |
+
+### Additional reliability items
+
+| Item | Baseline finding | Planned action |
+|---|---|---|
+| Automated backups | No app-owned automated backup/restore workflow was found. | Verify provider backups and practise restore before production data growth. Never use application code to create unverified backups. |
+| Structured logging | No structured logging package or consistent request/error event schema was found. | Add redacted structured server logs with request IDs; never log passwords, tokens or article bodies. |
+| OpenTelemetry | No OpenTelemetry dependency or instrumentation was found. | Add only after the app has stable route/service boundaries and a free/approved destination. |
+| API timeouts | The AI Coach's outbound fetch has no explicit timeout. | Add AbortSignal timeouts, bounded response size and clear provider-failure behaviour. |
+| Integration tests | CI runs unit/script tests, TypeScript and production build; no live PostgreSQL integration or browser end-to-end suite was confirmed. | Add disposable test DB tests and Playwright smoke tests for sign-in, enrolment, lesson progress and current affairs. |
+| Automated rollback | No automated rollback policy was found. | Keep deployment rollback as a controlled release operation; automate only after health checks and rollback criteria are defined. |
+| p95 latency | No p95 API latency dashboard/alert was found. | Instrument routes first; set thresholds only after observing a baseline. |
+
+## Delivery sequence
+
+### Phase 0 — Baseline and safeguards
+- [x] Read the latest repository instructions, package manifest, routes, data modules, auth setup, SQL helper, migrations, deployment and CI state.
+- [x] Confirm the English-first content expansion and direct course-navigation fix are on `main`.
+- [x] Confirm GitHub CI for the current main commit passed `npm ci`, `npm test`, `npm run typecheck` and `npm run build`.
+- [x] Confirm the production deployment for the current main commit reached READY.
+- [ ] Confirm whether migration 0003 is applied to the intended production database; do not infer this from a successful build.
+- [ ] Confirm the exact owner account ID is in the server-only allowlist.
+- [ ] Configure email verification/password-reset delivery before opening registration widely.
+
+### Phase 1 — Immediate learner UX and code quality
+- [ ] Debounce Knowledge Atlas and Admin searches.
+- [ ] Make course lesson completion optimistic with rollback.
+- [ ] Add actionable empty states and route-specific skeletons where missing.
+- [ ] Add Playwright route smoke tests and keyboard/mobile checks.
+- [ ] Add cursor pagination to growing result sets.
+
+### Phase 2 — Current Affairs Centre and archival pipeline
+- [ ] Add a dedicated Current Affairs route with Pakistan, regional, world, economy, science/technology and international-organisation filters.
+- [ ] Add a server-side, allowlisted RSS importer. Initial candidate feeds: APP (`https://www.app.com.pk/feed/`), Dawn (`https://www.dawn.com/feeds/home`), UN News (`https://news.un.org/feed/subscribe/en/news/all/rss.xml`) and WHO (`https://www.who.int/rss-feeds/news-english.xml`).
+- [ ] Store headline, source, canonical URL, publication timestamp, optional event date, a short excerpt, original AI summary, key points, tags and ingestion timestamp. Keep article links visible and archive records idempotently.
+- [ ] Display a source label and both publication/event dates; mark uncertain event dates as unknown instead of guessing.
+- [ ] Add an optional one-request-per-day AI batch summariser. It must use a server-only provider key, strict source-grounding, bounded tokens and a safe fallback when no key is configured.
+- [ ] Add timeout, failure backoff, feed-level health and a daily idempotent schedule.
+- [ ] Keep current affairs readable even when RSS, database or AI services are unavailable.
+- [ ] Add an owner review queue for possible changes to office-holder facts. Do not silently replace a Prime Minister, service chief or other office-holder from an unverified news headline.
+
+**Scheduling/cost note:** the linked Vercel team is on the Hobby plan. Vercel's current Schedules guidance supports daily schedules on Hobby, with plan usage limits; a scheduled function still consumes function usage. Keep it to one run per day, monitor usage and do not upgrade or enable paid services automatically. See [Vercel Schedules migration and limits](https://vercel.com/changelog/vercel-cron-jobs-will-migrate-to-schedules).
+
+### Phase 3 — Structured Pakistan and world knowledge
+- [ ] Build a country/territory dataset with a clear count convention: 193 UN Member States plus the two UN Observer States are not the same thing as every country/territory list.
+- [ ] Store capital, region, official languages, currency and area only with an authoritative reference and as-of date; handle multiple/administrative capitals explicitly.
+- [ ] Add Pakistan's provinces, capital territory, administrative regions, area, census population, divisions/districts/tehsils, rivers, dams, deserts, mountain ranges and peaks.
+- [ ] Add a mountain dataset with height, range, country, prominence/measurement reference and source date.
+- [ ] Add Pakistan constitutional structure, Parliament, federal/provincial institutions, national symbols, history and verified Armed Forces organisation/ranks as non-operational general knowledge.
+- [ ] Separate stable facts (e.g. mountain height) from changing facts (e.g. office holders, current population estimates, schedules).
+- [ ] Add source citations, last-reviewed dates and correction workflow to every data collection.
+- [ ] Add original quizzes, explanations and revision prompts for ISSB/general knowledge and broader CSS/PMS-style foundation subjects. Do not promise exam success.
+
+### Phase 4 — Evidence-based learning experience
+- [ ] Spaced repetition with due dates and a review queue.
+- [ ] Active recall: hide/reveal answers, explain-in-your-own-words prompts and short retrieval quizzes.
+- [ ] Interleaving: mix English, maths, science, Pakistan/world knowledge and reasoning across short sessions.
+- [ ] Progressive question difficulty, worked explanations, mistake notebook and topic mastery view.
+- [ ] Revision scheduling based on actual attempts, not arbitrary pressure or excessive study hours.
+- [ ] Keep Roman Urdu explanations optional and limited to places where they help understanding; default course content remains English.
+
+### Phase 5 — Security, performance and operations
+- [ ] Decide on Argon2id only with a tested legacy-scrypt verification and rehash path.
+- [ ] Add general rate limits, API timeouts, structured logs and source-specific circuit breakers.
+- [ ] Add integration tests, pagination and query-plan checks.
+- [ ] Measure p95/CLS before selecting cache or Redis work.
+- [ ] Verify backups, restore, production environment variables and rollback runbook.
+- [ ] Use WebP/lazy images only when actual image assets are introduced; keep fixed dimensions to avoid layout shift.
+- [ ] Consider Redis, a dedicated queue or OpenTelemetry only when measurements and provider limits justify them.
+
+### Phase 6 — Release readiness
+- [ ] CI green: tests, typecheck, lint, build.
+- [ ] Preview browser/device tests for all navigation, forms, buttons and routes.
+- [ ] Production database backup and reviewed migrations.
+- [ ] Auth, owner provisioning, email verification/reset, source sync and AI key checks.
+- [ ] Source freshness review and correction workflow.
+- [ ] Confirm no billing/paid subscription setting changed.
+- [ ] Publish only after critical defects are closed.
+
+## Research and reference sources
+
+- [ISSB official Selection System](https://www.issb.gov.pk/selection-system) and [ISSB official Schedule](https://www.issb.gov.pk/schedule).
+- [Pakistan Bureau of Statistics — 2023 Census report](https://www.pbs.gov.pk/wp-content/uploads/2020/07/National-Census-Report-2023.pdf) and [Census Table 1](https://www.pbos.gov.pk/wp-content/uploads/census_tables/tables/table_1_national.pdf).
+- [UN membership](https://research.un.org/en/unmembers/) — 193 Member States; keep the two Observer States separate.
+- [Government of Pakistan](https://pakistan.gov.pk/), [President of Pakistan](https://www.president.gov.pk/), [Prime Minister's Office](https://www.pmo.gov.pk/) and [ISPR](https://ispr.gov.pk/) for current office-holder verification.
+- [APP RSS](https://www.app.com.pk/feed/), [Dawn RSS](https://www.dawn.com/feeds/home), [UN News RSS](https://news.un.org/feed/subscribe/en/news/all/rss.xml), [WHO RSS](https://www.who.int/rss-feeds/news-english.xml).
+- [Better Auth v1.6 security/password hashing](https://better-auth.com/docs/1.6/reference/security) and [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+
+## Source-material boundaries and open inputs
+
+- The Scribd guide and Taleem360 listing are used to understand subject coverage only; their page layouts, book text, answer banks and illustrations are not copied into the app.
+- The exact Noor Forces Academy ISSB PDF was not found in the accessible conversation files or Library search. The provided Scribd and Taleem360 links are available; the Noor PDF-specific contents remain unverified until its actual URL or file is available.
+- This app is an independent study aid. Official candidate call letters, current ISSB instructions and official syllabi take precedence.
