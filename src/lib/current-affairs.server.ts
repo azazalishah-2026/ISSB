@@ -250,7 +250,7 @@ export async function syncCurrentAffairs(): Promise<{
 
     let stored: Array<{ id: number; title: string; source_name: string; published_at: string | null; excerpt: string }> = [];
     if (items.length) {
-      stored = await sql.query(
+      stored = await sql.query<{ id: number; title: string; source_name: string; published_at: string | null; excerpt: string }>(
         `insert into current_affairs_articles
           (source_key, source_name, title, canonical_url, source_guid, published_at, excerpt, category, tags, last_seen_at, updated_at)
          select incoming.source_key, incoming.source_name, incoming.title, incoming.canonical_url,
