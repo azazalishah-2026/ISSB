@@ -42,6 +42,48 @@ test("knowledge atlas contains distinct topic cards with facts and practice ques
   }
 });
 
+test("Pakistan history topic provides a sourced chronology and valid original questions", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "pakistan-history-foundations");
+  assert.ok(topic);
+  assert.ok(topic.facts.length >= 25);
+  assert.ok(topic.questions.length >= 10);
+  assert.ok(topic.sources && topic.sources.length >= 4);
+  assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  const factText = topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ").toLowerCase();
+  for (const term of ["aligarh movement", "muslim league", "lucknow pact", "fourteen points", "allahabad address", "lahore resolution", "3 june plan", "objectives resolution", "1956", "1962", "1970 general election", "bangladesh", "1973 constitution", "eighteenth amendment"]) {
+    assert.ok(factText.includes(term), `missing ${term}`);
+  }
+  const normalized = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+  assert.equal(new Set(normalized).size, normalized.length);
+  for (const question of topic.questions) {
+    assert.equal(question.options.length, 4);
+    assert.equal(new Set(question.options).size, 4);
+    assert.ok(question.answer >= 0 && question.answer <= 3);
+    assert.ok(question.explanation.length > 10);
+  }
+});
+
+test("international relations topic covers core concepts and sourced organisations", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "international-relations-foundations");
+  assert.ok(topic);
+  assert.ok(topic.facts.length >= 28);
+  assert.ok(topic.questions.length >= 12);
+  assert.ok(topic.sources && topic.sources.length >= 10);
+  assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  const factText = topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ").toLowerCase();
+  for (const term of ["foreign policy", "diplomacy", "bilateral", "multilateral", "sovereignty", "peaceful settlement", "united nations", "security council", "international court of justice", "oic", "saarc", "sco", "pakistan joined the united nations"]) {
+    assert.ok(factText.includes(term), `missing ${term}`);
+  }
+  const normalized = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+  assert.equal(new Set(normalized).size, normalized.length);
+  for (const question of topic.questions) {
+    assert.equal(question.options.length, 4);
+    assert.equal(new Set(question.options).size, 4);
+    assert.ok(question.answer >= 0 && question.answer <= 3);
+    assert.ok(question.explanation.length > 10);
+  }
+});
+
 test("Pakistan economy, agriculture and energy atlas is source-linked and structurally valid", () => {
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "pakistan-economy-agriculture-energy");
   assert.ok(topic);
