@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { decodeCurrentAffairsCursor, encodeCurrentAffairsCursor } from "./current-affairs-cursor.ts";
-import { CURRENT_AFFAIRS_FEEDS, classifyCurrentAffairsCategory, cleanFeedText, getPublicationFreshness, normalizeCurrentAffairsSearch, parseRssFeed } from "./current-affairs.ts";
+import { readBoundedFeedResponse, CURRENT_AFFAIRS_FEEDS, classifyCurrentAffairsCategory, cleanFeedText, getPublicationFreshness, normalizeCurrentAffairsSearch, parseRssFeed } from "./current-affairs.ts";
 
 test("RSS items are reduced to clean, dated headlines and short excerpts", () => {
   const feed = CURRENT_AFFAIRS_FEEDS.find((item) => item.key === "dawn")!;
@@ -93,4 +93,26 @@ test("archive pagination cursors round-trip and reject malformed or unsafe value
   assert.equal(decodeCurrentAffairsCursor(Buffer.from(JSON.stringify({ timestamp: "bad", id: 1 })).toString("base64url")), null);
   assert.equal(decodeCurrentAffairsCursor(Buffer.from(JSON.stringify({ timestamp: "2026-12-27T10:30:00Z", id: 1.5 })).toString("base64url")), null);
   assert.equal(decodeCurrentAffairsCursor(Buffer.from(JSON.stringify({ timestamp: "2026-12-27T10:30:00Z", id: -1 })).toString("base64url")), null);
+});
+
+
+test("feed response byte limit is enforced while streaming without trusting Content-Length", async () => {
+  const encoder = new TextEncoder();
+  const valid = new Response(new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(encoder.encode("Pakistan "));
+      controller.enqueue(encoder.encode("news"));
+      controller.close();
+    },
+  }));
+  assert.equal(await readBoundedFeedResponse(valid, 32), "Pakistan news");
+
+  const oversized = new Response(new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(new Uint8Array(600_000));
+      controller.enqueue(new Uint8Array(400_001));
+      controller.close();
+    },
+  }));
+  await assert.rejects(() => readBoundedFeedResponse(oversized, 1_000_000), /1 MB/);
 });
