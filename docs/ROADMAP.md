@@ -1079,3 +1079,10 @@ All questions are original academy practice material, not official ISSB question
 - [ ] Continue with Pakistan's international geography / regional relations and source-check the existing World History and International Organisations topics before further expansion.
 
 All questions are original academy practice material, not official ISSB questions. No production database, learner records, main branch, paid service or deployment was changed.
+
+
+### Verification correction — Pakistan history and international relations (27 December 2026)
+
+- [x] Correct the history coverage test to match the existing fact label “Constitution of 1973” rather than expecting the reversed phrase “1973 Constitution”; no learning content or answer key needed changing.
+- [x] Verify final test-fix commit `83070b104ecf3b16124bb173cd671af3f39d680d` with GitHub Actions run [51999051144](https://github.com/azazalishah-2026/ISSB/actions/runs/51999051144): `npm test`, `npm run typecheck` and `npm run build` all passed.
+- [ ] Browser-test the two new Knowledge Atlas topics on mobile and desktop; this remains unverified.
