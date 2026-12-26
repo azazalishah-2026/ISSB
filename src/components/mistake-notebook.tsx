@@ -121,7 +121,7 @@ export function MistakeNotebook({ userId }: { userId: string }) {
                 <p className="mt-3 text-sm font-semibold">Correction</p>
                 <p className="mt-1 whitespace-pre-wrap text-sm text-muted">{note.correction}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <Btn type="button" tone="secondary" onClick={() => updateNote(note.id, { reviewed: !note.reviewed })}>
+                  <Btn type="button" tone="ghost" onClick={() => updateNote(note.id, { reviewed: !note.reviewed })}>
                     {note.reviewed ? <RotateCcw className="mr-2 size-4" /> : <Check className="mr-2 size-4" />}
                     {note.reviewed ? "Review again" : "Mark reviewed"}
                   </Btn>
