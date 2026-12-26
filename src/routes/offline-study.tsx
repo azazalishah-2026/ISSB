@@ -33,11 +33,13 @@ function OfflineStudy() {
   const storageKey = `${OFFLINE_CHAT_STORAGE_PREFIX}${me?.userId ?? "guest"}`;
   const [messages, setMessages] = useState<OfflineChatMessage[]>([]);
   const [historyReady, setHistoryReady] = useState(false);
+  const [loadedStorageKey, setLoadedStorageKey] = useState("");
   const [question, setQuestion] = useState("");
   const [storageAvailable, setStorageAvailable] = useState(true);
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
+    setHistoryReady(false);
     try {
       const saved = window.localStorage.getItem(storageKey);
       const parsed = saved ? JSON.parse(saved) as OfflineChatMessage[] : [];
@@ -51,11 +53,12 @@ function OfflineStudy() {
       setMessages([]);
       setStorageAvailable(false);
     }
+    setLoadedStorageKey(storageKey);
     setHistoryReady(true);
   }, [storageKey]);
 
   useEffect(() => {
-    if (!historyReady) return;
+    if (!historyReady || loadedStorageKey !== storageKey) return;
     try {
       const clean = pruneOfflineChat(messages);
       window.localStorage.setItem(storageKey, JSON.stringify(clean));
@@ -63,16 +66,17 @@ function OfflineStudy() {
     } catch {
       setStorageAvailable(false);
     }
-  }, [historyReady, messages, storageKey]);
+  }, [historyReady, loadedStorageKey, messages, storageKey]);
 
+  const visibleMessages = loadedStorageKey === storageKey ? messages : [];
   const latestUserQuestion = useMemo(
-    () => [...messages].reverse().find((message) => message.role === "user")?.text ?? "",
-    [messages],
+    () => [...visibleMessages].reverse().find((message) => message.role === "user")?.text ?? "",
+    [visibleMessages],
   );
 
   function sendQuestion(value = question) {
     const text = value.trim();
-    if (!text || !historyReady) return;
+    if (!text || !historyReady || loadedStorageKey !== storageKey) return;
     const answer = answerOfflineQuestion(text, latestUserQuestion);
     const now = Date.now();
     const userMessage: OfflineChatMessage = { id: makeId(), role: "user", text, createdAt: now };
@@ -83,7 +87,7 @@ function OfflineStudy() {
       createdAt: now,
       references: answer.references,
     };
-    setMessages((current) => pruneOfflineChat([...current, userMessage, assistantMessage]));
+    setMessages((current) => pruneOfflineChat([...current, userMessage, assistantMessage]).slice(-100));
     setQuestion("");
     setNotice(answer.usedPreviousContext ? "Follow-up linked to your previous question." : "");
   }
@@ -128,8 +132,8 @@ function OfflineStudy() {
           <h2 className="font-display text-lg font-extrabold">Your study conversation</h2>
           <button type="button" onClick={clearHistory} className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-bad"><Trash2 className="size-3.5" /> Clear</button>
         </div>
-        {!historyReady ? <div className="skeleton h-28 rounded-xl" /> : messages.length === 0 ? <div className="rounded-xl border border-dashed border-line bg-bg-soft p-5 text-center"><p className="font-semibold">Start with a study question</p><p className="mt-1 text-sm text-muted">For example: “What happened on 23 March 1940?”</p></div> : <div className="max-h-[520px] space-y-3 overflow-y-auto pr-1">
-          {messages.map((message) => <div key={message.id} className={message.role === "user" ? "ml-6 rounded-2xl rounded-br-sm bg-primary p-3 text-sm text-primary-ink" : "mr-3 rounded-2xl rounded-bl-sm border border-line bg-bg-soft p-3 text-sm"}>
+        {!historyReady ? <div className="skeleton h-28 rounded-xl" /> : visibleMessages.length === 0 ? <div className="rounded-xl border border-dashed border-line bg-bg-soft p-5 text-center"><p className="font-semibold">Start with a study question</p><p className="mt-1 text-sm text-muted">For example: “What happened on 23 March 1940?”</p></div> : <div className="max-h-[520px] space-y-3 overflow-y-auto pr-1">
+          {visibleMessages.map((message) => <div key={message.id} className={message.role === "user" ? "ml-6 rounded-2xl rounded-br-sm bg-primary p-3 text-sm text-primary-ink" : "mr-3 rounded-2xl rounded-bl-sm border border-line bg-bg-soft p-3 text-sm"}>
             <p className="mb-1 text-[10px] font-extrabold uppercase tracking-wider opacity-70">{message.role === "user" ? "You" : "Study library"}</p>
             <p className="whitespace-pre-wrap leading-relaxed">{message.text}</p>
             {message.references?.length ? <div className="mt-3 space-y-2 border-t border-line/70 pt-2">
@@ -145,7 +149,7 @@ function OfflineStudy() {
         {!storageAvailable ? <p className="text-xs text-warn">Browser storage is unavailable. This conversation may not remain after the page closes.</p> : <p className="text-xs text-muted">Chat history is saved only in this browser on this device. Messages older than 30 days are removed the next time this page opens. Clear the chat before sharing the device.</p>}
         <form className="flex items-end gap-2" onSubmit={(event) => { event.preventDefault(); sendQuestion(); }}>
           <textarea value={question} onChange={(event) => setQuestion(event.target.value)} rows={2} maxLength={500} placeholder="Ask a question from your study library…" className="form-control min-h-[54px] resize-y" />
-          <button type="submit" disabled={!question.trim() || !historyReady} className="btn-primary min-h-[54px] shrink-0 px-4" aria-label="Send question"><Send className="size-4" /></button>
+          <button type="submit" disabled={!question.trim() || !historyReady || loadedStorageKey !== storageKey} className="btn-primary min-h-[54px] shrink-0 px-4" aria-label="Send question"><Send className="size-4" /></button>
         </form>
       </Card>
       <Card className="border-warn/30">
