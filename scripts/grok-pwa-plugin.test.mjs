@@ -512,11 +512,25 @@ test("escapes host-derived values in the install page", () => {
   assert.equal(html.includes("<script>alert(1)</script>"), false);
 });
 
-test("renders the manifest with the per-app name", () => {
-  const manifest = JSON.parse(renderWebManifest("wild-race.grok.me"));
-  assert.equal(manifest.name, "Wild Race");
-  assert.equal(manifest.short_name, "Wild Race");
-  assert.equal(manifest.icons[0].src, "/__grok/icon-180.png");
+test("renders an installable ISSB manifest with 192 and 512 pixel icons", () => {
+  const manifest = JSON.parse(renderWebManifest("issb-master-academy.vercel.app"));
+  assert.equal(manifest.name, "ISSB Master");
+  assert.equal(manifest.short_name, "ISSB Master");
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.start_url, "/");
+  assert.equal(manifest.prefer_related_applications, false);
+  assert.deepEqual(
+    manifest.icons.map((icon) => ({ src: icon.src, sizes: icon.sizes, purpose: icon.purpose })),
+    [
+      { src: "/issb-icon-192.png", sizes: "192x192", purpose: "any" },
+      { src: "/issb-icon-512.png", sizes: "512x512", purpose: "any maskable" },
+    ],
+  );
+});
+
+test("uses the ISSB name as the default app identity outside grok.me hosts", () => {
+  const manifest = JSON.parse(renderWebManifest("issb-master-academy.vercel.app"));
+  assert.equal(manifest.name, "ISSB Master");
 });
 
 // Tripwires: the deployed-app path only works if Nitro scans server/ — an
