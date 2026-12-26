@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - issb/full-stack-academy
+      - issb/dual-track-redesign
   pull_request:
     branches:
       - main
