@@ -883,8 +883,8 @@ A release is not complete because it looks attractive. It must meet all of these
 | Dual-track architecture | Documented on project branch |
 | Account ISSB/CSS selector | Branch implementation exists; verify build and UI |
 | CSS learner access | Locked / Coming Soon |
-| Shared-content architecture | Designed; implementation requires schema review |
-| Full ISSB biodata worksheet | Planned, not yet complete |
+| Shared-content architecture | Additive TypeScript curriculum registry added; database/schema integration still requires review |
+| ISSB biodata practice worksheet | Local-only reflection worksheet added on branch; not an official form or server submission |
 | CSS application organiser | Planned, locked |
 | Official notice registry | Source list and design documented; live sync not complete |
 | Current Affairs archive | Migration/sync approval still required |
@@ -896,3 +896,38 @@ A release is not complete because it looks attractive. It must meet all of these
 | Production deployment of this roadmap branch | Not claimed or verified |
 
 **Next execution rule:** continue from `issb/dual-track-redesign`; inspect the latest branch head and code before editing. Work in small, reviewable batches. After each batch, report exact files/commits, tests actually run, test outcomes, remaining risks and the next checklist items. Never claim “complete” without evidence.
+
+
+---
+
+## 21. Live execution log — 26 December 2026
+
+This section is updated as implementation batches are completed. A checked item means the repository change exists and was fetched back from GitHub; it does **not** imply a successful runtime test unless explicitly stated.
+
+### Completed and repository-verified
+
+- [x] Preserve the existing dual-track roadmap and continue on `issb/dual-track-redesign`; no restart.
+- [x] Add a local-only ISSB biodata reflection worksheet to the account area. It is clearly labelled as practice, avoids sensitive identifiers, and does not submit data to ISSB or a server.
+- [x] Add practice-bank structural validation coverage in `src/data/bank.test.ts`.
+- [x] Add `src/data/curriculum.ts`, an additive registry that indexes existing course, Knowledge Atlas, study-library and Pakistan-history content without copying the underlying content.
+- [x] Map shared knowledge and Pakistan history to both track identifiers while keeping CSS learner access locked.
+- [x] Add registry integrity/track-mapping assertions to `src/data/academy.test.ts`.
+- [x] Correct registry paths to match the existing route structure and use explicit TypeScript module extensions.
+- [x] Enable the existing CI workflow to run on pushes to `issb/dual-track-redesign`.
+
+### Not yet verified
+
+- [ ] Execute the full automated test suite on this branch.
+- [ ] Execute TypeScript typecheck and production build.
+- [ ] Browser-test the account worksheet, course navigation, knowledge pages and mobile layouts.
+- [ ] Validate every knowledge source and every answer key against authoritative references.
+- [ ] Replace the repeating study-plan rotation with progressive, non-repeating learning cycles.
+- [ ] Build learner-facing curriculum navigation and coverage/progress views from the new registry.
+- [ ] Complete the CSS curriculum and keep its learner routes gated.
+- [ ] Verify deployment separately; no production deployment is claimed.
+
+### Safety and release boundaries
+
+No production database migration, schema mutation, payment activation, paid service, secret change, main-branch merge or production deployment was performed in this batch. Existing user accounts and learning progress were not intentionally modified.
+
+**Current implementation head:** `b8c625b2914ccc324b0e87537c63159a8ad56607`.
