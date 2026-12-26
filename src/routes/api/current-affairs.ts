@@ -17,8 +17,9 @@ export const Route = createFileRoute("/api/current-affairs")({
         const category = url.searchParams.get("category");
         const cursor = url.searchParams.get("cursor");
         const limit = Number(url.searchParams.get("limit") ?? 20);
+        const search = url.searchParams.get("q");
         try {
-          const result = await listCurrentAffairs({ category, cursor, limit });
+          const result = await listCurrentAffairs({ category, cursor, limit, search });
           return Response.json(result, {
             headers: { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" },
           });
