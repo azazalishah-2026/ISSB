@@ -1195,3 +1195,33 @@ No migration was applied, no production database was changed, and Current Affair
 - **Verification pending:** GitHub Actions must pass tests, typecheck and production build for the final branch head.
 - No database, cron, AI, deployment, or production settings were changed.
 
+---
+
+## Execution log — Current Affairs release hardening + practice-bank expansion (27 December 2026)
+
+### Migration 0004 / security readiness
+
+- [x] Complete static review of migration prerequisites, database selection, API exposure, sync authorization, migration application path and retry/lease behavior.
+- [x] Correct the earlier feature-flag gap: archive reads and sync now check `feature_controls.enabled` for `current-affairs`; missing or disabled rows fail closed with an explicit 503 response.
+- [x] Enforce a hard 1 MB RSS/Atom response limit while streaming, independent of `Content-Length`.
+- [x] Add a regression test for oversized chunked feed responses.
+- [x] Update `docs/CURRENT-AFFAIRS-MIGRATION-AUDIT.md` with the remediation.
+- [ ] Run database-backed non-production tests for migration 0004, archive queries, URL upserts, feature-flag lockout, partial retries and concurrent lease claims.
+- [ ] Verify actual production database target and `_migrations` history, provider backup/restore, and the Vercel environment/cron configuration before any production activation.
+- [ ] Apply migration 0004 to production only after a verified backup, safe non-production rehearsal and explicit production release approval. Sync and AI remain disabled until separately verified.
+
+**Important correction to the earlier audit note:** the feature-control flag is no longer inert on the current branch, and the feed-size gap has been addressed in code. Production activation is still not complete.
+
+### Original ISSB practice expansion
+
+- [x] Add 12 original English Grammar questions: agreement, articles, prepositions, voice, reported speech, conditionals, parts of speech, punctuation and vocabulary.
+- [x] Add 12 original Quantitative Aptitude questions: percentages, fractions, unitary method, algebra, speed/time, ratios, geometry, statistics, simple interest and work/time.
+- [x] Add 10 original Verbal Intelligence questions: number/letter series, coding, deduction, alphabetical order, relations, calendars, analogies and direction reasoning.
+- [x] Add 10 original Non-Verbal Intelligence questions: visual sequences, rotation, cube reasoning, grids, folding, symmetry, spatial counting and mirror images.
+- [x] Include explanations, topic tags and foundation/intermediate/advanced difficulty metadata.
+- [x] Strengthen bank tests to enforce the updated total of 186 MCQs, unique stems, valid answer keys and minimum topic coverage.
+- [ ] Verify the final combined branch head with `npm test`, TypeScript typecheck and production build.
+- [ ] Browser-test subject filters, question rendering, explanations and mobile layouts.
+
+All questions are original learning material, not official ISSB test questions. No production database, migration, cron, AI setting, deployment, main branch or paid service was changed.
+
