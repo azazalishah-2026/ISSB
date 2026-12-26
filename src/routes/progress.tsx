@@ -5,10 +5,11 @@ import { FeatureGate, Card, IconBadge, PageTitle, SectionHeading } from "@/compo
 import { useMe } from "@/components/me";
 import { getPiq, getStudyPlan, listAttempts, listPhysical, listCourses, type Attempt } from "@/lib/issb/api";
 import { buildAdaptiveRecommendations } from "@/data/adaptive-learning";
+import { MistakeNotebook } from "@/components/mistake-notebook";
 
 export const Route = createFileRoute("/progress")({ component: ProgressGated });
 function Progress() {
-  const { authPending, signedIn } = useMe();
+  const { authPending, signedIn, me } = useMe();
   const [rows, setRows] = useState<Attempt[]>([]);
   const [activityCount, setActivityCount] = useState(0);
   const [piqSaved, setPiqSaved] = useState(false);
@@ -46,6 +47,7 @@ function Progress() {
       <Card><SectionHeading title="Subject review" description="Average score across your saved practice attempts." />{subjects.size ? <div className="mt-4 space-y-4">{[...subjects.entries()].map(([kind, scores]) => { const avg = Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length); return <div key={kind}><div className="mb-2 flex justify-between gap-3 text-sm"><span className="font-semibold capitalize">{kind.replaceAll("-", " ")}</span><span className="text-primary">{avg}% · {scores.length} attempts</span></div><div className="h-2 overflow-hidden rounded-full bg-surface-2"><div className="h-full rounded-full bg-primary" style={{ width: `${avg}%` }} /></div></div>; })}</div> : <p className="mt-4 text-sm text-muted">Your first completed practice set will appear here.</p>}</Card>
       <Card><IconBadge><Activity className="size-5" /></IconBadge><h2 className="mt-4 font-display text-lg font-extrabold">Your study rhythm</h2><p className="mt-2 text-sm text-muted">Active plan: {planTitle}. Activity entries: {activityCount}. Personal reflection notes: {piqSaved ? "saved" : "not saved yet"}.</p><div className="mt-4 space-y-2"><Link to="/plan" className="btn-secondary w-full">Continue study plan <ArrowRight className="size-4" /></Link><Link to="/practice" className="btn-secondary w-full">Choose a practice set <ArrowRight className="size-4" /></Link></div></Card>
     </section>
+    {me?.userId ? <MistakeNotebook userId={me.userId} /> : <Card><p className="text-sm text-muted">Loading your private notebook…</p></Card>}
     <section className="space-y-3"><SectionHeading title="Recent attempts" description="Your most recent saved results." />{rows.length ? rows.slice(0, 12).map((row) => <Card key={row.id} className="flex flex-wrap items-center justify-between gap-3"><div><p className="font-semibold capitalize">{row.kind.replaceAll("-", " ")}</p><p className="mt-1 text-xs text-muted">{row.createdAt.slice(0, 16)}</p></div><span className="font-display text-xl font-extrabold text-primary">{row.score}%</span></Card>) : <p className="text-sm text-muted">No saved tests yet. Start with a short practice set.</p>}</section>
   </div>;
 }
