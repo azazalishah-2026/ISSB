@@ -226,7 +226,7 @@ export async function syncCurrentAffairs(): Promise<{
 }> {
   const sql = await getSql();
   const syncDate = new Date().toISOString().slice(0, 10);
-  const started = await sql.query<{ sync_date: string }>(
+  const started = await sql.query<{ sync_date: string; started_at: string }>(
     `insert into current_affairs_sync_runs (sync_date, status, started_at, error_message)
      values ($1::date, 'running', now(), '')
      on conflict (sync_date) do update
