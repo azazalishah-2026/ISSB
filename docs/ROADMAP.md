@@ -1061,3 +1061,21 @@ All new notes and questions are original learning material, not official ISSB pa
 - [ ] Extend the next priority area only after this batch's CI result is green.
 
 All questions are original academy practice material, not official ISSB questions. No production database, learner records, main branch, paid service or deployment was changed.
+
+
+### Execution log update — Pakistan history and international relations (27 December 2026)
+
+- [x] Verify the preceding Pakistan economy content, test and roadmap workflows: [51998720772](https://github.com/azazalishah-2026/ISSB/actions/runs/51998720772), [51998735862](https://github.com/azazalishah-2026/ISSB/actions/runs/51998735862) and [51998741431](https://github.com/azazalishah-2026/ISSB/actions/runs/51998741431) completed successfully.
+- [x] Review existing World History, Pakistan Affairs and International Organisations topics to avoid duplicate coverage; add two distinct Knowledge Atlas topics.
+- [x] Add 27 original Pakistan history facts covering the Aligarh Movement, political milestones, Pakistan Movement, transfer of power, constitutional development and the 1971 transition.
+- [x] Add 10 original Pakistan history MCQs with explanations.
+- [x] Add 30 original international-relations facts covering foreign policy, diplomacy, international law, UN organs, peaceful dispute settlement, and the roles of OIC, SAARC, SCO, WTO, IMF and World Bank.
+- [x] Add 12 original international-relations MCQs with explanations.
+- [x] Attach National Assembly, Senate, Pakistan Code, UN, Ministry of Foreign Affairs, OIC, SAARC, SCO, WTO, IMF and World Bank source links.
+- [x] Keep office-holders, summit outcomes, live disputes and changing membership data in dated current-affairs material rather than timeless notes.
+- [x] Add automated checks for required topic coverage, source links, unique question stems, four distinct options, valid answer indexes and explanations.
+- [ ] Verify GitHub Actions tests, TypeScript typecheck and production build for both implementation commits.
+- [ ] Browser-test the expanded Knowledge Atlas on mobile and desktop, including topic navigation and source links.
+- [ ] Continue with Pakistan's international geography / regional relations and source-check the existing World History and International Organisations topics before further expansion.
+
+All questions are original academy practice material, not official ISSB questions. No production database, learner records, main branch, paid service or deployment was changed.
