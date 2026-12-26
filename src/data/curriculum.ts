@@ -33,10 +33,14 @@ const sharedKnowledgeSlugs = new Set([
 
 const knowledgeBySlug = new Map(KNOWLEDGE_TOPICS.map((topic) => [topic.slug, topic]));
 
+function readableTitle(slug: string): string {
+  return slug.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+}
+
 export const CURRICULUM_NODES: CurriculumNode[] = [
   ...COURSE_CURRICULA.map((course) => ({
     id: `course:${course.slug}`,
-    title: course.title,
+    title: readableTitle(course.slug),
     category: "ISSB course",
     sourceKind: "course" as const,
     sourceSlug: course.slug,
