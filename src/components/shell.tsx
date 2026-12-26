@@ -3,7 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   Activity, BookOpen, CalendarDays, ChartNoAxesCombined, ChevronRight,
   Compass, GraduationCap, House, LayoutDashboard, LockKeyhole, Menu, MessageSquareText, ShieldCheck,
-  Target, UserRound, X, Newspaper,
+  Target, UserRound, X, Newspaper, Bot,
 } from "lucide-react";
 import { useMe } from "@/components/me";
 import { getFeatureControls } from "@/lib/issb/api";
@@ -13,6 +13,7 @@ const NAV = [
   { to: "/practice", label: "Practice centre", icon: Target, group: "Workspace" },
   { to: "/courses", label: "My courses", icon: GraduationCap, group: "Learning" },
   { to: "/knowledge", label: "Knowledge atlas", icon: Compass, group: "Learning" },
+  { to: "/offline-study", label: "Study assistant", icon: Bot, group: "Learning" },
   { to: "/current-affairs", label: "Current affairs", icon: Newspaper, group: "Learning" },
   { to: "/learn", label: "Study library", icon: BookOpen, group: "Learning" },
   { to: "/plan", label: "My study plan", icon: CalendarDays, group: "Learning" },
