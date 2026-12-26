@@ -1206,7 +1206,7 @@ No migration was applied, no production database was changed, and Current Affair
 - [x] Enforce a hard 1 MB RSS/Atom response limit while streaming, independent of `Content-Length`.
 - [x] Add a regression test for oversized chunked feed responses.
 - [x] Update `docs/CURRENT-AFFAIRS-MIGRATION-AUDIT.md` with the remediation.
-- [ ] Run database-backed non-production tests for migration 0004, archive queries, URL upserts, feature-flag lockout, partial retries and concurrent lease claims.
+- [ ] Run database-backed non-production tests for migration 0004, archive queries, URL upserts, feature-flag lockout, partial retries and concurrent lease claims. Pure fail-closed feature-flag unit tests are now included; they do not substitute for DB integration.
 - [ ] Verify actual production database target and `_migrations` history, provider backup/restore, and the Vercel environment/cron configuration before any production activation.
 - [ ] Apply migration 0004 to production only after a verified backup, safe non-production rehearsal and explicit production release approval. Sync and AI remain disabled until separately verified.
 
@@ -1220,8 +1220,17 @@ No migration was applied, no production database was changed, and Current Affair
 - [x] Add 10 original Non-Verbal Intelligence questions: visual sequences, rotation, cube reasoning, grids, folding, symmetry, spatial counting and mirror images.
 - [x] Include explanations, topic tags and foundation/intermediate/advanced difficulty metadata.
 - [x] Strengthen bank tests to enforce the updated total of 186 MCQs, unique stems, valid answer keys and minimum topic coverage.
-- [ ] Verify the final combined branch head with `npm test`, TypeScript typecheck and production build.
+- [x] Verify the final code branch head with GitHub Actions run [52007341082](https://github.com/azazalishah-2026/ISSB/actions/runs/52007341082): `npm test`, TypeScript typecheck and production build all passed.
 - [ ] Browser-test subject filters, question rendering, explanations and mobile layouts.
 
 All questions are original learning material, not official ISSB test questions. No production database, migration, cron, AI setting, deployment, main branch or paid service was changed.
+
+### Verification close-out — combined code batch (27 December 2026)
+
+- [x] Final code head: `c57800b51a54fb045e975129915ed9dda64c960e`.
+- [x] GitHub Actions [52007341082](https://github.com/azazalishah-2026/ISSB/actions/runs/52007341082) passed `npm test`, `npm run typecheck` and `npm run build`.
+- [x] Feature-control unit tests cover missing/disabled rows (closed) and explicitly enabled rows (open).
+- [x] Expanded MCQ bank contains 186 unique question stems across the six existing MCQ categories, with dedicated coverage checks for English, Maths, Verbal and Non-Verbal.
+- [ ] Production migration 0004 activation remains pending target DB verification, backup/restore confirmation, non-production rehearsal and explicit release authorization.
+- [ ] Browser tests and DB-backed concurrency tests remain pending.
 
