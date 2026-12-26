@@ -61,7 +61,7 @@ export function SpacedRevision({ userId }: { userId: string }) {
           <Btn type="button" tone="ghost" onClick={() => rate(item, "again")}>Again · 1 day</Btn>
           <Btn type="button" tone="ghost" onClick={() => rate(item, "hard")}>Hard · 2+ days</Btn>
           <Btn type="button" onClick={() => rate(item, "good")}><Check className="mr-1 size-4" />Good · 3+ days</Btn>
-          <Btn type="button" tone="secondary" onClick={() => rate(item, "easy")}>Easy · 7+ days</Btn>
+          <Btn type="button" tone="ghost" onClick={() => rate(item, "easy")}>Easy · 7+ days</Btn>
         </div>
       </article>) : <p className="rounded-xl border border-dashed border-line p-4 text-sm text-muted">Nothing is due right now. Add a topic to begin your revision cycle.</p>}
       {items.some((item) => Date.parse(item.dueAt) > Date.parse(now)) ? <div className="space-y-2"><SectionHeading title="Coming up" description="Your next scheduled topics." />{items.filter((item) => Date.parse(item.dueAt) > Date.parse(now)).sort((a,b) => Date.parse(a.dueAt)-Date.parse(b.dueAt)).slice(0,5).map((item) => <div key={item.id} className="flex items-center justify-between gap-3 rounded-xl bg-surface-2 p-3"><span className="text-sm font-semibold">{item.topic}</span><span className="flex items-center gap-1 text-xs text-muted"><Clock3 className="size-3" />{dateLabel(item.dueAt)}</span></div>)}</div> : null}
