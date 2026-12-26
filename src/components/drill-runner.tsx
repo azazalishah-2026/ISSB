@@ -256,6 +256,10 @@ export function DrillRunner({ kind }: { kind: Kind }) {
       {step.mode === "mcq" ? (
         <Card>
           <p className="font-display text-xl leading-snug">{step.q.q}</p>
+          {step.q.topic || step.q.difficulty ? <div className="mt-3 flex flex-wrap gap-2">
+            {step.q.topic ? <span className="pill">{step.q.topic}</span> : null}
+            {step.q.difficulty ? <span className="pill">{step.q.difficulty}</span> : null}
+          </div> : null}
           <div className="mt-4 grid gap-2">
             {step.q.options.map((opt, idx) => {
               const show = picked != null;
@@ -284,6 +288,10 @@ export function DrillRunner({ kind }: { kind: Kind }) {
           {picked != null ? (
             <>
               <p className="mt-4 text-sm text-muted">{step.q.why}</p>
+              {step.q.sources?.length ? <div className="mt-3 border-t border-line pt-3">
+                <p className="text-xs font-bold uppercase tracking-wide text-muted">Reference sources</p>
+                <ul className="mt-2 space-y-1">{step.q.sources.map((source) => <li key={source.url}><a className="text-xs font-semibold text-primary underline" href={source.url} target="_blank" rel="noreferrer">{source.label}</a></li>)}</ul>
+              </div> : null}
               <div className="mt-4">
                 <Btn onClick={() => pushScore(picked === step.q.answer ? 100 : 0)}>Next</Btn>
               </div>
