@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { COURSE_CURRICULA, KNOWLEDGE_TOPICS } from "./academy.ts";
 import { CHAPTERS } from "./manual.ts";
 import { ENGLISH, GK, KINDS, MATHS, NONVERBAL, SCIENCE, SRT, TAT, VERBAL, WAT } from "./bank.ts";
+import { CURRICULUM_NODES, curriculumForTrack, curriculumNodeById } from "./curriculum.ts";
 
 test("all eight academy courses have a complete original six-lesson outline", () => {
   assert.equal(COURSE_CURRICULA.length, 8);
@@ -50,7 +51,6 @@ test("study library and practice banks have sufficient English-language coverage
   assert.ok(SCIENCE.length >= 10);
 });
 
-import { CURRICULUM_NODES, curriculumForTrack, curriculumNodeById } from "./curriculum.ts";
 
 test("expandable curriculum registry maps existing content without duplicate identifiers", () => {
   assert.ok(CURRICULUM_NODES.length >= 45);
