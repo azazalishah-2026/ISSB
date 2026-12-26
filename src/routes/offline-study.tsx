@@ -158,7 +158,7 @@ function OfflineStudy() {
       <Card className="border-warn/30">
         <p className="font-display font-extrabold">External AI provider connections</p>
         <p className="mt-1 text-sm leading-relaxed text-muted">This build does not ask learners to paste personal API keys. Provider connections are paused until each provider's age, privacy and pricing rules are confirmed for the academy's audience. Never paste a private API key into a chat or public form.</p>
-        <Link to="/knowledge" className="mt-3 inline-flex text-sm font-bold text-primary">Open Knowledge Atlas</Link>
+        <Link to="/knowledge" search={{}} className="mt-3 inline-flex text-sm font-bold text-primary">Open Knowledge Atlas</Link>
       </Card>
     </div>
   );
