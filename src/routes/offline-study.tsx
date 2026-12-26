@@ -14,6 +14,8 @@ import {
 
 export const Route = createFileRoute("/offline-study")({ component: OfflineStudy });
 
+const CHAT_RETENTION_DAYS = Math.round(OFFLINE_CHAT_TTL_MS / (24 * 60 * 60 * 1000));
+
 const SUGGESTIONS = [
   "When was the Lahore Resolution adopted?",
   "Explain the 1973 Constitution",
@@ -112,7 +114,7 @@ function OfflineStudy() {
       />
       <div className="grid gap-3 sm:grid-cols-3">
         <Card><BookOpen className="size-5 text-primary" /><p className="mt-2 font-display text-xl font-extrabold">{getOfflineTopicCount()}</p><p className="text-xs text-muted">Study collections indexed</p></Card>
-        <Card><Clock3 className="size-5 text-primary" /><p className="mt-2 font-display text-xl font-extrabold">30 days</p><p className="text-xs text-muted">Local chat history retention</p></Card>
+        <Card><Clock3 className="size-5 text-primary" /><p className="mt-2 font-display text-xl font-extrabold">{CHAT_RETENTION_DAYS} days</p><p className="text-xs text-muted">Local chat history retention</p></Card>
         <Card><ShieldCheck className="size-5 text-primary" /><p className="mt-2 font-display text-xl font-extrabold">No API key</p><p className="text-xs text-muted">Questions stay on this device</p></Card>
       </div>
       <Card>
@@ -123,6 +125,7 @@ function OfflineStudy() {
             <p className="mt-1 text-sm leading-relaxed text-muted">It searches the bundled ISSB notes, Pakistan-history timeline, Knowledge Atlas and practice explanations. It can connect short follow-up questions to the previous question. It is a local reference search tool, not a generative AI model, and it cannot browse new news or answer beyond the downloaded material.</p>
           </div>
         </div>
+        <p className="mt-3 text-xs leading-relaxed text-muted">Offline preparation: open this page while connected, let it load fully, then reload once while still online. Selected study pages and same-origin app assets will be cached for later offline visits.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {SUGGESTIONS.map((item) => <button key={item} type="button" onClick={() => sendQuestion(item)} className="rounded-xl border border-line bg-surface-2 px-3 py-2 text-left text-xs font-semibold text-primary hover:border-primary/50">{item}</button>)}
         </div>
