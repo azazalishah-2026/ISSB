@@ -687,7 +687,7 @@ KNOWLEDGE_TOPICS.push(
       { question: "Media literacy includes the ability to:", options: ["Evaluate information and messages", "Believe every headline", "Ignore publication dates", "Share every rumour"], answer: 0, explanation: "Media literacy involves interpreting and evaluating messages." },
       { question: "Cultural heritage may include:", options: ["Traditions, places and knowledge", "Only modern buildings", "Only sports scores", "Only commercial products"], answer: 0, explanation: "Cultural heritage includes tangible and intangible inheritance." },
     ],
-  },,
+  },
   {
     slug: "pakistan-regional-geography",
     title: "Pakistan's neighbours & regional geography",
