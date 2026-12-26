@@ -125,7 +125,7 @@ function OfflineStudy() {
             <p className="mt-1 text-sm leading-relaxed text-muted">It searches the bundled ISSB notes, Pakistan-history timeline, Knowledge Atlas and practice explanations. It can connect short follow-up questions to the previous question. It is a local reference search tool, not a generative AI model, and it cannot browse new news or answer beyond the downloaded material.</p>
           </div>
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-muted">Offline preparation: open this page while connected, let it load fully, then reload once while still online. Selected study pages and same-origin app assets will be cached for later offline visits.</p>
+        <p className="mt-3 text-xs leading-relaxed text-muted">Offline preparation: open this page while connected, let it load fully, then reload once while still online. Selected study pages and same-origin app assets will be cached for later offline visits. To add the academy to your phone's Home Screen, open the <a href="/?install=1" className="font-bold text-primary underline">phone installation guide</a>.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {SUGGESTIONS.map((item) => <button key={item} type="button" onClick={() => sendQuestion(item)} className="rounded-xl border border-line bg-surface-2 px-3 py-2 text-left text-xs font-semibold text-primary hover:border-primary/50">{item}</button>)}
         </div>
