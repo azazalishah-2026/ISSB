@@ -1,7 +1,7 @@
 import { CHAPTERS } from "../data/manual.ts";
 import { KNOWLEDGE_TOPICS, type KnowledgeTopic } from "../data/academy.ts";
 import { PAKISTAN_HISTORY_TOPIC } from "../data/pakistan-history.ts";
-import { ENGLISH, GK, MATHS, NONVERBAL, SCIENCE, VERBAL } from "../data/bank.ts";
+import { COMMAND, ENGLISH, GPE, GK, INTERVIEW, LECTURETTE, MATHS, MISTAKES, NONVERBAL, OLQS, SCIENCE, SCT, SRT, TAT, VERBAL, WAT } from "../data/bank.ts";
 
 export type OfflineReference = {
   title: string;
@@ -95,6 +95,56 @@ export const OFFLINE_STUDY_CORPUS: CorpusEntry[] = [
   ...questionBankEntries("English practice", ENGLISH),
   ...questionBankEntries("Mathematics practice", MATHS),
   ...questionBankEntries("Everyday science practice", SCIENCE),
+  ...WAT.map((item) => ({
+    title: `Word association: ${item.w}`,
+    category: "WAT practice",
+    body: item.hint,
+  })),
+  ...SRT.map((item, index) => ({
+    title: `Situation reaction practice ${index + 1}`,
+    category: "SRT practice",
+    body: `Prompt: ${item.s} Guidance: ${item.teach}`,
+  })),
+  ...SCT.map((prompt, index) => ({
+    title: `Sentence completion prompt ${index + 1}`,
+    category: "SCT practice",
+    body: prompt,
+  })),
+  ...TAT.map((item) => ({
+    title: item.title,
+    category: "Picture-story writing practice",
+    body: `Scene: ${item.scene} Guidance: ${item.teach}`,
+  })),
+  ...INTERVIEW.map((item) => ({
+    title: item.title,
+    category: "Interview practice",
+    body: `Question: ${item.prompt} Guidance: ${item.teach}`,
+  })),
+  ...LECTURETTE.map((item) => ({
+    title: item.title,
+    category: "Lecturette practice",
+    body: `Topic: ${item.prompt} Guidance: ${item.teach}`,
+  })),
+  ...GPE.map((item) => ({
+    title: item.title,
+    category: "Group planning practice",
+    body: `Scenario: ${item.prompt} Guidance: ${item.teach}`,
+  })),
+  ...COMMAND.map((item) => ({
+    title: item.title,
+    category: "Team coordination practice",
+    body: `Scenario: ${item.prompt} Guidance: ${item.teach}`,
+  })),
+  ...OLQS.map((item) => ({
+    title: item.name,
+    category: "Officer-like qualities study",
+    body: item.means,
+  })),
+  ...MISTAKES.map((item, index) => ({
+    title: `Common preparation mistake ${index + 1}`,
+    category: "Study review",
+    body: item,
+  })),
 ];
 
 function carryContext(question: string): boolean {
