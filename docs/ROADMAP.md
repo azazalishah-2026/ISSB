@@ -1130,3 +1130,16 @@ This is original educational content, not official ISSB questions. No production
 - [ ] Next: build the original regional geography and international-organisations comparison exercise, then audit pagination and sync-ledger edge cases.
 
 No migration was applied, no production data was changed, and the daily sync / AI summary settings remain disabled.
+
+
+### Execution log update — regional organisations and strategic geography comparison (27 December 2026)
+
+- [x] Complete and verify Current Affairs publication-freshness work; tests, typecheck and build passed in [run 52004453695](https://github.com/azazalishah-2026/ISSB/actions/runs/52004453695), with related implementation/test runs [52004444562](https://github.com/azazalishah-2026/ISSB/actions/runs/52004444562) and [52004448816](https://github.com/azazalishah-2026/ISSB/actions/runs/52004448816).
+- [x] Add a new original Knowledge Atlas comparison topic covering SAARC, SCO, OIC, ASEAN, NATO, ECO and BIMSTEC, plus Pakistan's regional passes and key maritime chokepoints.
+- [x] Add 23 comparative reference facts and 12 original MCQs with explanations.
+- [x] Attach official organisation portals and UN geospatial reference; keep changing membership counts and office-holders out of static notes.
+- [x] Add automated checks for minimum topic coverage, required concepts, HTTPS sources, unique question stems, four distinct options, valid answer indexes and explanations.
+- [ ] Verify the comparison topic implementation with GitHub Actions tests, typecheck and build.
+- [ ] Browser-test Knowledge Atlas navigation and responsive display on mobile and desktop.
+
+No production database, learner records, main branch, paid service or deployment was changed.
