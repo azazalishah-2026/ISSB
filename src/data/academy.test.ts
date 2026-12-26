@@ -6,6 +6,7 @@ import { ENGLISH, GK, KINDS, MATHS, NONVERBAL, SCIENCE, SRT, TAT, VERBAL, WAT } 
 import { CURRICULUM_NODES, curriculumForTrack, curriculumNodeById } from "./curriculum.ts";
 import { buildPlanDays } from "./plans.ts";
 import { buildAdaptiveRecommendations } from "./adaptive-learning.ts";
+import { createMistakeNote, parseMistakeNotes, serializeMistakeNotes } from "./mistake-notebook.ts";
 
 test("all eight academy courses have a complete original six-lesson outline", () => {
   assert.equal(COURSE_CURRICULA.length, 8);
@@ -101,4 +102,34 @@ test("one low score is not labelled a weak area without repeated evidence", () =
   assert.ok(english);
   assert.equal(english.averageScore, 30);
   assert.ok(!english.reason.includes("Revisit the explanation"));
+});
+
+
+test("mistake notebook accepts valid entries and trims user text", () => {
+  const note = createMistakeNote({
+    id: "note-1", topic: "  Maths  ", prompt: "  Ratio question  ",
+    correction: "  Compare both quantities using the same unit.  ", createdAt: "2026-12-26T10:00:00.000Z",
+  });
+  assert.ok(note);
+  assert.equal(note.topic, "Maths");
+  assert.equal(note.prompt, "Ratio question");
+  assert.equal(note.reviewed, false);
+});
+
+test("mistake notebook rejects incomplete entries and safely parses malformed storage", () => {
+  assert.equal(createMistakeNote({
+    id: "note-2", topic: "", prompt: "Question", correction: "Correction", createdAt: "2026-12-26T10:00:00.000Z",
+  }), null);
+  assert.deepEqual(parseMistakeNotes("not-json"), []);
+  assert.deepEqual(parseMistakeNotes(JSON.stringify({ topic: "not an array" })), []);
+});
+
+test("mistake notebook serialization keeps only valid entries", () => {
+  const note = createMistakeNote({
+    id: "note-3", topic: "English", prompt: "Grammar point", correction: "Check subject-verb agreement.",
+    createdAt: "2026-12-26T10:00:00.000Z",
+  });
+  assert.ok(note);
+  const restored = parseMistakeNotes(serializeMistakeNotes([note, { invalid: true } as never]));
+  assert.deepEqual(restored, [note]);
 });
