@@ -1,0 +1,42 @@
+# Current Affairs Migration 0004 — Static Integration Audit
+
+**Audit date:** 27 December 2026  
+**Branch:** `issb/dual-track-redesign`  
+**Reviewed commit:** `8a98784fbe1e629c8ce36ebd4fdfbe4561be39ae`  
+**Scope:** Static repository review only. No database connection, migration execution, sync request, deployment, or browser test was performed.
+
+## Executive result
+
+**Status: NOT CLEARED FOR PRODUCTION ACTIVATION.** Migration 0004 is additive in shape and its declared prerequisites are present in migration 0003, but the end-to-end release gate is incomplete. Keep `CURRENT_AFFAIRS_SYNC_ENABLED` unset/false and AI summaries disabled until the target database, migration history, backup/restore path, and non-production test are verified.
+
+## Verified findings
+
+1. **Database target.** `src/lib/db.ts` selects PostgreSQL only when server-side `DATABASE_URL` is non-empty; otherwise it selects an in-memory PGLite fallback. The Current Affairs server module imports this server-only database client. The target must therefore be verified from the actual deployment environment; repository code alone cannot identify the production database instance or branch.
+2. **Feature-control prerequisite.** Migration 0003 creates `feature_controls` with `feature_key` as its primary key, `enabled boolean not null default true`, and `lock_message text not null default ''`. Migration 0004's insert is compatible with those columns and uses `ON CONFLICT (feature_key) DO NOTHING`.
+3. **Feature-control semantics.** The Current Affairs archive route does not read `feature_controls`. The shared `assertActive` helper in `src/lib/issb/api.ts` checks feature controls for selected authenticated learner actions, but the public archive GET route is not wired to that helper. Consequently, the migration's `current-affairs` flag is currently an inert row for this route; it does not enable/disable the archive UI or GET API. Do not describe it as an effective access gate.
+4. **Public archive API.** `GET /api/current-affairs` returns archive records and sync metadata without authentication and applies a short public cache header. This is consistent with the public archive product design, but it means imported headlines/excerpts and the latest sync status are intentionally public. Do not store private notes or learner data in these tables.
+5. **Sync endpoint.** `POST /api/current-affairs` checks the server-only `CURRENT_AFFAIRS_SYNC_ENABLED` switch first, then requires a non-empty `CRON_SECRET` and compares the exact Bearer header using a length check and `timingSafeEqual`. This is a useful defense-in-depth sequence. The endpoint returns generic failure details to callers rather than database/provider error contents.
+6. **Migration prerequisites and shape.** Migration 0004 creates the two tables and indexes, and its `feature_controls` dependency is satisfied by migration 0003 when migrations are applied in order. Article URL uniqueness supports the upsert conflict target. The sync ledger has one row per UTC `sync_date`.
+7. **Migration execution caveat.** `scripts/migrate.mjs` describes itself as a deploy-time migrator, but the current `package.json` build script is `node scripts/with-app-env.mjs vite build`; it does not invoke `scripts/migrate.mjs`. The migration script is therefore not proven to run during the current configured build command. Treat migration application as a separately controlled operation and verify the deployment's actual build settings rather than relying on the script comment or assuming deploy applies it.
+8. **Feed input bounds.** The importer checks the HTTP `Content-Length` header before calling `response.text()`, and the parser rejects strings over 1 MB. If a feed omits or misreports `Content-Length`, the full response is still buffered before the parser rejects it. This is a resource-boundary gap; a future hardening change should enforce the byte limit while streaming the response body.
+9. **AI fallback.** AI summarisation is gated by both a server-only provider key and `CURRENT_AFFAIRS_AI_ENABLED === 'true'`; the feed excerpts remain the fallback. No provider key or AI activation was inspected or changed in this audit.
+10. **Retry/lease behavior.** The sync implementation supports retry of failed/partial runs and fences ledger completion/failure updates using the claimed `started_at` timestamp. This protects ledger state from stale attempts, but it does not prove that an expired worker cannot still finish article upserts after a newer worker has claimed the ledger. Database-backed concurrency tests remain a release requirement.
+
+## Release gates still required
+
+- Confirm the exact production Vercel project, server-side `DATABASE_URL` target, PostgreSQL provider, and database branch without disclosing credentials.
+- Verify the live `_migrations` history and confirm whether migrations 0001–0004 have actually been applied; do not infer state from Git commits.
+- Take a provider backup/snapshot and verify a practical restore path.
+- Apply migration 0004 only to a disposable/non-production database first; test table creation, public archive reads, URL upserts, partial/failed retries, and concurrent lease claims.
+- Decide whether `current-affairs` should be a real feature-control key. If so, wire it into the appropriate server route/UI checks and add tests; otherwise remove misleading assumptions from documentation and treat it as metadata only in a separately reviewed migration.
+- Enforce the 1 MB response cap during streaming, not only through an optional response header.
+- Verify Vercel cron schedule behavior and production environment-variable scope. Keep the sync switch off until the above gates pass.
+- Complete mobile and desktop browser checks after a safe non-production environment is available.
+
+## Explicitly not performed
+
+- No migration was applied to PGLite or PostgreSQL by this audit.
+- No production or non-production database was queried.
+- No environment variables, secrets, cron settings, or AI settings were read or changed.
+- No sync endpoint was invoked.
+- No deployment, production data mutation, or browser test was performed.
