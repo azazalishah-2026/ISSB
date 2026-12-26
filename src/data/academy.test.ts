@@ -86,12 +86,13 @@ test("adaptive recommendations prioritize repeated weak areas and ignore invalid
     { kind: "maths", score: 45 }, { kind: "maths", score: 55 },
     { kind: "verbal", score: 90 }, { kind: "unknown-kind", score: 1 },
     { kind: "science", score: 120 },
-  ]);
+  ], 6);
   assert.equal(recommendations[0]?.kind, "maths");
   assert.equal(recommendations[0]?.averageScore, 50);
   assert.equal(recommendations[0]?.attempts, 2);
   assert.ok(recommendations.some((item) => item.kind === "nonverbal" && item.averageScore === null));
-  assert.ok(!recommendations.some((item) => item.kind === "unknown-kind" || item.kind === "science"));
+  assert.ok(!recommendations.some((item) => item.kind === "unknown-kind"));
+  assert.ok(recommendations.some((item) => item.kind === "science" && item.averageScore === null));
 });
 
 test("one low score is not labelled a weak area without repeated evidence", () => {
