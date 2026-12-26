@@ -1116,3 +1116,17 @@ The regional study material is original and is not represented as official ISSB 
 - [ ] Continue with a dedicated regional-comparison practice pack and review Current Affairs source freshness/date handling. Do not enable archive sync or mutate production data without a separate review and approval.
 
 This is original educational content, not official ISSB questions. No production database, learner records, main branch, paid service or deployment was changed.
+
+
+### Execution log update — Current Affairs publication freshness (27 December 2026)
+
+- [x] Verify expanded geography/organisations batch commit `db9452620a7c176d7af1d5505f1262f53638e622` with GitHub Actions run [52004145836](https://github.com/azazalishah-2026/ISSB/actions/runs/52004145836): `npm test`, `npm run typecheck` and `npm run build` all passed.
+- [x] Audit Current Affairs parser, server importer, API route, archive UI and migration 0004 without applying the migration or enabling sync.
+- [x] Add publication-age classification based only on the publisher's `publishedAt` value: within 24 hours, within 7 days, older archive, future timestamp requiring verification, or publication date unavailable.
+- [x] Display the freshness classification beside the publication timestamp so imported/archived older stories are not mistaken for breaking news.
+- [x] Add deterministic boundary tests for recent, week-old, older, future, missing and invalid publication timestamps.
+- [ ] Verify this implementation with GitHub Actions: tests, TypeScript typecheck and production build.
+- [ ] Browser-test the Current Affairs Centre on mobile and desktop; production archive activation remains blocked pending migration review, backup and explicit approval.
+- [ ] Next: build the original regional geography and international-organisations comparison exercise, then audit pagination and sync-ledger edge cases.
+
+No migration was applied, no production data was changed, and the daily sync / AI summary settings remain disabled.
