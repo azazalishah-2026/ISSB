@@ -67,3 +67,17 @@ export function upcomingRevisionCount(items: RevisionItem[], now = new Date().to
   const timestamp = Date.parse(now);
   return Number.isFinite(timestamp) ? items.filter((item) => Date.parse(item.dueAt) > timestamp).length : 0;
 }
+
+/** Add only new topic names, preserving every existing learner schedule entry. */
+export function addRevisionTopics(items: RevisionItem[], topics: string[], now = new Date().toISOString()): RevisionItem[] {
+  const known = new Set(items.map((item) => item.topic.trim().toLocaleLowerCase()));
+  const next = [...items];
+  for (const [index, raw] of topics.entries()) {
+    const topic = raw.trim().slice(0, 120);
+    const normalized = topic.toLocaleLowerCase();
+    if (!topic || known.has(normalized) || next.length >= MAX_ITEMS) continue;
+    const item = createRevisionItem({ id: `revision-auto-${Date.parse(now)}-${index}`, topic, now });
+    if (item) { next.push(item); known.add(normalized); }
+  }
+  return next;
+}
