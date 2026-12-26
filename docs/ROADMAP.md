@@ -1101,3 +1101,18 @@ All questions are original academy practice material, not official ISSB question
 - [ ] Next priority: add a sourced regional organisations and geography comparison exercise, then review current-affairs ingestion freshness and source-date display without enabling any archive sync or production data mutation.
 
 The regional study material is original and is not represented as official ISSB questions. No production database, learner records, main branch, paid service or deployment was changed.
+
+
+### Execution log update — expanded regional geography and international organisations (27 December 2026)
+
+- [x] Verify corrected regional-topic implementation commit `d107f7c77f1ff2c1ff83d2692570fdfa60bf210b` with GitHub Actions run [52003579177](https://github.com/azazalishah-2026/ISSB/actions/runs/52003579177): all verification jobs passed.
+- [x] Expand Pakistan regional geography from 27 to 55 original facts and from 12 to 27 MCQs.
+- [x] Add river-system coverage: Indus, Jhelum, Chenab, Ravi, Sutlej, Panjnad, Kabul, Swat, Panjkora and Chitral/Kunar.
+- [x] Add northern and regional geography: Lowari and Shandur passes, Deosai, Potohar, Thar and Kharan deserts, Makran Coast, Indus Delta, mangroves, K2, Nanga Parbat and Tirich Mir.
+- [x] Expand International Organisations from 11 to 41 facts and from 8 to 23 MCQs, covering SAARC, SCO, OIC, ASEAN, NATO, WHO, ILO, WTO, FAO, UNESCO, IMF and World Bank.
+- [x] Add official source references for SAARC, SCO, OIC, WHO, ILO, WTO and UN specialised agencies. Leadership and other time-sensitive figures remain outside timeless study facts.
+- [x] Strengthen automated tests for the new geography subtopics and minimum organisation-topic coverage.
+- [ ] Verify the expansion and test commits through GitHub Actions: tests, typecheck and production build.
+- [ ] Continue with a dedicated regional-comparison practice pack and review Current Affairs source freshness/date handling. Do not enable archive sync or mutate production data without a separate review and approval.
+
+This is original educational content, not official ISSB questions. No production database, learner records, main branch, paid service or deployment was changed.
