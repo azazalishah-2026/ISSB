@@ -1,4 +1,5 @@
 import { getSql } from "@/lib/db";
+import { currentAffairsFeatureEnabled } from "@/lib/current-affairs-feature";
 import { decodeCurrentAffairsCursor, encodeCurrentAffairsCursor } from "@/lib/current-affairs-cursor";
 import {
   CURRENT_AFFAIRS_FEEDS,
@@ -95,7 +96,7 @@ export class CurrentAffairsDisabledError extends Error {
 async function assertCurrentAffairsEnabled(): Promise<void> {
   const sql = await getSql();
   const rows = await sql<{ enabled: boolean }>`select enabled from feature_controls where feature_key = 'current-affairs' limit 1`;
-  if (!rows[0]?.enabled) throw new CurrentAffairsDisabledError();
+  if (!currentAffairsFeatureEnabled(rows[0])) throw new CurrentAffairsDisabledError();
 }
 
 export async function listCurrentAffairs(options: {
