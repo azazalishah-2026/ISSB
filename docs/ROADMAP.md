@@ -888,7 +888,7 @@ A release is not complete because it looks attractive. It must meet all of these
 | CSS application organiser | Planned, locked |
 | Official notice registry | Source list and design documented; live sync not complete |
 | Current Affairs archive | Migration/sync approval still required |
-| Adaptive infinite-learning engine | Planned; not yet complete |
+| Adaptive learning foundations | Partial: attempt-based recommendations and local mistake notebook are implemented; spaced repetition and expanded content remain planned |
 | Full frontend redesign | Planned; not yet complete |
 | Private PDF/OCR workspace | Planned |
 | Signed Android APK | Not yet verified |
@@ -964,3 +964,20 @@ The first full test run executed 78 tests: 77 passed and one curriculum-registry
 - [x] Add tests for repeated low scores, invalid data, starter recommendations and single-attempt caution.
 - [ ] Re-run CI after the TypeScript correction and adaptive UI changes; confirm test, typecheck and build stages separately.
 - [ ] Build persistent mistake notebook with learner-controlled notes and review state.
+
+
+### Execution log update — mistake notebook batch (26 December 2026)
+
+- [x] Add bounded, validated mistake-note data helpers in `src/data/mistake-notebook.ts`.
+- [x] Add a learner-facing Mistake Notebook to the Progress page.
+- [x] Store entries locally per authenticated user ID in the current browser; no database schema or server endpoint was added.
+- [x] Support topic, question/concept reference, learner-written correction, review status, deletion and clearing the local notebook.
+- [x] Add a 100-entry cap and field-length limits; reject incomplete entries and ignore malformed stored records.
+- [x] Display a clear privacy notice: notes remain in browser storage and can be lost when site data is cleared; learners should not enter credentials or sensitive identifiers.
+- [x] Add automated tests for valid entry creation, required fields, malformed storage and safe serialization.
+- [x] Verify GitHub Actions run [51995929241](https://github.com/azazalishah-2026/ISSB/actions/runs/51995929241): `npm test`, `npm run typecheck` and `npm run build` all succeeded on commit `f895d76632a22fef7b78424f7a8772110db727fd`.
+- [ ] Browser-test notebook create/review/delete/clear flows on mobile and desktop.
+- [ ] Add spaced-repetition scheduling and review reminders after validating the learner workflow; do not create a database migration for this without a separate schema review.
+- [ ] Continue expanding and source-checking the question/content bank.
+
+No production database, existing learner records, main branch, or deployment was changed in this batch.
