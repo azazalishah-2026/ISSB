@@ -4,6 +4,7 @@ import { COURSE_CURRICULA, KNOWLEDGE_TOPICS } from "./academy.ts";
 import { CHAPTERS } from "./manual.ts";
 import { ENGLISH, GK, KINDS, MATHS, NONVERBAL, SCIENCE, SRT, TAT, VERBAL, WAT } from "./bank.ts";
 import { CURRICULUM_NODES, curriculumForTrack, curriculumNodeById } from "./curriculum.ts";
+import { buildPlanDays } from "./plans.ts";
 
 test("all eight academy courses have a complete original six-lesson outline", () => {
   assert.equal(COURSE_CURRICULA.length, 8);
@@ -62,4 +63,19 @@ test("expandable curriculum registry maps existing content without duplicate ide
   assert.ok(curriculumNodeById("knowledge:pakistan-affairs"));
   assert.ok(curriculumNodeById("history:pakistan-history-major-events"));
   assert.ok(CURRICULUM_NODES.every((node) => node.status === "needs-review" || node.sourceCount > 0));
+});
+
+test("study plans progress through distinct phases without repeating a seven-day rotation", () => {
+  const seven = buildPlanDays("7-day");
+  const fourteen = buildPlanDays("14-day");
+  const thirty = buildPlanDays("30-day");
+  assert.equal(seven.length, 7);
+  assert.equal(fourteen.length, 14);
+  assert.equal(thirty.length, 30);
+  assert.deepEqual(seven, fourteen.slice(0, 7));
+  assert.deepEqual(fourteen, thirty.slice(0, 14));
+  assert.equal(new Set(thirty.map((day) => day.title)).size, 30);
+  const keys = thirty.flatMap((day) => day.tasks.map((item) => item.key));
+  assert.equal(new Set(keys).size, keys.length);
+  assert.ok(thirty.every((day) => day.tasks.length >= 2 && day.tasks.every((item) => item.minutes > 0 && item.href.startsWith("/"))));
 });
