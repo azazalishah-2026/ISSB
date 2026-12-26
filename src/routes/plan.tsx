@@ -33,7 +33,8 @@ function StudyPlanPage() {
 
   const activePlan = PLAN_OPTIONS.find((item) => item.code === activeCode);
   const days = useMemo(() => activeCode ? buildPlanDays(activeCode) : [], [activeCode]);
-  const done = checkins.filter((item) => item.completed).length;
+  const activeTaskKeys = new Set(days.flatMap((day) => day.tasks.map((task) => task.key)));
+  const done = checkins.filter((item) => item.completed && activeTaskKeys.has(item.taskKey)).length;
   const total = days.reduce((sum, day) => sum + day.tasks.length, 0);
   const percent = total ? Math.round((done / total) * 100) : 0;
 
