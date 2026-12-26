@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Activity, BookOpen, CalendarDays, ChartNoAxesCombined, CircleHelp, GraduationCap, MessageSquareText, ShieldCheck, Sparkles, UserRound, Bot } from "lucide-react";
+import { Activity, BookOpen, CalendarDays, ChartNoAxesCombined, CircleHelp, GraduationCap, MessageSquareText, ShieldCheck, Sparkles, UserRound, Bot, Download } from "lucide-react";
 import { useMe } from "@/components/me";
 import { Card, PageTitle } from "@/components/shell";
 
@@ -7,6 +7,7 @@ export const Route = createFileRoute("/more")({ component: More });
 const LINKS = [
   { to: "/knowledge", label: "Knowledge atlas", detail: "Countries, oceans, geography and science", icon: BookOpen },
   { to: "/offline-study", label: "Study assistant", detail: "Ask questions from the on-device study library", icon: Bot },
+  { to: "/install", label: "Install on phone", detail: "Add ISSB Master to your Home Screen", icon: Download },
   { to: "/plan", label: "Study plan", detail: "7, 14 or 30-day personal routine", icon: CalendarDays },
   { to: "/progress", label: "Progress", detail: "Saved practice history and review", icon: ChartNoAxesCombined },
   { to: "/physical", label: "Activity journal", detail: "Balanced wellbeing log", icon: Activity },
