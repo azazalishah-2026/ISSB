@@ -54,7 +54,7 @@ test("study library and practice banks have sufficient English-language coverage
 
 
 test("expandable curriculum registry maps existing content without duplicate identifiers", () => {
-  assert.ok(CURRICULUM_NODES.length >= 45);
+  assert.equal(CURRICULUM_NODES.length, COURSE_CURRICULA.length + KNOWLEDGE_TOPICS.length + CHAPTERS.length + 1);
   const ids = CURRICULUM_NODES.map((node) => node.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.ok(curriculumForTrack("issb").length > 0);
