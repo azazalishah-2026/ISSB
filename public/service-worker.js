@@ -1,5 +1,5 @@
 const CACHE_NAME = "issb-master-shell-v1";
-const SHELL_PAGES = ["/", "/offline-study", "/knowledge", "/learn", "/courses", "/current-affairs"];
+const SHELL_PAGES = ["/", "/offline-study", "/knowledge", "/learn"];
 const PRIVATE_PREFIXES = ["/api/", "/auth/", "/account", "/admin", "/progress", "/plan", "/piq", "/feedback", "/login"];
 
 self.addEventListener("install", (event) => {
@@ -7,9 +7,9 @@ self.addEventListener("install", (event) => {
     const cache = await caches.open(CACHE_NAME);
     await Promise.all(SHELL_PAGES.map(async (path) => {
       try {
-        const response = await fetch(path, { cache: "reload", credentials: "same-origin" });
+        const response = await fetch(new URL(path, self.location.origin), { cache: "reload", credentials: "omit" });
         if (response.ok && response.headers.get("content-type")?.includes("text/html")) {
-          await cache.put(path, response);
+          await cache.put(new Request(new URL(path, self.location.origin)), response);
         }
       } catch {
         // One optional page failing must not prevent installation of the shell.
@@ -41,13 +41,13 @@ self.addEventListener("fetch", (event) => {
       try {
         const response = await fetch(request);
         if (response.ok && response.headers.get("content-type")?.includes("text/html")) {
-          await cache.put(url.pathname, response.clone());
+          await cache.put(new Request(new URL(url.pathname, self.location.origin)), response.clone());
         }
         return response;
       } catch {
-        const cached = await cache.match(url.pathname);
+        const cached = await cache.match(new Request(new URL(url.pathname, self.location.origin)));
         if (cached) return cached;
-        const shell = await cache.match("/");
+        const shell = await cache.match(new Request(new URL("/", self.location.origin)));
         if (shell) return shell;
         return new Response("Connect to the internet once to prepare the offline study library.", {
           status: 503,
