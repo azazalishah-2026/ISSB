@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { createFileRoute } from "@tanstack/react-router";
-import { listCurrentAffairs, syncCurrentAffairs } from "@/lib/current-affairs.server";
+import { InvalidCurrentAffairsCursorError, listCurrentAffairs, syncCurrentAffairs } from "@/lib/current-affairs.server";
 
 function matchesCronSecret(header: string | null, secret: string): boolean {
   if (!header) return false;
@@ -23,7 +23,10 @@ export const Route = createFileRoute("/api/current-affairs")({
           return Response.json(result, {
             headers: { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" },
           });
-        } catch {
+        } catch (error) {
+          if (error instanceof InvalidCurrentAffairsCursorError) {
+            return Response.json({ error: "invalid_cursor", message: error.message }, { status: 400 });
+          }
           return Response.json({
             error: "archive_not_ready",
             message: "The Current Affairs archive is waiting for its reviewed database migration.",
