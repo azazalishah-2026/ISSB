@@ -668,7 +668,63 @@ KNOWLEDGE_TOPICS.push(
       { question: "Media literacy includes the ability to:", options: ["Evaluate information and messages", "Believe every headline", "Ignore publication dates", "Share every rumour"], answer: 0, explanation: "Media literacy involves interpreting and evaluating messages." },
       { question: "Cultural heritage may include:", options: ["Traditions, places and knowledge", "Only modern buildings", "Only sports scores", "Only commercial products"], answer: 0, explanation: "Cultural heritage includes tangible and intangible inheritance." },
     ],
-  },
+  },,
+  {
+    slug: "pakistan-regional-geography",
+    title: "Pakistan's neighbours & regional geography",
+    category: "Pakistan",
+    summary: "Pakistan's borders, neighbouring states, passes, regional waterways and geographic links with South, Central and West Asia. Border and route conditions can change; this topic teaches stable geography, not travel advice.",
+    facts: [
+      { term: "Pakistan's geographic position", detail: "Pakistan lies in South Asia, at a geographic crossroads linking South Asia with parts of Central Asia and West Asia." },
+      { term: "Eastern neighbour", detail: "India lies to the east and southeast of Pakistan." },
+      { term: "North-eastern neighbour", detail: "China lies to the north and northeast of Pakistan, alongside Gilgit-Baltistan." },
+      { term: "Western neighbour", detail: "Iran lies to the west and southwest of Pakistan." },
+      { term: "North-western neighbour", detail: "Afghanistan lies to the northwest and west of Pakistan." },
+      { term: "Southern maritime geography", detail: "The Arabian Sea lies to Pakistan's south and forms its coastline." },
+      { term: "Tajikistan and the Wakhan Corridor", detail: "Pakistan does not share a direct land border with Tajikistan; Afghanistan's narrow Wakhan Corridor separates them." },
+      { term: "Pakistan's northern highlands", detail: "The northern region includes parts of the Hindu Kush, Karakoram and Himalayan mountain systems." },
+      { term: "Karakoram Range", detail: "The Karakoram contains K2 and extensive high mountain glaciers in northern Pakistan and adjoining regions." },
+      { term: "Hindu Kush", detail: "The Hindu Kush extends through Afghanistan and northern Pakistan; Tirich Mir in Chitral is its highest peak." },
+      { term: "Indus Plain", detail: "The Indus River and its tributaries support the extensive plains of Punjab and Sindh." },
+      { term: "Balochistan Plateau", detail: "The plateau occupies much of western Pakistan and extends towards the Iranian plateau." },
+      { term: "Arabian Sea", detail: "The Arabian Sea is part of the northern Indian Ocean and borders Pakistan's southern coast." },
+      { term: "Gulf of Oman", detail: "The Gulf of Oman connects the Arabian Sea with the Strait of Hormuz and lies southwest of Pakistan." },
+      { term: "Strait of Hormuz", detail: "This strategic waterway connects the Persian Gulf with the Gulf of Oman." },
+      { term: "Khunjerab Pass", detail: "A high mountain pass in Gilgit-Baltistan on the Pakistan-China border; the Karakoram Highway crosses this pass." },
+      { term: "Khyber Pass", detail: "A historic mountain route connecting the Peshawar region with eastern Afghanistan." },
+      { term: "Bolan Pass", detail: "A historic route through the mountains of Balochistan, linking the Sibi area with the Quetta region." },
+      { term: "Karakoram Highway", detail: "A major road connection between Pakistan and China that crosses the Khunjerab Pass." },
+      { term: "Pakistan and Central Asia", detail: "Pakistan's location south of Afghanistan gives it geographic proximity to Central Asian states, but Afghanistan lies between Pakistan and much of Central Asia." },
+      { term: "Pakistan and West Asia", detail: "Pakistan's western location connects its regional geography with Iran and the wider West Asian region." },
+      { term: "Neighbouring capitals — Afghanistan", detail: "Kabul is the capital of Afghanistan." },
+      { term: "Neighbouring capitals — China", detail: "Beijing is the capital of China." },
+      { term: "Neighbouring capitals — India", detail: "New Delhi is the capital of India." },
+      { term: "Neighbouring capitals — Iran", detail: "Tehran is the capital of Iran." },
+      { term: "Regional geography and diplomacy", detail: "Geographic proximity can shape trade, migration, transport, environmental cooperation and diplomacy, but it does not determine a country's policy by itself." },
+      { term: "Border information discipline", detail: "Distinguish geographic facts from political claims, disputed boundaries, border closures and current security conditions; verify changing details from dated official sources." }
+    ],
+    questions: [
+      { question: "Which country lies to the northeast of Pakistan?", options: ["Iran", "China", "Oman", "Saudi Arabia"], answer: 1, explanation: "China lies to the north and northeast of Pakistan." },
+      { question: "Which sea forms Pakistan's southern coastline?", options: ["Red Sea", "Black Sea", "Arabian Sea", "Caspian Sea"], answer: 2, explanation: "Pakistan's southern coastline faces the Arabian Sea." },
+      { question: "Which country lies to the west and southwest of Pakistan?", options: ["Iran", "Nepal", "Bangladesh", "Myanmar"], answer: 0, explanation: "Iran is Pakistan's western and southwestern neighbour." },
+      { question: "Does Pakistan share a direct land border with Tajikistan?", options: ["Yes, in the south", "Yes, near Karachi", "No, the Wakhan Corridor separates them", "No, the Arabian Sea separates them"], answer: 2, explanation: "Afghanistan's Wakhan Corridor lies between Pakistan and Tajikistan." },
+      { question: "Which pass connects Pakistan with China through the Karakoram Highway?", options: ["Khyber Pass", "Bolan Pass", "Khunjerab Pass", "Lowari Pass"], answer: 2, explanation: "The Karakoram Highway crosses the Khunjerab Pass on the Pakistan-China border." },
+      { question: "The historic Khyber Pass is associated with the route between Peshawar and:", options: ["Eastern Afghanistan", "Southern India", "Central Iran", "The Arabian Peninsula"], answer: 0, explanation: "The Khyber Pass is a historic route linking the Peshawar region with eastern Afghanistan." },
+      { question: "Which mountain system includes Tirich Mir?", options: ["Karakoram", "Hindu Kush", "Andes", "Alps"], answer: 1, explanation: "Tirich Mir, in Chitral, is the highest peak of the Hindu Kush." },
+      { question: "Which waterway connects the Persian Gulf with the Gulf of Oman?", options: ["Strait of Gibraltar", "Strait of Malacca", "Strait of Hormuz", "Bering Strait"], answer: 2, explanation: "The Strait of Hormuz connects the Persian Gulf with the Gulf of Oman." },
+      { question: "What is the capital of Afghanistan?", options: ["Tehran", "Kabul", "Beijing", "New Delhi"], answer: 1, explanation: "Kabul is Afghanistan's capital." },
+      { question: "Which physical region covers much of western Pakistan?", options: ["Balochistan Plateau", "Amazon Basin", "Deccan Plateau", "Tibetan Plateau"], answer: 0, explanation: "The Balochistan Plateau is a major physical region in western Pakistan." },
+      { question: "Which historic pass is located in Balochistan?", options: ["Bolan Pass", "Khunjerab Pass", "Khyber Pass", "Nathu La"], answer: 0, explanation: "Bolan Pass is a historic route through the mountains of Balochistan." },
+      { question: "Which statement about Pakistan's regional geography is accurate?", options: ["Pakistan directly borders every Central Asian state", "Pakistan has no coastline", "Afghanistan lies between Pakistan and much of Central Asia", "China lies west of Pakistan"], answer: 2, explanation: "Afghanistan separates Pakistan from much of Central Asia; Pakistan has no direct border with Tajikistan." }
+    ],
+    sources: [
+      { label: "Pakistan Bureau of Statistics — National Census Report 2023, location and boundaries", url: "https://www.pbs.gov.pk/wp-content/uploads/2020/07/National-Census-Report-2023-2.pdf" },
+      { label: "Government of Pakistan, Board of Investment — Pakistan at a glance", url: "https://www.invest.gov.pk/pakistan-at-a-glance" },
+      { label: "National Disaster Management Authority — National Disaster Mitigation Plan, Pakistan at a glance", url: "https://ndma.gov.pk/public/storage/plans/July2024/VdJWG822N7jzkEXKUsyh.pdf" },
+      { label: "Government of Pakistan — Salam Pakistan, transport and Karakoram Highway", url: "https://www.salampakistan.gov.pk/planning/getting-around" },
+      { label: "Pakistan Ministry of Foreign Affairs — United Nations and foreign relations", url: "https://www.mofa.gov.pk/pages/united-nations" }
+    ]
+  }
 );
 
 export type CourseLesson = { key: string; title: string; summary: string; points: string[]; practiceKind?: string };
