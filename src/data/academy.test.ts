@@ -5,6 +5,7 @@ import { CHAPTERS } from "./manual.ts";
 import { ENGLISH, GK, KINDS, MATHS, NONVERBAL, SCIENCE, SRT, TAT, VERBAL, WAT } from "./bank.ts";
 import { CURRICULUM_NODES, curriculumForTrack, curriculumNodeById } from "./curriculum.ts";
 import { buildPlanDays } from "./plans.ts";
+import { buildAdaptiveRecommendations } from "./adaptive-learning.ts";
 
 test("all eight academy courses have a complete original six-lesson outline", () => {
   assert.equal(COURSE_CURRICULA.length, 8);
@@ -78,4 +79,25 @@ test("study plans progress through distinct phases without repeating a seven-day
   const keys = thirty.flatMap((day) => day.tasks.map((item) => item.key));
   assert.equal(new Set(keys).size, keys.length);
   assert.ok(thirty.every((day) => day.tasks.length >= 2 && day.tasks.every((item) => item.minutes > 0 && item.href.startsWith("/"))));
+});
+
+test("adaptive recommendations prioritize repeated weak areas and ignore invalid attempts", () => {
+  const recommendations = buildAdaptiveRecommendations([
+    { kind: "maths", score: 45 }, { kind: "maths", score: 55 },
+    { kind: "verbal", score: 90 }, { kind: "unknown-kind", score: 1 },
+    { kind: "science", score: 120 },
+  ]);
+  assert.equal(recommendations[0]?.kind, "maths");
+  assert.equal(recommendations[0]?.averageScore, 50);
+  assert.equal(recommendations[0]?.attempts, 2);
+  assert.ok(recommendations.some((item) => item.kind === "nonverbal" && item.averageScore === null));
+  assert.ok(!recommendations.some((item) => item.kind === "unknown-kind" || item.kind === "science"));
+});
+
+test("one low score is not labelled a weak area without repeated evidence", () => {
+  const recommendations = buildAdaptiveRecommendations([{ kind: "english", score: 30 }]);
+  const english = recommendations.find((item) => item.kind === "english");
+  assert.ok(english);
+  assert.equal(english.averageScore, 30);
+  assert.ok(!english.reason.includes("Revisit the explanation"));
 });
