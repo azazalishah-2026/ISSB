@@ -1,22 +1,33 @@
 import { useEffect, useMemo, useState } from "react";
 import { CalendarClock, Check, Clock3, Plus, Trash2 } from "lucide-react";
 import { Btn, Card, Field, inputCls, SectionHeading } from "@/components/shell";
-import { createRevisionItem, dueRevisionItems, parseRevisionItems, scheduleRevision, serializeRevisionItems, upcomingRevisionCount, type RevisionItem, type RevisionRating } from "@/data/spaced-revision";
+import { parseMistakeNotes } from "@/data/mistake-notebook";
+import { buildAdaptiveRecommendations, type LearningAttempt } from "@/data/adaptive-learning";
+import { addRevisionTopics, createRevisionItem, dueRevisionItems, parseRevisionItems, scheduleRevision, serializeRevisionItems, upcomingRevisionCount, type RevisionItem, type RevisionRating } from "@/data/spaced-revision";
 
 function keyFor(userId: string) { return `issb-spaced-revision:v1:${userId}`; }
 function dateLabel(value: string) { return new Date(value).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
 
-export function SpacedRevision({ userId }: { userId: string }) {
+export function SpacedRevision({ userId, attempts }: { userId: string; attempts: LearningAttempt[] }) {
   const [items, setItems] = useState<RevisionItem[]>([]);
   const [topic, setTopic] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [message, setMessage] = useState("");
   const now = new Date().toISOString();
   useEffect(() => {
-    try { setItems(parseRevisionItems(window.localStorage.getItem(keyFor(userId)))); }
-    catch { setMessage("This browser could not read your revision schedule."); }
+    try {
+      const saved = parseRevisionItems(window.localStorage.getItem(keyFor(userId)));
+      const weakTopics = buildAdaptiveRecommendations(attempts, 15)
+        .filter((item) => item.attempts >= 2 && item.averageScore !== null && item.averageScore < 70)
+        .map((item) => item.title);
+      const savedMistakes = parseMistakeNotes(window.localStorage.getItem(`issb-mistake-notebook:v1:${userId}`))
+        .map((note) => note.topic);
+      const merged = addRevisionTopics(saved, [...weakTopics, ...savedMistakes]);
+      if (merged.length !== saved.length) window.localStorage.setItem(keyFor(userId), serializeRevisionItems(merged));
+      setItems(merged);
+    } catch { setMessage("This browser could not read your revision schedule."); }
     finally { setLoaded(true); }
-  }, [userId]);
+  }, [userId, attempts]);
 
   function persist(next: RevisionItem[], success: string) {
     try {
