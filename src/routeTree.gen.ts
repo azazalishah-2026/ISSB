@@ -109,6 +109,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/more': typeof MoreRoute
   '/offline-study': typeof OfflineStudyRoute
+  '/install': typeof InstallRoute
   '/physical': typeof PhysicalRoute
   '/piq': typeof PiqRoute
   '/plan': typeof PlanRoute
