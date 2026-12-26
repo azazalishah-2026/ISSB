@@ -78,7 +78,6 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/more': typeof MoreRoute
   '/offline-study': typeof OfflineStudyRoute
-  '/offline-study': typeof OfflineStudyRoute
   '/physical': typeof PhysicalRoute
   '/piq': typeof PiqRoute
   '/plan': typeof PlanRoute
@@ -106,6 +105,7 @@ export interface FileRoutesById {
   '/learn/$slug': typeof LearnSlugRoute
   '/login': typeof LoginRoute
   '/more': typeof MoreRoute
+  '/offline-study': typeof OfflineStudyRoute
   '/physical': typeof PhysicalRoute
   '/piq': typeof PiqRoute
   '/plan': typeof PlanRoute
