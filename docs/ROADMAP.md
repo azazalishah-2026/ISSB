@@ -1,7 +1,7 @@
 # ISSB Master Academy — Final Product & Delivery Roadmap
 
 **Document status:** Consolidated master roadmap / source of truth  
-**Last researched and updated:** 26 December 2026  
+**Last researched and updated:** 27 December 2026  
 **Working branch:** `issb/dual-track-redesign`  
 **Product:** One Pakistan-focused preparation academy with two distinct tracks: **ISSB (first priority)** and **CSS (separate, locked until its own release gate)**.  
 **Important:** This is an independent learning platform. It is not affiliated with ISSB, FPSC or the Government of Pakistan and cannot guarantee selection, passing, merit position or service allocation.
@@ -1015,3 +1015,18 @@ The revision queue is browser-local and is not synchronized across devices. No p
 - [ ] Do not add changing office-holder/current-affairs facts to static banks; route those through the dated Current Affairs Centre.
 
 Content is original practice material and is not represented as official ISSB question paper content. No production database, learner attempts, main branch or deployment was changed.
+
+
+### Execution log update — Pakistan constitutional foundations (27 December 2026)
+
+- [x] Review existing Pakistan history and civics content before adding material; extend the existing `pakistan-civics` Knowledge Atlas topic rather than creating a duplicate topic.
+- [x] Add seven constitutional study facts covering Articles 19A, 25, 25A, 51, 59, 73, 91 and 140A, with plain-language explanations.
+- [x] Add seven original practice questions on constitutional rights, Parliament, the Senate, Money Bills, Cabinet structure, voting age and local-government elections.
+- [x] Link the civics topic to the Government of Pakistan, Ministry of Law and Justice 2024 Constitution text (updated through the Twenty-sixth Amendment).
+- [x] Date-label the 96-member Senate figure as the 2024 official text and instruct learners to recheck the latest amended Constitution before relying on seat counts.
+- [x] Add automated checks for constitutional topic coverage, question structure, explanations and HTTPS source links.
+- [ ] Await GitHub Actions test, TypeScript and production-build results for the implementation commits.
+- [ ] Browser-test Knowledge Atlas display, source-link opening and question practice on mobile and desktop.
+- [ ] Continue Pakistan history source validation and broader Pakistan Affairs coverage; keep changing political office-holders and live statistics in the dated Current Affairs Centre, not static notes.
+
+The new constitutional content is original study material, not an official ISSB paper. No production database, learner records, main branch or deployment was changed.
