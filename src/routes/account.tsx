@@ -6,6 +6,7 @@ import { useMe } from "@/components/me";
 import { Btn, Card, Field, PageTitle, inputCls } from "@/components/shell";
 import { UserButton } from "@/lib/auth/gates";
 import { PreparationTrackSelector } from "@/components/preparation-track-selector";
+import { IssbBiodataPractice } from "@/components/issb-biodata-practice";
 import { Mail, ShieldCheck, UserRound } from "lucide-react";
 
 export const Route = createFileRoute("/account")({ component: Account });
@@ -49,6 +50,7 @@ function Account() {
     {err ? <p role="alert" className="mb-3 rounded-xl bg-bad/10 p-3 text-sm text-bad">{err}</p> : null}
     {ok ? <p className="mb-3 rounded-xl bg-good/10 p-3 text-sm text-good">{ok}</p> : null}
     <PreparationTrackSelector />
+    <IssbBiodataPractice userId={me?.userId ?? "unavailable"} />
     <Card>
       <div className="mb-5 flex items-center gap-3"><span className="flex size-11 items-center justify-center rounded-2xl bg-primary/10 text-primary"><UserRound /></span><div><h2 className="font-display text-lg font-extrabold">Learner profile</h2><p className="text-xs text-muted">Account details and study preferences</p></div></div>
       <div className="mb-4 rounded-xl border border-line bg-bg-soft p-3"><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Sign-in email</p><p className="mt-1 flex items-center gap-2 text-sm font-semibold"><Mail className="size-4 text-primary" />{me?.email ?? "—"}</p></div>
