@@ -84,6 +84,46 @@ test("international relations topic covers core concepts and sourced organisatio
   }
 });
 
+test("Pakistan regional geography topic covers neighbours, passes and regional waterways", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "pakistan-regional-geography");
+  assert.ok(topic);
+  assert.ok(topic.facts.length >= 25);
+  assert.ok(topic.questions.length >= 12);
+  assert.ok(topic.sources && topic.sources.length >= 5);
+  assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  const factText = topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ").toLowerCase();
+  for (const term of ["afghanistan", "china", "iran", "india", "arabian sea", "wakhan corridor", "khunjerab pass", "khyber pass", "bolan pass", "karakoram highway", "tirich mir"]) {
+    assert.ok(factText.includes(term), `missing ${term}`);
+  }
+  const normalized = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+  assert.equal(new Set(normalized).size, normalized.length, "regional geography question stems should be unique");
+  for (const question of topic.questions) {
+    assert.equal(question.options.length, 4);
+    assert.equal(new Set(question.options).size, 4);
+    assert.ok(question.answer >= 0 && question.answer <= 3);
+    assert.ok(question.explanation.length > 10);
+  }
+});
+
+test("World History and International Organisations topics are source-linked and structurally sound", () => {
+  for (const slug of ["world-history", "organisations"]) {
+    const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === slug);
+    assert.ok(topic, slug);
+    assert.ok(topic.facts.length >= 10, slug);
+    assert.ok(topic.questions.length >= 5, slug);
+    assert.ok(topic.sources && topic.sources.length >= 4, slug);
+    assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")), slug);
+    const normalized = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+    assert.equal(new Set(normalized).size, normalized.length, `${slug} question stems should be unique`);
+    for (const question of topic.questions) {
+      assert.equal(question.options.length, 4, slug);
+      assert.equal(new Set(question.options).size, 4, slug);
+      assert.ok(question.answer >= 0 && question.answer <= 3, slug);
+      assert.ok(question.explanation.length > 10, slug);
+    }
+  }
+});
+
 test("Pakistan economy, agriculture and energy atlas is source-linked and structurally valid", () => {
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "pakistan-economy-agriculture-energy");
   assert.ok(topic);
