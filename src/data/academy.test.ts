@@ -7,6 +7,7 @@ import { CURRICULUM_NODES, curriculumForTrack, curriculumNodeById } from "./curr
 import { buildPlanDays } from "./plans.ts";
 import { buildAdaptiveRecommendations } from "./adaptive-learning.ts";
 import { createMistakeNote, parseMistakeNotes, serializeMistakeNotes } from "./mistake-notebook.ts";
+import { createRevisionItem, dueRevisionItems, parseRevisionItems, scheduleRevision, serializeRevisionItems, upcomingRevisionCount } from "./spaced-revision.ts";
 
 test("all eight academy courses have a complete original six-lesson outline", () => {
   assert.equal(COURSE_CURRICULA.length, 8);
@@ -132,4 +133,38 @@ test("mistake notebook serialization keeps only valid entries", () => {
   assert.ok(note);
   const restored = parseMistakeNotes(serializeMistakeNotes([note, { invalid: true } as never]));
   assert.deepEqual(restored, [note]);
+});
+
+
+test("spaced revision creates clean topics and rejects empty input", () => {
+  const item = createRevisionItem({ id: "rev-1", topic: "  Pakistan geography  ", now: "2026-12-27T10:00:00.000Z" });
+  assert.ok(item);
+  assert.equal(item.topic, "Pakistan geography");
+  assert.equal(item.intervalDays, 0);
+  assert.equal(createRevisionItem({ id: "rev-2", topic: " " }), null);
+});
+
+test("spaced revision schedules Again, Hard, Good and Easy at increasing intervals", () => {
+  const item = createRevisionItem({ id: "rev-3", topic: "English grammar", now: "2026-12-27T10:00:00.000Z" });
+  assert.ok(item);
+  const again = scheduleRevision(item, "again", "2026-12-27T10:00:00.000Z");
+  const hard = scheduleRevision(item, "hard", "2026-12-27T10:00:00.000Z");
+  const good = scheduleRevision(item, "good", "2026-12-27T10:00:00.000Z");
+  const easy = scheduleRevision(item, "easy", "2026-12-27T10:00:00.000Z");
+  assert.equal(again.intervalDays, 1);
+  assert.equal(again.repetitions, 0);
+  assert.equal(hard.intervalDays, 2);
+  assert.equal(good.intervalDays, 3);
+  assert.equal(easy.intervalDays, 7);
+  assert.equal(scheduleRevision(good, "good", "2026-12-30T10:00:00.000Z").intervalDays, 6);
+});
+
+test("spaced revision separates due and upcoming topics and safely parses storage", () => {
+  const first = createRevisionItem({ id: "rev-4", topic: "History", now: "2026-12-27T10:00:00.000Z" });
+  assert.ok(first);
+  const scheduled = scheduleRevision(first, "good", "2026-12-27T10:00:00.000Z");
+  assert.deepEqual(dueRevisionItems([scheduled], "2026-12-28T10:00:00.000Z"), []);
+  assert.equal(upcomingRevisionCount([scheduled], "2026-12-28T10:00:00.000Z"), 1);
+  assert.deepEqual(parseRevisionItems("invalid-json"), []);
+  assert.deepEqual(parseRevisionItems(serializeRevisionItems([scheduled])), [scheduled]);
 });
