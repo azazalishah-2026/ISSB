@@ -315,6 +315,16 @@ export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
       { question: "Where is the OIC headquarters?", options: ["Jeddah", "Cairo", "Doha", "Islamabad"], answer: 0, explanation: "The OIC headquarters is in Jeddah." },
       { question: "Where is the SAARC Secretariat?", options: ["Dhaka", "Kathmandu", "Colombo", "New Delhi"], answer: 1, explanation: "The SAARC Secretariat is in Kathmandu." },
       { question: "Where is UNESCO headquartered?", options: ["Paris", "New York", "Geneva", "Madrid"], answer: 0, explanation: "UNESCO headquarters is in Paris." },
+      { question: "Which organisation is the UN specialised agency for international labour standards?", options: ["ILO", "WTO", "WHO", "UNESCO"], answer: 0, explanation: "The International Labour Organization promotes labour rights and international labour standards." },
+      { question: "Which organisation leads international efforts on global public health?", options: ["IMF", "WHO", "WTO", "NATO"], answer: 1, explanation: "The World Health Organization is the UN system's directing and coordinating authority on international health." },
+      { question: "Where is the Food and Agriculture Organization headquartered?", options: ["Rome", "Geneva", "Paris", "New York"], answer: 0, explanation: "The FAO headquarters is in Rome, Italy." },
+    ],
+    sources: [
+      { label: "United Nations — Main bodies", url: "https://www.un.org/about-us/main-bodies" },
+      { label: "United Nations — UN system and specialised agencies", url: "https://www.un.org/en/about-us/un-system" },
+      { label: "World Health Organization — About WHO", url: "https://www.who.int/about" },
+      { label: "International Labour Organization — About the ILO", url: "https://www.ilo.org/about-ilo" },
+      { label: "Food and Agriculture Organization — About FAO", url: "https://www.fao.org/about/en/" }
     ],
   },
   {
@@ -598,6 +608,15 @@ KNOWLEDGE_TOPICS.push(
       { question: "The Universal Declaration of Human Rights was adopted in:", options: ["1945", "1948", "1956", "1965"], answer: 1, explanation: "The UN General Assembly adopted it in 1948." },
       { question: "The Berlin Wall fell in:", options: ["1979", "1985", "1989", "1995"], answer: 2, explanation: "The Berlin Wall opened in November 1989." },
       { question: "The French Revolution began in:", options: ["1688", "1776", "1789", "1815"], answer: 2, explanation: "The French Revolution began in 1789." },
+      { question: "The Magna Carta was agreed in England in:", options: ["1066", "1215", "1492", "1649"], answer: 1, explanation: "The Magna Carta was sealed in 1215 and became an influential constitutional document." },
+      { question: "The Russian Revolution that brought the Bolsheviks to power occurred in:", options: ["1789", "1848", "1917", "1945"], answer: 2, explanation: "The Bolshevik Revolution took place in October 1917 under the Russian calendar then in use." },
+      { question: "The Soviet Union formally dissolved in:", options: ["1985", "1989", "1991", "2001"], answer: 2, explanation: "The Soviet Union dissolved in 1991; the end of the Cold War involved a broader series of events." },
+    ],
+    sources: [
+      { label: "UK Parliament — The Magna Carta", url: "https://www.parliament.uk/magnacarta/" },
+      { label: "US National Archives — Declaration of Independence", url: "https://www.archives.gov/founding-docs/declaration-transcript" },
+      { label: "United Nations — History of the United Nations", url: "https://www.un.org/en/about-us/history-of-the-un" },
+      { label: "European Union — The history of the European Union", url: "https://european-union.europa.eu/principles-countries-history/history-eu_en" }
     ],
   },
   {
