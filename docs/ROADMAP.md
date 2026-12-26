@@ -112,7 +112,7 @@
 - [x] Add an offline-first Study Assistant that searches bundled ISSB chapters, Knowledge Atlas facts, Pakistan history, original MCQs, WAT/SRT/SCT/TAT, interview, lecturette, GPE/teamwork prompts and OLQ explanations without a network/API key. (PR branch; awaiting validation.)
 - [x] Add local follow-up context and 30-day expiry for on-device chat history. Expired entries are purged when the assistant next opens; browser code cannot run a deletion timer while the app is completely closed.
 - [x] Add service-worker shell and static-asset caching for the dashboard, offline-study route, knowledge, learn and installation guide. Offline operation requires one successful online load and may not include every dynamic/account page.
-- [x] Add standard PWA manifest icons (192×192 and 512×512), ISSB app identity, and cross-platform Android/iOS Home Screen install instructions. (PR branch; awaiting validation.)
+- [x] Add standard PWA manifest icons (192×192 and 512×512), ISSB app identity, and cross-platform Android/iOS Home Screen install instructions. (Merged in PR #7 and verified on production.)
 - [ ] Spaced repetition with due dates and a review queue.
 - [ ] Active recall: hide/reveal answers, explain-in-your-own-words prompts and short retrieval quizzes.
 - [ ] Interleaving: mix English, maths, science, Pakistan/world knowledge and reasoning across short sessions.
