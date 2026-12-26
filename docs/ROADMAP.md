@@ -1152,7 +1152,7 @@ No production database, learner records, main branch, paid service or deployment
 - [x] Normalize and cap search terms at 100 characters; use literal substring matching so percent/underscore characters are not interpreted as SQL wildcards.
 - [x] Reset pagination when category or debounced search changes and guard against stale load-more responses mixing results from an older query.
 - [x] Add automated tests for normalization, empty input, maximum length and wildcard literal handling.
-- [ ] Verify implementation with GitHub Actions tests, typecheck and production build.
+- [x] Verify implementation with GitHub Actions runs [52005250083](https://github.com/azazalishah-2026/ISSB/actions/runs/52005250083), [52005254077](https://github.com/azazalishah-2026/ISSB/actions/runs/52005254077), [52005257628](https://github.com/azazalishah-2026/ISSB/actions/runs/52005257628), [52005261765](https://github.com/azazalishah-2026/ISSB/actions/runs/52005261765) and [52005266165](https://github.com/azazalishah-2026/ISSB/actions/runs/52005266165): tests, TypeScript typecheck and production build all passed.
 - [ ] Browser-test full-archive search, category changes and pagination on mobile and desktop.
 
 Production sync remains disabled; no migration or production database changes were made.
