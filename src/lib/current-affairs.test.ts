@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CURRENT_AFFAIRS_FEEDS, classifyCurrentAffairsCategory, cleanFeedText, getPublicationFreshness, parseRssFeed } from "./current-affairs.ts";
+import { CURRENT_AFFAIRS_FEEDS, classifyCurrentAffairsCategory, cleanFeedText, getPublicationFreshness, normalizeCurrentAffairsSearch, parseRssFeed } from "./current-affairs.ts";
 
 test("RSS items are reduced to clean, dated headlines and short excerpts", () => {
   const feed = CURRENT_AFFAIRS_FEEDS.find((item) => item.key === "dawn")!;
@@ -72,4 +72,13 @@ test("publication freshness uses publisher date and never substitutes import tim
   assert.equal(getPublicationFreshness("2026-12-28T12:00:00.000Z", now), "future_timestamp");
   assert.equal(getPublicationFreshness(null, now), "date_unavailable");
   assert.equal(getPublicationFreshness("not-a-date", now), "date_unavailable");
+});
+
+
+test("archive search normalization bounds input and preserves wildcard characters literally", () => {
+  assert.equal(normalizeCurrentAffairsSearch("  Pakistan   Economy  "), "pakistan economy");
+  assert.equal(normalizeCurrentAffairsSearch("  "), null);
+  assert.equal(normalizeCurrentAffairsSearch(null), null);
+  assert.equal(normalizeCurrentAffairsSearch("%_anything"), "%_anything");
+  assert.equal(normalizeCurrentAffairsSearch("A".repeat(150))?.length, 100);
 });
