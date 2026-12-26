@@ -109,6 +109,9 @@
 - [ ] Add original quizzes, explanations and revision prompts for ISSB/general knowledge and broader CSS/PMS-style foundation subjects. Do not promise exam success.
 
 ### Phase 4 — Evidence-based learning experience
+- [x] Add an offline-first Study Assistant that searches bundled ISSB chapters, Knowledge Atlas facts, the Pakistan-history topic and original MCQ explanations without a network/API key. (PR branch; awaiting validation.)
+- [x] Add local follow-up context and 30-day expiry for on-device chat history. Expired entries are purged when the assistant next opens; browser code cannot run a deletion timer while the app is completely closed.
+- [x] Add service-worker shell and static-asset caching for the dashboard, offline-study route, knowledge, learn, courses and current-affairs pages. Offline operation requires one successful online load and may not include every dynamic/account page.
 - [ ] Spaced repetition with due dates and a review queue.
 - [ ] Active recall: hide/reveal answers, explain-in-your-own-words prompts and short retrieval quizzes.
 - [ ] Interleaving: mix English, maths, science, Pakistan/world knowledge and reasoning across short sessions.
@@ -136,7 +139,8 @@
 
 ## Research and reference sources
 
-- [ISSB official Selection System](https://www.issb.gov.pk/selection-system) and [ISSB official Schedule](https://www.issb.gov.pk/schedule).
+- [ISSB official Selection System](https://issb.gov.pk/selection-system) and [ISSB official Schedule](https://issb.gov.pk/schedule). The official Board states that its activity structure is flexible and adjusted to service requirements.
+- [Dogar Publishers — Comprehensive ISSB Guide](https://dogarsuniquebooks.com/books/comprehensive-issb-guide) and [ISSB Tests Preparation Guide](https://dogarsuniquebooks.com/books/issb-tests): used only as public topic-coverage maps (verbal/non-verbal reasoning, WAT/SCT/TAT, interview, group discussion/planning, self-reflection). No book text, paid question bank, test plate or illustration is copied.
 - [Pakistan Bureau of Statistics — 2023 Census report](https://www.pbs.gov.pk/wp-content/uploads/2020/07/National-Census-Report-2023.pdf) and [Census Table 1](https://www.pbos.gov.pk/wp-content/uploads/census_tables/tables/table_1_national.pdf).
 - [UN membership](https://research.un.org/en/unmembers/) — 193 Member States; keep the two Observer States separate.
 - [Government of Pakistan](https://pakistan.gov.pk/), [President of Pakistan](https://www.president.gov.pk/), [Prime Minister's Office](https://www.pmo.gov.pk/) and [ISPR](https://ispr.gov.pk/) for current office-holder verification.
@@ -145,7 +149,7 @@
 
 ## Source-material boundaries and open inputs
 
-- The Scribd guide and Taleem360 listing are used to understand subject coverage only; their page layouts, book text, answer banks and illustrations are not copied into the app.
+- The Scribd guide, Taleem360 listing and publisher book descriptions are used to understand subject coverage only; their page layouts, book text, answer banks and illustrations are not copied into the app.
 - The exact Noor Forces Academy ISSB PDF was not found in the accessible conversation files or Library search. The provided Scribd and Taleem360 links are available; the Noor PDF-specific contents remain unverified until its actual URL or file is available.
 - This app is an independent study aid. Official candidate call letters, current ISSB instructions and official syllabi take precedence.
 
@@ -171,10 +175,13 @@ This section captures the next requested product capabilities. It is a design an
 - [ ] Add deletion controls and a retention policy for original files, extracted text and generated derivatives. Do not send PDFs to external AI providers unless the user is told which provider and explicitly approves that processing.
 
 ### AI learning assistant and personal API keys
-- [ ] Add a dedicated AI Study Assistant with subject-aware chat for Pakistan Studies, world knowledge, English, mathematics, science, current affairs and ISSB preparation.
-- [ ] Use conversation context safely: retain the last messages in the active thread, persist a user's own history, and expire chat records after 30 days by default. Show the expiry date and provide a delete-now control.
+- [x] Add an offline-first, non-generative Study Assistant that retrieves from local academy notes and factual MCQ explanations; it clearly reports when no confident local answer is available. (PR branch; pending CI.)
+- [ ] Add a dedicated generative AI Study Assistant only after the provider terms and age eligibility allow the academy's actual audience.
+- [x] Store offline-study chat history locally on the user's device, separate it by authenticated account ID when available, prune after 30 days on next open, and provide a clear-now control. This history is not cloud-synced.
+- [ ] For any future cloud AI chat, use conversation context safely: retain the last messages in the active thread, persist only the user's own history, and expire cloud records after 30 days by default. Show the expiry date and provide a delete-now control.
 - [ ] Use retrieval from the academy's approved knowledge collections and the user's own permitted documents. Cite the relevant source or uploaded page in answers; say when evidence is missing instead of inventing facts.
-- [ ] Support optional user-provided API keys only through encrypted server-side storage or a supported browser-local design that never exposes the key to other users, analytics, logs or public APIs. Never put a user's key in a shared server environment or client bundle. Explain provider charges and data handling before a connection is saved.
+- [ ] Support optional user-provided API keys only for providers whose current terms explicitly allow the app's age range and audience. Enforce provider-specific age and regional eligibility; keep each credential isolated per account, never return keys to the browser after secure storage, never log them, and disclose provider data handling and possible charges before use.
+- [ ] **Gemini API is not eligible for this app's current audience:** Google's Gemini API Additional Terms (effective 23 March 2026) require developers/users to be 18+ and prohibit using the API in apps directed to or likely to be accessed by under-18 users. Google also states unpaid-service prompts and outputs may be used to improve its products and may be reviewed by humans; sensitive or confidential information should not be submitted. Therefore no Gemini key form, Gemini “Get API key” shortcut or Gemini-powered learner chat is to be shipped while under-18 learners may use this app. Reassess only if both the provider terms and the product's actual audience change lawfully. See [Gemini API Additional Terms](https://aistudio.google.com/docs/terms).
 - [ ] Separate the free tier from paid-provider features. Free access can include a small daily allowance for text feedback on WAT/story/short responses and a modest number of general study questions. Enforce quotas server-side, show remaining usage, and avoid surprise charges.
 - [ ] Allow the user to disconnect a key and erase the stored credential. Never use one user's key to serve another user.
 
@@ -202,3 +209,13 @@ This section captures the next requested product capabilities. It is a design an
 7. Run migration review, backup, non-production test, access-control tests and privacy checks before any production schema change.
 
 **Not activated:** no new database migration, payment gateway, subscription charge, paid AI model, external voice provider or PDF-processing provider is enabled by this specification. These require explicit review and approval. Existing learner accounts, enrolments and progress must remain intact.
+
+
+## Provider compliance and offline capabilities
+
+- The Gemini API cannot be connected to this academy while it is likely to be used by under-18 learners. Google's current Additional Terms explicitly require 18+ API users and prohibit API clients directed to or likely accessed by under-18 users. Unpaid-service inputs/outputs may be used for product improvement and human review. The app must not invite learners to obtain Gemini keys or upload personal documents to the unpaid Gemini API.
+- Do not treat "free API quota" as unlimited or cost-free in all circumstances. Provider quotas can change, and users may be liable for charges after moving to paid services or exceeding free allowances. Never enable billing or provider usage on behalf of a learner.
+- The new offline helper uses a deterministic search index of content bundled with the app. It is not a language model, it cannot browse, and it must say when a topic is absent. Chat messages are kept in browser storage on the device, not uploaded to the academy database; expired chats are purged on next open.
+- The new service worker caches selected public app pages and same-origin static assets only. It deliberately excludes API routes, authentication, account/admin pages, and query-string requests. This is offline support for selected study areas, not a guarantee that every app feature works without internet.
+- External provider selection remains an open policy review. A provider must be checked for age, minors/audience rules, data use, key security, model availability, regional availability and costs before any API-key form or shortcut is implemented.
+- No database migration is required for the current offline helper because its chat history is local-device storage. Migrations 0001–0004 remain separate from this work; migration 0004 for Current Affairs was previously committed but still requires its own backup/review/non-production/production process before news archive sync can be enabled.
