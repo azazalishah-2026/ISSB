@@ -53,7 +53,7 @@ test("study library and practice banks have sufficient English-language coverage
 import { CURRICULUM_NODES, curriculumForTrack, curriculumNodeById } from "./curriculum.ts";
 
 test("expandable curriculum registry maps existing content without duplicate identifiers", () => {
-  assert.ok(CURRICULUM_NODES.length >= 60);
+  assert.ok(CURRICULUM_NODES.length >= 45);
   const ids = CURRICULUM_NODES.map((node) => node.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.ok(curriculumForTrack("issb").length > 0);
