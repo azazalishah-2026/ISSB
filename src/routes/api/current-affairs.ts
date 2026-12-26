@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { createFileRoute } from "@tanstack/react-router";
-import { InvalidCurrentAffairsCursorError, listCurrentAffairs, syncCurrentAffairs } from "@/lib/current-affairs.server";
+import { CurrentAffairsDisabledError, InvalidCurrentAffairsCursorError, listCurrentAffairs, syncCurrentAffairs } from "@/lib/current-affairs.server";
 
 function matchesCronSecret(header: string | null, secret: string): boolean {
   if (!header) return false;
@@ -24,6 +24,9 @@ export const Route = createFileRoute("/api/current-affairs")({
             headers: { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" },
           });
         } catch (error) {
+          if (error instanceof CurrentAffairsDisabledError) {
+            return Response.json({ error: "feature_disabled", message: error.message }, { status: 503 });
+          }
           if (error instanceof InvalidCurrentAffairsCursorError) {
             return Response.json({ error: "invalid_cursor", message: error.message }, { status: 400 });
           }
@@ -51,7 +54,10 @@ export const Route = createFileRoute("/api/current-affairs")({
         }
         try {
           return Response.json(await syncCurrentAffairs());
-        } catch {
+        } catch (error) {
+          if (error instanceof CurrentAffairsDisabledError) {
+            return Response.json({ error: "feature_disabled", message: error.message }, { status: 503 });
+          }
           return Response.json({ error: "current_affairs_sync_failed" }, { status: 500 });
         }
       },
