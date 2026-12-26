@@ -317,3 +317,25 @@ test("spaced revision imports weak topics and mistake topics without duplicating
   const merged = addRevisionTopics([existing], ["mathematics", "English", "English", "", "  "], "2026-12-27T10:00:00.000Z");
   assert.deepEqual(merged.map((item) => item.topic), ["Mathematics", "English"]);
 });
+
+
+test("regional organisations and strategic geography comparison is sourced and structurally valid", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "regional-organisations-and-geography-comparison");
+  assert.ok(topic);
+  assert.ok(topic.facts.length >= 20);
+  assert.ok(topic.questions.length >= 10);
+  assert.ok(topic.sources && topic.sources.length >= 6);
+  assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  const factText = topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ").toLowerCase();
+  for (const term of ["saarc", "dhaka declaration", "sco", "chinese and russian", "oic", "rabat", "asean", "bangkok declaration", "nato", "article 5", "eco", "wakhan corridor", "khunjerab pass", "khyber pass", "bolan pass", "strait of hormuz", "strait of malacca", "suez canal"]) {
+    assert.ok(factText.includes(term), `missing ${term}`);
+  }
+  const normalized = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+  assert.equal(new Set(normalized).size, normalized.length);
+  for (const question of topic.questions) {
+    assert.equal(question.options.length, 4);
+    assert.equal(new Set(question.options).size, 4);
+    assert.ok(question.answer >= 0 && question.answer <= 3);
+    assert.ok(question.explanation.length > 10);
+  }
+});
