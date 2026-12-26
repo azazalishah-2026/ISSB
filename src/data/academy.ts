@@ -337,7 +337,8 @@ export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
       { term: "Secretariat", detail: "A secretariat provides administrative, research and coordination support; its role differs from the political decision-making bodies of an organisation." },
       { term: "Summit", detail: "A summit is a high-level meeting, commonly involving heads of state or government, to set direction or address major shared issues." },
       { term: "Consensus decision-making", detail: "Some organisations rely heavily on consensus, meaning members seek an agreed position rather than deciding every matter by a simple majority." },
-      { term: "Regional versus global bodies", detail: "SAARC, ASEAN and the SCO have regional mandates, while the UN and WTO have broader global membership and functions." }
+      { term: "Regional versus global bodies", detail: "SAARC, ASEAN and the SCO have regional mandates, while the UN and WTO have broader global membership and functions." },
+    ],
     questions: [
       { question: "Where is the UN headquarters?", options: ["Geneva", "New York City", "Paris", "Brussels"], answer: 1, explanation: "The UN headquarters is in New York City." },
       { question: "Where is WHO headquartered?", options: ["Rome", "Geneva", "Vienna", "London"], answer: 1, explanation: "WHO headquarters is in Geneva." },
