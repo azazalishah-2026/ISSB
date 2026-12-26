@@ -162,7 +162,7 @@ function scoreEntry(entry: CorpusEntry, queryTokens: string[], fullQuery: string
   for (const token of queryTokens) {
     let found = false;
     if (titleTokens.has(token)) { score += 5; found = true; }
-    if (categoryTokens.has(token)) { score += 2; found = true; }
+    if (categoryTokens.has(token)) { score += 3; found = true; }
     if (bodyTokens.has(token)) { score += 1.2; found = true; }
     if (found) hits += 1;
   }
@@ -239,5 +239,5 @@ export function pruneOfflineChat(
 }
 
 export function getOfflineTopicCount(): number {
-  return CHAPTERS.length + KNOWLEDGE_TOPICS.length + 1;
+  return OFFLINE_STUDY_CORPUS.length;
 }
