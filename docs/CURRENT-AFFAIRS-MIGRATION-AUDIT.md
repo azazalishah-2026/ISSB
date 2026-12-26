@@ -2,7 +2,7 @@
 
 **Audit date:** 27 December 2026  
 **Branch:** `issb/dual-track-redesign`  
-**Reviewed commit:** `8a98784fbe1e629c8ce36ebd4fdfbe4561be39ae`  
+**Reviewed baseline:** `8a98784fbe1e629c8ce36ebd4fdfbe4561be39ae`; follow-up changes are listed below.  
 **Scope:** Static repository review only. No database connection, migration execution, sync request, deployment, or browser test was performed.
 
 ## Executive result
@@ -13,7 +13,7 @@
 
 1. **Database target.** `src/lib/db.ts` selects PostgreSQL only when server-side `DATABASE_URL` is non-empty; otherwise it selects an in-memory PGLite fallback. The Current Affairs server module imports this server-only database client. The target must therefore be verified from the actual deployment environment; repository code alone cannot identify the production database instance or branch.
 2. **Feature-control prerequisite.** Migration 0003 creates `feature_controls` with `feature_key` as its primary key, `enabled boolean not null default true`, and `lock_message text not null default ''`. Migration 0004's insert is compatible with those columns and uses `ON CONFLICT (feature_key) DO NOTHING`.
-3. **Feature-control semantics.** The Current Affairs archive route does not read `feature_controls`. The shared `assertActive` helper in `src/lib/issb/api.ts` checks feature controls for selected authenticated learner actions, but the public archive GET route is not wired to that helper. Consequently, the migration's `current-affairs` flag is currently an inert row for this route; it does not enable/disable the archive UI or GET API. Do not describe it as an effective access gate.
+3. **Feature-control semantics — corrected on branch.** The Current Affairs server module now checks `feature_controls.enabled` for `current-affairs` before both archive reads and sync work. A missing row or disabled row fails closed with `CurrentAffairsDisabledError`; the API returns HTTP 503 with a stable `feature_disabled` code. The migration inserts the row enabled by default, and the existing owner section-control workflow can lock it after migration.
 4. **Public archive API.** `GET /api/current-affairs` returns archive records and sync metadata without authentication and applies a short public cache header. This is consistent with the public archive product design, but it means imported headlines/excerpts and the latest sync status are intentionally public. Do not store private notes or learner data in these tables.
 5. **Sync endpoint.** `POST /api/current-affairs` checks the server-only `CURRENT_AFFAIRS_SYNC_ENABLED` switch first, then requires a non-empty `CRON_SECRET` and compares the exact Bearer header using a length check and `timingSafeEqual`. This is a useful defense-in-depth sequence. The endpoint returns generic failure details to callers rather than database/provider error contents.
 6. **Migration prerequisites and shape.** Migration 0004 creates the two tables and indexes, and its `feature_controls` dependency is satisfied by migration 0003 when migrations are applied in order. Article URL uniqueness supports the upsert conflict target. The sync ledger has one row per UTC `sync_date`.
@@ -28,10 +28,17 @@
 - Verify the live `_migrations` history and confirm whether migrations 0001–0004 have actually been applied; do not infer state from Git commits.
 - Take a provider backup/snapshot and verify a practical restore path.
 - Apply migration 0004 only to a disposable/non-production database first; test table creation, public archive reads, URL upserts, partial/failed retries, and concurrent lease claims.
-- Decide whether `current-affairs` should be a real feature-control key. If so, wire it into the appropriate server route/UI checks and add tests; otherwise remove misleading assumptions from documentation and treat it as metadata only in a separately reviewed migration.
-- Confirm the new streaming byte-limit regression test passes in CI.
+- Add database-backed tests proving disabled/missing feature rows block archive reads and sync before any feed/network work.
+- Confirm final-head CI passes the streaming-limit and feature-control changes.
 - Verify Vercel cron schedule behavior and production environment-variable scope. Keep the sync switch off until the above gates pass.
 - Complete mobile and desktop browser checks after a safe non-production environment is available.
+
+## Follow-up implementation on `issb/dual-track-redesign`
+
+- Added a bounded streaming feed reader and regression coverage for the missing/misreported `Content-Length` case.
+- Wired the `current-affairs` owner feature-control row into both archive reads and sync entry; missing/disabled flags now fail closed.
+- Updated the API to return an explicit 503 `feature_disabled` response instead of silently treating the flag as inert.
+- Added original question-bank expansion in English Grammar, Quantitative Aptitude, Verbal Intelligence and Non-Verbal Intelligence; CI is pending for the final combined head.
 
 ## Explicitly not performed
 
