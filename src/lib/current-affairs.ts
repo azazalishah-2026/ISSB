@@ -207,3 +207,10 @@ export function getPublicationFreshness(
   if (ageMs <= 7 * 24 * 60 * 60 * 1000) return "within_7_days";
   return "older_archive";
 }
+
+
+/** Normalize and bound a search term before using it as a literal SQL substring. */
+export function normalizeCurrentAffairsSearch(value: string | null | undefined): string | null {
+  const normalized = value?.trim().replace(/\s+/g, " ").toLowerCase() ?? "";
+  return normalized ? normalized.slice(0, 100) : null;
+}
