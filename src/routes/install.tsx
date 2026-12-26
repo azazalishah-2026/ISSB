@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Apple, Download, Info, Smartphone, WifiOff } from "lucide-react";
+import { Apple, Info, Smartphone, WifiOff } from "lucide-react";
 import { Card, PageTitle } from "@/components/shell";
 
 export const Route = createFileRoute("/install")({ component: InstallGuide });
