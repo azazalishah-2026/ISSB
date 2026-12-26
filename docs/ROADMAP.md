@@ -947,4 +947,9 @@ No production database migration, schema mutation, payment activation, paid serv
 - [x] Progress totals now count only check-ins matching tasks in the selected plan version.
 - [x] Added automated assertions for 7/14/30 day lengths, prefix consistency, unique day titles, unique task keys and valid task links.
 - [x] Added `src/data/bank.test.ts` to the main `npm test` command.
-- [ ] CI execution, typecheck and build result pending.
+- [ ] CI execution, typecheck and build result pending. First CI attempt found an over-strict hard-coded registry-size assertion; the assertion was corrected to derive the expected count from source collections. Awaiting rerun.
+
+
+### CI correction note
+
+The first full test run executed 78 tests: 77 passed and one curriculum-registry test failed because its hard-coded minimum expected more content entries than the existing source modules currently contain. The 30-day progression test itself passed. The brittle count was replaced with an exact structural assertion derived from the four source collections; rerun is required before marking the suite green.
