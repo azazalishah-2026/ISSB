@@ -92,7 +92,7 @@ test("Pakistan regional geography topic covers neighbours, passes and regional w
   assert.ok(topic.sources && topic.sources.length >= 5);
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
   const factText = topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ").toLowerCase();
-  for (const term of ["afghanistan", "china", "iran", "india", "arabian sea", "wakhan corridor", "khunjerab pass", "khyber pass", "bolan pass", "karakoram highway", "tirich mir"]) {
+  for (const term of ["afghanistan", "china", "iran", "india", "arabian sea", "wakhan corridor", "khunjerab pass", "khyber pass", "bolan pass", "karakoram highway", "tirich mir", "indus river", "kabul river", "chitral river", "lowari pass", "shandur pass", "potohar plateau", "thar desert", "makran coast", "indus delta", "mangrove", "k2", "nanga parbat", "panjkora", "glacier", "gwadar", "karachi"]) {
     assert.ok(factText.includes(term), `missing ${term}`);
   }
   const normalized = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
@@ -109,8 +109,8 @@ test("World History and International Organisations topics are source-linked and
   for (const slug of ["world-history", "organisations"]) {
     const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === slug);
     assert.ok(topic, slug);
-    assert.ok(topic.facts.length >= 10, slug);
-    assert.ok(topic.questions.length >= 5, slug);
+    assert.ok(topic.facts.length >= (slug === "organisations" ? 35 : 10), slug);
+    assert.ok(topic.questions.length >= (slug === "organisations" ? 20 : 5), slug);
     assert.ok(topic.sources && topic.sources.length >= 4, slug);
     assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")), slug);
     const normalized = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
