@@ -85,12 +85,26 @@ export class InvalidCurrentAffairsCursorError extends Error {
   }
 }
 
+export class CurrentAffairsDisabledError extends Error {
+  constructor() {
+    super("The Current Affairs section is temporarily unavailable.");
+    this.name = "CurrentAffairsDisabledError";
+  }
+}
+
+async function assertCurrentAffairsEnabled(): Promise<void> {
+  const sql = await getSql();
+  const rows = await sql<{ enabled: boolean }>`select enabled from feature_controls where feature_key = 'current-affairs' limit 1`;
+  if (!rows[0]?.enabled) throw new CurrentAffairsDisabledError();
+}
+
 export async function listCurrentAffairs(options: {
   category?: string | null;
   cursor?: string | null;
   limit?: number;
   search?: string | null;
 } = {}): Promise<CurrentAffairsPage> {
+  await assertCurrentAffairsEnabled();
   const categories = new Set(["Pakistan", "World", "Economy", "Health & Science"]);
   const category = options.category && categories.has(options.category) ? options.category : null;
   const cursorValue = options.cursor ?? null;
@@ -208,6 +222,7 @@ export async function syncCurrentAffairs(): Promise<{
   aiStatus: string;
   feedErrors: string[];
 }> {
+  await assertCurrentAffairsEnabled();
   const sql = await getSql();
   const syncDate = new Date().toISOString().slice(0, 10);
   const started = await sql.query<{ sync_date: string; started_at: string }>(
