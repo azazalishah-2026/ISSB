@@ -1086,3 +1086,18 @@ All questions are original academy practice material, not official ISSB question
 - [x] Correct the history coverage test to match the existing fact label “Constitution of 1973” rather than expecting the reversed phrase “1973 Constitution”; no learning content or answer key needed changing.
 - [x] Verify final test-fix commit `83070b104ecf3b16124bb173cd671af3f39d680d` with GitHub Actions run [51999051144](https://github.com/azazalishah-2026/ISSB/actions/runs/51999051144): `npm test`, `npm run typecheck` and `npm run build` all passed.
 - [ ] Browser-test the two new Knowledge Atlas topics on mobile and desktop; this remains unverified.
+
+
+### Execution log update — Pakistan regional geography and knowledge-topic audit (27 December 2026)
+
+- [x] Verify the previous roadmap-only commit CI run [51999117889](https://github.com/azazalishah-2026/ISSB/actions/runs/51999117889): completed successfully.
+- [x] Add the separate `pakistan-regional-geography` Knowledge Atlas topic with 27 original facts and 12 original MCQs covering Pakistan's neighbours, the Wakhan Corridor, regional geography, the Arabian Sea, Strait of Hormuz, Khunjerab, Khyber and Bolan passes, and the Karakoram Highway.
+- [x] Link the regional topic to PBS, Government of Pakistan, NDMA and Salam Pakistan references; keep border status and route conditions explicitly subject to fresh verification.
+- [x] Audit the existing World History topic: retained its original foundations, added three questions on the Magna Carta, Russian Revolution and dissolution of the Soviet Union, and attached official historical references.
+- [x] Audit the existing International Organisations topic: retained existing organisations and headquarters notes, added original questions on ILO, WHO and FAO, and attached UN/agency sources.
+- [x] Add automated coverage for the new regional topic, source-link requirements, unique question stems, four distinct options, valid answer indexes and explanations; add structural checks for the two audited topics.
+- [ ] Verify GitHub Actions for the content and test commits: `npm test`, TypeScript typecheck and production build must all pass before this batch is marked verified.
+- [ ] Browser-test Knowledge Atlas topic navigation, source links and responsive layouts on mobile and desktop.
+- [ ] Next priority: add a sourced regional organisations and geography comparison exercise, then review current-affairs ingestion freshness and source-date display without enabling any archive sync or production data mutation.
+
+The regional study material is original and is not represented as official ISSB questions. No production database, learner records, main branch, paid service or deployment was changed.
