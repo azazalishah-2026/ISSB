@@ -189,3 +189,21 @@ export function classifyCurrentAffairsCategory(item: ParsedCurrentAffairsItem): 
   ];
   return economyTerms.some((term) => content.includes(term)) ? "Economy" : item.category;
 }
+
+
+export type PublicationFreshness = "within_24_hours" | "within_7_days" | "older_archive" | "future_timestamp" | "date_unavailable";
+
+/** Classify publication age without treating an import timestamp as a publication date. */
+export function getPublicationFreshness(
+  publishedAt: string | null,
+  nowMs = Date.now(),
+): PublicationFreshness {
+  if (!publishedAt) return "date_unavailable";
+  const publishedMs = Date.parse(publishedAt);
+  if (!Number.isFinite(publishedMs)) return "date_unavailable";
+  const ageMs = nowMs - publishedMs;
+  if (ageMs < -5 * 60 * 1000) return "future_timestamp";
+  if (ageMs <= 24 * 60 * 60 * 1000) return "within_24_hours";
+  if (ageMs <= 7 * 24 * 60 * 60 * 1000) return "within_7_days";
+  return "older_archive";
+}
