@@ -1170,3 +1170,19 @@ Production sync remains disabled; no migration or production database changes we
 - [ ] Browser-test archive pagination and error handling on mobile and desktop.
 
 No migration was applied, no production database was changed, and Current Affairs sync / AI summaries remain disabled.
+
+---
+
+## Execution log — Current Affairs migration 0004 static integration audit (27 December 2026)
+
+**Status: static review recorded; production activation remains blocked.**
+
+- Confirmed migration 0003 creates the `feature_controls` table and the columns required by migration 0004.
+- Confirmed `current-affairs` is not currently consumed by the public archive GET route; the inserted feature flag is therefore not an effective archive access switch.
+- Confirmed the archive GET API is public/read-only by design and the sync POST route is gated by the server-only enable switch plus timing-safe Bearer cron-secret comparison.
+- Identified a deployment-process mismatch: `scripts/migrate.mjs` says it runs during build, but the current `package.json` build command invokes Vite directly and does not call that script. Migration execution must be verified separately.
+- Identified a feed-response size-boundary gap when a publisher omits or misreports `Content-Length`; the importer should enforce the 1 MB cap while streaming.
+- Recorded remaining concurrency, backup/restore, migration-history, Vercel environment, and mobile/desktop test gates in [`docs/CURRENT-AFFAIRS-MIGRATION-AUDIT.md`](./CURRENT-AFFAIRS-MIGRATION-AUDIT.md).
+
+**Not performed:** no database queried or changed, no migration applied, no cron/AI setting changed, no sync invoked, and no deployment or browser test performed.
+
