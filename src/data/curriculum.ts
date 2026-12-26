@@ -1,6 +1,6 @@
-import { COURSE_CURRICULA, KNOWLEDGE_TOPICS } from "./academy";
-import { CHAPTERS } from "./manual";
-import { PAKISTAN_HISTORY_TOPIC } from "./pakistan-history";
+import { COURSE_CURRICULA, KNOWLEDGE_TOPICS } from "./academy.ts";
+import { CHAPTERS } from "./manual.ts";
+import { PAKISTAN_HISTORY_TOPIC } from "./pakistan-history.ts";
 
 /**
  * Canonical, additive curriculum index.
