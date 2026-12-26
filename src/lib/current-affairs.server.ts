@@ -78,6 +78,13 @@ function toArticle(row: DbArticle): CurrentAffairsArticle {
 
 type Cursor = { timestamp: string; id: number };
 
+export class InvalidCurrentAffairsCursorError extends Error {
+  constructor() {
+    super("The pagination cursor is invalid. Refresh the archive and try again.");
+    this.name = "InvalidCurrentAffairsCursorError";
+  }
+}
+
 function decodeCursor(value: string | null): Cursor | null {
   if (!value || value.length > 500) return null;
   try {
@@ -103,7 +110,9 @@ export async function listCurrentAffairs(options: {
 } = {}): Promise<CurrentAffairsPage> {
   const categories = new Set(["Pakistan", "World", "Economy", "Health & Science"]);
   const category = options.category && categories.has(options.category) ? options.category : null;
-  const cursor = decodeCursor(options.cursor ?? null);
+  const cursorValue = options.cursor ?? null;
+  const cursor = decodeCursor(cursorValue);
+  if (cursorValue !== null && !cursor) throw new InvalidCurrentAffairsCursorError();
   const search = normalizeCurrentAffairsSearch(options.search);
   const requestedLimit = Number.isFinite(options.limit) ? Number(options.limit) : 20;
   const limit = Math.max(1, Math.min(50, Math.round(requestedLimit)));
@@ -209,7 +218,7 @@ async function summariseWithAi(rows: Array<{ id: number; title: string; source_n
 }
 
 export async function syncCurrentAffairs(): Promise<{
-  status: "completed" | "already_completed" | "already_running";
+  status: "completed" | "partial" | "already_completed" | "already_running";
   itemsFound: number;
   itemsSaved: number;
   aiStatus: string;
@@ -221,11 +230,12 @@ export async function syncCurrentAffairs(): Promise<{
     `insert into current_affairs_sync_runs (sync_date, status, started_at, error_message)
      values ($1::date, 'running', now(), '')
      on conflict (sync_date) do update
-       set status = 'running', started_at = now(), finished_at = null, error_message = ''
-       where current_affairs_sync_runs.status = 'failed'
+       set status = 'running', started_at = now(), finished_at = null,
+           items_found = 0, items_saved = 0, ai_status = 'not_configured', error_message = ''
+       where current_affairs_sync_runs.status in ('failed', 'partial')
           or (current_affairs_sync_runs.status = 'running'
               and current_affairs_sync_runs.started_at < now() - interval '10 minutes')
-     returning sync_date::text as sync_date`,
+     returning sync_date::text as sync_date, started_at::text as started_at`,
     [syncDate],
   );
   if (!started.length) {
@@ -238,6 +248,8 @@ export async function syncCurrentAffairs(): Promise<{
       feedErrors: [],
     };
   }
+
+  const claimedAt = started[0]!.started_at;
 
   try {
     const feedResults = await Promise.allSettled(CURRENT_AFFAIRS_FEEDS.map(fetchFeed));
@@ -313,14 +325,19 @@ export async function syncCurrentAffairs(): Promise<{
       aiStatus = "failed_fallback_to_source_excerpt";
     }
 
-    await sql`update current_affairs_sync_runs
-      set status = 'completed', items_found = ${items.length}, items_saved = ${stored.length},
-          ai_status = ${aiStatus}, error_message = ${feedErrors.join(" | ").slice(0, 1000)},
-          finished_at = now()
-      where sync_date = ${syncDate}::date`;
+    const finalStatus = feedErrors.length ? "partial" : "completed";
+    const finished = await sql.query<{ sync_date: string }>(
+      `update current_affairs_sync_runs
+          set status = $3, items_found = $4, items_saved = $5,
+              ai_status = $6, error_message = $7, finished_at = now()
+        where sync_date = $1::date and started_at = $2::timestamptz and status = 'running'
+        returning sync_date::text as sync_date`,
+      [syncDate, claimedAt, finalStatus, items.length, stored.length, aiStatus, feedErrors.join(" | ").slice(0, 1000)],
+    );
+    if (!finished.length) throw new Error("Current Affairs sync lease was replaced; this older attempt was prevented from updating the ledger.");
 
     return {
-      status: "completed",
+      status: finalStatus,
       itemsFound: items.length,
       itemsSaved: stored.length,
       aiStatus,
@@ -328,9 +345,12 @@ export async function syncCurrentAffairs(): Promise<{
     };
   } catch (error) {
     const message = error instanceof Error ? error.message.slice(0, 1000) : "Current affairs sync failed.";
-    await sql`update current_affairs_sync_runs
-      set status = 'failed', error_message = ${message}, finished_at = now()
-      where sync_date = ${syncDate}::date`;
+    await sql.query(
+      `update current_affairs_sync_runs
+          set status = 'failed', error_message = $3, finished_at = now()
+        where sync_date = $1::date and started_at = $2::timestamptz and status = 'running'`,
+      [syncDate, claimedAt, message],
+    );
     throw error;
   }
 }
