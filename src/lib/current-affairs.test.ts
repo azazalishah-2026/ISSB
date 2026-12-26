@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { decodeCurrentAffairsCursor, encodeCurrentAffairsCursor } from "./current-affairs-cursor.ts";
 import { CURRENT_AFFAIRS_FEEDS, classifyCurrentAffairsCategory, cleanFeedText, getPublicationFreshness, normalizeCurrentAffairsSearch, parseRssFeed } from "./current-affairs.ts";
 
 test("RSS items are reduced to clean, dated headlines and short excerpts", () => {
@@ -81,4 +82,15 @@ test("archive search normalization bounds input and preserves wildcard character
   assert.equal(normalizeCurrentAffairsSearch(null), null);
   assert.equal(normalizeCurrentAffairsSearch("%_anything"), "%_anything");
   assert.equal(normalizeCurrentAffairsSearch("A".repeat(150))?.length, 100);
+});
+
+
+test("archive pagination cursors round-trip and reject malformed or unsafe values", () => {
+  const encoded = encodeCurrentAffairsCursor("2026-12-27T10:30:00.000Z", 42);
+  assert.deepEqual(decodeCurrentAffairsCursor(encoded), { timestamp: "2026-12-27T10:30:00.000Z", id: 42 });
+  assert.equal(decodeCurrentAffairsCursor("not-a-cursor"), null);
+  assert.equal(decodeCurrentAffairsCursor("A".repeat(501)), null);
+  assert.equal(decodeCurrentAffairsCursor(Buffer.from(JSON.stringify({ timestamp: "bad", id: 1 })).toString("base64url")), null);
+  assert.equal(decodeCurrentAffairsCursor(Buffer.from(JSON.stringify({ timestamp: "2026-12-27T10:30:00Z", id: 1.5 })).toString("base64url")), null);
+  assert.equal(decodeCurrentAffairsCursor(Buffer.from(JSON.stringify({ timestamp: "2026-12-27T10:30:00Z", id: -1 })).toString("base64url")), null);
 });
