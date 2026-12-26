@@ -1,0 +1,65 @@
+import type { KnowledgeTopic } from "./academy";
+
+/**
+ * Original, source-linked Pakistan history notes for ISSB/general-knowledge study.
+ * These are concise factual summaries, not copied textbook passages.
+ */
+export const PAKISTAN_HISTORY_TOPIC: KnowledgeTopic = {
+  slug: "pakistan-history-major-events",
+  title: "History of Pakistan & major events",
+  category: "Pakistan history",
+  summary:
+    "A chronological study map from the reform and political movements of British India to Pakistan's independence, constitutional development and major national milestones. Dates and interpretations should be checked against the linked primary sources.",
+  facts: [
+    { term: "Reform & education · 1857", detail: "The uprising of 1857 became a major turning point in the history of British rule in the subcontinent. Its causes and consequences are studied in their wider political and social context." },
+    { term: "Education · 1875", detail: "Sir Syed Ahmad Khan established the Muhammadan Anglo-Oriental College at Aligarh. It later developed into Aligarh Muslim University and became an influential centre of modern education among South Asian Muslims." },
+    { term: "Political organisation · 1906", detail: "The All-India Muslim League was founded at Dhaka on 30 December 1906 to represent Muslim political interests in British India." },
+    { term: "Constitutional politics · 1916", detail: "The Lucknow Pact brought the Indian National Congress and the All-India Muslim League to an agreement on constitutional and political questions." },
+    { term: "Political movement · 1919–1924", detail: "The Khilafat Movement became a major mass political movement among many Muslims in British India. It is an important part of the wider history of anti-colonial politics." },
+    { term: "Constitutional debate · 1928", detail: "The Nehru Report proposed a constitutional framework for self-government in British India. Muslim political leaders raised objections to parts of its proposals." },
+    { term: "Political proposals · 1929", detail: "Muhammad Ali Jinnah presented his Fourteen Points in response to constitutional proposals and to set out safeguards he considered important for Muslims." },
+    { term: "Pakistan idea · 1930", detail: "In his Allahabad Address, Allama Muhammad Iqbal discussed the political future and organisation of Muslim-majority regions in north-western India." },
+    { term: "Political demand · 1933", detail: "Choudhry Rahmat Ali used the name 'Pakistan' in his pamphlet Now or Never, an important episode in the development of the Pakistan idea." },
+    { term: "Political movement · 1940", detail: "The Lahore Resolution was adopted on 23 March 1940 at the annual session of the All-India Muslim League in Lahore. It called for independent states in the Muslim-majority zones of north-western and eastern British India." },
+    { term: "Negotiations · 1942", detail: "The Cripps Mission proposed constitutional arrangements for India during the Second World War. Its proposals were not accepted by the major political parties." },
+    { term: "Negotiations · 1946", detail: "The Cabinet Mission came to India to discuss a constitutional settlement and the transfer of power. Its plan became a major stage in the final negotiations." },
+    { term: "Transfer of power · 3 June 1947", detail: "The 3 June Plan announced the British government's plan for the partition of British India and the transfer of power." },
+    { term: "Independence · 14 August 1947", detail: "Pakistan became independent under the Indian Independence Act 1947. The first Constituent Assembly held its inaugural session on 10 August 1947." },
+    { term: "Founding leadership · 1947", detail: "Muhammad Ali Jinnah became Pakistan's first Governor-General. Liaquat Ali Khan became the country's first Prime Minister." },
+    { term: "Constitutional foundation · 12 March 1949", detail: "The Constituent Assembly adopted the Objectives Resolution, which later became an important constitutional reference and forms part of the constitutional framework." },
+    { term: "National leadership · 11 September 1948", detail: "Quaid-e-Azam Muhammad Ali Jinnah died in Karachi. His role in the Pakistan Movement and as the new state's first Governor-General is central to Pakistan's history." },
+    { term: "National leadership · 16 October 1951", detail: "Prime Minister Liaquat Ali Khan was assassinated in Rawalpindi while addressing a public meeting." },
+    { term: "First Constitution · 23 March 1956", detail: "Pakistan's first Constitution came into force and the country became the Islamic Republic of Pakistan. It established a parliamentary system with a unicameral legislature." },
+    { term: "Constitutional change · 7 October 1958", detail: "The 1956 Constitution was abrogated and martial law was proclaimed. This marked the beginning of Pakistan's first period of military rule." },
+    { term: "Second Constitution · 1 March 1962", detail: "A new Constitution was introduced, establishing a presidential system and a unicameral legislature. It was later abrogated in March 1969." },
+    { term: "War & national memory · 1965", detail: "The Pakistan–India war of 1965 is commemorated in Pakistan on 6 September as Defence and Martyrs Day. Study the historical context and diplomatic aftermath from balanced sources." },
+    { term: "Political transition · 1970", detail: "Pakistan held its first general election on the basis of adult franchise. The political crisis that followed became a major part of the events leading to the breakup of the country." },
+    { term: "1971 · Creation of Bangladesh", detail: "East Pakistan separated and Bangladesh emerged as an independent country in December 1971. The events are studied through political, social and humanitarian perspectives." },
+    { term: "Interim constitutional period · 1972", detail: "The National Assembly adopted an Interim Constitution on 17 April 1972 while work continued on a permanent constitutional settlement." },
+    { term: "Current constitutional framework · 1973", detail: "The Constitution was passed by the National Assembly on 10 April, authenticated on 12 April and promulgated on 14 August 1973. It established a parliamentary federation with a bicameral Parliament comprising the National Assembly and Senate." },
+    { term: "Nuclear tests · 28 May 1998", detail: "Pakistan conducted nuclear tests in the Chagai region of Balochistan. 28 May is observed nationally as Youm-e-Takbeer." },
+    { term: "Constitutional reform · 19 April 2010", detail: "The Eighteenth Constitutional Amendment received presidential assent. It introduced wide-ranging changes, including greater provincial autonomy and changes to the constitutional structure." },
+    { term: "Constitutional integration · 2018", detail: "The Twenty-fifth Constitutional Amendment provided for the merger of the former Federally Administered Tribal Areas with Khyber Pakhtunkhwa." },
+    { term: "National history · 2022", detail: "Severe monsoon flooding affected large parts of Pakistan, causing major displacement and damage. The disaster highlighted climate vulnerability, public services and disaster-risk reduction." },
+  ],
+  questions: [
+    { question: "Where was the All-India Muslim League founded in 1906?", options: ["Lahore", "Dhaka", "Delhi", "Aligarh"], answer: 1, explanation: "The All-India Muslim League was founded at Dhaka on 30 December 1906." },
+    { question: "Who presented the Fourteen Points in 1929?", options: ["Allama Iqbal", "Liaquat Ali Khan", "Muhammad Ali Jinnah", "Sir Syed Ahmad Khan"], answer: 2, explanation: "Muhammad Ali Jinnah presented the Fourteen Points in 1929." },
+    { question: "The Allahabad Address is associated with which year?", options: ["1920", "1928", "1930", "1940"], answer: 2, explanation: "Allama Iqbal delivered the Allahabad Address in 1930." },
+    { question: "When was the Lahore Resolution adopted?", options: ["23 March 1940", "14 August 1947", "12 March 1949", "23 March 1956"], answer: 0, explanation: "The Lahore Resolution was adopted on 23 March 1940 in Lahore." },
+    { question: "Which plan announced the partition and transfer of power in June 1947?", options: ["Cripps Mission", "Cabinet Mission Plan", "3 June Plan", "Simla Conference"], answer: 2, explanation: "The 3 June Plan announced the partition and transfer-of-power plan." },
+    { question: "When did Pakistan become independent?", options: ["23 March 1940", "14 August 1947", "15 August 1947", "23 March 1956"], answer: 1, explanation: "Pakistan's Independence Day is 14 August 1947." },
+    { question: "When was the Objectives Resolution adopted?", options: ["12 March 1949", "16 October 1951", "23 March 1956", "14 August 1973"], answer: 0, explanation: "The Constituent Assembly adopted the Objectives Resolution on 12 March 1949." },
+    { question: "Pakistan's first Constitution came into force on:", options: ["14 August 1947", "12 March 1949", "23 March 1956", "14 August 1973"], answer: 2, explanation: "The first Constitution came into force on 23 March 1956." },
+    { question: "Which Constitution established Pakistan's present parliamentary, bicameral federal framework?", options: ["1956 Constitution", "1962 Constitution", "Interim Constitution 1972", "1973 Constitution"], answer: 3, explanation: "The 1973 Constitution established the parliamentary system and a bicameral Parliament." },
+    { question: "On which date was the 1973 Constitution promulgated?", options: ["10 April 1973", "12 April 1973", "14 August 1973", "23 March 1973"], answer: 2, explanation: "It was promulgated on 14 August 1973; it had been passed on 10 April and authenticated on 12 April." },
+    { question: "Youm-e-Takbeer commemorates which event?", options: ["The Lahore Resolution", "Pakistan's 1998 nuclear tests", "The first Constitution", "The 1973 Constitution"], answer: 1, explanation: "Youm-e-Takbeer commemorates the nuclear tests conducted on 28 May 1998." },
+    { question: "Which constitutional amendment provided for the merger of FATA with Khyber Pakhtunkhwa?", options: ["Eighth", "Eighteenth", "Twenty-first", "Twenty-fifth"], answer: 3, explanation: "The Twenty-fifth Amendment in 2018 provided for the merger." },
+  ],
+  sources: [
+    { label: "National Assembly of Pakistan — Historical Perspective", url: "https://www.na.gov.pk/uploads/documents/1438665526_892.pdf" },
+    { label: "National Assembly of Pakistan — History of Parliament", url: "https://www.na.gov.pk/en/content.php?id=75" },
+    { label: "Senate of Pakistan — History", url: "https://www.senate.gov.pk/en/essence.php?catid=4&cattitle=About+the+Senate&id=1098&subcatid=138" },
+    { label: "Pakistan Institute for Parliamentary Services — Parliament in Brief", url: "https://pips.gov.pk/wp-content/uploads/2020/09/010.NA-Parliament-in-Brief-English.pdf" },
+  ],
+};

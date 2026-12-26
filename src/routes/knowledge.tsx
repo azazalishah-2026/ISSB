@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Search } from "lucide-react";
 import { KNOWLEDGE_TOPICS, type KnowledgeQuestion } from "@/data/academy";
+import { PAKISTAN_HISTORY_TOPIC } from "@/data/pakistan-history";
 import { useMe } from "@/components/me";
 import { Card, FeatureGate, PageTitle } from "@/components/shell";
 import { saveAttempt } from "@/lib/issb/api";
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/knowledge")({
 });
 
 type QuizState = { topicSlug: string; index: number; correct: number; selected: number | null; finished: boolean };
+const KNOWLEDGE_LIBRARY = [...KNOWLEDGE_TOPICS, PAKISTAN_HISTORY_TOPIC];
 
 function Knowledge() {
   const { topic: topicParam } = Route.useSearch();
@@ -22,9 +24,9 @@ function Knowledge() {
   const debouncedQuery = useDebouncedValue(query, 180);
   const [quiz, setQuiz] = useState<QuizState | null>(null);
   const [saveMessage, setSaveMessage] = useState("");
-  const selectedTopic = KNOWLEDGE_TOPICS.find((topic) => topic.slug === topicSlug);
-  const filteredTopics = useMemo(() => KNOWLEDGE_TOPICS.filter((topic) => `${topic.title} ${topic.category} ${topic.summary} ${topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ")}`.toLowerCase().includes(debouncedQuery.toLowerCase())), [debouncedQuery]);
-  const activeQuizTopic = quiz ? KNOWLEDGE_TOPICS.find((topic) => topic.slug === quiz.topicSlug) : undefined;
+  const selectedTopic = KNOWLEDGE_LIBRARY.find((topic) => topic.slug === topicSlug);
+  const filteredTopics = useMemo(() => KNOWLEDGE_LIBRARY.filter((topic) => `${topic.title} ${topic.category} ${topic.summary} ${topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ")}`.toLowerCase().includes(debouncedQuery.toLowerCase())), [debouncedQuery]);
+  const activeQuizTopic = quiz ? KNOWLEDGE_LIBRARY.find((topic) => topic.slug === quiz.topicSlug) : undefined;
   const currentQuestion: KnowledgeQuestion | undefined = activeQuizTopic?.questions[quiz?.index ?? 0];
 
   function startQuiz(slug: string) {
@@ -95,6 +97,7 @@ function Knowledge() {
       <Card>
         <p className="eyebrow">{selectedTopic.category}</p><h2 className="mt-2 font-display text-2xl font-extrabold">{selectedTopic.title}</h2><p className="mt-2 text-sm text-muted">{selectedTopic.summary}</p>
         <div className="mt-5 grid gap-2 sm:grid-cols-2">{selectedTopic.facts.filter((fact) => `${fact.term} ${fact.detail}`.toLowerCase().includes(query.toLowerCase())).map((fact) => <div key={fact.term} className="rounded-xl border border-line bg-bg-soft p-3"><p className="font-semibold">{fact.term}</p><p className="mt-1 text-sm leading-relaxed text-muted">{fact.detail}</p></div>)}</div>
+        {selectedTopic.sources?.length ? <div className="mt-6 border-t border-line pt-4"><h3 className="font-display text-base font-extrabold">Sources & further reading</h3><p className="mt-1 text-xs text-muted">Use primary parliamentary references to verify dates and constitutional details.</p><div className="mt-3 grid gap-2 sm:grid-cols-2">{selectedTopic.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="rounded-xl border border-line bg-surface-2 px-3 py-2 text-sm font-semibold text-primary">{source.label} <ArrowRight className="ml-1 inline size-3.5" /></a>)}</div></div> : null}
         <button type="button" onClick={() => startQuiz(selectedTopic.slug)} className="btn-primary mt-5"><BookOpen className="size-4" /> Practise this topic</button>
       </Card>
     </section> : <>

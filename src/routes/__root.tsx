@@ -3,6 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { MeProvider } from "@/components/me";
 import { Shell } from "@/components/shell";
+import { PwaRegistration } from "@/components/pwa-registration";
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
@@ -33,6 +34,7 @@ export const Route = createRootRoute({
         <HeadContent />
       </head>
       <body>
+        <PwaRegistration />
         <PreviewHostBridge />
         <AuthProvider>
           <MeProvider>

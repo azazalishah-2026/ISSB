@@ -9,6 +9,7 @@ import { Route as CoursesSlugRouteImport } from './routes/courses.$slug'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as CurrentAffairsRouteImport } from './routes/current-affairs'
+import { Route as OfflineStudyRouteImport } from './routes/offline-study'
 import { Route as ApiCurrentAffairsRouteImport } from './routes/api/current-affairs'
 import { Route as PlanRouteImport } from './routes/plan'
 import { Route as AboutRouteImport } from './routes/about'
@@ -33,6 +34,7 @@ const CoursesSlugRoute = CoursesSlugRouteImport.update({ id: '/$slug', path: '/$
 const FeedbackRoute = FeedbackRouteImport.update({ id: '/feedback', path: '/feedback', getParentRoute: () => rootRouteImport } as any)
 const KnowledgeRoute = KnowledgeRouteImport.update({ id: '/knowledge', path: '/knowledge', getParentRoute: () => rootRouteImport } as any)
 const CurrentAffairsRoute = CurrentAffairsRouteImport.update({ id: '/current-affairs', path: '/current-affairs', getParentRoute: () => rootRouteImport } as any)
+const OfflineStudyRoute = OfflineStudyRouteImport.update({ id: '/offline-study', path: '/offline-study', getParentRoute: () => rootRouteImport } as any)
 const ApiCurrentAffairsRoute = ApiCurrentAffairsRouteImport.update({ id: '/api/current-affairs', path: '/api/current-affairs', getParentRoute: () => rootRouteImport } as any)
 const PlanRoute = PlanRouteImport.update({ id: '/plan', path: '/plan', getParentRoute: () => rootRouteImport } as any)
 const AboutRoute = AboutRouteImport.update({ id: '/about', path: '/about', getParentRoute: () => rootRouteImport } as any)
@@ -75,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/learn/$slug': typeof LearnSlugRoute
   '/login': typeof LoginRoute
   '/more': typeof MoreRoute
+  '/offline-study': typeof OfflineStudyRoute
   '/physical': typeof PhysicalRoute
   '/piq': typeof PiqRoute
   '/plan': typeof PlanRoute
@@ -102,6 +105,7 @@ export interface FileRoutesById {
   '/learn/$slug': typeof LearnSlugRoute
   '/login': typeof LoginRoute
   '/more': typeof MoreRoute
+  '/offline-study': typeof OfflineStudyRoute
   '/physical': typeof PhysicalRoute
   '/piq': typeof PiqRoute
   '/plan': typeof PlanRoute
@@ -134,6 +138,7 @@ export interface RootRouteChildren {
   LearnRoute: typeof LearnRouteWithChildren
   LoginRoute: typeof LoginRoute
   MoreRoute: typeof MoreRoute
+  OfflineStudyRoute: typeof OfflineStudyRoute
   PhysicalRoute: typeof PhysicalRoute
   PiqRoute: typeof PiqRoute
   PracticeRoute: typeof PracticeRoute
@@ -161,6 +166,7 @@ declare module '@tanstack/react-router' {
     '/learn/$slug': { id: '/learn/$slug'; path: '/$slug'; fullPath: '/learn/$slug'; preLoaderRoute: typeof LearnSlugRouteImport; parentRoute: typeof LearnRoute }
     '/login': { id: '/login'; path: '/login'; fullPath: '/login'; preLoaderRoute: typeof LoginRouteImport; parentRoute: typeof rootRouteImport }
     '/more': { id: '/more'; path: '/more'; fullPath: '/more'; preLoaderRoute: typeof MoreRouteImport; parentRoute: typeof rootRouteImport }
+    '/offline-study': { id: '/offline-study'; path: '/offline-study'; fullPath: '/offline-study'; preLoaderRoute: typeof OfflineStudyRouteImport; parentRoute: typeof rootRouteImport }
     '/physical': { id: '/physical'; path: '/physical'; fullPath: '/physical'; preLoaderRoute: typeof PhysicalRouteImport; parentRoute: typeof rootRouteImport }
     '/piq': { id: '/piq'; path: '/piq'; fullPath: '/piq'; preLoaderRoute: typeof PiqRouteImport; parentRoute: typeof rootRouteImport }
     '/practice': { id: '/practice'; path: '/practice'; fullPath: '/practice'; preLoaderRoute: typeof PracticeRouteImport; parentRoute: typeof rootRouteImport }
@@ -186,6 +192,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnRoute: LearnRouteWithChildren,
   LoginRoute,
   MoreRoute,
+  OfflineStudyRoute,
   PhysicalRoute,
   PiqRoute,
   PracticeRoute,
