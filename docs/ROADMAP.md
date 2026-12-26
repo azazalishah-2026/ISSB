@@ -1045,3 +1045,19 @@ The new constitutional content is original study material, not an official ISSB 
 - [ ] Continue with a separately scoped Pakistan economy, agriculture, energy and natural-resources learning pack after checking official sources and avoiding volatile unsourced statistics.
 
 All new notes and questions are original learning material, not official ISSB paper content. No production database, learner records, main branch or deployment was changed.
+
+
+### Execution log update — Pakistan economy, agriculture, energy and natural resources (27 December 2026)
+
+- [x] Verify the previous Pakistan Affairs content commit and test commit: GitHub Actions runs [51998503099](https://github.com/azazalishah-2026/ISSB/actions/runs/51998503099) and [51998513466](https://github.com/azazalishah-2026/ISSB/actions/runs/51998513466) both completed successfully; each passed `npm test`, `npm run typecheck` and `npm run build`.
+- [x] Review the existing Knowledge Atlas registry and add a separate `pakistan-economy-agriculture-energy` topic rather than duplicating Pakistan Affairs or civics.
+- [x] Add 35 original foundational facts spanning GDP, inflation, fiscal and external accounts, agriculture subsectors, crop seasons, irrigation, livestock, food security, the Integrated Agricultural Census, electricity generation/transmission/distribution, circular debt and mineral resources.
+- [x] Add 10 original MCQs with explanations.
+- [x] Link the topic to the Ministry of Finance Economic Survey 2024–25, PBS Integrated Agricultural Census, SBP Annual Report 2024–25 and Ministry of Energy publications.
+- [x] Keep changing macroeconomic indicators, tariffs, output estimates and policy announcements out of timeless notes; use dated sources in the Current Affairs Centre.
+- [x] Add automated coverage, HTTPS-source, unique-stem, four-option, answer-index and explanation checks for the new topic.
+- [ ] Verify the new content and test commits with GitHub Actions: `npm test`, TypeScript typecheck and production build.
+- [ ] Browser-test Knowledge Atlas topic display, mobile layout and source links.
+- [ ] Extend the next priority area only after this batch's CI result is green.
+
+All questions are original academy practice material, not official ISSB questions. No production database, learner records, main branch, paid service or deployment was changed.
