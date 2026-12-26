@@ -59,7 +59,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 142);
+  assert.equal(all.length, 186);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -81,4 +81,21 @@ test("new enriched questions include topic, difficulty and valid reference URLs 
   }
   const sourced = enriched.filter((question) => question.sources?.length);
   assert.equal(sourced.length, 8);
+});
+
+
+test("expanded English, quantitative aptitude and intelligence banks cover named skills", () => {
+  const expected = [
+    [ENGLISH, 30, ["Subject-verb agreement", "Articles", "Prepositions", "Active and passive voice", "Reported speech", "Conditionals", "Parts of speech", "Punctuation", "Vocabulary"]],
+    [MATHS, 30, ["Percentages", "Fractions", "Unitary method", "Algebra", "Speed, distance and time", "Ratios", "Geometry", "Statistics", "Simple interest", "Work and time"]],
+    [VERBAL, 35, ["Number series", "Letter series", "Coding and decoding", "Logical deduction", "Alphabetical order", "Blood relations", "Calendar reasoning", "Analogies", "Direction sense"]],
+    [NONVERBAL, 30, ["Visual sequences", "Rotation", "Cube reasoning", "Spatial counting", "Paper folding", "Symmetry", "Cube counting", "Position patterns", "Mirror images"]],
+  ] as const;
+  for (const [bank, minimum, topics] of expected) {
+    assert.ok(bank.length >= minimum);
+    const available = new Set(bank.map((question) => question.topic));
+    for (const topic of topics) assert.ok(available.has(topic), `missing topic: ${topic}`);
+    assert.ok(bank.some((question) => question.difficulty === "foundation"));
+    assert.ok(bank.some((question) => question.difficulty === "intermediate"));
+  }
 });
