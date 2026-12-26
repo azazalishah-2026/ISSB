@@ -912,16 +912,21 @@ This section is updated as implementation batches are completed. A checked item 
 - [x] Add `src/data/curriculum.ts`, an additive registry that indexes existing course, Knowledge Atlas, study-library and Pakistan-history content without copying the underlying content.
 - [x] Map shared knowledge and Pakistan history to both track identifiers while keeping CSS learner access locked.
 - [x] Add registry integrity/track-mapping assertions to `src/data/academy.test.ts`.
+- [x] Replace the repeating 7-day rotation with 30 distinct daily learning themes across baseline, foundations, application, consolidation and assessment.
+- [x] Keep 7- and 14-day plans as progressive prefixes of the same 30-day curriculum.
+- [x] Version new task identifiers so old check-ins are not silently assigned to different tasks.
+- [x] Scope displayed completion percentage to tasks in the active plan version.
+- [x] Add plan progression assertions and include the practice-bank test file in `npm test`.
 - [x] Correct registry paths to match the existing route structure and use explicit TypeScript module extensions.
 - [x] Enable the existing CI workflow to run on pushes to `issb/dual-track-redesign`.
 
 ### Not yet verified
 
-- [ ] Execute the full automated test suite on this branch.
+- [ ] Execute the full automated test suite on this branch (CI trigger enabled; run result still pending).
 - [ ] Execute TypeScript typecheck and production build.
 - [ ] Browser-test the account worksheet, course navigation, knowledge pages and mobile layouts.
 - [ ] Validate every knowledge source and every answer key against authoritative references.
-- [ ] Replace the repeating study-plan rotation with progressive, non-repeating learning cycles.
+- [x] Replace the repeating study-plan rotation with a 30-day progressive, non-repeating learning cycle; 7- and 14-day plans are the first 7/14 days of that cycle.
 - [ ] Build learner-facing curriculum navigation and coverage/progress views from the new registry.
 - [ ] Complete the CSS curriculum and keep its learner routes gated.
 - [ ] Verify deployment separately; no production deployment is claimed.
@@ -930,4 +935,16 @@ This section is updated as implementation batches are completed. A checked item 
 
 No production database migration, schema mutation, payment activation, paid service, secret change, main-branch merge or production deployment was performed in this batch. Existing user accounts and learning progress were not intentionally modified.
 
-**Current implementation head:** `b8c625b2914ccc324b0e87537c63159a8ad56607`.
+**Current implementation head:** see latest branch commit; progressive plan implementation committed in `f0134d7a0d8d136b5060d5e0451eeb5ea37cf40d`, route progress fix in `5fa5d6f4b4e2c849c8321277ad5cd95a2531fb59`, plan tests in `06020b21c831656702ad3e29ce908810083f74bd`, and test-script inclusion in `7cd9912a9660e8e5e2f71822859b0cef12b8d771`.
+
+
+### Execution log update — progressive plan batch
+
+- [x] 30-day curriculum no longer repeats a seven-day rotation.
+- [x] 7-day and 14-day choices reuse the first 7/14 days of the same structured progression.
+- [x] Daily tasks move from diagnostic foundations to subject practice, communication exercises, mixed assessments, mistake correction and next-cycle planning.
+- [x] Old check-in identifiers are retained in storage but new task identifiers are versioned, preventing accidental carry-over to different tasks.
+- [x] Progress totals now count only check-ins matching tasks in the selected plan version.
+- [x] Added automated assertions for 7/14/30 day lengths, prefix consistency, unique day titles, unique task keys and valid task links.
+- [x] Added `src/data/bank.test.ts` to the main `npm test` command.
+- [ ] CI execution, typecheck and build result pending.
