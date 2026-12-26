@@ -1139,7 +1139,7 @@ No migration was applied, no production data was changed, and the daily sync / A
 - [x] Add 23 comparative reference facts and 12 original MCQs with explanations.
 - [x] Attach official organisation portals and UN geospatial reference; keep changing membership counts and office-holders out of static notes.
 - [x] Add automated checks for minimum topic coverage, required concepts, HTTPS sources, unique question stems, four distinct options, valid answer indexes and explanations.
-- [ ] Verify the comparison topic implementation with GitHub Actions tests, typecheck and build.
+- [x] Verify the comparison topic implementation with GitHub Actions runs [52004721992](https://github.com/azazalishah-2026/ISSB/actions/runs/52004721992) and [52004726499](https://github.com/azazalishah-2026/ISSB/actions/runs/52004726499): `npm test`, `npm run typecheck` and `npm run build` all passed.
 - [ ] Browser-test Knowledge Atlas navigation and responsive display on mobile and desktop.
 
 No production database, learner records, main branch, paid service or deployment was changed.
