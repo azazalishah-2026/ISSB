@@ -1,5 +1,5 @@
 const CACHE_NAME = "issb-master-shell-v1";
-const SHELL_PAGES = ["/", "/offline-study", "/knowledge", "/learn"];
+const SHELL_PAGES = ["/", "/offline-study", "/knowledge", "/learn", "/install"];
 const PRIVATE_PREFIXES = ["/api/", "/auth/", "/account", "/admin", "/progress", "/plan", "/piq", "/feedback", "/login"];
 
 self.addEventListener("install", (event) => {
