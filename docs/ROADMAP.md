@@ -1125,7 +1125,7 @@ This is original educational content, not official ISSB questions. No production
 - [x] Add publication-age classification based only on the publisher's `publishedAt` value: within 24 hours, within 7 days, older archive, future timestamp requiring verification, or publication date unavailable.
 - [x] Display the freshness classification beside the publication timestamp so imported/archived older stories are not mistaken for breaking news.
 - [x] Add deterministic boundary tests for recent, week-old, older, future, missing and invalid publication timestamps.
-- [ ] Verify this implementation with GitHub Actions: tests, TypeScript typecheck and production build.
+- [x] Verify implementation commits with GitHub Actions runs [52004444562](https://github.com/azazalishah-2026/ISSB/actions/runs/52004444562), [52004448816](https://github.com/azazalishah-2026/ISSB/actions/runs/52004448816) and [52004453695](https://github.com/azazalishah-2026/ISSB/actions/runs/52004453695): `npm test`, `npm run typecheck` and `npm run build` all passed.
 - [ ] Browser-test the Current Affairs Centre on mobile and desktop; production archive activation remains blocked pending migration review, backup and explicit approval.
 - [ ] Next: build the original regional geography and international-organisations comparison exercise, then audit pagination and sync-ledger edge cases.
 
