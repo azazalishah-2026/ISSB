@@ -3,6 +3,7 @@ import {
   CURRENT_AFFAIRS_FEEDS,
   classifyCurrentAffairsCategory,
   parseRssFeed,
+  normalizeCurrentAffairsSearch,
   type ParsedCurrentAffairsItem,
 } from "@/lib/current-affairs";
 
@@ -98,10 +99,12 @@ export async function listCurrentAffairs(options: {
   category?: string | null;
   cursor?: string | null;
   limit?: number;
+  search?: string | null;
 } = {}): Promise<CurrentAffairsPage> {
   const categories = new Set(["Pakistan", "World", "Economy", "Health & Science"]);
   const category = options.category && categories.has(options.category) ? options.category : null;
   const cursor = decodeCursor(options.cursor ?? null);
+  const search = normalizeCurrentAffairsSearch(options.search);
   const requestedLimit = Number.isFinite(options.limit) ? Number(options.limit) : 20;
   const limit = Math.max(1, Math.min(50, Math.round(requestedLimit)));
   const sql = await getSql();
@@ -114,9 +117,10 @@ export async function listCurrentAffairs(options: {
       where ($1::text is null or category = $1)
         and ($2::timestamptz is null
           or (coalesce(published_at, imported_at), id) < ($2::timestamptz, $3::bigint))
+        and ($5::text is null or position($5 in lower(concat_ws(' ', title, source_name, excerpt, ai_summary, category, tags::text, key_points::text))) > 0)
       order by coalesce(published_at, imported_at) desc, id desc
       limit $4`,
-    [category, cursor?.timestamp ?? null, cursor?.id ?? null, limit + 1],
+    [category, cursor?.timestamp ?? null, cursor?.id ?? null, limit + 1, search],
   );
   const hasMore = rows.length > limit;
   const pageRows = hasMore ? rows.slice(0, limit) : rows;
