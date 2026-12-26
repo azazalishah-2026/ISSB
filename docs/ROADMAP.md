@@ -888,7 +888,7 @@ A release is not complete because it looks attractive. It must meet all of these
 | CSS application organiser | Planned, locked |
 | Official notice registry | Source list and design documented; live sync not complete |
 | Current Affairs archive | Migration/sync approval still required |
-| Adaptive learning foundations | Partial: attempt-based recommendations and local mistake notebook are implemented; spaced repetition and expanded content remain planned |
+| Adaptive learning foundations | Partial: attempt-based recommendations, local mistake notebook and spaced revision are implemented; ongoing content expansion remains planned |
 | Full frontend redesign | Planned; not yet complete |
 | Private PDF/OCR workspace | Planned |
 | Signed Android APK | Not yet verified |
@@ -981,3 +981,19 @@ The first full test run executed 78 tests: 77 passed and one curriculum-registry
 - [ ] Continue expanding and source-checking the question/content bank.
 
 No production database, existing learner records, main branch, or deployment was changed in this batch.
+
+
+### Execution log update — spaced revision system (26 December 2026)
+
+- [x] Add a pure spaced-revision scheduler in `src/data/spaced-revision.ts`.
+- [x] Add Again / Hard / Good / Easy recall ratings with progressively longer intervals; Again resets the successful-review count.
+- [x] Add a private, device-local revision queue to the learner Progress page.
+- [x] Show topics due now and upcoming topics; allow manual topic addition and removal.
+- [x] Automatically seed revision topics from repeated low-scoring practice areas (at least two saved attempts, average below 70%) and saved Mistake Notebook topics; duplicate topics are not added again.
+- [x] Preserve existing schedule entries when new topics are discovered; cap the queue at 200 entries and validate stored data.
+- [x] Add tests for interval scheduling, due/upcoming filtering, malformed storage and duplicate-safe topic seeding.
+- [x] Verify GitHub Actions run [51996535894](https://github.com/azazalishah-2026/ISSB/actions/runs/51996535894) on commit `4b947a4f0b0cecf96fb16d40bd01b4d4d97e3cde`: all 83 tests passed, TypeScript typecheck passed, and production build passed.
+- [ ] Browser-test the full learner flow on mobile and desktop, including local-storage persistence and date boundaries.
+- [ ] Consider optional reminders only after testing the basic revision workflow; do not add push notifications or new database schema in this phase.
+
+The revision queue is browser-local and is not synchronized across devices. No production database, existing learner records, main branch, or deployment was changed.
