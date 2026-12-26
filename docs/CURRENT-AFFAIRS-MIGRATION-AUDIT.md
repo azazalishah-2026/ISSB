@@ -38,7 +38,8 @@
 - Added a bounded streaming feed reader and regression coverage for the missing/misreported `Content-Length` case.
 - Wired the `current-affairs` owner feature-control row into both archive reads and sync entry; missing/disabled flags now fail closed.
 - Updated the API to return an explicit 503 `feature_disabled` response instead of silently treating the flag as inert.
-- Added original question-bank expansion in English Grammar, Quantitative Aptitude, Verbal Intelligence and Non-Verbal Intelligence; CI is pending for the final combined head.
+- Added original question-bank expansion in English Grammar, Quantitative Aptitude, Verbal Intelligence and Non-Verbal Intelligence. The final branch-head CI run passed tests, typecheck and production build: [run 52007341082](https://github.com/azazalishah-2026/ISSB/actions/runs/52007341082).
+- Added pure fail-closed feature-control tests for missing, disabled and enabled rows; these tests do not replace database-backed integration tests.
 
 ## Explicitly not performed
 
