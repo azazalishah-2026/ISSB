@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CURRENT_AFFAIRS_FEEDS, classifyCurrentAffairsCategory, cleanFeedText, parseRssFeed } from "./current-affairs.ts";
+import { CURRENT_AFFAIRS_FEEDS, classifyCurrentAffairsCategory, cleanFeedText, getPublicationFreshness, parseRssFeed } from "./current-affairs.ts";
 
 test("RSS items are reduced to clean, dated headlines and short excerpts", () => {
   const feed = CURRENT_AFFAIRS_FEEDS.find((item) => item.key === "dawn")!;
@@ -61,4 +61,15 @@ test("economy headlines are categorised without inventing event dates", () => {
   const item = parseRssFeed(xml, feed)[0]!;
   assert.equal(item.publishedAt, null);
   assert.equal(classifyCurrentAffairsCategory(item), "Economy");
+});
+
+
+test("publication freshness uses publisher date and never substitutes import time", () => {
+  const now = Date.parse("2026-12-27T12:00:00.000Z");
+  assert.equal(getPublicationFreshness("2026-12-27T11:00:00.000Z", now), "within_24_hours");
+  assert.equal(getPublicationFreshness("2026-12-23T12:00:00.000Z", now), "within_7_days");
+  assert.equal(getPublicationFreshness("2026-12-10T12:00:00.000Z", now), "older_archive");
+  assert.equal(getPublicationFreshness("2026-12-28T12:00:00.000Z", now), "future_timestamp");
+  assert.equal(getPublicationFreshness(null, now), "date_unavailable");
+  assert.equal(getPublicationFreshness("not-a-date", now), "date_unavailable");
 });
