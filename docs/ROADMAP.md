@@ -997,3 +997,21 @@ No production database, existing learner records, main branch, or deployment was
 - [ ] Consider optional reminders only after testing the basic revision workflow; do not add push notifications or new database schema in this phase.
 
 The revision queue is browser-local and is not synchronized across devices. No production database, existing learner records, main branch, or deployment was changed.
+
+
+### Execution log update — verified question-bank expansion (27 December 2026)
+
+- [x] Audit the existing MCQ banks before expansion: 94 original items across verbal, non-verbal, GK, English, mathematics and science; no duplicate question stems found across those six banks.
+- [x] Add 48 original practice questions: 8 each in verbal reasoning, non-verbal reasoning, general knowledge, English, mathematics and science.
+- [x] Expand the six MCQ banks to 142 questions total: verbal 28, non-verbal 20, GK 28, English 23, mathematics 23 and science 20.
+- [x] Add topic and difficulty metadata (foundation / intermediate / advanced) to every new question.
+- [x] Add source links to all 8 new Pakistan-specific factual GK questions, using Pakistan Bureau of Statistics, Government of Pakistan tourism/provincial information and the Constitution text. Dated census values are explicitly labelled as 2023 census figures.
+- [x] Show topic and difficulty labels in the drill interface and expose source links after answering source-backed questions.
+- [x] Add automated checks for total count, per-bank coverage, duplicate stems, metadata completeness and HTTPS source URLs.
+- [x] Manually correct and recheck the algebra and percentage-discount answer keys before final verification.
+- [x] Verify GitHub Actions run [51997928382](https://github.com/azazalishah-2026/ISSB/actions/runs/51997928382) on commit `41f31598f5c6981f7d098026af1f92c977d9b9cc`: test groups passed (198 + 89; zero failures), TypeScript typecheck passed and production build passed.
+- [ ] Browser-test the updated practice drill on mobile and desktop, including source-link opening and answer feedback.
+- [ ] Continue the next content batch with Pakistan history, constitutional basics, world geography and everyday science, each with topic-level sources and duplicate checks.
+- [ ] Do not add changing office-holder/current-affairs facts to static banks; route those through the dated Current Affairs Centre.
+
+Content is original practice material and is not represented as official ISSB question paper content. No production database, learner attempts, main branch or deployment was changed.
