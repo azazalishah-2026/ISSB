@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDownToLine, CalendarDays, Clock3, ExternalLink, Newspaper, RefreshCw, Search } from "lucide-react";
-import { CURRENT_AFFAIRS_FEEDS } from "@/lib/current-affairs";
+import { CURRENT_AFFAIRS_FEEDS, getPublicationFreshness } from "@/lib/current-affairs";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { Card, PageTitle } from "@/components/shell";
 
@@ -195,7 +195,7 @@ function CurrentAffairs() {
                 </div>
                 <h2 className="mt-3 font-display text-lg font-extrabold leading-snug">{article.title}</h2>
                 <div className="mt-3 grid gap-2 text-xs text-muted sm:grid-cols-2">
-                  <p className="flex items-start gap-2"><Clock3 className="mt-0.5 size-3.5 shrink-0" /><span><strong className="text-fg">Published:</strong> {dateLabel(article.publishedAt)}</span></p>
+                  <p className="flex items-start gap-2"><Clock3 className="mt-0.5 size-3.5 shrink-0" /><span><strong className="text-fg">Published:</strong> {dateLabel(article.publishedAt)}<span className="mt-1 block text-[11px] font-semibold text-primary">{({ within_24_hours: "Within 24 hours", within_7_days: "Within 7 days", older_archive: "Older archive", future_timestamp: "Future timestamp — verify source", date_unavailable: "Publication date unavailable" })[getPublicationFreshness(article.publishedAt)]}</span></span></p>
                   <p className="flex items-start gap-2"><CalendarDays className="mt-0.5 size-3.5 shrink-0" /><span><strong className="text-fg">Event date:</strong> {article.eventDate ? dateLabel(article.eventDate) : "Not separately verified"}</span></p>
                 </div>
                 <div className="mt-4 flex-1">
