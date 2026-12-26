@@ -1143,3 +1143,16 @@ No migration was applied, no production data was changed, and the daily sync / A
 - [ ] Browser-test Knowledge Atlas navigation and responsive display on mobile and desktop.
 
 No production database, learner records, main branch, paid service or deployment was changed.
+
+
+### Execution log update — archive-wide Current Affairs search (27 December 2026)
+
+- [x] Identify that the previous client-side search covered only currently loaded articles, not the full archive.
+- [x] Move keyword filtering into the database query so search covers all archived rows while preserving category and cursor pagination.
+- [x] Normalize and cap search terms at 100 characters; use literal substring matching so percent/underscore characters are not interpreted as SQL wildcards.
+- [x] Reset pagination when category or debounced search changes and guard against stale load-more responses mixing results from an older query.
+- [x] Add automated tests for normalization, empty input, maximum length and wildcard literal handling.
+- [ ] Verify implementation with GitHub Actions tests, typecheck and production build.
+- [ ] Browser-test full-archive search, category changes and pagination on mobile and desktop.
+
+Production sync remains disabled; no migration or production database changes were made.
