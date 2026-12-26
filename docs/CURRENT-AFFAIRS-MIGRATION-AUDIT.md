@@ -29,7 +29,7 @@
 - Take a provider backup/snapshot and verify a practical restore path.
 - Apply migration 0004 only to a disposable/non-production database first; test table creation, public archive reads, URL upserts, partial/failed retries, and concurrent lease claims.
 - Decide whether `current-affairs` should be a real feature-control key. If so, wire it into the appropriate server route/UI checks and add tests; otherwise remove misleading assumptions from documentation and treat it as metadata only in a separately reviewed migration.
-- Enforce the 1 MB response cap during streaming, not only through an optional response header.
+- Confirm the new streaming byte-limit regression test passes in CI.
 - Verify Vercel cron schedule behavior and production environment-variable scope. Keep the sync switch off until the above gates pass.
 - Complete mobile and desktop browser checks after a safe non-production environment is available.
 
