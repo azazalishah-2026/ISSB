@@ -5,6 +5,7 @@ import {
   classifyCurrentAffairsCategory,
   parseRssFeed,
   normalizeCurrentAffairsSearch,
+  readBoundedFeedResponse,
   type ParsedCurrentAffairsItem,
 } from "@/lib/current-affairs";
 
@@ -149,9 +150,10 @@ async function fetchFeed(feed: (typeof CURRENT_AFFAIRS_FEEDS)[number]): Promise<
     signal: AbortSignal.timeout(8_000),
   });
   if (!response.ok) throw new Error(`${feed.key}: feed returned HTTP ${response.status}`);
-  const length = Number(response.headers.get("content-length") ?? 0);
-  if (length > 1_000_000) throw new Error(`${feed.key}: feed exceeded the size limit`);
-  const xml = await response.text();
+  const xml = await readBoundedFeedResponse(response).catch((error: unknown) => {
+    if (error instanceof Error && error.message.includes("1 MB")) throw new Error(`${feed.key}: feed exceeded the size limit`);
+    throw error;
+  });
   return parseRssFeed(xml, feed, 20);
 }
 
