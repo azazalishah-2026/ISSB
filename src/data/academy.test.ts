@@ -7,7 +7,7 @@ import { CURRICULUM_NODES, curriculumForTrack, curriculumNodeById } from "./curr
 import { buildPlanDays } from "./plans.ts";
 import { buildAdaptiveRecommendations } from "./adaptive-learning.ts";
 import { createMistakeNote, parseMistakeNotes, serializeMistakeNotes } from "./mistake-notebook.ts";
-import { createRevisionItem, dueRevisionItems, parseRevisionItems, scheduleRevision, serializeRevisionItems, upcomingRevisionCount } from "./spaced-revision.ts";
+import { addRevisionTopics, createRevisionItem, dueRevisionItems, parseRevisionItems, scheduleRevision, serializeRevisionItems, upcomingRevisionCount } from "./spaced-revision.ts";
 
 test("all eight academy courses have a complete original six-lesson outline", () => {
   assert.equal(COURSE_CURRICULA.length, 8);
@@ -167,4 +167,11 @@ test("spaced revision separates due and upcoming topics and safely parses storag
   assert.equal(upcomingRevisionCount([scheduled], "2026-12-28T10:00:00.000Z"), 1);
   assert.deepEqual(parseRevisionItems("invalid-json"), []);
   assert.deepEqual(parseRevisionItems(serializeRevisionItems([scheduled])), [scheduled]);
+});
+
+test("spaced revision imports weak topics and mistake topics without duplicating existing entries", () => {
+  const existing = createRevisionItem({ id: "existing", topic: "Mathematics", now: "2026-12-27T10:00:00.000Z" });
+  assert.ok(existing);
+  const merged = addRevisionTopics([existing], ["mathematics", "English", "English", "", "  "], "2026-12-27T10:00:00.000Z");
+  assert.deepEqual(merged.map((item) => item.topic), ["Mathematics", "English"]);
 });
