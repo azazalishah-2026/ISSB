@@ -1030,3 +1030,18 @@ Content is original practice material and is not represented as official ISSB qu
 - [ ] Continue Pakistan history source validation and broader Pakistan Affairs coverage; keep changing political office-holders and live statistics in the dated Current Affairs Centre, not static notes.
 
 The new constitutional content is original study material, not an official ISSB paper. No production database, learner records, main branch or deployment was changed.
+
+
+### Execution log update — Pakistan Affairs and geography (27 December 2026)
+
+- [x] Review existing Pakistan Affairs topic and preserve its original history, capital, mountain and national-symbol notes; extend the same topic rather than creating a duplicate.
+- [x] Add original notes on Article 1's provincial/federal-capital structure, Pakistan's major physical regions, the Indus system, Kabul River, Panjnad, Punjab's five rivers, and selected deserts/plateaus.
+- [x] Add Khyber Pakhtunkhwa geography: northern mountain regions, Trans-Indus valleys and the PBS 2023 report's 7,690-metre figure for Tirich Mir.
+- [x] Add seven original geography MCQs with explanations, including river-system, provincial, desert, plateau and KP geography questions.
+- [x] Attach official Constitution, Pakistan Bureau of Statistics, Government of Pakistan and tourism source links.
+- [x] Add automated assertions for topic coverage, source links, unique question stems, option validity and explanations.
+- [ ] Verify GitHub Actions tests, TypeScript typecheck and production build after this batch.
+- [ ] Browser-test Knowledge Atlas topic rendering and source links on mobile and desktop.
+- [ ] Continue with a separately scoped Pakistan economy, agriculture, energy and natural-resources learning pack after checking official sources and avoiding volatile unsourced statistics.
+
+All new notes and questions are original learning material, not official ISSB paper content. No production database, learner records, main branch or deployment was changed.
