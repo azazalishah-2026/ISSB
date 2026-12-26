@@ -153,6 +153,15 @@ function carryContext(question: string): boolean {
   return words.length <= 3 || /\b(it|its|they|them|that|this|those|there|uska|uski|iska|iski|unka|unki|aur|phir|what about)\b/u.test(clean);
 }
 
+function matchedTokenCount(entry: CorpusEntry, queryTokens: string[]): number {
+  const entryTokens = new Set([
+    ...tokens(entry.title),
+    ...tokens(entry.category),
+    ...tokens(entry.body),
+  ]);
+  return queryTokens.filter((token) => entryTokens.has(token)).length;
+}
+
 function scoreEntry(entry: CorpusEntry, queryTokens: string[], fullQuery: string): number {
   const titleTokens = new Set(tokens(entry.title));
   const categoryTokens = new Set(tokens(entry.category));
@@ -194,7 +203,7 @@ export function answerOfflineQuestion(question: string, previousQuestion = ""): 
 
   const ranked = OFFLINE_STUDY_CORPUS
     .map((entry) => ({ entry, score: scoreEntry(entry, queryTokens, current.toLocaleLowerCase()) }))
-    .filter((item) => item.score >= 2.5)
+    .filter((item) => item.score >= 2.5 && matchedTokenCount(item.entry, queryTokens) >= Math.min(2, queryTokens.length))
     .sort((a, b) => b.score - a.score)
     .slice(0, 3);
 
