@@ -1186,3 +1186,12 @@ No migration was applied, no production database was changed, and Current Affair
 
 **Not performed:** no database queried or changed, no migration applied, no cron/AI setting changed, no sync invoked, and no deployment or browser test performed.
 
+### Follow-up hardening — bounded RSS response reads (27 December 2026)
+
+- Added `readBoundedFeedResponse` to enforce the 1 MB response cap during streaming rather than relying only on an optional/misreported `Content-Length` header.
+- Updated the server importer to use the bounded reader.
+- Added regression coverage for valid chunked text and an oversized response with no declared content length.
+- Audit note updated in `docs/CURRENT-AFFAIRS-MIGRATION-AUDIT.md`.
+- **Verification pending:** GitHub Actions must pass tests, typecheck and production build for the final branch head.
+- No database, cron, AI, deployment, or production settings were changed.
+
