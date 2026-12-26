@@ -922,8 +922,8 @@ This section is updated as implementation batches are completed. A checked item 
 
 ### Not yet verified
 
-- [ ] Execute the full automated test suite on this branch (CI trigger enabled; run result still pending).
-- [ ] Execute TypeScript typecheck and production build.
+- [x] Automated test suite passed on the previous CI rerun (all tests green at that commit); rerun again after latest adaptive-learning changes.
+- [ ] Typecheck and production build: previous CI run exposed one incorrect CourseCurriculum.title assumption; corrected by deriving display labels from the existing slug. Newer changes still require a fresh CI run.
 - [ ] Browser-test the account worksheet, course navigation, knowledge pages and mobile layouts.
 - [ ] Validate every knowledge source and every answer key against authoritative references.
 - [x] Replace the repeating study-plan rotation with a 30-day progressive, non-repeating learning cycle; 7- and 14-day plans are the first 7/14 days of that cycle.
@@ -953,3 +953,14 @@ No production database migration, schema mutation, payment activation, paid serv
 ### CI correction note
 
 The first full test run executed 78 tests: 77 passed and one curriculum-registry test failed because its hard-coded minimum expected more content entries than the existing source modules currently contain. The 30-day progression test itself passed. The brittle count was replaced with an exact structural assertion derived from the four source collections; rerun is required before marking the suite green.
+
+
+### Execution log update — adaptive practice batch
+
+- [x] Add a pure adaptive recommendation engine using saved attempt kinds and scores.
+- [x] Prioritise a topic as a review area only after at least two saved attempts average below 70%; a single low score is not labelled a weakness.
+- [x] Ignore unknown practice kinds and invalid scores; recommend untouched starter areas without inventing performance data.
+- [x] Display up to three recommended next practice sets on the learner progress page, with direct links.
+- [x] Add tests for repeated low scores, invalid data, starter recommendations and single-attempt caution.
+- [ ] Re-run CI after the TypeScript correction and adaptive UI changes; confirm test, typecheck and build stages separately.
+- [ ] Build persistent mistake notebook with learner-controlled notes and review state.
