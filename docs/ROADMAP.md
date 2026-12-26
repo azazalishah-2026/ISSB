@@ -1156,3 +1156,17 @@ No production database, learner records, main branch, paid service or deployment
 - [ ] Browser-test full-archive search, category changes and pagination on mobile and desktop.
 
 Production sync remains disabled; no migration or production database changes were made.
+
+
+### Execution log update — Current Affairs pagination and sync-ledger hardening (27 December 2026)
+
+- [x] Reject malformed, oversized, invalid-timestamp and unsafe-ID pagination cursors with a clear HTTP 400 response instead of silently returning the first page.
+- [x] Extract the cursor codec into a server-safe helper and add round-trip / malformed-input tests.
+- [x] Make failed and partially successful daily sync runs retryable; reset attempt counters and AI status when a new retry is claimed.
+- [x] Fence ledger completion/failure updates by the exact claimed `started_at` timestamp so an expired older attempt cannot overwrite a newer attempt's ledger status.
+- [x] Preserve a distinct `partial` ledger status when some approved feeds succeed and others fail, retaining bounded per-feed error messages.
+- [x] Verify final cursor and sync hardening commits with GitHub Actions runs [52005625426](https://github.com/azazalishah-2026/ISSB/actions/runs/52005625426), [52005630500](https://github.com/azazalishah-2026/ISSB/actions/runs/52005630500) and [52005634701](https://github.com/azazalishah-2026/ISSB/actions/runs/52005634701): tests, TypeScript typecheck and production build all passed.
+- [ ] Add database-backed integration tests for concurrent sync claims, lease expiry and partial-feed retry after the migration has been reviewed and a safe test database is available.
+- [ ] Browser-test archive pagination and error handling on mobile and desktop.
+
+No migration was applied, no production database was changed, and Current Affairs sync / AI summaries remain disabled.
