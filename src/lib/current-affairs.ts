@@ -179,6 +179,33 @@ export function parseRssFeed(
 }
 
 
+/** Read an untrusted feed response with a hard byte limit, even when Content-Length is absent or false. */
+export async function readBoundedFeedResponse(response: Response, maxBytes = 1_000_000): Promise<string> {
+  const declaredLength = Number(response.headers.get("content-length") ?? 0);
+  if (declaredLength > maxBytes) throw new Error("Feed exceeded the 1 MB import limit.");
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let bytesRead = 0;
+  let output = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      bytesRead += value.byteLength;
+      if (bytesRead > maxBytes) {
+        await reader.cancel("Feed exceeded the 1 MB import limit.");
+        throw new Error("Feed exceeded the 1 MB import limit.");
+      }
+      output += decoder.decode(value, { stream: true });
+    }
+    output += decoder.decode();
+    return output;
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 /** Classify economy-related headlines without attempting to infer missing facts. */
 export function classifyCurrentAffairsCategory(item: ParsedCurrentAffairsItem): string {
   const content = (item.title + " " + item.excerpt).toLowerCase();
