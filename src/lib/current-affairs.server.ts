@@ -1,4 +1,5 @@
 import { getSql } from "@/lib/db";
+import { decodeCurrentAffairsCursor, encodeCurrentAffairsCursor } from "@/lib/current-affairs-cursor";
 import {
   CURRENT_AFFAIRS_FEEDS,
   classifyCurrentAffairsCategory,
@@ -76,30 +77,11 @@ function toArticle(row: DbArticle): CurrentAffairsArticle {
   };
 }
 
-type Cursor = { timestamp: string; id: number };
-
 export class InvalidCurrentAffairsCursorError extends Error {
   constructor() {
     super("The pagination cursor is invalid. Refresh the archive and try again.");
     this.name = "InvalidCurrentAffairsCursorError";
   }
-}
-
-function decodeCursor(value: string | null): Cursor | null {
-  if (!value || value.length > 500) return null;
-  try {
-    const parsed = JSON.parse(Buffer.from(value, "base64url").toString("utf8")) as Partial<Cursor>;
-    if (typeof parsed.timestamp !== "string" || !Number.isFinite(Date.parse(parsed.timestamp))) return null;
-    if (typeof parsed.id !== "number" || !Number.isSafeInteger(parsed.id) || parsed.id < 1) return null;
-    return { timestamp: new Date(parsed.timestamp).toISOString(), id: parsed.id };
-  } catch {
-    return null;
-  }
-}
-
-function encodeCursor(row: DbArticle): string {
-  const timestamp = row.published_at ?? row.imported_at;
-  return Buffer.from(JSON.stringify({ timestamp, id: Number(row.id) }), "utf8").toString("base64url");
 }
 
 export async function listCurrentAffairs(options: {
@@ -111,7 +93,7 @@ export async function listCurrentAffairs(options: {
   const categories = new Set(["Pakistan", "World", "Economy", "Health & Science"]);
   const category = options.category && categories.has(options.category) ? options.category : null;
   const cursorValue = options.cursor ?? null;
-  const cursor = decodeCursor(cursorValue);
+  const cursor = decodeCurrentAffairsCursor(cursorValue);
   if (cursorValue !== null && !cursor) throw new InvalidCurrentAffairsCursorError();
   const search = normalizeCurrentAffairsSearch(options.search);
   const requestedLimit = Number.isFinite(options.limit) ? Number(options.limit) : 20;
@@ -146,7 +128,7 @@ export async function listCurrentAffairs(options: {
   const sync = syncRows[0];
   return {
     articles: pageRows.map(toArticle),
-    nextCursor: hasMore && last ? encodeCursor(last) : null,
+    nextCursor: hasMore && last ? encodeCurrentAffairsCursor(last.published_at ?? last.imported_at, Number(last.id)) : null,
     lastSync: sync ? {
       status: sync.status,
       finishedAt: sync.finished_at,
