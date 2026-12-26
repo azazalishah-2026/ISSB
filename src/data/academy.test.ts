@@ -42,6 +42,24 @@ test("knowledge atlas contains distinct topic cards with facts and practice ques
   }
 });
 
+test("Pakistan civics content is source-linked and covers core constitutional articles", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "pakistan-civics");
+  assert.ok(topic);
+  assert.ok(topic.facts.length >= 18);
+  assert.ok(topic.questions.length >= 10);
+  assert.ok(topic.sources && topic.sources.length > 0);
+  assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  const factText = topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ").toLowerCase();
+  for (const article of ["article 19a", "article 25a", "article 25", "article 59", "article 73", "article 91", "article 140a"]) {
+    assert.ok(factText.includes(article), `missing ${article}`);
+  }
+  for (const question of topic.questions) {
+    assert.equal(question.options.length, 4);
+    assert.ok(question.answer >= 0 && question.answer <= 3);
+    assert.ok(question.explanation.length > 10);
+  }
+});
+
 test("study library and practice banks have sufficient English-language coverage", () => {
   assert.ok(CHAPTERS.length >= 16);
   assert.ok(WAT.length >= 20);
