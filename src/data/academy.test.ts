@@ -50,7 +50,7 @@ test("Pakistan history topic provides a sourced chronology and valid original qu
   assert.ok(topic.sources && topic.sources.length >= 4);
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
   const factText = topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ").toLowerCase();
-  for (const term of ["aligarh movement", "muslim league", "lucknow pact", "fourteen points", "allahabad address", "lahore resolution", "3 june plan", "objectives resolution", "1956", "1962", "1970 general election", "bangladesh", "1973 constitution", "eighteenth amendment"]) {
+  for (const term of ["aligarh movement", "muslim league", "lucknow pact", "fourteen points", "allahabad address", "lahore resolution", "3 june plan", "objectives resolution", "1956", "1962", "1970 general election", "bangladesh", "constitution of 1973", "eighteenth amendment"]) {
     assert.ok(factText.includes(term), `missing ${term}`);
   }
   const normalized = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
