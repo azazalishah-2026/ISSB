@@ -49,3 +49,17 @@ test("study library and practice banks have sufficient English-language coverage
   assert.ok(MATHS.length >= 12);
   assert.ok(SCIENCE.length >= 10);
 });
+
+import { CURRICULUM_NODES, curriculumForTrack, curriculumNodeById } from "./curriculum.ts";
+
+test("expandable curriculum registry maps existing content without duplicate identifiers", () => {
+  assert.ok(CURRICULUM_NODES.length >= 60);
+  const ids = CURRICULUM_NODES.map((node) => node.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(curriculumForTrack("issb").length > 0);
+  assert.ok(curriculumForTrack("css").length > 0);
+  assert.ok(curriculumForTrack("css").every((node) => node.tracks.includes("css")));
+  assert.ok(curriculumNodeById("knowledge:pakistan-affairs"));
+  assert.ok(curriculumNodeById("history:pakistan-history-major-events"));
+  assert.ok(CURRICULUM_NODES.every((node) => node.status === "needs-review" || node.sourceCount > 0));
+});
