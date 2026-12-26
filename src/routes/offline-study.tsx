@@ -113,7 +113,7 @@ function OfflineStudy() {
         action={<span className="inline-flex items-center gap-2 rounded-full border border-good/30 bg-good/10 px-3 py-2 text-xs font-bold text-good"><WifiOff className="size-4" /> On-device mode</span>}
       />
       <div className="grid gap-3 sm:grid-cols-3">
-        <Card><BookOpen className="size-5 text-primary" /><p className="mt-2 font-display text-xl font-extrabold">{getOfflineTopicCount()}</p><p className="text-xs text-muted">Study collections indexed</p></Card>
+        <Card><BookOpen className="size-5 text-primary" /><p className="mt-2 font-display text-xl font-extrabold">{getOfflineTopicCount()}</p><p className="text-xs text-muted">Study items indexed</p></Card>
         <Card><Clock3 className="size-5 text-primary" /><p className="mt-2 font-display text-xl font-extrabold">{CHAT_RETENTION_DAYS} days</p><p className="text-xs text-muted">Local chat history retention</p></Card>
         <Card><ShieldCheck className="size-5 text-primary" /><p className="mt-2 font-display text-xl font-extrabold">No API key</p><p className="text-xs text-muted">Questions stay on this device</p></Card>
       </div>
@@ -149,7 +149,7 @@ function OfflineStudy() {
           </div>)}
         </div>}
         {notice ? <p role="status" className="text-xs text-muted">{notice}</p> : null}
-        {!storageAvailable ? <p className="text-xs text-warn">Browser storage is unavailable. This conversation may not remain after the page closes.</p> : <p className="text-xs text-muted">Chat history is saved only in this browser on this device. Messages older than 30 days are removed the next time this page opens. Clear the chat before sharing the device.</p>}
+        {!storageAvailable ? <p className="text-xs text-warn">Browser storage is unavailable. This conversation may not remain after the page closes.</p> : <p className="text-xs text-muted">Chat history is saved only in this browser on this device. Messages older than 30 days are removed the next time this page opens. Clear the chat before sharing the device, and do not enter passwords or other sensitive information.</p>}
         <form className="flex items-end gap-2" onSubmit={(event) => { event.preventDefault(); sendQuestion(); }}>
           <textarea value={question} onChange={(event) => setQuestion(event.target.value)} rows={2} maxLength={500} placeholder="Ask a question from your study library…" className="form-control min-h-[54px] resize-y" />
           <button type="submit" disabled={!question.trim() || !historyReady || loadedStorageKey !== storageKey} className="btn-primary min-h-[54px] shrink-0 px-4" aria-label="Send question"><Send className="size-4" /></button>
