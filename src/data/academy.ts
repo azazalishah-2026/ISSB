@@ -521,6 +521,7 @@ export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
       { label: "OpenStax — The Internet, Cloud Computing and the Internet of Things", url: "https://openstax.org/books/workplace-software-skills/pages/1-3-the-internet-cloud-computing-and-the-internet-of-things" },
       { label: "OpenStax — Network Design Application of Algorithms", url: "https://openstax.org/books/introduction-computer-science/pages/a-appendix-a-network-design-application-of-algorithms" },
       { label: "CISA — Malware, Phishing and Ransomware", url: "https://www.cisa.gov/topics/cyber-threats-and-response/malware-phishing-and-ransomware" },
+      { label: "CISA — Teach Employees to Avoid Phishing", url: "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/teach-employees-avoid-phishing" },
       { label: "CISA — Multifactor Authentication", url: "https://www.cisa.gov/topics/cybersecurity-best-practices/multifactor-authentication" },
       { label: "CISA — Back Up Business Data", url: "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data" },
     ],
