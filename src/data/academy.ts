@@ -132,7 +132,13 @@ export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
       { question: "Which of these is a Trans-Indus plain/valley region in southern Khyber Pakhtunkhwa?", options: ["Peshawar Valley", "Deosai Plateau", "Thar Desert", "Potohar Plateau"], answer: 0, explanation: "The 2023 KP census report lists Peshawar, Bannu, Kohat and Dera Ismail Khan valleys among the Trans-Indus plains." },
       { question: "The Cholistan Desert is located in which province?", options: ["Sindh", "Punjab", "Balochistan", "Khyber Pakhtunkhwa"], answer: 1, explanation: "Cholistan is in southeastern Punjab." },
       { question: "The Potohar Plateau is mainly located in:", options: ["Northern Punjab", "Coastal Sindh", "Central Balochistan", "Southern KP"], answer: 0, explanation: "The Potohar Plateau is an upland region of northern Punjab." },
-    ],
+    
+      { question: "The Indus River ultimately drains into which sea?", options: ["Arabian Sea", "Red Sea", "Caspian Sea", "Bay of Bengal"], answer: 0, explanation: "The Indus flows south through Pakistan and forms a delta on the Arabian Sea coast." },
+      { question: "Which pass is associated with the Karakoram Highway on the Pakistan–China frontier?", options: ["Bolan Pass", "Khunjerab Pass", "Khyber Pass", "Lowari Pass"], answer: 1, explanation: "Khunjerab Pass lies on the Pakistan–China frontier and is associated with the Karakoram Highway." },
+      { question: "The Panjnad River joins the Indus near:", options: ["Attock", "Mithankot", "Kalabagh", "Tarbela"], answer: 1, explanation: "The combined Panjnad flow joins the Indus near Mithankot in southern Punjab." },
+      { question: "Which physical region is an upland plateau in northern Punjab?", options: ["Potohar Plateau", "Thar Desert", "Balochistan Plateau", "Deosai Plateau"], answer: 0, explanation: "The Potohar Plateau is an upland region of northern Punjab." },
+      { question: "Which river is the principal river of Pakistan's river system?", options: ["Kabul", "Ravi", "Indus", "Haro"], answer: 2, explanation: "The Indus is the principal river of Pakistan's river system." },
+],
     sources: [
       { label: "Constitution of Pakistan — Article 1, Pakistan Code", url: "https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf" },
       { label: "Pakistan Bureau of Statistics — National Census Report 2023, physical geography and water resources", url: "https://www.pbs.gov.pk/wp-content/uploads/2020/07/National-Census-Report-2023-1.pdf" },
@@ -277,7 +283,13 @@ export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
       { question: "Pakistan joined the United Nations on:", options: ["14 August 1947", "30 September 1947", "24 October 1945", "23 March 1956"], answer: 1, explanation: "The UN records Pakistan's admission date as 30 September 1947." },
       { question: "Which organisation is primarily concerned with rules of international trade?", options: ["WTO", "ICJ", "OIC", "SAARC"], answer: 0, explanation: "The World Trade Organization provides the framework for international trade rules." },
       { question: "Which is an example of peaceful dispute settlement under the UN Charter?", options: ["Threat of force", "Mediation", "Economic coercion without process", "Unilateral annexation"], answer: 1, explanation: "Mediation is one of the peaceful means identified in Article 33 of the UN Charter." },
-    ],
+    
+      { question: "A written agreement between states governed by international law is generally called a:", options: ["Treaty", "Municipal by-law", "Campaign pledge", "Trade invoice"], answer: 0, explanation: "A treaty is a written international agreement governed by international law, whatever its particular title." },
+      { question: "The ability to influence other countries through culture, values and attraction rather than coercion is known as:", options: ["Hard power", "Soft power", "Territorial integrity", "Collective security"], answer: 1, explanation: "Soft power works through attraction, culture, values, education and diplomacy rather than coercion." },
+      { question: "Which UN organ includes representatives of all UN Member States?", options: ["Security Council", "General Assembly", "Secretariat", "International Court of Justice"], answer: 1, explanation: "All UN Member States are represented in the General Assembly." },
+      { question: "Which term describes the influence of geography, location and resources on international relations?", options: ["Geopolitics", "Bilateralism", "Judicial review", "Monetary policy"], answer: 0, explanation: "Geopolitics examines how geography, location and resources influence international relations and state behaviour." },
+      { question: "Diplomatic relations involving three or more states are described as:", options: ["Bilateral", "Multilateral", "Domestic", "Unilateral"], answer: 1, explanation: "Multilateral diplomacy involves three or more states, often through institutions or conferences." },
+],
     sources: [
       { label: "United Nations — Charter, purposes and principles", url: "https://www.un.org/en/about-us/un-charter/" },
       { label: "United Nations — Charter Chapter I, Articles 1 and 2", url: "https://www.un.org/about-us/un-charter/chapter-1" },
@@ -464,7 +476,13 @@ export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
       { term: "Article 73", detail: "A federal Money Bill originates in the National Assembly. The Senate may send recommendations within fourteen days." },
       { term: "Article 91", detail: "The Constitution provides for a Cabinet of Ministers, with the Prime Minister at its head, to aid and advise the President in the exercise of functions." },
       { term: "Voting age · Article 51", detail: "For National Assembly voting, the Constitution sets the minimum age at eighteen, alongside citizenship, electoral-roll registration and other legal requirements." },
-    ],
+    
+      { term: "Article 9", detail: "No person shall be deprived of life or liberty save in accordance with law.", sourceUrls: ["https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf"] },
+      { term: "Article 10A", detail: "A person is entitled to a fair trial and due process for the determination of civil rights and obligations or a criminal charge.", sourceUrls: ["https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf"] },
+      { term: "Article 17", detail: "Citizens have the right to form associations or unions, subject to the Constitution's stated restrictions.", sourceUrls: ["https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf"] },
+      { term: "Council of Common Interests", detail: "The Council is a constitutional forum for federation–province coordination on matters listed in the Federal Legislative List Part II." },
+      { term: "Election Commission of Pakistan", detail: "The Constitution assigns the Election Commission responsibilities for organising and conducting elections within its constitutional mandate." },
+],
     questions: [
       { question: "Pakistan's Parliament consists of:", options: ["Only the National Assembly", "President, National Assembly and Senate", "Senate and Supreme Court", "Cabinet and provinces"], answer: 1, explanation: "Article 50 describes Parliament as the President and the two Houses: National Assembly and Senate." },
       { question: "Which house is commonly called the upper house?", options: ["National Assembly", "Senate", "Provincial Assembly", "Cabinet"], answer: 1, explanation: "The Senate is the upper house and represents the federating units." },
@@ -478,7 +496,13 @@ export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
       { question: "Which article provides for a Cabinet with the Prime Minister at its head?", options: ["Article 50", "Article 59", "Article 73", "Article 91"], answer: 3, explanation: "Article 91 provides for the Cabinet of Ministers with the Prime Minister at its head." },
       { question: "What is the minimum age for a citizen to vote in a National Assembly election under Article 51?", options: ["16 years", "18 years", "21 years", "25 years"], answer: 1, explanation: "Article 51 sets the minimum voting age at eighteen, subject to the other constitutional and legal requirements." },
       { question: "Which article states that all citizens are equal before the law and entitled to equal protection of law?", options: ["Article 9", "Article 14", "Article 25", "Article 32"], answer: 2, explanation: "Article 25 sets out equality before law and equal protection of law." },
-    ],
+    
+      { question: "Which constitutional article guarantees the right to a fair trial and due process?", options: ["Article 9", "Article 10A", "Article 17", "Article 25A"], answer: 1, explanation: "Article 10A recognises the right to a fair trial and due process." },
+      { question: "Article 9 of the Constitution protects a person's:", options: ["Right to information", "Life and liberty", "Right to education", "Right to form associations"], answer: 1, explanation: "Article 9 states that no person shall be deprived of life or liberty except in accordance with law." },
+      { question: "Which article recognises citizens' right to form associations or unions?", options: ["Article 17", "Article 19A", "Article 25A", "Article 140A"], answer: 0, explanation: "Article 17 recognises the right to form associations or unions, subject to constitutional restrictions." },
+      { question: "Which constitutional forum coordinates the Federation and Provinces on specified shared subjects?", options: ["National Finance Commission", "Council of Common Interests", "Election Commission", "Senate Secretariat"], answer: 1, explanation: "The Council of Common Interests is a constitutional forum for federation–province coordination on specified matters." },
+      { question: "Which institution is constitutionally responsible for organising and conducting elections within its mandate?", options: ["Election Commission of Pakistan", "Federal Public Service Commission", "Council of Islamic Ideology", "National Finance Commission"], answer: 0, explanation: "The Constitution assigns election-related responsibilities to the Election Commission of Pakistan." },
+],
     sources: [
       { label: "Government of Pakistan, Ministry of Law and Justice — Constitution of Pakistan (as amended up to the Twenty-sixth Amendment, 2024)", url: "https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf" },
     ],
@@ -687,7 +711,13 @@ KNOWLEDGE_TOPICS.push(
       { question: "Pakistan's first Constitution came into force on:", options: ["14 August 1947", "23 March 1956", "8 June 1962", "14 August 1973"], answer: 1, explanation: "The first Constitution took effect on 23 March 1956." },
       { question: "Which Constitution introduced a presidential system in Pakistan?", options: ["1956 Constitution", "1962 Constitution", "1973 Constitution", "Interim Constitution 1972"], answer: 1, explanation: "The 1962 Constitution established a presidential system." },
       { question: "The 1973 Constitution established which national legislature?", options: ["A unicameral assembly", "A bicameral Parliament", "A provincial-only council", "A directly elected cabinet"], answer: 1, explanation: "The 1973 Constitution established a bicameral Parliament consisting of the National Assembly and Senate, alongside the President as part of Parliament." },
-    ],
+    
+      { question: "The Aligarh Movement is most closely associated with:", options: ["Sir Syed Ahmad Khan", "Allama Muhammad Iqbal", "Liaquat Ali Khan", "Maulana Muhammad Ali Jauhar"], answer: 0, explanation: "Sir Syed Ahmad Khan is closely associated with the Aligarh educational and reform movement." },
+      { question: "Which 1909 law introduced separate electorates for Muslims in British India?", options: ["Government of India Act 1935", "Indian Councils Act 1909", "Indian Independence Act 1947", "Government of India Act 1919"], answer: 1, explanation: "The Indian Councils Act 1909, associated with the Morley–Minto Reforms, introduced separate electorates for Muslims." },
+      { question: "In which year did Muhammad Ali Jinnah present his Fourteen Points?", options: ["1916", "1928", "1929", "1935"], answer: 2, explanation: "Jinnah presented his Fourteen Points in 1929 in response to constitutional proposals and debates." },
+      { question: "The Cripps Mission visited British India in:", options: ["1930", "1935", "1942", "1946"], answer: 2, explanation: "The Cripps Mission was a British wartime initiative in 1942." },
+      { question: "The Cabinet Mission Plan was presented in:", options: ["1940", "1942", "1946", "1947"], answer: 2, explanation: "The British Cabinet Mission proposed a constitutional framework in 1946." },
+],
     sources: [
       { label: "National Assembly of Pakistan — Parliamentary History", url: "https://www.na.gov.pk/en/content.php?id=75" },
       { label: "National Assembly of Pakistan — Constitutional Background", url: "https://www.na.gov.pk/uploads/documents/1438665390_555.pdf" },
