@@ -1374,3 +1374,14 @@ All 32 added questions are original practice material, not official ISSB questio
 - [ ] Continue the full legacy answer-key audit and enrich the remaining untagged questions with verified topic/difficulty metadata.
 - [ ] Responsive browser testing remains pending.
 - [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
+## Legacy practice-bank metadata and answer-key audit — 27 December 2026
+
+- [x] Reviewed all 94 previously untagged legacy MCQs across verbal reasoning, non-verbal reasoning, General Knowledge, English, quantitative aptitude and science.
+- [x] Added explicit topic and foundation/intermediate difficulty metadata to all 94 legacy questions without changing their question text or answer options.
+- [x] Added curated regression checks for all 94 legacy answer keys, including arithmetic calculations, sequences, grammar, spatial reasoning, geography, basic science and general knowledge.
+- [x] Strengthened the metadata invariant: all **278/278** MCQs must now carry a valid topic and difficulty; **54** questions retain direct source URLs.
+- [x] Resolved an ambiguous test lookup where the phrase “renewable energy source” matched both the wind and solar questions; the final audit uses the full solar-question stem.
+- [x] Final code-head workflow [52079524651](https://github.com/azazalishah-2026/ISSB/actions/runs/52079524651) passed `npm test`, `npm run typecheck` and `npm run build`.
+- [ ] Continue independent subject-matter source review for older factual items; curated regression checks protect answer-key stability but do not replace external verification of every legacy fact.
+- [ ] Responsive browser testing remains pending.
+- [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
