@@ -59,7 +59,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 323);
+  assert.equal(all.length, 333);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -70,7 +70,7 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 323);
+  assert.equal(enriched.length, 333);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -251,7 +251,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
 
 test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 323);
+  assert.equal(all.length, 333);
   for (const question of all) {
     assert.ok(question.topic && question.topic.trim().length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -443,4 +443,33 @@ test("Pakistan international relations questions have curated answer keys and of
     assert.equal(question.options[question.answer], expected, stem);
     assert.ok(question.sources?.some((source) => source.url.startsWith("https://")), stem);
   }
+});
+
+
+test("English expansion covers comprehension, editing, contextual vocabulary and applied grammar with audited answers", () => {
+  const checks: [string, string][] = [
+    ["Which conclusion is best supported?", "The longer hours made the library more accessible to some students."],
+    ["What was the main purpose of the mulch?", "To reduce moisture loss from the soil"],
+    ["Choose the best corrected sentence", "The list of required books is on the desk."],
+    ["The detour was therefore a", "prudent"],
+    ["Identify the part containing the grammatical error", "have received"],
+    ["The team continued its work", "although"],
+    ["correct relative clause", "The student who won the debate thanked the team."],
+    ["places the modifier clearly", "Walking to the station, Amina noticed the dark clouds."],
+    ["By the time the lecture began", "had completed"],
+    ["Despite the delay", "Despite the delay, the meeting started on time."],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = ENGLISH.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing English skill question: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.topic && question.difficulty, stem);
+  }
+  const requiredTopics = [
+    "Reading comprehension", "Sentence correction", "Cloze and context vocabulary",
+    "Error identification", "Conjunctions", "Relative clauses", "Modifiers",
+    "Tense and aspect", "Mixed grammar application",
+  ];
+  const available = new Set(ENGLISH.map((question) => question.topic));
+  for (const topic of requiredTopics) assert.ok(available.has(topic), `missing English subtopic: ${topic}`);
 });
