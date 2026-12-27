@@ -46,7 +46,7 @@ test("Pakistan history topic provides a sourced chronology and valid original qu
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "pakistan-history-foundations");
   assert.ok(topic);
   assert.ok(topic.facts.length >= 25);
-  assert.ok(topic.questions.length >= 10);
+  assert.ok(topic.questions.length >= 20);
   assert.ok(topic.sources && topic.sources.length >= 4);
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
   const factText = topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ").toLowerCase();
@@ -322,12 +322,12 @@ test("spaced revision imports weak topics and mistake topics without duplicating
 test("regional organisations and strategic geography comparison is sourced and structurally valid", () => {
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "regional-organisations-and-geography-comparison");
   assert.ok(topic);
-  assert.ok(topic.facts.length >= 20);
+  assert.ok(topic.facts.length >= 32);
   assert.ok(topic.questions.length >= 10);
-  assert.ok(topic.sources && topic.sources.length >= 6);
+  assert.ok(topic.sources && topic.sources.length >= 12);
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
   const factText = topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ").toLowerCase();
-  for (const term of ["saarc", "dhaka declaration", "sco", "chinese and russian", "oic", "rabat", "asean", "bangkok declaration", "nato", "article 5", "eco", "wakhan corridor", "khunjerab pass", "khyber pass", "bolan pass", "strait of hormuz", "strait of malacca", "suez canal"]) {
+  for (const term of ["saarc", "dhaka declaration", "sco", "chinese and russian", "oic", "rabat", "asean", "bangkok declaration", "nato", "article 5", "eco", "wakhan corridor", "khunjerab pass", "khyber pass", "bolan pass", "strait of hormuz", "strait of malacca", "suez canal", "article 40", "economic diplomacy", "gwadar", "30 september 1947", "21 may 1951", "cpec", "unanimity"]) {
     assert.ok(factText.includes(term), `missing ${term}`);
   }
   const normalized = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
@@ -338,4 +338,24 @@ test("regional organisations and strategic geography comparison is sourced and s
     assert.ok(question.answer >= 0 && question.answer <= 3);
     assert.ok(question.explanation.length > 10);
   }
+});
+
+test("Pakistan international relations coverage is source-backed and validates key concepts", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "regional-organisations-and-geography-comparison");
+  assert.ok(topic);
+  const factText = topic.facts.map((fact) => fact.term + " " + fact.detail).join(" ").toLowerCase();
+  for (const term of ["article 40", "30 september 1947", "21 may 1951", "cpec", "gwadar", "economic diplomacy", "unanimity", "oic charter"]) {
+    assert.ok(factText.includes(term), "missing Pakistan international relations fact: " + term);
+  }
+  const stems = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+  assert.equal(new Set(stems).size, stems.length);
+  for (const question of topic.questions) {
+    assert.equal(question.options.length, 4);
+    assert.equal(new Set(question.options).size, 4);
+    assert.ok(question.answer >= 0 && question.answer <= 3);
+    assert.ok(question.explanation.length > 10);
+  }
+  assert.ok(topic.sources?.some((source) => source.url.includes("mofa.gov.pk/foreign-policy")));
+  assert.ok(topic.sources?.some((source) => source.url.includes("cpec.gov.pk")));
+  assert.ok(topic.sources?.some((source) => source.url.includes("un.org/en/about-us/member-states")));
 });
