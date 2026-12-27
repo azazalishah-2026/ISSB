@@ -457,7 +457,7 @@ test("English expansion covers comprehension, editing, contextual vocabulary and
     ["correct relative clause", "The student who won the debate thanked the team."],
     ["places the modifier clearly", "Walking to the station, Amina noticed the dark clouds."],
     ["By the time the lecture began", "had completed"],
-    ["Despite the delay", "Despite the delay, the meeting started on time."],
+    ["Select the standard formal construction", "Despite the delay, the meeting started on time."],
   ];
   for (const [stem, expected] of checks) {
     const question = ENGLISH.find((item) => item.q.includes(stem));
