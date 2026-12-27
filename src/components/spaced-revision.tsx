@@ -3,7 +3,7 @@ import { CalendarClock, Check, Clock3, Plus, Trash2 } from "lucide-react";
 import { Btn, Card, Field, inputCls, SectionHeading } from "@/components/shell";
 import { parseMistakeNotes } from "@/data/mistake-notebook";
 import { buildAdaptiveRecommendations, type LearningAttempt } from "@/data/adaptive-learning";
-import { addRevisionTopics, createRevisionItem, dueRevisionItems, parseRevisionItems, scheduleRevision, serializeRevisionItems, upcomingRevisionCount, type RevisionItem, type RevisionRating } from "@/data/spaced-revision";
+import { addRevisionMistakes, addRevisionTopics, createRevisionItem, dueRevisionItems, parseRevisionItems, scheduleRevision, serializeRevisionItems, upcomingRevisionCount, type RevisionItem, type RevisionRating } from "@/data/spaced-revision";
 
 function keyFor(userId: string) { return `issb-spaced-revision:v1:${userId}`; }
 function dateLabel(value: string) { return new Date(value).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
@@ -13,6 +13,7 @@ export function SpacedRevision({ userId, attempts }: { userId: string; attempts:
   const [topic, setTopic] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [message, setMessage] = useState("");
+  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const now = new Date().toISOString();
   useEffect(() => {
     try {
@@ -20,9 +21,9 @@ export function SpacedRevision({ userId, attempts }: { userId: string; attempts:
       const weakTopics = buildAdaptiveRecommendations(attempts, 15)
         .filter((item) => item.attempts >= 2 && item.averageScore !== null && item.averageScore < 70)
         .map((item) => item.title);
-      const savedMistakes = parseMistakeNotes(window.localStorage.getItem(`issb-mistake-notebook:v1:${userId}`))
-        .map((note) => note.topic);
-      const merged = addRevisionTopics(saved, [...weakTopics, ...savedMistakes]);
+      const savedMistakes = parseMistakeNotes(window.localStorage.getItem(`issb-mistake-notebook:v1:${userId}`));
+      const mergedTopics = addRevisionTopics(saved, weakTopics);
+      const merged = addRevisionMistakes(mergedTopics, savedMistakes);
       if (merged.length !== saved.length) window.localStorage.setItem(keyFor(userId), serializeRevisionItems(merged));
       setItems(merged);
     } catch { setMessage("This browser could not read your revision schedule."); }
@@ -68,6 +69,7 @@ export function SpacedRevision({ userId, attempts }: { userId: string; attempts:
       <SectionHeading title="Due for revision" description="After reviewing, rate how well you recalled the topic." />
       {due.length ? due.map((item) => <article key={item.id} className="rounded-2xl border border-line p-4">
         <div className="flex items-start justify-between gap-3"><div><p className="font-bold">{item.topic}</p><p className="mt-1 text-xs text-muted">Due {dateLabel(item.dueAt)} · {item.repetitions} successful reviews</p></div><Btn type="button" tone="ghost" onClick={() => remove(item.id)}><Trash2 className="size-4" /></Btn></div>
+        {item.prompt ? <div className="mt-3 rounded-xl bg-surface-2 p-3"><p className="text-xs font-bold uppercase tracking-wide text-muted">Your saved mistake</p><p className="mt-1 text-sm">{item.prompt}</p><Btn type="button" tone="ghost" onClick={() => setRevealed((current) => ({ ...current, [item.id]: !current[item.id] }))}>{revealed[item.id] ? "Hide correction" : "Reveal correction"}</Btn>{revealed[item.id] && item.correction ? <p className="mt-2 border-t border-line pt-2 text-sm text-muted">{item.correction}</p> : null}</div> : null}
         <div className="mt-3 flex flex-wrap gap-2">
           <Btn type="button" tone="ghost" onClick={() => rate(item, "again")}>Again · 1 day</Btn>
           <Btn type="button" tone="ghost" onClick={() => rate(item, "hard")}>Hard · 2+ days</Btn>
