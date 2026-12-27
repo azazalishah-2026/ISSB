@@ -1666,3 +1666,16 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Continue independent answer-key and source-page review; these structural tests do not certify every historical or religious claim in the full Atlas.
 - [ ] Mobile and desktop browser testing remains pending.
 - [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+
+
+## World Geography Knowledge Atlas expansion — 27 December 2026
+
+- [x] Re-read the current Academy source, tests, practice-bank source and roadmap before editing.
+- [x] Expanded World Geography from **5 to 15 original Atlas questions** (+10) and from 14 to **18 reference facts** (+4).
+- [x] Added map literacy and physical geography coverage: latitude/longitude, Prime Meridian, Equator, watersheds, Sahara vs Antarctica, Andes, Nile, Amazon, and the Everest/Chimborazo measurement distinction.
+- [x] Added fact-level source URLs and a bibliography using National Geographic educational references and NOAA's National Ocean Service.
+- [x] Added regression checks for exact counts, fact-to-bibliography mapping, unique question stems, four distinct options, valid answer indexes, explanation quality and 10 curated answer keys.
+- [x] GitHub Actions run [52117049342](https://github.com/azazalishah-2026/ISSB/actions/runs/52117049342), run number 311, passed `npm ci --no-audit --no-fund`, `npm test`, `npm run typecheck` and `npm run build` on commit `bd056f77b348bd48cc70062d10ab2105dca96e83`.
+- [ ] Independent claim-by-claim source review remains pending; source mapping and structural tests are not a complete expert fact audit.
+- [ ] Mobile and desktop browser testing remains pending.
+- [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
