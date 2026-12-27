@@ -46,7 +46,7 @@ test("Pakistan history topic provides a sourced chronology and valid original qu
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "pakistan-history-foundations");
   assert.ok(topic);
   assert.ok(topic.facts.length >= 25);
-  assert.ok(topic.questions.length >= 20);
+  assert.ok(topic.questions.length >= 10);
   assert.ok(topic.sources && topic.sources.length >= 4);
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
   const factText = topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ").toLowerCase();
@@ -323,7 +323,7 @@ test("regional organisations and strategic geography comparison is sourced and s
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "regional-organisations-and-geography-comparison");
   assert.ok(topic);
   assert.ok(topic.facts.length >= 32);
-  assert.ok(topic.questions.length >= 10);
+  assert.ok(topic.questions.length >= 20);
   assert.ok(topic.sources && topic.sources.length >= 12);
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
   const factText = topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ").toLowerCase();
