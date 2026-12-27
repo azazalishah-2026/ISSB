@@ -1488,3 +1488,25 @@ This is an internal preparation-coverage matrix derived from the academy's exist
 - [ ] **P6 — Browser and responsive testing:** verify mobile and desktop flows after the content work; no browser testing is claimed by this audit.
 
 **Current release boundary:** ISSB remains the only active priority. CSS remains locked. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed by this matrix.
+
+
+### P1 subtopic inventory — English and quantitative aptitude (27 December 2026)
+
+A topic-label review of the active practice banks shows that both subjects already have meaningful foundations, but the coverage is not yet balanced enough to call comprehensive.
+
+**English — observed coverage:** subject–verb agreement, articles, tense, synonyms/antonyms, prepositions, plural forms, punctuation, vocabulary, passive voice, comparison, parts of speech, conditionals, gerunds, reported speech and sentence structure.
+
+**English — priority gaps to verify and fill:** reading comprehension with evidence-based answers; sentence correction/editing; cloze and context vocabulary; common error identification; broader tense/aspect coverage; conjunctions, modifiers and clauses; and mixed grammar application. Avoid adding near-identical one-line grammar questions merely to increase the bank count.
+
+**Quantitative aptitude — observed coverage:** percentages, averages, speed/distance/time, ratios, unitary method, algebra, geometry, simple interest, fractions, LCM/divisibility, rates, statistics, work/time and probability.
+
+**Quantitative aptitude — priority gaps to verify and fill:** decimals and fraction operations as standalone skills; profit/loss and discount; proportion and variation; compound interest where appropriate to the preparation level; age and mixture word problems; perimeter/area/volume; data interpretation from tables/charts; and multi-step applied problems. Existing topics such as percentages and geometry already have several items, so expansion should focus on weak skills rather than duplicate those areas.
+
+**Implementation gate before adding a batch:**
+- [ ] Build a machine-readable or test-backed subtopic inventory for each bank, including question count and difficulty distribution.
+- [ ] Verify the runtime array counts against the bank regression-test totals before editing. The source inspection and test assertions must agree; do not change a count assertion simply to silence a mismatch.
+- [ ] Identify duplicate stems and near-duplicate learning objectives across English and Maths.
+- [ ] Add only the highest-priority missing subtopics, with original wording, four distinct options, correct answer, explanation, topic label and difficulty.
+- [ ] Add independent answer-key checks for every new batch, then run the complete CI workflow.
+
+**Current state:** no question-bank code was changed in this pass. The last recorded integrated code workflow for commit `a9c3107f2a2354db2fccddd6e2cabbe76c8e0ab6` reports `npm test`, typecheck and build steps as successful in GitHub Actions run [52082187333](https://github.com/azazalishah-2026/ISSB/actions/runs/52082187333). This does not replace a fresh CI run after future content changes.
