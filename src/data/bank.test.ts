@@ -59,7 +59,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 250);
+  assert.equal(all.length, 264);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -70,7 +70,7 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 156);
+  assert.equal(enriched.length, 170);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -80,7 +80,7 @@ test("new enriched questions include topic, difficulty and valid reference URLs 
     }
   }
   const sourced = enriched.filter((question) => question.sources?.length);
-  assert.equal(sourced.length, 26);
+  assert.equal(sourced.length, 40);
 });
 
 
@@ -124,6 +124,35 @@ test("federal, provincial and fiscal institutions questions match the official C
     assert.ok(question, `missing institutions question: ${stem}`);
     assert.equal(question.options[question.answer], expected, stem);
     assert.ok(question.sources?.some((source) => source.url.includes("pakistancode.gov.pk")), stem);
+  }
+});
+
+
+test("Pakistan Movement chronology questions have independently checked answers and official sources", () => {
+  const checks: [string, string][] = [
+    ["Which educational and social reformer", "Sir Syed Ahmad Khan"],
+    ["Simla Deputation of 1906", "To request separate electorates and political safeguards for Muslims"],
+    ["All-India Muslim League founded", "Dhaka"],
+    ["constitutional reform introduced separate electorates", "Morley–Minto Reforms"],
+    ["Lucknow Pact of 1916", "All-India Muslim League and Indian National Congress"],
+    ["Ali Brothers during the Khilafat Movement", "Muhammad Ali and Shaukat Ali"],
+    ["Jinnah's Fourteen Points of 1929", "Safeguards for Muslim political rights within a constitutional arrangement"],
+    ["Allama Muhammad Iqbal deliver his famous presidential address", "Allahabad session of 1930"],
+    ["Which Act provided the constitutional framework", "Government of India Act 1935"],
+    ["provincial elections of 1937", "Debates over Congress ministries and Muslim political safeguards"],
+    ["Lahore Resolution adopted in March 1940", "Minto Park, Lahore"],
+    ["Cripps Mission", "Sir Stafford Cripps"],
+    ["Cabinet Mission that arrived in India in 1946", "To propose a constitutional framework and transfer-of-power arrangement"],
+    ["3 June Plan, announced", "3 June 1947"],
+    ["first session of Pakistan's first Constituent Assembly", "10 August 1947"],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = GK.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing Pakistan Movement question: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.sources?.some((source) =>
+      source.url.includes("pakemb.de") || source.url.includes("na.gov.pk")
+    ), stem);
   }
 });
 
