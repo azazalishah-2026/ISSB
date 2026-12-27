@@ -1652,3 +1652,17 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Confirm the complete CI result before treating this batch as fully verified.
 - [ ] Continue with remaining thin Atlas topics and the independent full-bank answer-key review.
 - [ ] Mobile and desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+
+
+## Islamiyat Knowledge Atlas expansion — 27 December 2026
+
+- [x] Audited the existing Islamiyat Atlas topic and checked the separate practice-bank source for repeated question stems before editing.
+- [x] Expanded Islamiyat from **4 to 12 original Atlas questions** (+8) and from 8 to **16 reference facts** (+8).
+- [x] Added questions on the first revelation, Battle of Badr, Treaty of Hudaybiyyah, Conquest of Makkah, first caliph, qiblah, Hijri era and Surah Al-Fatihah.
+- [x] Added fact-level source URLs and a topic bibliography using Cambridge University Press, Encyclopaedia Iranica, Oxford Academic and Qur'an text/reference pages. Source presence improves traceability but does not mean every theological interpretation has been independently adjudicated.
+- [x] Added regression tests for exact counts, unique stems, four distinct options, valid answer indexes, explanation quality, fact-to-bibliography mapping and curated answer keys.
+- [x] Confirmed no overlap for the newly added question stems against the separate `src/data/bank.ts` practice-bank file during the pre-edit check.
+- [x] GitHub Actions run [52113949357](https://github.com/azazalishah-2026/ISSB/actions/runs/52113949357), run number 309, passed `npm ci --no-audit --no-fund`, `npm test`, `npm run typecheck` and `npm run build` on code/test commit `322a4ffa70a2c5bfd210c08dffdbdf6d69d60351`.
+- [ ] Continue independent answer-key and source-page review; these structural tests do not certify every historical or religious claim in the full Atlas.
+- [ ] Mobile and desktop browser testing remains pending.
+- [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
