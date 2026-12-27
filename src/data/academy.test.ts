@@ -391,3 +391,34 @@ test("ICT Atlas facts have claim-level source links mapped to the topic referenc
     assert.ok(topic.sources.some((source) => source.url.includes(host)), `missing ICT source host: ${host}`);
   }
 });
+
+
+test("Everyday Science Atlas topic has authoritative references across its core disciplines", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "science");
+  assert.ok(topic);
+  assert.ok(topic.sources && topic.sources.length >= 10);
+  assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  for (const host of ["openstax.org", "physics.nist.gov", "noaa.gov", "science.nasa.gov"]) {
+    assert.ok(topic.sources.some((source) => source.url.includes(host)), `missing Science source host: ${host}`);
+  }
+});
+
+test("Space and Modern Technology Atlas topic has NASA, GPS and NIST references", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "space-technology");
+  assert.ok(topic);
+  assert.ok(topic.sources && topic.sources.length >= 8);
+  assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  for (const host of ["science.nasa.gov", "spaceplace.nasa.gov", "gps.gov", "csrc.nist.gov", "consumer.ftc.gov"]) {
+    assert.ok(topic.sources.some((source) => source.url.includes(host)), `missing Space & Technology source host: ${host}`);
+  }
+});
+
+test("Environment and Climate Atlas topic has authoritative climate and conservation references", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "environment-climate");
+  assert.ok(topic);
+  assert.ok(topic.sources && topic.sources.length >= 10);
+  assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  for (const host of ["noaa.gov", "science.nasa.gov", "ipcc.ch", "ipbes.net", "fao.org", "usgs.gov", "unep.org"]) {
+    assert.ok(topic.sources.some((source) => source.url.includes(host)), `missing Environment source host: ${host}`);
+  }
+});
