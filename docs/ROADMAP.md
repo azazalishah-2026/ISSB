@@ -1294,3 +1294,13 @@ All 32 added questions are original practice material, not official ISSB questio
 - Learners can isolate one topic, pending notes, reviewed notes, or the complete notebook.
 - Filtering is derived in memory and does not rewrite, upload, or delete saved notes.
 - Added pure filtering logic and regression tests; automated verification is pending.
+
+
+## Verification correction — adaptive recommendations and Mistake Notebook (27 December 2026)
+
+- [x] Topic-level adaptive recommendations are now covered by the final integrated code-head CI run; earlier per-commit failures were TypeScript compatibility failures from newly required drill search parameters, not failing learning-logic tests.
+- [x] Fixed all mixed-practice links to supply an explicit empty topic, preserving the drill route's validated search contract.
+- [x] Mistake Notebook topic and review-state filters remain local-only and non-mutating.
+- [x] Final integrated code-head workflow [52077370555](https://github.com/azazalishah-2026/ISSB/actions/runs/52077370555) passed `npm test`, `npm run typecheck`, and `npm run build`.
+- [ ] Mobile and desktop browser interaction testing remains pending.
+- [ ] Provider-backed Migration 0004 rehearsal remains pending; no production DB, migration, sync, deployment, main-branch merge or paid service was changed.
