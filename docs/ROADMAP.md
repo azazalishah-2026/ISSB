@@ -1286,3 +1286,11 @@ All 32 added questions are original practice material, not official ISSB questio
 - The drill route validates topic names against the selected question bank; unknown topic query values safely fall back to mixed practice.
 - Existing subject-level recommendations and legacy attempts remain supported.
 - Automated verification is pending for this change; browser testing and production deployment remain separate release gates.
+
+
+## Mistake Notebook filtering — 27 December 2026
+
+- Added topic and review-status filters to the private device-local Mistake Notebook.
+- Learners can isolate one topic, pending notes, reviewed notes, or the complete notebook.
+- Filtering is derived in memory and does not rewrite, upload, or delete saved notes.
+- Added pure filtering logic and regression tests; automated verification is pending.
