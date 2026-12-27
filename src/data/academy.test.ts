@@ -376,6 +376,8 @@ test("ICT Atlas facts have claim-level source links mapped to the topic referenc
     "Multi-factor authentication", "Backup",
   ];
   assert.deepEqual(topic.facts.map((fact) => fact.term), expectedTerms);
+  assert.match(topic.facts.find((fact) => fact.term === "Software")?.detail ?? "", /tell a computer how to perform tasks/);
+  assert.ok(topic.facts.find((fact) => fact.term === "Software")?.sourceUrls?.some((url) => url.includes("5-1-computer-systems-organization")));
 
   for (const fact of topic.facts) {
     assert.ok(fact.sourceUrls && fact.sourceUrls.length > 0, `missing claim-level source: ${fact.term}`);
@@ -397,6 +399,9 @@ test("Everyday Science facts have claim-level sources mapped to the topic biblio
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "science");
   assert.ok(topic);
   assert.equal(topic.facts.length, 14);
+  assert.match(topic.facts.find((fact) => fact.term === "Carbon dioxide")?.detail ?? "", /one carbon atom and two oxygen atoms/);
+  assert.match(topic.facts.find((fact) => fact.term === "Common salt")?.detail ?? "", /ionic compound/);
+  assert.match(topic.facts.find((fact) => fact.term === "Mitochondria")?.detail ?? "", /ATP/);
   assert.ok(topic.sources && topic.sources.length >= 10);
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
   for (const fact of topic.facts) {
@@ -437,6 +442,7 @@ test("Environment and Climate facts have claim-level sources mapped to the topic
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "environment-climate");
   assert.ok(topic);
   assert.equal(topic.facts.length, 10);
+  assert.match(topic.facts.find((fact) => fact.term === "Renewable energy")?.detail ?? "", /geothermal heat and biomass/);
   assert.ok(topic.sources && topic.sources.length >= 10);
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
   for (const fact of topic.facts) {
