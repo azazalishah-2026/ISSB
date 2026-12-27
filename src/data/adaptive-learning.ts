@@ -1,4 +1,4 @@
-export type LearningAttempt = { kind: string; score: number; createdAt?: string };
+export type LearningAttempt = { kind: string; score: number; detail?: string; createdAt?: string };
 export type AdaptiveRecommendation = {
   kind: string;
   title: string;
@@ -7,6 +7,7 @@ export type AdaptiveRecommendation = {
   averageScore: number | null;
   attempts: number;
   priority: number;
+  topic?: string;
 };
 
 const TITLES: Record<string, string> = {
@@ -74,5 +75,29 @@ export function buildAdaptiveRecommendations(
     });
   }
 
+  const topicGroups = new Map<string, { kind: string; topic: string; scores: number[] }>();
+  for (const attempt of attempts) {
+    const match = /^topic:([^\\n]{1,100})/.exec(attempt.detail ?? "");
+    if (!match || !ROUTES[attempt.kind] || !Number.isFinite(attempt.score) || attempt.score < 0 || attempt.score > 100) continue;
+    const topic = match[1].trim();
+    if (!topic) continue;
+    const key = attempt.kind + "::" + topic;
+    const group = topicGroups.get(key) ?? { kind: attempt.kind, topic, scores: [] };
+    group.scores.push(attempt.score);
+    topicGroups.set(key, group);
+  }
+  for (const group of topicGroups.values()) {
+    const average = Math.round(group.scores.reduce((sum, score) => sum + score, 0) / group.scores.length);
+    const title = (TITLES[group.kind] ?? group.kind) + " · " + group.topic;
+    recommendations.push({
+      kind: group.kind, topic: group.topic, title,
+      reason: group.scores.length >= 2 && average < 70
+        ? "Your " + group.topic + " average is " + average + "% across " + group.scores.length + " attempts. Review the explanation and try this topic again."
+        : group.scores.length + " focused attempt(s) recorded for " + group.topic + ".",
+      href: ROUTES[group.kind] + "&topic=" + encodeURIComponent(group.topic),
+      averageScore: average, attempts: group.scores.length,
+      priority: group.scores.length >= 2 && average < 70 ? 110 - average : 35 - Math.min(group.scores.length, 10),
+    });
+  }
   return recommendations.sort((a, b) => b.priority - a.priority || a.title.localeCompare(b.title)).slice(0, Math.max(0, limit));
 }
