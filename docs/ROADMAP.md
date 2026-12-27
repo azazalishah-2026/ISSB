@@ -1648,7 +1648,7 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added concise reference facts for voice, inference, order of operations, HCF, square roots, unit conversion and arithmetic sequences.
 - [x] Added regression tests for exact count, unique stems, four distinct options, valid answer indexes, explanation quality and curated answer keys.
 - [x] GitHub Actions run [52110782486](https://github.com/azazalishah-2026/ISSB/actions/runs/52110782486) confirmed `npm ci` and all 140 tests passed, but TypeScript flagged an implicit-any inference in the new curated-answer test; the test variable was given an explicit topic-question type in follow-up commit `307800e8c403f2f742fcf504b10899a743a068fc`.
-- [ ] Follow-up GitHub Actions run [52110887024](https://github.com/azazalishah-2026/ISSB/actions/runs/52110887024) is rechecking the type fix; final typecheck/build result is pending.
+- [x] Follow-up GitHub Actions run [52110887024](https://github.com/azazalishah-2026/ISSB/actions/runs/52110887024) passed `npm ci --no-audit --no-fund`, `npm test`, `npm run typecheck` and `npm run build` on corrected commit `307800e8c403f2f742fcf504b10899a743a068fc`.
 - [ ] Confirm the complete CI result before treating this batch as fully verified.
 - [ ] Continue with remaining thin Atlas topics and the independent full-bank answer-key review.
 - [ ] Mobile and desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
