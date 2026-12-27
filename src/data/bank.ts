@@ -344,7 +344,7 @@ export const ENGLISH: Mcq[] = [
     difficulty: "intermediate"
   },
   {
-    q: "Choose the grammatically correct sentence.",
+    q: "Select the standard formal construction for this contrast.",
     options: ["Despite of the delay, the meeting started on time.", "Despite the delay, the meeting started on time.", "Although the delay, the meeting started on time.", "In spite the delay, the meeting started on time."],
     answer: 1,
     why: "'Despite' is followed directly by a noun phrase; 'despite of' is not standard usage.",
