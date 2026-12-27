@@ -52,3 +52,15 @@ export function createMistakeNote(input: {
   if (!topic || !prompt || !correction || !input.id || Number.isNaN(Date.parse(input.createdAt))) return null;
   return { id: input.id, topic, prompt, correction, reviewed: false, createdAt: input.createdAt };
 }
+
+
+export type MistakeReviewFilter = "all" | "needs-review" | "reviewed";
+
+export function filterMistakeNotes(notes: MistakeNote[], topic = "", review: MistakeReviewFilter = "all"): MistakeNote[] {
+  const normalizedTopic = topic.trim().toLocaleLowerCase();
+  return notes.filter((note) => {
+    const matchesTopic = !normalizedTopic || note.topic.toLocaleLowerCase() === normalizedTopic;
+    const matchesReview = review === "all" || (review === "reviewed" ? note.reviewed : !note.reviewed);
+    return matchesTopic && matchesReview;
+  });
+}
