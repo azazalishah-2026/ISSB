@@ -251,7 +251,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
 
 test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 315);
+  assert.equal(all.length, 323);
   for (const question of all) {
     assert.ok(question.topic && question.topic.trim().length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
