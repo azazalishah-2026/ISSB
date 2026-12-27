@@ -758,7 +758,6 @@ KNOWLEDGE_TOPICS.push(
       { label: "NIST — Cloud Computing definition", url: "https://csrc.nist.gov/glossary/term/cloud_computing" },
       { label: "NIST — Encryption glossary", url: "https://csrc.nist.gov/glossary/term/encryption" },
       { label: "Federal Trade Commission — How Websites and Apps Collect and Use Your Information", url: "https://consumer.ftc.gov/articles/how-websites-and-apps-collect-and-use-your-information" },
-      { label: "NIST — Standard acceleration of gravity and Earth-orbit fundamentals", url: "https://physics.nist.gov/cgi-bin/cuu/Value?gn" },
     ],
     questions: [
       { question: "Earth's rotation is responsible for:", options: ["Day and night", "The existence of oceans", "The formation of mountains", "The phases of Venus only"], answer: 0, explanation: "Earth's rotation produces the daily cycle of day and night." },
