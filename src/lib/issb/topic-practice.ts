@@ -1,0 +1,32 @@
+import {
+  ENGLISH,
+  GK,
+  MATHS,
+  NONVERBAL,
+  SCIENCE,
+  VERBAL,
+  type Kind,
+  type Mcq,
+} from "@/data/bank";
+
+const BANKS: Partial<Record<Kind, readonly Mcq[]>> = {
+  verbal: VERBAL,
+  nonverbal: NONVERBAL,
+  gk: GK,
+  english: ENGLISH,
+  maths: MATHS,
+  science: SCIENCE,
+};
+
+export function getPracticeTopics(kind: Kind): string[] {
+  const questions = BANKS[kind] ?? [];
+  return [...new Set(questions.map((question) => question.topic?.trim()).filter((topic): topic is string => Boolean(topic)))]
+    .sort((a, b) => a.localeCompare(b));
+}
+
+/** Returns undefined when no filter is selected and an empty array for an unknown topic. */
+export function getTopicFilteredQuestions(kind: Kind, topic?: string): Mcq[] | undefined {
+  if (!topic) return undefined;
+  const questions = BANKS[kind] ?? [];
+  return questions.filter((question) => question.topic === topic);
+}
