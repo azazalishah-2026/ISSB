@@ -1639,3 +1639,15 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Continue expanding other thin Atlas topics and independently review the full question answer keys; structural regression tests do not certify every existing answer.
 - [ ] Mobile and desktop browser testing remains pending.
 - [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+
+
+## English and Mathematics Knowledge Atlas expansion — 27 December 2026
+
+- [x] Audited the existing Atlas topic and cross-checked the separate English and Mathematics practice banks to avoid repeating their existing question stems.
+- [x] Expanded English & Mathematics from 5 to **15 Atlas questions** with 10 original additions: active voice, reading inference, prefixes, order of operations, highest common factor, square roots, unit conversion, arithmetic sequences and applied comprehension.
+- [x] Added concise reference facts for voice, inference, order of operations, HCF, square roots, unit conversion and arithmetic sequences.
+- [x] Added regression tests for exact count, unique stems, four distinct options, valid answer indexes, explanation quality and curated answer keys.
+- [x] GitHub Actions run [52110782486](https://github.com/azazalishah-2026/ISSB/actions/runs/52110782486) started for code/test commit `24792256133287b17d213751524f395fdc16eb7d`. Dependency installation and `npm test` passed; typecheck and build were still running at the time of this roadmap update.
+- [ ] Confirm the complete CI result before treating this batch as fully verified.
+- [ ] Continue with remaining thin Atlas topics and the independent full-bank answer-key review.
+- [ ] Mobile and desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
