@@ -1679,3 +1679,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Independent claim-by-claim source review remains pending; source mapping and structural tests are not a complete expert fact audit.
 - [ ] Mobile and desktop browser testing remains pending.
 - [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+
+
+## Defence Services Awareness expansion — 27 December 2026
+
+- [x] Re-read the existing Defence Services Awareness topic and confirmed it already had 10 facts and 5 questions; expanded the existing topic rather than creating a duplicate.
+- [x] Expanded the topic to **18 facts and 15 original questions**, adding constitutional Articles 243–245, the Armed Forces oath, ISSB's selection purpose, broad service roles, integrity, humanitarian service and source-verification habits.
+- [x] Added an official-source bibliography using the National Assembly's 2025 Constitution consolidation, the official ISSB selection-system page and official Pakistan Navy information. Nine added facts carry direct bibliography-linked source URLs.
+- [x] Added regression checks for exact topic counts, source-to-bibliography consistency, unique stems, four distinct options, valid answer indexes, explanation quality, coverage terms and eight curated answer keys.
+- [ ] GitHub Actions verification is pending because the monthly Actions minutes have been exhausted; run `npm test`, `npm run typecheck` and `npm run build` after the quota resets on 1 January 2027, or run them locally if a suitable Node.js environment is available.
+- [ ] Independently review all answer keys and source pages; structural tests and source links are traceability checks, not external certification.
+- [ ] Mobile and desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
