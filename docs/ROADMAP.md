@@ -1540,7 +1540,19 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Knowledge Atlas inventory: Everyday Science has **14 facts / 5 questions**; ICT & Digital Literacy has **12 / 5**; Space & Modern Technology has **10 / 5**; Environment & Climate has **10 / 5**.
 - [x] These four Atlas topics currently have no topic-level source lists. Add checked primary/official references before marking their factual content verified.
 - [x] Identified an architecture gap: ICT currently exists as Atlas notes only. The typed practice-bank `Kind`, bank map and Practice Centre expose a dedicated Science set but no dedicated ICT set. Do not mix ICT questions into Science or General Knowledge just to make them appear in the quiz.
-- [ ] P2 implementation: add a separate `ICT` MCQ bank and `ict` practice kind end-to-end (type registry, practice topic filtering, drill flow, Practice Centre card, and adaptive/mistake handling where applicable); preserve existing kinds and learner progress.
+- [x] P2 implementation: added a separate `ICT` MCQ bank and `ict` practice kind end-to-end (type registry, practice topic filtering, drill flow, Practice Centre card, server attempt allowlist, and adaptive recommendations). Existing learner records and schedules remain unchanged; the existing local Mistake Notebook and Spaced Revision workflows accept ICT topics through their shared topic model.
 - [ ] Expand science foundations in balanced batches across physics, chemistry, biology, Earth/environment and scientific reasoning; add curated answer-key checks and source links where claims need them.
 - [ ] Add authoritative topic-level references for science, ICT/digital literacy, space technology and environment/climate; distinguish stable fundamentals from time-sensitive technology facts.
 - [ ] Keep browser/responsive testing pending until the full P2 implementation is complete. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+## Dedicated ICT practice integration — 27 December 2026
+
+- [x] Added **13 original ICT MCQs** covering ICT fundamentals, hardware/software, CPU, RAM, operating systems, persistent storage, LANs, DNS, HTTP, HTTPS, phishing awareness, MFA and backups.
+- [x] Nine of the new questions include reference links to primary or authoritative materials (ODNI Cyber Explore, IETF RFCs, CISA and NIST). All 13 include four distinct options, an answer key, an explanation, a topic and a difficulty level.
+- [x] Registered `ict` in the shared `Kind` union and `KINDS` list, so the existing drill route validates the new type without a route or database migration.
+- [x] Integrated ICT into the Practice Centre under a separate Technology category, the drill runner, topic list/filter, server-side `saveAttempt` allowlist and adaptive recommendation engine.
+- [x] ICT weak-topic recommendations use the existing generic progress and spaced-revision mechanisms; the device-local Mistake Notebook remains available for any ICT topic without introducing another learner-data store.
+- [x] Final bank inventory: verbal 49, non-verbal 40, general knowledge 107, English 55, mathematics 56, science 36 and ICT 13 (**356 MCQs total**). The 13 ICT questions include 9 source-linked questions, bringing the bank to **109 source-linked MCQs**.
+- [x] Added regression tests for all 13 ICT answer keys, required topic labels, source presence, focused topic filtering, adaptive starter recommendations and bank registration.
+- [x] Full GitHub Actions verification [52099116431](https://github.com/azazalishah-2026/ISSB/actions/runs/52099116431) passed `npm test`, `npm run typecheck` and `npm run build` on code commit `617ea2cb2df5f17f561f44209943f116299168ae`.
+- [ ] Remaining: add topic-level source lists to the ICT Knowledge Atlas article and verify all facts there; source-check Science, Space and Environment Atlas topics separately.
+- [ ] Mobile/desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
