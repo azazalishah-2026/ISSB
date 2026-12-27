@@ -163,8 +163,8 @@ function StoryIllustration({ title }: { title: string }) {
   );
 }
 
-export function DrillRunner({ kind }: { kind: Kind }) {
-  const [topic, setTopic] = useState("");
+export function DrillRunner({ kind, initialTopic = "" }: { kind: Kind; initialTopic?: string }) {
+  const [topic, setTopic] = useState(initialTopic);
   const steps = useMemo(() => buildSteps(kind, topic || undefined), [kind, topic]);
   const { signedIn } = useMe();
   const [i, setI] = useState(0);
@@ -214,7 +214,7 @@ export function DrillRunner({ kind }: { kind: Kind }) {
     }
     try {
       await saveAttempt({
-        data: { kind, score: avg, total: all.length, detail: notes.slice(0, 6).join(" ") },
+        data: { kind, score: avg, total: all.length, detail: (topic ? "topic:" + topic + "\n" : "") + notes.slice(0, 6).join(" ") },
       });
       setSaveMsg("Your result has been saved to your learning record.");
     } catch {
