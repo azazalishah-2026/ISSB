@@ -42,6 +42,44 @@ test("knowledge atlas contains distinct topic cards with facts and practice ques
   }
 });
 
+test("Islamiyat topic is expanded, source-mapped and structurally valid", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "islamiyat");
+  assert.ok(topic);
+  assert.equal(topic.facts.length, 16);
+  assert.equal(topic.questions.length, 12);
+  assert.ok(topic.sources && topic.sources.length >= 10);
+  const sourceUrls = new Set(topic.sources.map((source) => source.url));
+  assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  for (const fact of topic.facts) {
+    assert.ok(fact.sourceUrls && fact.sourceUrls.length > 0, `missing source for ${fact.term}`);
+    for (const url of fact.sourceUrls) assert.ok(sourceUrls.has(url), `unlisted source for ${fact.term}: ${url}`);
+  }
+  const normalized = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+  assert.equal(new Set(normalized).size, normalized.length, "Islamiyat question stems should be unique");
+  for (const question of topic.questions) {
+    assert.equal(question.options.length, 4);
+    assert.equal(new Set(question.options).size, 4);
+    assert.ok(question.answer >= 0 && question.answer <= 3);
+    assert.ok(question.explanation.length > 10);
+  }
+  const curatedAnswers: Record<string, number> = {
+    "How many surahs are in the Qur'an?": 2,
+    "The first five revealed verses are associated with which surah?": 1,
+    "The Battle of Badr is commonly dated to which year CE?": 2,
+    "The Treaty of Hudaybiyyah was concluded in:": 2,
+    "The Conquest of Makkah took place in:": 2,
+    "Who became the first caliph after Prophet Muhammad?": 3,
+    "According to Qur'an 2:144, the direction of prayer is towards the:": 0,
+    "The Hijri calendar era is counted from which event?": 1,
+    "How many verses are commonly counted in Surah Al-Fatihah?": 2,
+  };
+  for (const [stem, answer] of Object.entries(curatedAnswers)) {
+    const question: (typeof topic.questions)[number] | undefined = topic.questions.find((item) => item.question === stem);
+    assert.ok(question, `missing curated question: ${stem}`);
+    assert.equal(question.answer, answer, `incorrect curated answer: ${stem}`);
+  }
+});
+
 test("Pakistan history topic provides a sourced chronology and valid original questions", () => {
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "pakistan-history-foundations");
   assert.ok(topic);
