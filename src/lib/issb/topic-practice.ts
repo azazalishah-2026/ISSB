@@ -1,6 +1,7 @@
 import {
   ENGLISH,
   GK,
+  ICT,
   MATHS,
   NONVERBAL,
   SCIENCE,
@@ -16,6 +17,7 @@ const BANKS: Partial<Record<Kind, readonly Mcq[]>> = {
   english: ENGLISH,
   maths: MATHS,
   science: SCIENCE,
+  ict: ICT,
 };
 
 export function getPracticeTopics(kind: Kind): string[] {
