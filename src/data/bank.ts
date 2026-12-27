@@ -126,7 +126,7 @@ export const NONVERBAL: Mcq[] = [
   { q: "Which capital letter has horizontal line symmetry in standard block form?", options: ["A", "B", "F", "L"], answer: 1, why: "A standard block capital B can have horizontal symmetry when its upper and lower lobes match.", topic: "Symmetry", difficulty: "intermediate" },
   { q: "A dot moves around a square: top-left, bottom-left, bottom-right, top-right, then repeats. What is the sixth position?", options: ["Top-left", "Bottom-left", "Bottom-right", "Top-right"], answer: 1, why: "The fifth position returns to top-left; the sixth is bottom-left.", topic: "Position patterns", difficulty: "foundation" },
   { q: "A 3 × 3 grid has all nine cells filled. How many cells are not on the outer border?", options: ["0", "1", "3", "4"], answer: 1, why: "Only the centre cell is not on the outer border of a 3 × 3 grid.", topic: "Spatial counting", difficulty: "intermediate" },
-  { q: "A cube is painted on all faces and cut into 5 × 5 × 5 equal cubes. How many small cubes have exactly one painted face?", options: ["6", "24", "30", "36"], answer: 3, why: "Each face has (5 − 2)² = 9 interior face cubes. Across six faces: 6 × 9 = 54. [Correction: the matching option must be 54.]".replace("54. [Correction: the matching option must be 54.","54."), topic: "Cube counting", difficulty: "advanced" },
+  { q: "A cube is painted on all faces and cut into 5 × 5 × 5 equal cubes. How many small cubes have exactly one painted face?", options: ["6", "24", "36", "54"], answer: 3, why: "Each face has (5 − 2)² = 9 interior face cubes. Across six faces: 6 × 9 = 54. [Correction: the matching option must be 54.]".replace("54. [Correction: the matching option must be 54.","54."), topic: "Cube counting", difficulty: "advanced" },
   { q: "A triangle is rotated 360 degrees around its centre. What is its final orientation?", options: ["Upside down", "Mirrored", "Same as its starting orientation", "Turned 90 degrees"], answer: 2, why: "A full 360-degree rotation returns a shape to its original orientation.", topic: "Rotation", difficulty: "foundation" }
 
 ];
@@ -374,6 +374,19 @@ export const ENGLISH: Mcq[] = [
     difficulty: "advanced"
   },
 
+{ q: "Choose the sentence with correct subject-verb agreement.", options: ["The list of items are on the desk.", "The list of items is on the desk.", "The list of items were on the desk.", "The list of items have been on the desk."], answer: 1, why: "The subject is the singular noun 'list'; the phrase 'of items' does not change its number, so 'is' is correct.", topic: "Sentence correction", difficulty: "foundation" },
+  { q: "Choose the correct word: The committee has reached ___ decision.", options: ["their", "its", "they", "them"], answer: 1, why: "In standard formal usage, the collective noun committee is treated as singular here, so the possessive pronoun is 'its'.", topic: "Pronoun agreement", difficulty: "intermediate" },
+  { q: "Choose the best completion: Had I known about the delay, I ___ earlier.", options: ["leave", "will leave", "would have left", "left"], answer: 2, why: "This is a third conditional structure: if the past condition had been known, the past result would have been different.", topic: "Conditionals", difficulty: "intermediate" },
+  { q: "Which sentence uses a semicolon correctly?", options: ["I was tired; I finished the assignment.", "I was; tired I finished the assignment.", "I was tired,; I finished the assignment.", "I was tired; because I finished the assignment."], answer: 0, why: "A semicolon can join two closely related independent clauses.", topic: "Punctuation", difficulty: "intermediate" },
+  { q: "Choose the closest meaning of 'concise'.", options: ["Unclear", "Brief and clear", "Very emotional", "Repeated"], answer: 1, why: "Concise writing expresses the necessary meaning in few, clear words.", topic: "Vocabulary", difficulty: "foundation" },
+  { q: "Choose the correct reported form: He said, 'I am studying.'", options: ["He said that he is studying.", "He said that he was studying.", "He says that I was studying.", "He said that he has study."], answer: 1, why: "In standard backshifted reported speech, present continuous changes to past continuous when the reporting verb is in the past.", topic: "Reported speech", difficulty: "intermediate" },
+  { q: "Identify the adverb: She answered the question carefully.", options: ["She", "Answered", "Question", "Carefully"], answer: 3, why: "'Carefully' modifies the verb 'answered' by explaining how she answered.", topic: "Parts of speech", difficulty: "foundation" },
+  { q: "Choose the correct preposition: The meeting begins ___ 9 a.m.", options: ["in", "on", "at", "by"], answer: 2, why: "Use 'at' with a precise clock time: at 9 a.m.", topic: "Prepositions", difficulty: "foundation" },
+  { q: "Choose the correctly punctuated sentence.", options: ["Lets eat, everyone.", "Let's eat everyone.", "Let's eat, everyone.", "Lets' eat everyone."], answer: 2, why: "The apostrophe marks the contraction 'let us', and the comma separates the person being addressed.", topic: "Punctuation", difficulty: "foundation" },
+  { q: "Choose the word that best completes the sentence: The evidence was ___, so the panel accepted the explanation.", options: ["persuasive", "persuade", "persuasion", "persuasively"], answer: 0, why: "An adjective is needed after 'was'; 'persuasive' describes the evidence.", topic: "Vocabulary in context", difficulty: "intermediate" },
+  { q: "Select the sentence with a correctly placed modifier.", options: ["Walking to school, the rain began.", "Walking to school, Amina noticed the rain.", "The rain, walking to school, began.", "Amina noticed, walking the rain, to school."], answer: 1, why: "The introductory phrase 'Walking to school' correctly describes Amina, the subject of the main clause.", topic: "Modifiers", difficulty: "advanced" },
+  { q: "Choose the correct relative pronoun: The student ___ won the debate thanked the team.", options: ["which", "who", "where", "whose"], answer: 1, why: "'Who' refers to a person and functions as the subject of the relative clause.", topic: "Relative clauses", difficulty: "foundation" }
+
 ];
 
 export const MATHS: Mcq[] = [
@@ -566,6 +579,9 @@ export const MATHS: Mcq[] = [
     why: "After 10% off, the price is Rs. 900. A further 20% discount gives 900 × 0.80 = Rs. 720.",
     topic: "Percentages", difficulty: "advanced"
   },
+{ q: "If 5 notebooks cost Rs. 450, what is the cost of 8 notebooks at the same rate?", options: ["Rs. 680", "Rs. 700", "Rs. 720", "Rs. 750"], answer: 2, why: "One notebook costs 450 ÷ 5 = Rs. 90. Eight cost 8 × 90 = Rs. 720.", topic: "Unitary method", difficulty: "foundation" },
+  { q: "Solve the simultaneous equations x + y = 14 and x − y = 4. What is x?", options: ["5", "7", "9", "10"], answer: 2, why: "Adding the equations gives 2x = 18, so x = 9; then y = 5.", topic: "Algebra", difficulty: "advanced" }
+
 ];
 
 export const SCIENCE: Mcq[] = [
