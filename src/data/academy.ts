@@ -511,6 +511,13 @@ export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
       { question: "What does a web browser do?", options: ["Only stores electricity", "Accesses websites", "Measures temperature", "Prints documents without a printer"], answer: 1, explanation: "A browser is used to open and interact with websites." },
       { question: "Why are backups useful?", options: ["They make passwords public", "They preserve a separate copy of important data", "They disable all updates", "They replace every security measure"], answer: 1, explanation: "Backups help recover data after accidental loss or damage." },
     ],
+    sources: [
+      { label: "ODNI — Cyber Explore: computer components and systems", url: "https://www.odni.gov/ncsc/e-Learning_CyberExplore/pdf/Cyber_Explore_Transcript.pdf" },
+      { label: "IETF — Domain Names: Concepts and Facilities (RFC 1034)", url: "https://www.rfc-editor.org/rfc/rfc1034" },
+      { label: "IETF — HTTP Semantics (RFC 9110)", url: "https://www.rfc-editor.org/rfc/rfc9110" },
+      { label: "CISA — Cybersecurity 101", url: "https://www.cisa.gov/sites/default/files/publications/cybersecurity_101_tip_sheet_2022_092022.pdf" },
+      { label: "NIST — Cybersecurity Basics", url: "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics" },
+    ],
   },
   {
     slug: "english-maths", title: "English & mathematics", category: "Academics",
