@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { getPracticeTopics, getTopicFilteredQuestions } from "./topic-practice.ts";
+
+test("topic lists are unique, sorted and limited to available question banks", () => {
+  const topics = getPracticeTopics("english");
+  assert.ok(topics.length > 0);
+  assert.deepEqual(topics, [...new Set(topics)].sort((a, b) => a.localeCompare(b)));
+  assert.deepEqual(getPracticeTopics("wat"), []);
+});
+
+test("selected topics return only matching questions", () => {
+  const topic = getPracticeTopics("verbal")[0]!;
+  const questions = getTopicFilteredQuestions("verbal", topic);
+  assert.ok(questions && questions.length > 0);
+  assert.ok(questions.every((question) => question.topic === topic));
+});
+
+test("missing and unknown topic filters fail safely", () => {
+  assert.equal(getTopicFilteredQuestions("english"), undefined);
+  assert.deepEqual(getTopicFilteredQuestions("english", "not-a-real-topic"), []);
+  assert.deepEqual(getTopicFilteredQuestions("wat", "not-a-real-topic"), []);
+});
