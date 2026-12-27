@@ -1529,6 +1529,7 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added **10 original applied-mathematics MCQs**, taking Maths from **46 to 56** and the combined MCQ bank from **333 to 343**.
 - [x] New coverage: decimal operations, fraction division, profit and loss, compound interest, age problems, mixture problems, cuboid volume, basic data interpretation and inverse work-rate application.
 - [x] Added independently checked answer-key tests for all 10 questions and regression checks for the new topic labels.
-- [ ] Full GitHub Actions verification is pending for this batch. Run 52093510085 was queued; do not mark the Maths batch CI-passed until npm test, typecheck and build succeed.
+- [x] Final integrated GitHub Actions run [52093513970](https://github.com/azazalishah-2026/ISSB/actions/runs/52093513970) passed `npm test`, `npm run typecheck` and `npm run build` on code commit `54ba761d799d70be860910295e3e114c6ee6ae64`.
+- [x] Final bank inventory confirms **343 questions with 343 unique normalized stems** across the six MCQ banks.
 - [ ] Follow-up: add graduated multi-step data interpretation and geometry practice, and audit existing repeated discount/percentage and work-rate question objectives before adding further volume.
 - [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
