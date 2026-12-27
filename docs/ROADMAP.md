@@ -1244,7 +1244,9 @@ All questions are original learning material, not official ISSB test questions. 
 - [x] Add unit coverage for the migration approval gate.
 - [x] Add an isolated PGLite integration test for migration 0004: required tables, canonical URL uniqueness, preservation of an owner-disabled feature flag, enabled defaults and idempotent re-application.
 - [x] Update the migration audit and activation guide to distinguish CI/PGLite verification from a provider-backed non-production rehearsal.
-- [ ] Verify the new migration safety and integration tests in GitHub Actions, then review any failures before marking complete.
+- [x] Verify the isolated Migration 0004 PGLite integration test with GitHub Actions run [52055290604](https://github.com/azazalishah-2026/ISSB/actions/runs/52055290604): `npm test`, `npm run typecheck` and `npm run build` passed.
+- [x] Verify the migration approval guard with run [52055286970](https://github.com/azazalishah-2026/ISSB/actions/runs/52055286970): tests, typecheck and build passed.
+- [x] Verify the migration runner change and audit documentation with runs [52055282258](https://github.com/azazalishah-2026/ISSB/actions/runs/52055282258) and [52055317320](https://github.com/azazalishah-2026/ISSB/actions/runs/52055317320): tests, typecheck and build passed.
 - [ ] Still required: provider-backed non-production rehearsal, exact production target and migration-history verification, backup/restore proof, database-backed retry/concurrency tests, and mobile/desktop browser tests.
 - [ ] Production migration, Current Affairs sync, AI summaries, deployment and main-branch merge remain disabled/not performed pending their separate release gates and explicit authorization.
 
