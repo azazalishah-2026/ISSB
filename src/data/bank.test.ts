@@ -84,6 +84,32 @@ test("new enriched questions include topic, difficulty and valid reference URLs 
 });
 
 
+
+test("new advanced and applied questions have independently checked answer keys", () => {
+  const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
+  const checks: [string, string][] = [
+    ["Find the next term: 1, 2, 6, 24", "720"],
+    ["No poets are careless", "Some students are not careless"],
+    ["opposite in the alphabet", "XLWV"],
+    ["increases by 20% and then decreases by 20%", "4% decrease"],
+    ["complete a job in 12 days and B in 18 days", "7.2 days"],
+    ["Two fair six-sided dice", "5/36"],
+    ["exactly three painted faces", "8"],
+    ["exactly two painted faces", "24"],
+    ["If she ___ earlier", "had left"],
+    ["Neither the manager nor the assistants", "were"],
+    ["12-volt source is connected across a 4-ohm resistor", "3 A"],
+    ["mass of 200 g and a volume of 50 cm³", "4 g/cm³"],
+    ["main reason Earth experiences seasons", "Earth's axis is tilted as it orbits the Sun"],
+    ["Two resistors of 2 Ω and 3 Ω", "2 A"],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = all.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing audited question: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+  }
+});
+
 test("answer options remain distinct after case and whitespace normalization", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   for (const [index, question] of all.entries()) {
