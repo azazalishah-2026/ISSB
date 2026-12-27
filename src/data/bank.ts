@@ -236,10 +236,10 @@ export const ENGLISH: Mcq[] = [
   { q: "Choose the correctly punctuated sentence.", options: ["Lets eat, students.", "Let's eat students.", "Let's eat, students.", "Lets' eat students."], answer: 2, why: "The apostrophe in 'Let's' and the comma of direct address are both needed." , topic: "Punctuation", difficulty: "intermediate" },
   { q: "Choose the best meaning of 'reluctant'.", options: ["Unwilling or hesitant", "Very excited", "Completely certain", "Extremely fast"], answer: 0, why: "Reluctant means unwilling or hesitant." , topic: "Vocabulary", difficulty: "foundation" },
   { q: "Choose the correct passive form: The team completed the project.", options: ["The project completed the team.", "The project was completed by the team.", "The project is complete the team.", "The team was completed."], answer: 1, why: "The object becomes the subject; use 'was completed'." , topic: "Vocabulary", difficulty: "foundation" },
-  { q: "Which sentence uses a semicolon correctly?", options: ["I was tired; I finished the report.", "I; was tired I finished.", "I was; tired the report.", "I was tired I; finished the report."], answer: 0, why: "A semicolon can connect two closely related independent clauses." , topic: "Passive voice", difficulty: "intermediate" },
+  { q: "Which sentence uses a semicolon correctly?", options: ["I was tired; I finished the report.", "I; was tired I finished.", "I was; tired the report.", "I was tired I; finished the report."], answer: 0, why: "A semicolon can connect two closely related independent clauses." , topic: "Punctuation", difficulty: "intermediate" },
   { q: "Choose the correct comparative form of 'good'.", options: ["Gooder", "More good", "Better", "Best"], answer: 2, why: "'Better' is the comparative form of 'good'." , topic: "Punctuation", difficulty: "intermediate" },
-  { q: "In the sentence 'The river flows quietly', which word is the adverb?", options: ["River", "Flows", "Quietly", "The"], answer: 2, why: "'Quietly' describes how the river flows." , topic: "Comparison", difficulty: "foundation" },
-  { q: "Choose the correct reported speech: He said, 'I am ready.'", options: ["He said that he was ready.", "He said he is ready yesterday.", "He said that I am ready.", "He says he was ready."], answer: 0, why: "In reported speech with a past reporting verb, 'am' normally changes to 'was'." , topic: "Parts of speech", difficulty: "foundation" },
+  { q: "In the sentence 'The river flows quietly', which word is the adverb?", options: ["River", "Flows", "Quietly", "The"], answer: 2, why: "'Quietly' describes how the river flows." , topic: "Adverbs", difficulty: "foundation" },
+  { q: "Choose the correct reported speech: He said, 'I am ready.'", options: ["He said that he was ready.", "He said he is ready yesterday.", "He said that I am ready.", "He says he was ready."], answer: 0, why: "In reported speech with a past reporting verb, 'am' normally changes to 'was'." , topic: "Reported speech", difficulty: "foundation" },
   { q: "Choose the correct verb: Neither of the two answers ___ correct.", options: ["are","were","is","have"], answer: 2, why: "Neither is treated as singular in this sentence, so it takes 'is'.", topic: "Subject-verb agreement", difficulty: "intermediate" },
   { q: "Choose the correct conditional sentence.", options: ["If I had known, I would have called.","If I knew, I will have called.","If I have known, I would called.","If I had knew, I called."], answer: 0, why: "The third conditional uses 'if + past perfect' and 'would have + past participle'.", topic: "Conditionals", difficulty: "advanced" },
   { q: "Choose the correct completion: Despite ___ tired, she completed the assignment.", options: ["be","being","was","been"], answer: 1, why: "The preposition 'despite' is followed by a noun or gerund phrase; 'being tired' is correct.", topic: "Gerunds and prepositions", difficulty: "intermediate" },
@@ -269,7 +269,88 @@ export const ENGLISH: Mcq[] = [
   { q: "Choose the correct comparative form: This explanation is ___ than the previous one.", options: ["clear","more clear","clearest","most clear"], answer: 1, why: "For the adjective clear, more clear is an accepted comparative form; the sentence compares two explanations.", topic: "Comparison", difficulty: "intermediate" },
   { q: "Choose the grammatically correct sentence.", options: ["Neither of the answers are correct.","Neither of the answers is correct.","Neither answers is correct.","Neither of answers are correct."], answer: 1, why: "Neither is treated as singular in standard formal usage here, so it takes is.", topic: "Subject-verb agreement", difficulty: "intermediate" },
   { q: "Choose the correct completion: If she ___ earlier, she would have caught the train.", options: ["left", "has left", "had left", "would leave"], answer: 2, why: "This is a third conditional: if + past perfect, would have + past participle.", topic: "Conditionals", difficulty: "advanced" },
-  { q: "Choose the correct verb: Neither the manager nor the assistants ___ available yesterday.", options: ["was", "were", "is", "has been"], answer: 1, why: "With neither...nor, the verb commonly agrees with the nearer subject; assistants is plural, so were is used.", topic: "Subject-verb agreement", difficulty: "advanced" }
+  { q: "Choose the correct verb: Neither the manager nor the assistants ___ available yesterday.", options: ["was", "were", "is", "has been"], answer: 1, why: "With neither...nor, the verb commonly agrees with the nearer subject; assistants is plural, so were is used.", topic: "Subject-verb agreement", difficulty: "advanced" },
+
+  {
+    q: "Read the passage: A library extended its evening hours after students said daytime access was difficult. Visits increased, especially during examination weeks. Which conclusion is best supported?",
+    options: ["The library removed all daytime services.", "The longer hours made the library more accessible to some students.", "Every student visited the library each evening.", "Examinations were held inside the library."],
+    answer: 1,
+    why: "The passage links extended evening access with increased visits; it does not support the broader claims in the other options.",
+    topic: "Reading comprehension",
+    difficulty: "foundation"
+  },
+  {
+    q: "Read the passage: The school garden uses collected rainwater. During a dry month, volunteers watered young plants less often and added mulch to reduce evaporation. What was the main purpose of the mulch?",
+    options: ["To increase evaporation", "To reduce moisture loss from the soil", "To replace the rainwater tank", "To stop plants receiving sunlight"],
+    answer: 1,
+    why: "The passage explicitly says mulch was added to reduce evaporation, helping soil retain moisture.",
+    topic: "Reading comprehension",
+    difficulty: "intermediate"
+  },
+  {
+    q: "Choose the best corrected sentence: 'The list of required books are on the desk.'",
+    options: ["The list of required books are on the desk.", "The list of required books is on the desk.", "The lists of required books is on the desk.", "The list of required books be on the desk."],
+    answer: 1,
+    why: "The subject is the singular noun 'list'; the intervening plural noun 'books' does not control the verb.",
+    topic: "Sentence correction",
+    difficulty: "intermediate"
+  },
+  {
+    q: "Complete the sentence with the word that best fits the context: Although the route was longer, it was safer because it avoided the unstable bridge. The detour was therefore a ___ choice.",
+    options: ["reckless", "prudent", "accidental", "irrelevant"],
+    answer: 1,
+    why: "Prudent means sensible and careful, which fits a decision made to avoid a safety risk.",
+    topic: "Cloze and context vocabulary",
+    difficulty: "intermediate"
+  },
+  {
+    q: "Identify the part containing the grammatical error: 'Each of the players have received a schedule.'",
+    options: ["Each of", "the players", "have received", "a schedule"],
+    answer: 2,
+    why: "'Each' is singular in this construction, so the verb should be 'has received'.",
+    topic: "Error identification",
+    difficulty: "intermediate"
+  },
+  {
+    q: "Choose the conjunction that best completes the sentence: The team continued its work ___ the weather became difficult.",
+    options: ["because", "although", "unless", "therefore"],
+    answer: 1,
+    why: "'Although' introduces a contrast between the difficult weather and the team's decision to continue.",
+    topic: "Conjunctions",
+    difficulty: "foundation"
+  },
+  {
+    q: "Choose the sentence with the correct relative clause.",
+    options: ["The student which won the debate thanked the team.", "The student who won the debate thanked the team.", "The student whom won the debate thanked the team.", "The student whose won the debate thanked the team."],
+    answer: 1,
+    why: "'Who' is the appropriate relative pronoun for a person acting as the subject of the clause.",
+    topic: "Relative clauses",
+    difficulty: "intermediate"
+  },
+  {
+    q: "Which sentence places the modifier clearly?",
+    options: ["Walking to the station, the rain began heavily.", "Walking to the station, Amina noticed the dark clouds.", "Amina noticed, walking to the station the dark clouds.", "The dark clouds walking to the station were noticed by Amina."],
+    answer: 1,
+    why: "The opening participial phrase correctly describes Amina, the subject of the main clause.",
+    topic: "Modifiers",
+    difficulty: "advanced"
+  },
+  {
+    q: "Choose the correct tense: By the time the lecture began, the students ___ the reading assignment.",
+    options: ["complete", "have completed", "had completed", "will complete"],
+    answer: 2,
+    why: "The reading was completed before another past event, so the past perfect is appropriate.",
+    topic: "Tense and aspect",
+    difficulty: "intermediate"
+  },
+  {
+    q: "Choose the grammatically correct sentence.",
+    options: ["Despite of the delay, the meeting started on time.", "Despite the delay, the meeting started on time.", "Although the delay, the meeting started on time.", "In spite the delay, the meeting started on time."],
+    answer: 1,
+    why: "'Despite' is followed directly by a noun phrase; 'despite of' is not standard usage.",
+    topic: "Mixed grammar application",
+    difficulty: "advanced"
+  },
 
 ];
 
