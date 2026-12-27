@@ -7,6 +7,9 @@ export type RevisionItem = {
   repetitions: number;
   createdAt: string;
   lastReviewedAt: string | null;
+  sourceMistakeId?: string;
+  prompt?: string;
+  correction?: string;
 };
 
 const MAX_ITEMS = 200;
@@ -21,7 +24,10 @@ function isItem(value: unknown): value is RevisionItem {
     && typeof item.intervalDays === "number" && Number.isFinite(item.intervalDays) && item.intervalDays >= 0 && item.intervalDays <= 3650
     && typeof item.repetitions === "number" && Number.isInteger(item.repetitions) && item.repetitions >= 0 && item.repetitions <= 1000
     && typeof item.createdAt === "string" && Number.isFinite(Date.parse(item.createdAt))
-    && (item.lastReviewedAt === null || (typeof item.lastReviewedAt === "string" && Number.isFinite(Date.parse(item.lastReviewedAt))));
+    && (item.lastReviewedAt === null || (typeof item.lastReviewedAt === "string" && Number.isFinite(Date.parse(item.lastReviewedAt))))
+    && (item.sourceMistakeId === undefined || (typeof item.sourceMistakeId === "string" && item.sourceMistakeId.length > 0 && item.sourceMistakeId.length <= 80))
+    && (item.prompt === undefined || (typeof item.prompt === "string" && item.prompt.length <= 1200))
+    && (item.correction === undefined || (typeof item.correction === "string" && item.correction.length <= 2000));
 }
 
 export function parseRevisionItems(raw: string | null): RevisionItem[] {
@@ -78,6 +84,29 @@ export function addRevisionTopics(items: RevisionItem[], topics: string[], now =
     if (!topic || known.has(normalized) || next.length >= MAX_ITEMS) continue;
     const item = createRevisionItem({ id: `revision-auto-${Date.parse(now)}-${index}`, topic, now });
     if (item) { next.push(item); known.add(normalized); }
+  }
+  return next;
+}
+
+
+/** Import each saved mistake as its own revision card without resetting existing schedules. */
+export function addRevisionMistakes(
+  items: RevisionItem[],
+  mistakes: Array<{ id: string; topic: string; prompt: string; correction: string }>,
+  now = new Date().toISOString(),
+): RevisionItem[] {
+  const known = new Set(items.map((item) => item.sourceMistakeId).filter((id): id is string => Boolean(id)));
+  const next = [...items];
+  for (const mistake of mistakes) {
+    if (!mistake.id || known.has(mistake.id) || next.length >= MAX_ITEMS) continue;
+    const topic = mistake.topic.trim().slice(0, 120);
+    const prompt = mistake.prompt.trim().slice(0, 1200);
+    const correction = mistake.correction.trim().slice(0, 2000);
+    if (!topic || !prompt || !correction) continue;
+    const item = createRevisionItem({ id: `mistake-${mistake.id}`, topic, now });
+    if (!item) continue;
+    next.push({ ...item, sourceMistakeId: mistake.id, prompt, correction });
+    known.add(mistake.id);
   }
   return next;
 }
