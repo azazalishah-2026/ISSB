@@ -1327,3 +1327,15 @@ All 32 added questions are original practice material, not official ISSB questio
 - [x] Added a curated answer-key regression audit for all 14 new items; the final code-head workflow [52078217135](https://github.com/azazalishah-2026/ISSB/actions/runs/52078217135) passed all tests, typecheck and build.
 - [ ] Remaining quality work: independently audit answer keys across the complete bank, improve metadata coverage for the 94 legacy untagged questions, and test question rendering / difficulty filters in desktop and mobile browsers.
 - [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
+
+
+## Pakistan constitutional literacy and civic institutions — 27 December 2026
+
+- [x] Added 10 original Pakistan Studies / General Knowledge MCQs, expanding the total bank from 232 to **242**.
+- [x] Coverage: constitutional protection of life and liberty (Article 9), fair trial (10A), dignity and privacy of home (14), association (17), access to information (19A), religious freedom (20), equality (25), education (25A), and Election Commission responsibilities (218).
+- [x] Every new item includes a topic, difficulty, explanation and direct official Pakistan Code Constitution source (2024 edition, amended through the Twenty-sixth Amendment).
+- [x] Added regression tests for all 10 answer keys and their official source links; updated totals to 242 MCQs, 148 enriched questions and 18 sourced questions.
+- [x] Final integrated code-head workflow [52078409194](https://github.com/azazalishah-2026/ISSB/actions/runs/52078409194) passed `npm test`, `npm run typecheck` and `npm run build`.
+- [ ] Continue the Pakistan Studies sequence with constitutional structure and federal-provincial responsibilities, while avoiding volatile office-holder or seat-count facts unless dated and sourced.
+- [ ] Browser/mobile testing and full historical answer-key audit remain pending.
+- [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
