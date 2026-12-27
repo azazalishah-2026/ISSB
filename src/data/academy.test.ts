@@ -48,6 +48,10 @@ test("Defence Services Awareness is expanded, constitutionally sourced and struc
   assert.ok(topic);
   assert.equal(topic.facts.length, 18);
   assert.equal(topic.questions.length, 25);
+  const grammarTerms = topic.facts.map((fact) => fact.term.toLowerCase());
+  for (const term of ["present perfect", "past continuous", "articles", "pronoun agreement", "adjective and adverb", "conditional sentences"]) {
+    assert.ok(grammarTerms.includes(term), `missing English grammar fact: ${term}`);
+  }
   assert.ok(topic.sources && topic.sources.length >= 4);
   const sourceUrls = new Set(topic.sources.map((source) => source.url));
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
@@ -470,8 +474,6 @@ test("Pakistan international relations coverage is source-backed and validates k
   }
   assert.ok(topic.facts.length >= 22);
   assert.ok(topic.sources && topic.sources.length >= 2);
-  const grammarTerms = topic.facts.map((fact) => fact.term.toLowerCase());
-  for (const term of ["present perfect", "past continuous", "articles", "pronoun agreement", "adjective and adverb", "conditional sentences"]) assert.ok(grammarTerms.includes(term), `missing grammar fact: ${term}`);
   const stems = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(stems).size, stems.length);
   for (const question of topic.questions) {
