@@ -1732,3 +1732,11 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added curated answer-key regression checks for all 14 additions.
 - [x] Corrected a non-verbal cube-counting option so the mathematically correct answer (54 face-centre cubes) is actually selectable.
 - [ ] Latest full CI run and rerun remain to be checked; do not mark tests/typecheck/build successful until run reports success.
+
+
+## Regression repair — syntax and answer-key review
+
+- [x] Fixed missing commas between the previous final entries and the newly appended verbal, non-verbal, English and mathematics MCQ records.
+- [x] Corrected the non-verbal cube-counting option set to include the mathematically correct value.
+- [x] Aligned the semicolon regression lookup with the exact question stem.
+- [ ] Await the newest GitHub Actions run; earlier attempts failed on TypeScript syntax before the test suite could fully execute.
