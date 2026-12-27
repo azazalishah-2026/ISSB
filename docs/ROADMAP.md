@@ -1712,3 +1712,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] GitHub Actions verification pending; check quota/runner availability before claiming tests, typecheck or build passed. Do not enable paid usage.
 - [ ] Next: expand verbal and non-verbal reasoning in their existing integrated banks, then deepen English comprehension and sentence correction.
 - [ ] No database migration, production database, deployment, main-branch merge, paid service, CSS implementation or learner data changed.
+
+
+## Verbal and Non-Verbal Intelligence expansion — 27 December 2026
+
+- [x] Expanded the integrated Verbal Intelligence bank from 39 to **49 MCQs** (+10).
+- [x] Expanded the integrated Non-Verbal Intelligence bank from 30 to **40 MCQs** (+10).
+- [x] Added reasoning coverage for series, coding, relationships, calendars, analogies, deduction, ranking, direction sense, rotations, mirror reasoning, paper folding, symmetry, grids and cube counting.
+- [x] Added curated answer-key checks for all 20 additions.
+- [ ] Re-run full CI and inspect all remaining failures; typecheck/build are not marked complete until verified.
+- [ ] Next: raise English practice depth to its intended minimum and finish quantitative bank count/coverage alignment.
+- [ ] No database, migration, production deployment, main-branch merge, paid service, CSS implementation or learner records changed.
