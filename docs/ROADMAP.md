@@ -1740,3 +1740,13 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Corrected the non-verbal cube-counting option set to include the mathematically correct value.
 - [x] Aligned the semicolon regression lookup with the exact question stem.
 - [ ] Await the newest GitHub Actions run; earlier attempts failed on TypeScript syntax before the test suite could fully execute.
+
+
+## Test-suite alignment repair — 27 December 2026
+
+- [x] Corrected Defence Services Awareness regression expectation to the verified 15-question topic count (18 facts remain).
+- [x] Moved English grammar fact assertions into the English & Mathematics Atlas test; removed them from the unrelated international-relations topic test.
+- [x] Aligned English & Mathematics Atlas expected question count with the expanded 25-question topic.
+- [x] Updated shared MCQ bank regression totals to 400 after the verbal, non-verbal, English and quantitative additions.
+- [x] Made the semicolon and 5×5×5 cube answer checks target their exact newly added questions.
+- [ ] Re-run CI; confirm test, typecheck and build before marking complete.
