@@ -77,7 +77,7 @@ export function buildAdaptiveRecommendations(
 
   const topicGroups = new Map<string, { kind: string; topic: string; scores: number[] }>();
   for (const attempt of attempts) {
-    const match = /^topic:([^\\n]{1,100})/.exec(attempt.detail ?? "");
+    const match = /^topic:([^\n]{1,100})/.exec(attempt.detail ?? "");
     if (!match || !ROUTES[attempt.kind] || !Number.isFinite(attempt.score) || attempt.score < 0 || attempt.score > 100) continue;
     const topic = match[1].trim();
     if (!topic) continue;
