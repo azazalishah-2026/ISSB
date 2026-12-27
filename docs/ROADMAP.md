@@ -1266,3 +1266,13 @@ No production database was connected or changed, no migration was applied, no se
 - [ ] Continue Migration 0004 provider-backed non-production rehearsal only after a safe disposable database target is available; no production migration or sync activation.
   
 All 32 added questions are original practice material, not official ISSB questions. No production database, deployment, main branch, learner records or paid service was changed.
+
+### Execution log update — Topic-specific practice selection (27 December 2026)
+
+- [x] Add a reusable topic index for verbal, non-verbal, general knowledge, English, mathematics and science MCQ banks.
+- [x] Add a focused-topic selector to the drill screen when that bank has topic metadata; mixed practice remains the default.
+- [x] Focused sessions include all questions for the selected topic; the existing mixed-session sizes and behaviour remain unchanged.
+- [x] Hide the selector once a learner begins answering so changing topics cannot silently discard an in-progress attempt.
+- [x] Add tests for unique/sorted topic lists, valid filtering, missing topics and invalid-topic handling.
+- [ ] Verify tests, typecheck and build in GitHub Actions; browser interaction testing remains pending.
+
