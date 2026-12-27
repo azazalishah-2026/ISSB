@@ -362,14 +362,32 @@ test("Pakistan international relations coverage is source-backed and validates k
   assert.ok(topic.sources?.some((source) => source.url.includes("un.org/en/about-us/member-states")));
 });
 
-test("ICT and digital-literacy Atlas topic includes authoritative reference links", () => {
+test("ICT Atlas facts have claim-level source links mapped to the topic reference list", () => {
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "digital-literacy");
   assert.ok(topic);
-  assert.ok(topic.facts.length >= 10);
+  assert.equal(topic.facts.length, 12);
   assert.ok(topic.questions.length >= 5);
-  assert.ok(topic.sources && topic.sources.length >= 5);
+  assert.ok(topic.sources && topic.sources.length >= 10);
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
-  for (const host of ["odni.gov", "rfc-editor.org", "cisa.gov", "nist.gov"]) {
+
+  const expectedTerms = [
+    "Hardware", "Software", "Operating system", "RAM", "Storage", "CPU",
+    "Computer network", "Internet", "Browser", "Phishing",
+    "Multi-factor authentication", "Backup",
+  ];
+  assert.deepEqual(topic.facts.map((fact) => fact.term), expectedTerms);
+
+  for (const fact of topic.facts) {
+    assert.ok(fact.sourceUrls && fact.sourceUrls.length > 0, `missing claim-level source: ${fact.term}`);
+    for (const sourceUrl of fact.sourceUrls) {
+      assert.ok(sourceUrl.startsWith("https://"), `non-HTTPS source for ${fact.term}`);
+      assert.ok(topic.sources.some((source) => source.url === sourceUrl), `source not listed for ${fact.term}: ${sourceUrl}`);
+    }
+  }
+  for (const source of topic.sources) {
+    assert.ok(topic.facts.some((fact) => fact.sourceUrls?.includes(source.url)), `unused ICT reference: ${source.url}`);
+  }
+  for (const host of ["openstax.org", "csrc.nist.gov", "cisa.gov"]) {
     assert.ok(topic.sources.some((source) => source.url.includes(host)), `missing ICT source host: ${host}`);
   }
 });
