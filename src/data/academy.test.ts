@@ -232,7 +232,7 @@ test("adaptive recommendations prioritize repeated weak areas and ignore invalid
     { kind: "maths", score: 45 }, { kind: "maths", score: 55 },
     { kind: "verbal", score: 90 }, { kind: "unknown-kind", score: 1 },
     { kind: "science", score: 120 },
-  ], 6);
+  ], 10);
   assert.equal(recommendations[0]?.kind, "maths");
   assert.equal(recommendations[0]?.averageScore, 50);
   assert.equal(recommendations[0]?.attempts, 2);
