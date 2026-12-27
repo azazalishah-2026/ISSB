@@ -1752,3 +1752,8 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Re-run CI; confirm test, typecheck and build before marking complete.
 
 - [x] Refined the 5×5×5 cube-counting regression lookup to target the exact question rather than an older 3×3×3 item.
+
+- [x] Removed two duplicate English question stems by rewriting the added preposition and direct-address punctuation questions.
+- [x] Corrected regression expectations for the 15-question Defence Services topic and 25-question English & Mathematics Atlas topic.
+- [x] Kept grammar-fact assertions attached to the English & Mathematics topic.
+- [x] Distinguished the newly added semicolon item from the older semicolon item in curated answer-key checks.
