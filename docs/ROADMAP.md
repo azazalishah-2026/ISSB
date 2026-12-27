@@ -1690,3 +1690,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] GitHub Actions verification is pending because the monthly Actions minutes have been exhausted; run `npm test`, `npm run typecheck` and `npm run build` after the quota resets on 1 January 2027, or run them locally if a suitable Node.js environment is available.
 - [ ] Independently review all answer keys and source pages; structural tests and source links are traceability checks, not external certification.
 - [ ] Mobile and desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+
+
+## English Grammar expansion — 27 December 2026
+
+- [x] Expanded the existing English & Mathematics Knowledge Atlas topic; no duplicate topic or parallel content store was created.
+- [x] Added 6 grammar reference facts: present perfect, past continuous, articles, pronoun agreement, adjective/adverb distinction and conditional sentences.
+- [x] Added 10 original grammar MCQs covering tense, articles, pronouns, adverbs, punctuation, conjunctions, reported speech, prepositions and conditionals. Combined English & Mathematics topic now has **25 questions**.
+- [x] Added British Council LearnEnglish and Purdue OWL grammar references.
+- [x] Updated regression coverage for the 25-question count, grammar fact coverage, unique stems, option validity and curated answer keys.
+- [ ] Run full test suite, typecheck and production build; GitHub Actions quota was exhausted earlier, so verify whether a runner is available before treating this batch as validated.
+- [ ] Review grammar explanations and source pages independently. No production database, migration, deployment, main-branch merge, CSS or learner data changes.
