@@ -1363,3 +1363,14 @@ All 32 added questions are original practice material, not official ISSB questio
 - [ ] Next: expand Pakistan Movement into a structured topic sequence with causes, constitutional milestones, key personalities and chronological revision; audit legacy answer keys and metadata.
 - [ ] Responsive browser testing remains pending.
 - [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
+## Pakistan Movement and early state formation expansion — 27 December 2026
+
+- [x] Added 13 original MCQs covering the Nehru Report, Round Table Conferences, Muslim League reorganisation, 1945–46 election results, Delhi Convention, Interim Government, Indian Independence Act, first Constituent Assembly leadership, National Flag approval, the Fundamental Rights and Minorities Committee, first Governor-General, and Objectives Resolution.
+- [x] Added topic, difficulty, explanation and institutional source references to all 13 questions.
+- [x] Added curated answer-key and source regression checks for the complete batch.
+- [x] Updated bank quality assertions to **278 total MCQs**, **184 enriched questions**, and **54 questions with source URLs**.
+- [x] Corrected an initial CI count mismatch after the test output identified that the batch contained 13 questions rather than 12.
+- [x] Final integrated code-head workflow [52079265839](https://github.com/azazalishah-2026/ISSB/actions/runs/52079265839) passed `npm test`, `npm run typecheck` and `npm run build`.
+- [ ] Continue the full legacy answer-key audit and enrich the remaining untagged questions with verified topic/difficulty metadata.
+- [ ] Responsive browser testing remains pending.
+- [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
