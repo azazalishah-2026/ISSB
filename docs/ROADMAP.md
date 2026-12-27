@@ -1323,5 +1323,7 @@ All 32 added questions are original practice material, not official ISSB questio
 - [x] Added independent explanations and topic/difficulty metadata to every new item.
 - [x] Strengthened regression checks for 232 total MCQs, 138 topic/difficulty-enriched entries, normalized option uniqueness and advanced-level coverage in core banks.
 - [x] Resolved a missing comma caught by CI in the science bank; final workflow [52078103015](https://github.com/azazalishah-2026/ISSB/actions/runs/52078103015) passed `npm test`, `npm run typecheck` and `npm run build`.
+
+- [x] Added a curated answer-key regression audit for all 14 new items; the final code-head workflow [52078217135](https://github.com/azazalishah-2026/ISSB/actions/runs/52078217135) passed all tests, typecheck and build.
 - [ ] Remaining quality work: independently audit answer keys across the complete bank, improve metadata coverage for the 94 legacy untagged questions, and test question rendering / difficulty filters in desktop and mobile browsers.
 - [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
