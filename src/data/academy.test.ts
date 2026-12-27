@@ -413,21 +413,41 @@ test("Everyday Science facts have claim-level sources mapped to the topic biblio
   }
 });
 
-test("Space and Modern Technology Atlas topic has NASA, GPS and NIST references", () => {
+test("Space and Modern Technology facts have claim-level sources mapped to the topic bibliography", () => {
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "space-technology");
   assert.ok(topic);
-  assert.ok(topic.sources && topic.sources.length >= 8);
+  assert.equal(topic.facts.length, 10);
+  assert.ok(topic.sources && topic.sources.length >= 9);
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  for (const fact of topic.facts) {
+    assert.ok(fact.sourceUrls && fact.sourceUrls.length > 0, `missing Space & Technology claim source: ${fact.term}`);
+    for (const sourceUrl of fact.sourceUrls) {
+      assert.ok(topic.sources.some((source) => source.url === sourceUrl), `Space & Technology source not listed for ${fact.term}: ${sourceUrl}`);
+    }
+  }
+  for (const source of topic.sources) {
+    assert.ok(topic.facts.some((fact) => fact.sourceUrls?.includes(source.url)), `unused Space & Technology reference: ${source.url}`);
+  }
   for (const host of ["science.nasa.gov", "spaceplace.nasa.gov", "gps.gov", "csrc.nist.gov", "consumer.ftc.gov"]) {
     assert.ok(topic.sources.some((source) => source.url.includes(host)), `missing Space & Technology source host: ${host}`);
   }
 });
 
-test("Environment and Climate Atlas topic has authoritative climate and conservation references", () => {
+test("Environment and Climate facts have claim-level sources mapped to the topic bibliography", () => {
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "environment-climate");
   assert.ok(topic);
+  assert.equal(topic.facts.length, 10);
   assert.ok(topic.sources && topic.sources.length >= 10);
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  for (const fact of topic.facts) {
+    assert.ok(fact.sourceUrls && fact.sourceUrls.length > 0, `missing Environment claim source: ${fact.term}`);
+    for (const sourceUrl of fact.sourceUrls) {
+      assert.ok(topic.sources.some((source) => source.url === sourceUrl), `Environment source not listed for ${fact.term}: ${sourceUrl}`);
+    }
+  }
+  for (const source of topic.sources) {
+    assert.ok(topic.facts.some((fact) => fact.sourceUrls?.includes(source.url)), `unused Environment reference: ${source.url}`);
+  }
   for (const host of ["noaa.gov", "science.nasa.gov", "ipcc.ch", "ipbes.net", "fao.org", "usgs.gov", "unep.org"]) {
     assert.ok(topic.sources.some((source) => source.url.includes(host)), `missing Environment source host: ${host}`);
   }
