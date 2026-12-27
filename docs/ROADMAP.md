@@ -1533,3 +1533,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Final bank inventory confirms **343 questions with 343 unique normalized stems** across the six MCQ banks.
 - [ ] Follow-up: add graduated multi-step data interpretation and geometry practice, and audit existing repeated discount/percentage and work-rate question objectives before adding further volume.
 - [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+## Science and ICT coverage audit — 27 December 2026
+
+- [x] Inspected the live practice-bank arrays, Knowledge Atlas topics, curriculum registry, topic-filter service and Practice Centre before proposing a new ICT bank.
+- [x] Science practice currently contains **36 MCQs**. Coverage includes SI units, electricity, waves, energy, measurement, matter, Earth science, biology, chemistry and basic genetics; most individual subtopics have only one question.
+- [x] Knowledge Atlas inventory: Everyday Science has **14 facts / 5 questions**; ICT & Digital Literacy has **12 / 5**; Space & Modern Technology has **10 / 5**; Environment & Climate has **10 / 5**.
+- [x] These four Atlas topics currently have no topic-level source lists. Add checked primary/official references before marking their factual content verified.
+- [x] Identified an architecture gap: ICT currently exists as Atlas notes only. The typed practice-bank `Kind`, bank map and Practice Centre expose a dedicated Science set but no dedicated ICT set. Do not mix ICT questions into Science or General Knowledge just to make them appear in the quiz.
+- [ ] P2 implementation: add a separate `ICT` MCQ bank and `ict` practice kind end-to-end (type registry, practice topic filtering, drill flow, Practice Centre card, and adaptive/mistake handling where applicable); preserve existing kinds and learner progress.
+- [ ] Expand science foundations in balanced batches across physics, chemistry, biology, Earth/environment and scientific reasoning; add curated answer-key checks and source links where claims need them.
+- [ ] Add authoritative topic-level references for science, ICT/digital literacy, space technology and environment/climate; distinguish stable fundamentals from time-sensitive technology facts.
+- [ ] Keep browser/responsive testing pending until the full P2 implementation is complete. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
