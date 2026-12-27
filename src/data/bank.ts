@@ -63,7 +63,7 @@ export const VERBAL: Mcq[] = [
   { q: "No poets are careless. Some students are poets. Which conclusion must follow?", options: ["All students are careful", "Some students are not careless", "No students are poets", "All careful people are poets"], answer: 1, why: "The students who are poets belong to a group that contains no careless people; therefore those students are not careless.", topic: "Logical deduction", difficulty: "advanced" },
   { q: "If each letter is replaced by its opposite in the alphabet (A↔Z, B↔Y, and so on), how is CODE written?", options: ["XLWV", "XLEV", "WLOV", "XLWE"], answer: 0, why: "C maps to X, O to L, D to W and E to V, producing XLWV.", topic: "Coding and decoding", difficulty: "advanced" }
 
-{ q: "Find the next number: 3, 7, 15, 31, __.", options: ["47", "62", "63", "64"], answer: 2, why: "Each term is doubled and then increased by one: 31 × 2 + 1 = 63.", topic: "Number series", difficulty: "intermediate" },
+{ q: ",Find the next number: 3, 7, 15, 31, __.", options: ["47", "62", "63", "64"], answer: 2, why: "Each term is doubled and then increased by one: 31 × 2 + 1 = 63.", topic: "Number series", difficulty: "intermediate" },
   { q: "If EAST is coded as FBTU by moving each letter one step forward, how is WEST coded?", options: ["XFTU", "VDTS", "XFTS", "YFTU"], answer: 0, why: "Move each letter forward once: W→X, E→F, S→T and T→U.", topic: "Coding and decoding", difficulty: "foundation" },
   { q: "A is the father of B. C is the mother of A. How is C related to B?", options: ["Aunt", "Grandmother", "Sister", "Mother"], answer: 1, why: "C is A's mother, and A is B's father; C is therefore B's grandmother.", topic: "Blood relations", difficulty: "foundation" },
   { q: "If 1 January is a Monday in a non-leap year, what day is 1 February?", options: ["Tuesday", "Wednesday", "Thursday", "Friday"], answer: 2, why: "January has 31 days, which is four weeks and three days. Monday advances by three days to Thursday.", topic: "Calendar reasoning", difficulty: "intermediate" },
@@ -118,7 +118,7 @@ export const NONVERBAL: Mcq[] = [
   { q: "A cube is painted on all six faces and cut into 4 × 4 × 4 equal cubes. How many small cubes have exactly three painted faces?", options: ["4", "6", "8", "12"], answer: 2, why: "Only the eight corner cubes touch three outer faces.", topic: "Cube counting", difficulty: "advanced" },
   { q: "A cube is painted on all six faces and cut into 4 × 4 × 4 equal cubes. How many small cubes have exactly two painted faces?", options: ["12", "16", "24", "32"], answer: 2, why: "Each of the 12 edges has 4 − 2 = 2 non-corner cubes. Thus 12 × 2 = 24.", topic: "Cube counting", difficulty: "advanced" }
 
-{ q: "A sequence shows one, two, three and four dots respectively. How many dots should the fifth figure contain?", options: ["4", "5", "6", "8"], answer: 1, why: "The pattern adds one dot at each step, so the fifth figure contains five dots.", topic: "Visual sequences", difficulty: "foundation" },
+{ q: ",A sequence shows one, two, three and four dots respectively. How many dots should the fifth figure contain?", options: ["4", "5", "6", "8"], answer: 1, why: "The pattern adds one dot at each step, so the fifth figure contains five dots.", topic: "Visual sequences", difficulty: "foundation" },
   { q: "A shape points north-east. It is rotated 90° clockwise. Which direction does it point?", options: ["North-west", "South-east", "South-west", "North"], answer: 1, why: "A 90-degree clockwise turn moves north-east to south-east.", topic: "Rotation", difficulty: "intermediate" },
   { q: "A vertical mirror is placed to the right of the letter-like symbol '↗'. Which direction does its reflection point?", options: ["↗", "↖", "↘", "↙"], answer: 1, why: "A vertical reflection reverses the horizontal component: an up-right arrow becomes up-left.", topic: "Mirror images", difficulty: "intermediate" },
   { q: "A cube is painted on all faces and cut into 5 × 5 × 5 equal cubes. How many small cubes have no paint?", options: ["1", "8", "27", "36"], answer: 2, why: "The unpainted interior is (5 − 2)³ = 3³ = 27 small cubes.", topic: "Cube counting", difficulty: "advanced" },
@@ -374,7 +374,7 @@ export const ENGLISH: Mcq[] = [
     difficulty: "advanced"
   },
 
-{ q: "Choose the sentence with correct subject-verb agreement.", options: ["The list of items are on the desk.", "The list of items is on the desk.", "The list of items were on the desk.", "The list of items have been on the desk."], answer: 1, why: "The subject is the singular noun 'list'; the phrase 'of items' does not change its number, so 'is' is correct.", topic: "Sentence correction", difficulty: "foundation" },
+{ q: ",Choose the sentence with correct subject-verb agreement.", options: ["The list of items are on the desk.", "The list of items is on the desk.", "The list of items were on the desk.", "The list of items have been on the desk."], answer: 1, why: "The subject is the singular noun 'list'; the phrase 'of items' does not change its number, so 'is' is correct.", topic: "Sentence correction", difficulty: "foundation" },
   { q: "Choose the correct word: The committee has reached ___ decision.", options: ["their", "its", "they", "them"], answer: 1, why: "In standard formal usage, the collective noun committee is treated as singular here, so the possessive pronoun is 'its'.", topic: "Pronoun agreement", difficulty: "intermediate" },
   { q: "Choose the best completion: Had I known about the delay, I ___ earlier.", options: ["leave", "will leave", "would have left", "left"], answer: 2, why: "This is a third conditional structure: if the past condition had been known, the past result would have been different.", topic: "Conditionals", difficulty: "intermediate" },
   { q: "Which sentence uses a semicolon correctly?", options: ["I was tired; I finished the assignment.", "I was; tired I finished the assignment.", "I was tired,; I finished the assignment.", "I was tired; because I finished the assignment."], answer: 0, why: "A semicolon can join two closely related independent clauses.", topic: "Punctuation", difficulty: "intermediate" },
@@ -579,7 +579,7 @@ export const MATHS: Mcq[] = [
     why: "After 10% off, the price is Rs. 900. A further 20% discount gives 900 × 0.80 = Rs. 720.",
     topic: "Percentages", difficulty: "advanced"
   },
-{ q: "If 5 notebooks cost Rs. 450, what is the cost of 8 notebooks at the same rate?", options: ["Rs. 680", "Rs. 700", "Rs. 720", "Rs. 750"], answer: 2, why: "One notebook costs 450 ÷ 5 = Rs. 90. Eight cost 8 × 90 = Rs. 720.", topic: "Unitary method", difficulty: "foundation" },
+{ q: ",If 5 notebooks cost Rs. 450, what is the cost of 8 notebooks at the same rate?", options: ["Rs. 680", "Rs. 700", "Rs. 720", "Rs. 750"], answer: 2, why: "One notebook costs 450 ÷ 5 = Rs. 90. Eight cost 8 × 90 = Rs. 720.", topic: "Unitary method", difficulty: "foundation" },
   { q: "Solve the simultaneous equations x + y = 14 and x − y = 4. What is x?", options: ["5", "7", "9", "10"], answer: 2, why: "Adding the equations gives 2x = 18, so x = 9; then y = 5.", topic: "Algebra", difficulty: "advanced" }
 
 ];
