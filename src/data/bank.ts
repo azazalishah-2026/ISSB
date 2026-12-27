@@ -523,7 +523,7 @@ export const SCIENCE: Mcq[] = [
   { q: "During the water cycle, what is the name of the process in which liquid water becomes water vapour?", options: ["Condensation", "Evaporation", "Freezing", "Deposition"], answer: 1, why: "Evaporation is the change from liquid water to water vapour; it is an important part of the water cycle.", topic: "Water cycle", difficulty: "foundation", sources: [{ label: "USGS — Water Cycle", url: "https://www.usgs.gov/special-topics/water-science-school/science/water-cycle" }] },
   { q: "What is the primary role of DNA in living organisms?", options: ["To store hereditary information", "To pump blood", "To digest food", "To transport oxygen in red blood cells"], answer: 0, why: "DNA carries genetic instructions used in growth, development, functioning and reproduction.", topic: "Genetics", difficulty: "intermediate", sources: [{ label: "National Human Genome Research Institute — DNA Fact Sheet", url: "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet" }] },
   { q: "Why can sound not travel through a perfect vacuum?", options: ["It requires a material medium to transmit vibrations", "It travels only through metals", "Its frequency becomes zero", "Vacuum absorbs all sound energy"], answer: 0, why: "Sound is a mechanical wave and needs particles in a medium to pass on vibrations; a perfect vacuum has no such particles.", topic: "Sound waves", difficulty: "intermediate", sources: [{ label: "NASA — Basics of Spaceflight", url: "https://science.nasa.gov/learn/basics-of-space-flight/" }] },
-]
+];
 
 export const ICT: Mcq[] = [
   {
