@@ -1701,3 +1701,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Updated regression coverage for the 25-question count, grammar fact coverage, unique stems, option validity and curated answer keys.
 - [ ] Run full test suite, typecheck and production build; GitHub Actions quota was exhausted earlier, so verify whether a runner is available before treating this batch as validated.
 - [ ] Review grammar explanations and source pages independently. No production database, migration, deployment, main-branch merge, CSS or learner data changes.
+
+
+## Quantitative Aptitude expansion — 27 December 2026
+
+- [x] Re-read the existing mathematics bank and its regression tests; retained the existing integrated `maths` practice kind rather than creating a disconnected aptitude bank.
+- [x] Expanded the existing quantitative aptitude bank from 56 to **66 original MCQs** (+10).
+- [x] Added HCF/divisibility, powers, applied percentage, time conversion, circumference, algebra with fractions, speed-unit conversion, complementary probability and successive discounts.
+- [x] Added curated answer-key checks for all ten new questions; the shared MCQ tests continue to check four distinct options, valid answer indexes, explanations and metadata.
+- [ ] GitHub Actions verification pending; check quota/runner availability before claiming tests, typecheck or build passed. Do not enable paid usage.
+- [ ] Next: expand verbal and non-verbal reasoning in their existing integrated banks, then deepen English comprehension and sentence correction.
+- [ ] No database migration, production database, deployment, main-branch merge, paid service, CSS implementation or learner data changed.
