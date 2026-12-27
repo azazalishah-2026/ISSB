@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { COURSE_CURRICULA, KNOWLEDGE_TOPICS } from "./academy.ts";
 import { CHAPTERS } from "./manual.ts";
-import { ENGLISH, GK, KINDS, MATHS, NONVERBAL, SCIENCE, SRT, TAT, VERBAL, WAT } from "./bank.ts";
+import { ENGLISH, GK, ICT, KINDS, MATHS, NONVERBAL, SCIENCE, SRT, TAT, VERBAL, WAT } from "./bank.ts";
 import { CURRICULUM_NODES, curriculumForTrack, curriculumNodeById } from "./curriculum.ts";
 import { buildPlanDays } from "./plans.ts";
 import { buildAdaptiveRecommendations } from "./adaptive-learning.ts";
@@ -195,6 +195,8 @@ test("study library and practice banks have sufficient English-language coverage
   assert.ok(ENGLISH.length >= 12);
   assert.ok(MATHS.length >= 12);
   assert.ok(SCIENCE.length >= 10);
+  assert.equal(ICT.length, 12);
+  assert.ok((KINDS as readonly string[]).includes("ict"));
 });
 
 
