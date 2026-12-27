@@ -1557,5 +1557,17 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Full GitHub Actions verification [52099116431](https://github.com/azazalishah-2026/ISSB/actions/runs/52099116431) passed `npm test`, `npm run typecheck` and `npm run build` on code commit `617ea2cb2df5f17f561f44209943f116299168ae`.
 - [x] After adding the ICT Knowledge Atlas references, final GitHub Actions run [52099228921](https://github.com/azazalishah-2026/ISSB/actions/runs/52099228921) passed `npm test`, `npm run typecheck` and `npm run build` on code commit `b89e853a145bf3bbf0bb33bb3a5214bfa758d720`.
 - [x] Added five topic-level ICT references to the Knowledge Atlas article and a regression test for the source list.
-- [ ] Verify the ICT Atlas facts claim by claim against those references; source presence alone is not a verified status. Add source lists and perform the same review for Science, Space and Environment.
+- [x] Completed a claim-by-claim source-mapping pass for all 12 ICT Atlas facts. Each fact now carries one or more direct reference URLs, and the regression test checks that every fact is linked to the topic source list with no unused references. This establishes traceability to sources, not an external peer-review or a blanket guarantee of correctness.
+- [ ] Add authoritative topic-level references and perform the same claim-level source-mapping review for Everyday Science, Space & Modern Technology, and Environment & Climate.
+- [ ] Mobile/desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+
+
+## ICT Knowledge Atlas claim-level source mapping — 27 December 2026
+
+- [x] Rechecked all 12 ICT facts against authoritative or educational references and replaced the broad topic-only bibliography with claim-level source URLs.
+- [x] Hardware and software definitions link to NIST glossary entries; operating-system facts link to NIST and OpenStax; CPU, RAM, storage, networking, internet and browser facts link to the relevant OpenStax introductory computing chapters; phishing, MFA and backups link to CISA guidance.
+- [x] Added optional `sourceUrls` to Knowledge Atlas fact records, preserving compatibility with existing topics.
+- [x] Strengthened `academy.test.ts`: exact ICT fact inventory, every fact must have at least one HTTPS source, each fact URL must exist in the topic bibliography, and every bibliography entry must support at least one fact.
+- [ ] Review the wording and source coverage again during the next curriculum quality pass; claim-level links improve traceability but do not substitute for independent expert review.
+- [ ] Add equivalent source mapping for Everyday Science, Space & Modern Technology and Environment & Climate.
 - [ ] Mobile/desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
