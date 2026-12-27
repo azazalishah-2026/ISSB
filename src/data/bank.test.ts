@@ -59,7 +59,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 302);
+  assert.equal(all.length, 315);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -80,7 +80,7 @@ test("new enriched questions include topic, difficulty and valid reference URLs 
     }
   }
   const sourced = enriched.filter((question) => question.sources?.length);
-  assert.equal(sourced.length, 79);
+  assert.equal(sourced.length, 92);
 });
 
 
@@ -251,7 +251,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
 
 test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 302);
+  assert.equal(all.length, 315);
   for (const question of all) {
     assert.ok(question.topic && question.topic.trim().length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -397,6 +397,30 @@ test("Pakistan economy and general science expansion has curated answer keys and
   for (const [stem, expected] of checks) {
     const question = all.find((item) => item.q.includes(stem));
     assert.ok(question, `missing economy/science question: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.sources?.some((source) => source.url.startsWith("https://")), stem);
+  }
+});
+
+test("international affairs and strategic geography questions have curated answer keys and authoritative sources", () => {
+  const checks: [string, string][] = [
+    ["Which six bodies are established as the principal organs", "General Assembly, Security Council, ECOSOC, Trusteeship Council, ICJ and Secretariat"],
+    ["main deliberative, policymaking and representative body", "General Assembly"],
+    ["primary responsibility for maintaining international peace and security", "Security Council"],
+    ["status of the International Court of Justice", "The principal judicial organ of the United Nations"],
+    ["objective is central to the work of the International Monetary Fund", "Promoting international monetary cooperation and financial stability"],
+    ["role of the World Bank Group", "Supporting development and poverty reduction through financing, knowledge and expertise"],
+    ["institutional focus of the World Trade Organization", "Rules and negotiations governing international trade"],
+    ["How many members does the United Nations Security Council", "15"],
+    ["Which two bodies of water are connected by the Strait of Hormuz", "Persian Gulf and Gulf of Oman"],
+    ["Strait of Malacca is a major sea passage", "South China Sea"],
+    ["Bab el-Mandeb Strait connects the Red Sea", "Gulf of Aden"],
+    ["Which two seas are connected by the Suez Canal", "Mediterranean Sea and Red Sea"],
+    ["Which two oceans are linked by the Panama Canal", "Atlantic and Pacific"],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = GK.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing international affairs/geography question: ${stem}`);
     assert.equal(question.options[question.answer], expected, stem);
     assert.ok(question.sources?.some((source) => source.url.startsWith("https://")), stem);
   }
