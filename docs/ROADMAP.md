@@ -1339,3 +1339,14 @@ All 32 added questions are original practice material, not official ISSB questio
 - [ ] Continue the Pakistan Studies sequence with constitutional structure and federal-provincial responsibilities, while avoiding volatile office-holder or seat-count facts unless dated and sourced.
 - [ ] Browser/mobile testing and full historical answer-key audit remain pending.
 - [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
+
+
+## Constitutional structure and federal-provincial relations — 27 December 2026
+
+- [x] Added 8 further original Pakistan Studies MCQs covering Federal Government (Articles 90–91), Provincial Government (Article 129), local government (140A), Council of Common Interests (153–154), National Finance Commission (160), and court jurisdiction / structure (175).
+- [x] Questions explain the institutional roles and include the official Pakistan Code Constitution (2024 edition, amended through the Twenty-sixth Amendment) as the source.
+- [x] Added answer-key and source regression tests for all 8 items.
+- [x] Total question bank is now **250 MCQs**, with **156** questions carrying topic/difficulty/source metadata and **26** carrying official source links.
+- [x] Final code-head workflow [52078558186](https://github.com/azazalishah-2026/ISSB/actions/runs/52078558186) passed `npm test`, `npm run typecheck` and `npm run build`.
+- [ ] Remaining: expand non-constitutional Pakistan Studies coverage, audit legacy answer keys and metadata, and perform responsive browser testing.
+- [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
