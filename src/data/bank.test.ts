@@ -6,6 +6,7 @@ import {
   GPE,
   GK,
   INTERVIEW,
+  ICT,
   LECTURETTE,
   MATHS,
   NONVERBAL,
@@ -21,6 +22,7 @@ const multipleChoiceBanks: [string, Mcq[]][] = [
   ["English", ENGLISH],
   ["mathematics", MATHS],
   ["science", SCIENCE],
+  ["ICT", ICT],
 ];
 
 test("every MCQ has four distinct options and a valid explained answer", () => {
@@ -59,7 +61,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 343);
+  assert.equal(all.length, 355);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -70,7 +72,7 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 343);
+  assert.equal(enriched.length, 355);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -80,7 +82,7 @@ test("new enriched questions include topic, difficulty and valid reference URLs 
     }
   }
   const sourced = enriched.filter((question) => question.sources?.length);
-  assert.equal(sourced.length, 100);
+  assert.equal(sourced.length, 108);
 });
 
 
@@ -203,10 +205,11 @@ test("advanced practice exists across core academic and reasoning banks", () => 
 
 test("expanded English, quantitative aptitude and intelligence banks cover named skills", () => {
   const expected = [
-    [ENGLISH, 45, ["Subject-verb agreement", "Articles", "Prepositions", "Active and passive voice", "Reported speech", "Conditionals", "Parts of speech", "Punctuation", "Vocabulary", "Comparison"]],
-    [MATHS, 46, ["Percentages", "Fractions", "Unitary method", "Algebra", "Speed, distance and time", "Ratios", "Geometry", "Statistics", "Simple interest", "Work and time", "Probability"]],
+    [ENGLISH, 55, ["Subject-verb agreement", "Articles", "Prepositions", "Active and passive voice", "Reported speech", "Conditionals", "Parts of speech", "Punctuation", "Vocabulary", "Comparison"]],
+    [MATHS, 56, ["Percentages", "Fractions", "Unitary method", "Algebra", "Speed, distance and time", "Ratios", "Geometry", "Statistics", "Simple interest", "Work and time", "Probability"]],
     [VERBAL, 49, ["Number series", "Letter series", "Coding and decoding", "Logical deduction", "Alphabetical order", "Blood relations", "Calendar reasoning", "Analogies", "Direction sense"]],
     [NONVERBAL, 40, ["Visual sequences", "Rotation", "Cube reasoning", "Spatial counting", "Paper folding", "Symmetry", "Cube counting", "Position patterns", "Mirror images"]],
+    [ICT, 12, ["ICT fundamentals", "Hardware and software", "Computer hardware", "Memory and storage", "Operating systems", "Computer networks", "Internet and networking", "Web and internet", "Cyber safety", "Data management and safety"]],
   ] as const;
   for (const [bank, minimum, topics] of expected) {
     assert.ok(bank.length >= minimum);
@@ -251,7 +254,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
 
 test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 343);
+  assert.equal(all.length, 355);
   for (const question of all) {
     assert.ok(question.topic && question.topic.trim().length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -500,4 +503,31 @@ test("quantitative aptitude expansion has independently checked applied answer k
   ];
   const available = new Set(MATHS.map((question) => question.topic));
   for (const topic of requiredTopics) assert.ok(available.has(topic), `missing maths subtopic: ${topic}`);
+});
+
+test("ICT bank answer keys, explanations, metadata and source references are complete", () => {
+  const checks: [string, string][] = [
+    ["What does the abbreviation ICT stand for?", "Information and Communication Technology"],
+    ["distinguishes computer hardware from software", "Hardware is physical equipment; software is the instructions and programs it runs."],
+    ["primary role of a computer's CPU", "To execute instructions and process data"],
+    ["best fits RAM", "Temporary working memory used by active programs"],
+    ["normally performed by an operating system", "Managing hardware resources, files and running applications"],
+    ["designed to retain files", "Solid-state drive (SSD)"],
+    ["school connects computers in one building", "LAN"],
+    ["main purpose of the Domain Name System", "To translate human-readable domain names into information used to locate internet services"],
+    ["what does HTTP define", "Rules for request-and-response communication between web clients and servers"],
+    ["additional protection is normally provided", "It protects the connection using TLS, helping provide confidentiality and integrity in transit."],
+    ["safest interpretation", "It may be a phishing attempt; verify through the service's official app or website instead of using the link."],
+    ["What does multi-factor authentication", "A second or additional type of evidence to verify the user's identity"],
+    ["Why should important files be backed up", "A backup can help restore information if the original is lost, damaged or unavailable."],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = ICT.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing ICT question: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.why.length > 20, stem);
+    assert.ok(question.topic && question.difficulty, stem);
+  }
+  assert.equal(ICT.length, 12);
+  assert.ok(ICT.filter((question) => question.sources?.length).length >= 7);
 });
