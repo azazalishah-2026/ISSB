@@ -19,6 +19,7 @@ import {
   type Mcq,
 } from "@/data/bank";
 import { saveAttempt } from "@/lib/issb/api";
+import { getPracticeTopics, getTopicFilteredQuestions } from "@/lib/issb/topic-practice";
 import { scoreSrt, scoreStory, scoreWat } from "@/lib/issb/score";
 import { Btn, Card } from "@/components/shell";
 import { useMe } from "@/components/me";
@@ -39,13 +40,23 @@ type Step =
   | { mode: "wat"; title: string; word: string; hint: string; seconds: number }
   | { mode: "write"; title: string; prompt: string; teach: string; seconds: number; minWords: number; scorer: "story" | "srt" | "lines" };
 
-function buildSteps(kind: Kind): Step[] {
-  if (kind === "verbal") return shuffle(VERBAL).slice(0, 10).map((q) => ({ mode: "mcq", title: "Verbal", q }));
-  if (kind === "nonverbal") return shuffle(NONVERBAL).slice(0, 8).map((q) => ({ mode: "mcq", title: "Non-verbal", q }));
-  if (kind === "gk") return shuffle(GK).slice(0, 10).map((q) => ({ mode: "mcq", title: "General knowledge", q }));
-  if (kind === "english") return shuffle(ENGLISH).map((q) => ({ mode: "mcq", title: "English", q }));
-  if (kind === "maths") return shuffle(MATHS).map((q) => ({ mode: "mcq", title: "Mathematics", q }));
-  if (kind === "science") return shuffle(SCIENCE).map((q) => ({ mode: "mcq", title: "Everyday science", q }));
+function buildSteps(kind: Kind, topic?: string): Step[] {
+  const selected = topic ? getTopicFilteredQuestions(kind, topic) ?? [] : undefined;
+  if (kind === "verbal") {
+    const questions = selected ?? VERBAL;
+    return shuffle(questions).slice(0, topic ? questions.length : 10).map((q) => ({ mode: "mcq", title: "Verbal", q }));
+  }
+  if (kind === "nonverbal") {
+    const questions = selected ?? NONVERBAL;
+    return shuffle(questions).slice(0, topic ? questions.length : 8).map((q) => ({ mode: "mcq", title: "Non-verbal", q }));
+  }
+  if (kind === "gk") {
+    const questions = selected ?? GK;
+    return shuffle(questions).slice(0, topic ? questions.length : 10).map((q) => ({ mode: "mcq", title: "General knowledge", q }));
+  }
+  if (kind === "english") return shuffle(selected ?? ENGLISH).map((q) => ({ mode: "mcq", title: "English", q }));
+  if (kind === "maths") return shuffle(selected ?? MATHS).map((q) => ({ mode: "mcq", title: "Mathematics", q }));
+  if (kind === "science") return shuffle(selected ?? SCIENCE).map((q) => ({ mode: "mcq", title: "Everyday science", q }));
   if (kind === "wat")
     return shuffle(WAT)
       .slice(0, 10)
@@ -153,7 +164,8 @@ function StoryIllustration({ title }: { title: string }) {
 }
 
 export function DrillRunner({ kind }: { kind: Kind }) {
-  const steps = useMemo(() => buildSteps(kind), [kind]);
+  const [topic, setTopic] = useState("");
+  const steps = useMemo(() => buildSteps(kind, topic || undefined), [kind, topic]);
   const { signedIn } = useMe();
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -166,6 +178,8 @@ export function DrillRunner({ kind }: { kind: Kind }) {
   const [saveMsg, setSaveMsg] = useState("");
   const saved = useRef(false);
   const step = steps[i];
+  const topics = getPracticeTopics(kind);
+  const canChooseTopic = topics.length > 0 && i === 0 && scores.length === 0 && picked === null && text.trim() === "" && !done;
 
   useEffect(() => {
     if (!step || done) return;
@@ -241,6 +255,16 @@ export function DrillRunner({ kind }: { kind: Kind }) {
 
   return (
     <div>
+      {canChooseTopic ? (
+        <div className="surface-card mb-4 p-3">
+          <label htmlFor="practice-topic" className="mb-2 block text-xs font-bold uppercase tracking-wide text-muted">Choose a practice topic</label>
+          <select id="practice-topic" value={topic} onChange={(event) => setTopic(event.target.value)} className="form-control">
+            <option value="">All topics · mixed practice</option>
+            {topics.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+          <p className="mt-2 text-xs text-muted">Choose a focused topic before answering. Your mixed-practice default remains unchanged.</p>
+        </div>
+      ) : null}
       <div className="mb-3 flex items-center justify-between text-xs text-muted">
         <span>
           {step.title} · {i + 1}/{steps.length}
