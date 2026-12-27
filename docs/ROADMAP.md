@@ -1407,3 +1407,16 @@ All 32 added questions are original practice material, not official ISSB questio
 - [ ] Next content pass: deepen international relations and regional organisations with Pakistan-focused context, then review Knowledge Atlas coverage for overlap and gaps.
 - [ ] Mobile/desktop browser testing remains pending.
 - [ ] No production database, migration, deployment, main-branch merge, paid service or CSS track change was made.
+
+## Pakistan international relations and regional diplomacy expansion — 27 December 2026
+
+- [x] Added **8 original Pakistan-focused MCQs**, increasing the overall question bank from 315 to **323**.
+- [x] Topics include Pakistan's UN admission date, constitutional Article 40, foreign-policy principles, Pakistan-China diplomatic relations, CPEC's connectivity purpose, Gwadar's role, SAARC's unanimity rule and OIC Charter objectives.
+- [x] Expanded the existing Knowledge Atlas regional-organisations topic with **12 additional facts** and **8 additional comparison questions**; no duplicate topic or parallel data registry was created.
+- [x] Added official references from Pakistan's Ministry of Foreign Affairs, the CPEC Secretariat, the United Nations, the SAARC Charter and the OIC Charter.
+- [x] Added curated answer-key checks for all 8 new practice questions and Knowledge Atlas regression checks for Pakistan-specific facts, source links, unique stems and valid options.
+- [x] Updated bank assertions: **323 total**, **323 enriched**, **100 source-linked** MCQs.
+- [x] Final integrated code-head workflow [52082187333](https://github.com/azazalishah-2026/ISSB/actions/runs/52082187333) passed `npm test`, `npm run typecheck` and `npm run build`.
+- [ ] Next: audit the Knowledge Atlas and practice-bank topic map for duplicated coverage, missing ISSB-relevant international relations themes and source freshness.
+- [ ] Mobile/desktop browser testing remains pending.
+- [ ] No production database, migration, deployment, main-branch merge, paid service or CSS track change was made.
