@@ -1621,6 +1621,21 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added 20 questions covering operating systems, DNS, HTTPS/TLS, RAM versus persistent storage, multi-factor authentication, molecular composition, standard gravity, speed of light, blood and heart basics, Earth's orbit, telescopes, AI, cloud computing, encryption, greenhouse effect, climate normals, deforestation and ecosystems.
 - [x] Added regression checks requiring ten questions per topic, unique stems, four distinct non-empty options, valid answer indexes and useful explanations; curated answer-key assertions cover representative new questions.
 - [x] GitHub Actions run [52110029437](https://github.com/azazalishah-2026/ISSB/actions/runs/52110029437) passed `npm test`, `npm run typecheck` and `npm run build` on commit `a881dbbf8510411f65f8eccaeb771483e68944a7`.
-- [ ] Expand the remaining Knowledge Atlas topics with uneven question depth, prioritising Pakistan Affairs, constitutional foundations, Pakistan Movement and international relations; avoid duplicating the 356-question practice bank.
+- [x] Completed the next focused Knowledge Atlas batch for Pakistan Affairs, constitutional foundations, Pakistan Movement and international relations; the 356-question main practice bank remains unchanged. Further topic-depth expansion and independent answer-key review remain ongoing.
 - [ ] Continue independent claim-level review of source wording and all answer keys. The new structural tests do not independently prove every answer across the full question inventory.
 - [ ] Mobile and desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+
+
+## Pakistan Affairs, civics, Pakistan Movement and international relations drill expansion — 27 December 2026
+
+- [x] Audited the four existing Knowledge Atlas topics before editing: Pakistan Affairs (13 questions), Pakistan civics (12), Pakistan history & Pakistan Movement (10), and International Relations & Diplomacy (12).
+- [x] Added **20 original Atlas questions** without duplicating the separate 356-question main MCQ bank:
+  - Pakistan Affairs: +5 (Indus drainage, Khunjerab Pass, Panjnad confluence, Potohar Plateau and the Indus river system).
+  - Pakistan civics: +5 (Articles 9, 10A and 17, Council of Common Interests, and Election Commission responsibilities); added three constitutional fact notes and linked them to the official Constitution text.
+  - Pakistan history & Pakistan Movement: +5 (Aligarh Movement, 1909 separate electorates, Jinnah's Fourteen Points, Cripps Mission and Cabinet Mission Plan).
+  - International Relations & Diplomacy: +5 (treaties, soft power, General Assembly representation, geopolitics and multilateral diplomacy).
+- [x] Added regression checks for exact topic counts (18, 17, 15 and 17), unique stems, four distinct options, valid answer indexes, explanation quality and curated answer keys.
+- [x] GitHub Actions run [52110411945](https://github.com/azazalishah-2026/ISSB/actions/runs/52110411945) passed `npm ci --no-audit --no-fund`, `npm test`, `npm run typecheck` and `npm run build` on code/test commit `1a608b141b977316f533e69168b6ecfb096450c6`.
+- [ ] Continue expanding other thin Atlas topics and independently review the full question answer keys; structural regression tests do not certify every existing answer.
+- [ ] Mobile and desktop browser testing remains pending.
+- [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
