@@ -16,6 +16,7 @@ const TITLES: Record<string, string> = {
   english: "English",
   maths: "Mathematics",
   science: "Everyday science",
+  ict: "ICT & digital literacy",
   gk: "General knowledge",
   wat: "Word association",
   tat: "Picture/story writing",
@@ -31,14 +32,14 @@ const TITLES: Record<string, string> = {
 const ROUTES: Record<string, string> = {
   verbal: "/drill?kind=verbal", nonverbal: "/drill?kind=nonverbal",
   english: "/drill?kind=english", maths: "/drill?kind=maths",
-  science: "/drill?kind=science", gk: "/drill?kind=gk",
+  science: "/drill?kind=science", ict: "/drill?kind=ict", gk: "/drill?kind=gk",
   wat: "/drill?kind=wat", tat: "/drill?kind=tat",
   srt: "/drill?kind=srt", sct: "/drill?kind=sct",
   interview: "/drill?kind=interview", lecturette: "/drill?kind=lecturette",
   gpe: "/drill?kind=gpe", command: "/drill?kind=command", mock: "/drill?kind=mock",
 };
 
-const STARTER_KINDS = ["verbal", "nonverbal", "english", "maths", "science", "gk"];
+const STARTER_KINDS = ["verbal", "nonverbal", "english", "maths", "science", "ict", "gk"];
 
 export function buildAdaptiveRecommendations(
   attempts: LearningAttempt[],
