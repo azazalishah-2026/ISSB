@@ -393,12 +393,22 @@ test("ICT Atlas facts have claim-level source links mapped to the topic referenc
 });
 
 
-test("Everyday Science Atlas topic has authoritative references across its core disciplines", () => {
+test("Everyday Science facts have claim-level sources mapped to the topic bibliography", () => {
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "science");
   assert.ok(topic);
+  assert.equal(topic.facts.length, 14);
   assert.ok(topic.sources && topic.sources.length >= 10);
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
-  for (const host of ["openstax.org", "physics.nist.gov", "noaa.gov", "science.nasa.gov"]) {
+  for (const fact of topic.facts) {
+    assert.ok(fact.sourceUrls && fact.sourceUrls.length > 0, `missing Science claim source: ${fact.term}`);
+    for (const sourceUrl of fact.sourceUrls) {
+      assert.ok(topic.sources.some((source) => source.url === sourceUrl), `Science source not listed for ${fact.term}: ${sourceUrl}`);
+    }
+  }
+  for (const source of topic.sources) {
+    assert.ok(topic.facts.some((fact) => fact.sourceUrls?.includes(source.url)), `unused Science reference: ${source.url}`);
+  }
+  for (const host of ["openstax.org", "physics.nist.gov", "noaa.gov", "science.nasa.gov", "genome.gov"]) {
     assert.ok(topic.sources.some((source) => source.url.includes(host)), `missing Science source host: ${host}`);
   }
 });
