@@ -44,3 +44,15 @@ export function pendingMigrations(paths, applied) {
     .sort((a, b) => a.name.localeCompare(b.name))
     .filter(({ name }) => !done.has(name));
 }
+
+
+/**
+ * Require an explicit per-command acknowledgement before a DATABASE_URL-backed
+ * migration run. Embedded PGLite preview migrations do not use this script.
+ * @param {string | undefined} databaseUrl
+ * @param {string | undefined} approval
+ * @returns {boolean}
+ */
+export function databaseMigrationApproved(databaseUrl, approval) {
+  return !databaseUrl || approval === "true";
+}
