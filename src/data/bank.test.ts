@@ -61,7 +61,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 356);
+  assert.equal(all.length, 400);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -72,7 +72,7 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 356);
+  assert.equal(enriched.length, 400);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -254,7 +254,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
 
 test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 356);
+  assert.equal(all.length, 400);
   for (const question of all) {
     assert.ok(question.topic && question.topic.trim().length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -529,7 +529,7 @@ test("latest English and quantitative additions have curated answer keys", () =>
     ["correct subject-verb agreement", "The list of items is on the desk."],
     ["committee has reached", "its"],
     ["Had I known about the delay", "would have left"],
-    ["semicolon correctly", "I was tired; I finished the assignment."],
+    ["semicolon joins two complete independent clauses", "I was tired; I finished the assignment."],
     ["closest meaning of 'concise'", "Brief and clear"],
     ["He said, 'I am studying.'", "He said that he was studying."],
     ["Identify the adverb", "Carefully"],
@@ -573,7 +573,7 @@ test("new verbal and non-verbal reasoning additions have curated answer keys", (
     ["capital letter has horizontal line symmetry", "B"],
     ["top-left, bottom-left, bottom-right, top-right", "Bottom-left"],
     ["3 × 3 grid has all nine cells", "1"],
-    ["exactly one painted face", "54"],
+    ["5 × 5 × 5 equal cubes have exactly one painted face", "54"],
     ["rotated 360 degrees around its centre", "Same as its starting orientation"],
   ];
   for (const [stem, answer] of visualChecks) {
