@@ -1559,7 +1559,7 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added five topic-level ICT references to the Knowledge Atlas article and a regression test for the source list.
 - [x] Completed a claim-by-claim source-mapping pass for all 12 ICT Atlas facts. Each fact now carries one or more direct reference URLs, and the regression test checks that every fact is linked to the topic source list with no unused references. This establishes traceability to sources, not an external peer-review or a blanket guarantee of correctness.
 - [x] Added authoritative topic-level reference lists for Everyday Science, Space & Modern Technology, and Environment & Climate, with regression tests for expected reference hosts and HTTPS URLs.
-- [ ] Complete claim-by-claim source mapping for those three topics; topic-level bibliography presence is not a claim-verification status.
+- [x] Completed claim-by-claim source mapping for all 14 Science, 10 Space & Modern Technology and 10 Environment & Climate facts; regression tests enforce source-to-bibliography consistency.
 - [ ] Mobile/desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
 
 
@@ -1570,7 +1570,7 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added optional `sourceUrls` to Knowledge Atlas fact records, preserving compatibility with existing topics.
 - [x] Strengthened `academy.test.ts`: exact ICT fact inventory, every fact must have at least one HTTPS source, each fact URL must exist in the topic bibliography, and every bibliography entry must support at least one fact.
 - [ ] Review the wording and source coverage again during the next curriculum quality pass; claim-level links improve traceability but do not substitute for independent expert review.
-- [ ] Add equivalent source mapping for Everyday Science, Space & Modern Technology and Environment & Climate.
+- [x] Added claim-level source mapping for Science, Space & Modern Technology and Environment & Climate; see the 27 December 2026 review section below.
 - [ ] Mobile/desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
 
 
@@ -1582,7 +1582,7 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added regression tests requiring the three topics to retain their source lists, HTTPS URLs and expected authoritative source hosts.
 - [x] Full GitHub Actions run [52107365956](https://github.com/azazalishah-2026/ISSB/actions/runs/52107365956) passed `npm test`, `npm run typecheck` and `npm run build` on code commit `a341244d8aa75b1a45ee3c34c33b3f9e0d72cdbb`.
 - [x] Completed claim-by-claim source mapping for all 14 Everyday Science facts, all 10 Space & Modern Technology facts, and all 10 Environment & Climate facts. Each fact now has one or more source URLs mapped to its topic bibliography.
-- [ ] Continue review of ICT claim-level references and wording during the next content-quality pass.
+- [x] Revisited ICT wording during the editorial pass and linked the Software fact to both NIST and the OpenStax computer-systems chapter.
 - [ ] Mobile/desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
 
 
@@ -1593,5 +1593,20 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Environment & Climate: mapped all **10 facts** to NOAA, NASA, IPCC, IPBES, FAO, U.S. Department of Energy, USGS and UNEP references. Clarified climate normals, greenhouse effect, biodiversity, deforestation, ecosystems and glacier descriptions.
 - [x] Regression tests now require every fact in ICT, Science, Space and Environment to have one or more HTTPS source URLs, require each URL to appear in the topic bibliography, and reject unused topic references.
 - [x] Full GitHub Actions run [52107852048](https://github.com/azazalishah-2026/ISSB/actions/runs/52107852048) passed `npm test`, `npm run typecheck` and `npm run build` on code commit `cb51efe1c21e30b458365aeb1f9f695fdfd0785b`.
-- [ ] Conduct a second editorial pass for age-appropriate explanations, source freshness and any over-broad wording; source mapping is not independent expert certification.
+- [x] Completed a targeted second editorial pass on ICT, Science and Environment wording; updated software, chemical formula explanations, mitochondria/ATP and renewable-energy examples. Broader claim-by-claim subject-matter review remains ongoing.
 - [ ] Mobile/desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+
+
+## Knowledge Atlas second editorial pass — 27 December 2026
+
+- [x] Reworded the ICT Software fact to remove an unnecessary and potentially confusing clause; it now describes software as programs and associated data that tell a computer how to perform tasks.
+- [x] Added the OpenStax Computer Systems Organization reference to the ICT Software fact and bibliography.
+- [x] Expanded the Science Carbon dioxide fact to explain the one-carbon/two-oxygen molecular composition.
+- [x] Clarified common salt as sodium chloride, an ionic compound of sodium and chloride ions.
+- [x] Refined the mitochondria fact to describe their role in ATP production during aerobic cellular respiration.
+- [x] Expanded renewable-energy examples to include sunlight, wind, flowing water, geothermal heat and biomass.
+- [x] Added regression assertions for these reviewed explanations and source linkage.
+- [x] GitHub Actions run [52109853364](https://github.com/azazalishah-2026/ISSB/actions/runs/52109853364) passed `npm test`, `npm run typecheck` and `npm run build` on commit `66d3f9082959d56bab8221de91b9687fefa37fd5`.
+- [ ] Full expert review of every Knowledge Atlas claim and every source page remains ongoing; this targeted editorial pass is not independent certification.
+- [ ] Mobile and desktop browser testing remains pending.
+- [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
