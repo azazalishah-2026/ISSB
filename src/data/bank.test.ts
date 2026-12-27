@@ -70,7 +70,7 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 184);
+  assert.equal(enriched.length, 278);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -245,5 +245,121 @@ test("later Pakistan Movement and early state-formation questions have curated a
       source.url.includes("pakhcnewdelhi.org.pk") ||
       source.url.includes("nihcr.edu.pk")
     ), stem);
+  }
+});
+
+
+test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
+  const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
+  assert.equal(all.length, 278);
+  for (const question of all) {
+    assert.ok(question.topic && question.topic.trim().length > 2, question.q);
+    assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
+  }
+});
+
+
+test("legacy MCQ answer keys have been manually audited against their explanations and calculations", () => {
+  const checks: [string, string][] = [
+    ["2, 6, 12, 20, 30", "42"],
+    ["3, 9, 27, 81", "243"],
+    ["1, 4, 9, 16, 25", "36"],
+    ["8, 11, 16, 23, 32", "43"],
+    ["2, 3, 5, 8, 13", "21"],
+    ["4, 9, 19, 39, 79", "159"],
+    ["100, 96, 88, 76, 60", "40"],
+    ["7, 14, 28, 56", "112"],
+    ["Book : Read :: Pen", "Write"],
+    ["Doctor : Hospital :: Teacher", "School"],
+    ["Fish : Water :: Bird", "Air"],
+    ["Brave : Cowardly :: Honest", "Dishonest"],
+    ["Clock : Time :: Thermometer", "Temperature"],
+    ["ARMY becomes BSNZ", "OBWZ"],
+    ["Which number is not prime", "9"],
+    ["Odd one out: Lahore, Karachi, Quetta", "Indus"],
+    ["You face north, turn right", "East"],
+    ["A person travels 3 km north", "5 km"],
+    ["code for PAK", "16-1-11"],
+    ["average of 10, 20 and 30", "20"],
+    ["sequence adds one side each time", "Heptagon"],
+    ["arrow sequence points up, right, down, left", "Up"],
+    ["A square is rotated 45 degrees", "It may look like a diamond"],
+    ["reflected in a vertical mirror", "Left and right orientation"],
+    ["fully painted 3 × 3 × 3 cube", "8"],
+    ["paper is folded once in half", "2"],
+    ["facing you raises their own right hand", "Your left"],
+    ["different: circle, ellipse, oval, triangle", "Triangle"],
+    ["alternates a black circle and a white square", "Black circle"],
+    ["four equally spaced points", "2"],
+    ["clock face is rotated 90 degrees clockwise", "Right"],
+    ["wheel : rotate", "Door : swing"],
+    ["capital of Afghanistan", "Kabul"],
+    ["capital of Türkiye", "Ankara"],
+    ["capital of Australia", "Canberra"],
+    ["capital of Canada", "Ottawa"],
+    ["capital of Brazil", "Brasília"],
+    ["capital of Saudi Arabia", "Riyadh"],
+    ["capital of Japan", "Tokyo"],
+    ["capital of Germany", "Berlin"],
+    ["largest ocean", "Pacific"],
+    ["Pakistan's southern coastline", "Arabian Sea"],
+    ["Suez Canal connects", "Red Sea"],
+    ["ocean surrounds Antarctica", "Southern"],
+    ["Pakistan's federal capital", "Islamabad"],
+    ["largest in Pakistan by area", "Balochistan"],
+    ["capital of Khyber Pakhtunkhwa", "Peshawar"],
+    ["Tirich Mir belongs", "Hindu Kush"],
+    ["United Nations come into existence", "1945"],
+    ["international public health", "WHO"],
+    ["GDP stand for", "Gross Domestic Product"],
+    ["renewable energy source", "Wind"],
+    ["Choose the correct sentence", "She goes to school."],
+    ["correct article: He is", "an"],
+    ["correct past tense", "visited"],
+    ["synonym of 'concise'", "Brief"],
+    ["antonym of 'scarce'", "Abundant"],
+    ["meeting begins", "at"],
+    ["Each of the students", "has"],
+    ["plural of 'analysis'", "Analyses"],
+    ["correctly punctuated sentence", "Let's eat, students."],
+    ["meaning of 'reluctant'", "Unwilling or hesitant"],
+    ["correct passive form", "The project was completed by the team."],
+    ["semicolon correctly", "I was tired; I finished the report."],
+    ["comparative form of 'good'", "Better"],
+    ["river flows quietly", "Quietly"],
+    ["correct reported speech", "He said that he was ready."],
+    ["25% of 240", "60"],
+    ["average of 12, 18 and 24", "18"],
+    ["120 km in 2 hours", "60 km/h"],
+    ["Simplify the ratio 12:18", "2:3"],
+    ["5 notebooks cost 500 rupees", "100"],
+    ["15% of 200", "30"],
+    ["3x + 5 = 20", "5"],
+    ["perimeter of a rectangle", "26 cm"],
+    ["area of a triangle", "30 cm²"],
+    ["simple interest on 1,000 rupees", "100"],
+    ["150 km in 3 hours", "50 km/h"],
+    ["3/4 expressed as a percentage", "75%"],
+    ["Two angles of a triangle", "70°"],
+    ["least common multiple of 4 and 6", "12"],
+    ["value increases from 80 to 100", "25%"],
+    ["SI unit of force", "Newton"],
+    ["gas do plants absorb", "Carbon dioxide"],
+    ["organ pumps blood", "Heart"],
+    ["chemical symbol for water", "H₂O"],
+    ["Red Planet", "Mars"],
+    ["part of a plant mainly absorbs water", "Root"],
+    ["speed of light in a vacuum", "3 × 10⁸ m/s"],
+    ["fixed volume but no fixed shape", "Liquid"],
+    ["produce in the skin with suitable sunlight", "Vitamin D"],
+    ["centre of an atom", "Nucleus"],
+    ["instrument measures atmospheric pressure", "Barometer"],
+    ["renewable energy source", "Solar energy"],
+  ];
+  assert.equal(checks.length, 94);
+  for (const [stem, expected] of checks) {
+    const question = multipleChoiceBanks.flatMap(([, questions]) => questions).find((item) => item.q.includes(stem));
+    assert.ok(question, `missing audited legacy question: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
   }
 });
