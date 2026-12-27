@@ -548,3 +548,31 @@ test("Pakistan Affairs, civics, Pakistan Movement and international relations At
     assert.ok(fact?.sourceUrls?.some((url) => url === civics.sources?.[0]?.url), `missing official Constitution source for ${term}`);
   }
 });
+
+test("English and mathematics Atlas topic expands with non-duplicated foundational drills", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "english-maths");
+  assert.ok(topic);
+  assert.equal(topic.questions.length, 15);
+  const stems = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+  assert.equal(new Set(stems).size, stems.length);
+  for (const [index, question] of topic.questions.entries()) {
+    assert.equal(question.options.length, 4, `question ${index + 1} options`);
+    assert.equal(new Set(question.options).size, 4, `question ${index + 1} distinct options`);
+    assert.ok(question.options.every((option) => option.trim().length > 0));
+    assert.ok(Number.isInteger(question.answer) && question.answer >= 0 && question.answer < 4);
+    assert.ok(question.explanation.trim().length > 15);
+  }
+  const curated: [string, string][] = [
+    ["Evaluate using the standard order of operations: 18 − 2 × 5.", "8"],
+    ["What is the highest common factor of 24 and 36?", "12"],
+    ["What is the principal square root of 196?", "14"],
+    ["Convert 2.5 kilometres into metres.", "2,500 m"],
+    ["What is the next term in the arithmetic sequence 4, 9, 14, 19, ...?", "24"],
+    ["Choose the sentence in the active voice.", "Amina prepared the report."],
+  ];
+  for (const [stem, answer] of curated) {
+    const question = topic.questions.find((item) => item.question === stem);
+    assert.ok(question, `missing curated question: ${stem}`);
+    assert.equal(question.options[question.answer], answer, stem);
+  }
+});
