@@ -89,3 +89,14 @@ test("the copy check reads both files and catches an edit", () => {
   const drifted = authSchemaCopy(root);
   assert.notEqual(drifted.copy, drifted.source);
 });
+
+
+test("database migrations require an explicit opt-in when DATABASE_URL is set", async () => {
+  const { databaseMigrationApproved } = await import("./migration-plan.mjs");
+  assert.equal(databaseMigrationApproved(undefined, undefined), true);
+  assert.equal(databaseMigrationApproved("", undefined), true);
+  assert.equal(databaseMigrationApproved("postgres://example/db", undefined), false);
+  assert.equal(databaseMigrationApproved("postgres://example/db", "false"), false);
+  assert.equal(databaseMigrationApproved("postgres://example/db", "TRUE"), false);
+  assert.equal(databaseMigrationApproved("postgres://example/db", "true"), true);
+});
