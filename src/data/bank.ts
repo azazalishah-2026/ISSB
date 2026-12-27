@@ -264,6 +264,7 @@ export const SCIENCE: Mcq[] = [
   { q: "An object has a mass of 200 g and a volume of 50 cm³. What is its density?", options: ["2 g/cm³", "3 g/cm³", "4 g/cm³", "5 g/cm³"], answer: 2, why: "Density = mass ÷ volume = 200 ÷ 50 = 4 g/cm³.", topic: "Physics: measurement", difficulty: "intermediate" },
   { q: "What is the main reason Earth experiences seasons?", options: ["Earth's distance from the Sun changes greatly", "Earth's axis is tilted as it orbits the Sun", "The Sun changes its direction every month", "The Moon blocks sunlight at different times"], answer: 1, why: "Earth's axial tilt changes the angle and duration of sunlight received by each hemisphere during its orbit.", topic: "Earth science", difficulty: "advanced" }
 
+  { q: "Two resistors of 2 Ω and 3 Ω are connected in series to a 10 V source. What is the circuit current?", options: ["1 A", "2 A", "3 A", "5 A"], answer: 1, why: "Series resistance is 2 + 3 = 5 Ω. By Ohm's law, current = 10/5 = 2 A.", topic: "Physics: electricity", difficulty: "advanced" },
 ];
 
 export const WAT: WatItem[] = [
