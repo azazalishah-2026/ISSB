@@ -42,6 +42,48 @@ test("knowledge atlas contains distinct topic cards with facts and practice ques
   }
 });
 
+
+test("Defence Services Awareness is expanded, constitutionally sourced and structurally valid", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "defence-services-awareness");
+  assert.ok(topic);
+  assert.equal(topic.facts.length, 18);
+  assert.equal(topic.questions.length, 15);
+  assert.ok(topic.sources && topic.sources.length >= 4);
+  const sourceUrls = new Set(topic.sources.map((source) => source.url));
+  assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  for (const fact of topic.facts.filter((item) => item.sourceUrls)) {
+    assert.ok(fact.sourceUrls!.length > 0, `empty source list for ${fact.term}`);
+    for (const url of fact.sourceUrls!) assert.ok(sourceUrls.has(url), `unlisted source for ${fact.term}: ${url}`);
+  }
+  const normalized = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+  assert.equal(new Set(normalized).size, normalized.length, "Defence awareness question stems should be unique");
+  for (const question of topic.questions) {
+    assert.equal(question.options.length, 4);
+    assert.equal(new Set(question.options).size, 4);
+    assert.ok(question.answer >= 0 && question.answer <= 3);
+    assert.ok(question.explanation.length > 10);
+  }
+  const curatedAnswers: Record<string, number> = {
+    "Which constitutional article sets out the command framework for Pakistan's Armed Forces?": 2,
+    "Which constitutional article describes the functions of the Armed Forces?": 1,
+    "Which article requires every member of the Armed Forces to take the prescribed oath?": 0,
+    "What is the central purpose of ISSB's selection system?": 1,
+    "Which service's public role includes protecting maritime interests and supporting coastal communities?": 1,
+    "Under Article 245, the Armed Forces may act in aid of civil power when:": 1,
+    "Which source should be preferred for the latest ISSB selection instructions?": 2,
+    "Which activity is an example of humanitarian public service?": 1,
+  };
+  for (const [stem, answer] of Object.entries(curatedAnswers)) {
+    const question: (typeof topic.questions)[number] | undefined = topic.questions.find((item) => item.question === stem);
+    assert.ok(question, `missing curated question: ${stem}`);
+    assert.equal(question.answer, answer, `incorrect curated answer: ${stem}`);
+  }
+  const factText = topic.facts.map((fact) => `${fact.term} ${fact.detail}`).join(" ").toLowerCase();
+  for (const term of ["article 243", "article 244", "article 245", "issb", "maritime", "integrity"]) {
+    assert.ok(factText.includes(term), `missing defence-awareness coverage: ${term}`);
+  }
+});
+
 test("World Geography Atlas topic is expanded, source-mapped and structurally valid", () => {
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "world-geography");
   assert.ok(topic);
