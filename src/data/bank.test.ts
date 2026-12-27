@@ -59,7 +59,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 242);
+  assert.equal(all.length, 250);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -70,7 +70,7 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 148);
+  assert.equal(enriched.length, 156);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -80,7 +80,7 @@ test("new enriched questions include topic, difficulty and valid reference URLs 
     }
   }
   const sourced = enriched.filter((question) => question.sources?.length);
-  assert.equal(sourced.length, 18);
+  assert.equal(sourced.length, 26);
 });
 
 
@@ -102,6 +102,26 @@ test("Pakistan constitutional rights and institutions questions match the cited 
   for (const [stem, expected] of checks) {
     const question = GK.find((item) => item.q.includes(stem));
     assert.ok(question, `missing constitutional question: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.sources?.some((source) => source.url.includes("pakistancode.gov.pk")), stem);
+  }
+});
+
+
+test("federal, provincial and fiscal institutions questions match the official Constitution", () => {
+  const checks: [string, string][] = [
+    ["Under Article 90", "The Federal Government consisting of the Prime Minister and Federal Ministers"],
+    ["According to Article 91", "The Prime Minister"],
+    ["Under Article 129", "The Provincial Government, consisting of the Chief Minister and Provincial Ministers"],
+    ["What does Article 140A require", "A local government system"],
+    ["Who chairs the Council of Common Interests", "The Prime Minister"],
+    ["Under Article 154", "Matters in Part II of the Federal Legislative List"],
+    ["National Finance Commission under Article 160", "Recommending distribution of specified tax proceeds between the Federation and Provinces"],
+    ["Under Article 175", "The Constitution or a law"],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = GK.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing institutions question: ${stem}`);
     assert.equal(question.options[question.answer], expected, stem);
     assert.ok(question.sources?.some((source) => source.url.includes("pakistancode.gov.pk")), stem);
   }
