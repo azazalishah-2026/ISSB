@@ -354,7 +354,7 @@ test("legacy MCQ answer keys have been manually audited against their explanatio
     ["produce in the skin with suitable sunlight", "Vitamin D"],
     ["centre of an atom", "Nucleus"],
     ["instrument measures atmospheric pressure", "Barometer"],
-    ["renewable energy source", "Solar energy"],
+    ["Which of the following is a renewable energy source", "Solar energy"],
   ];
   assert.equal(checks.length, 94);
   for (const [stem, expected] of checks) {
