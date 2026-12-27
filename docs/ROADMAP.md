@@ -1385,3 +1385,14 @@ All 32 added questions are original practice material, not official ISSB questio
 - [ ] Continue independent subject-matter source review for older factual items; curated regression checks protect answer-key stability but do not replace external verification of every legacy fact.
 - [ ] Responsive browser testing remains pending.
 - [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
+## Pakistan economy and general science expansion — 27 December 2026
+
+- [x] Added 12 original Pakistan economy MCQs on national accounts/GDP, PBS, SBP, monetary policy, CPI, fiscal deficits, Economic Survey, FBR, trade balance, remittances, direct taxation and agriculture's economic role.
+- [x] Added 12 original general science MCQs on SI units, current, power, energy, Newton's third law, density, frequency, resistance, pressure, the water cycle, DNA and sound propagation.
+- [x] Added institutional references to all 24 new questions, including PBS, SBP, Ministry of Finance, FBR, NIST, NASA, USGS and the National Human Genome Research Institute.
+- [x] Added curated answer-key and HTTPS source regression checks for all 24 questions; resolved overlapping legacy stems and corrected the sound-wave source mapping.
+- [x] Updated bank assertions to **302 total MCQs**, **302 with topic/difficulty metadata**, and **79 with source URLs**.
+- [x] Final integrated code-head workflow [52080883766](https://github.com/azazalishah-2026/ISSB/actions/runs/52080883766) passed `npm test`, `npm run typecheck` and `npm run build`.
+- [ ] Continue Pakistan Studies and international affairs expansion, and independently verify legacy factual items against authoritative sources.
+- [ ] Responsive browser testing remains pending.
+- [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
