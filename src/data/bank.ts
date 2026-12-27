@@ -59,6 +59,10 @@ export const VERBAL: Mcq[] = [
   { q: "A person faces west, turns 90° clockwise, then 180° anticlockwise. Which direction are they facing?", options: ["North","South","East","West"], answer: 1, why: "West turns clockwise to north; a further half-turn anticlockwise points south.", topic: "Direction sense", difficulty: "intermediate" },
   { q: "Find the missing term: 6, 12, 24, 48, __.", options: ["72","84","96","108"], answer: 2, why: "Each term is doubled; 48 × 2 = 96.", topic: "Number series", difficulty: "foundation" },
   { q: "If yesterday was Sunday, what day will it be three days after tomorrow?", options: ["Wednesday","Thursday","Friday","Saturday"], answer: 2, why: "Yesterday Sunday means today Monday; tomorrow Tuesday, and three days after Tuesday is Friday.", topic: "Calendar reasoning", difficulty: "intermediate" },
+  { q: "Find the next term: 1, 2, 6, 24, 120, __.", options: ["240", "360", "600", "720"], answer: 3, why: "The terms are factorials: 1!, 2!, 3!, 4! and 5!. The next is 6! = 720.", topic: "Number series", difficulty: "advanced" },
+  { q: "No poets are careless. Some students are poets. Which conclusion must follow?", options: ["All students are careful", "Some students are not careless", "No students are poets", "All careful people are poets"], answer: 1, why: "The students who are poets belong to a group that contains no careless people; therefore those students are not careless.", topic: "Logical deduction", difficulty: "advanced" },
+  { q: "If each letter is replaced by its opposite in the alphabet (A↔Z, B↔Y, and so on), how is CODE written?", options: ["XLWV", "XLEV", "WLOV", "XLWE"], answer: 0, why: "C maps to X, O to L, D to W and E to V, producing XLWV.", topic: "Coding and decoding", difficulty: "advanced" }
+
 ];
 
 export const NONVERBAL: Mcq[] = [
@@ -100,6 +104,9 @@ export const NONVERBAL: Mcq[] = [
   { q: "A rectangle is folded along its vertical centre line. Which two edges meet?", options: ["Top and bottom","Left and right","Both diagonals","No edges meet"], answer: 1, why: "A vertical centre fold brings the left and right sides together.", topic: "Paper folding", difficulty: "foundation" },
   { q: "A shape is rotated 270° clockwise. This is equivalent to which turn?", options: ["90° clockwise","90° anticlockwise","180° clockwise","No rotation"], answer: 1, why: "Three clockwise quarter-turns equal one anticlockwise quarter-turn.", topic: "Rotation", difficulty: "intermediate" },
   { q: "Which 2D shape has exactly two lines of symmetry?", options: ["A non-square rectangle","An equilateral triangle","A general scalene triangle","A circle"], answer: 0, why: "A non-square rectangle has one horizontal and one vertical symmetry line.", topic: "Symmetry", difficulty: "intermediate" },
+  { q: "A cube is painted on all six faces and cut into 4 × 4 × 4 equal cubes. How many small cubes have exactly three painted faces?", options: ["4", "6", "8", "12"], answer: 2, why: "Only the eight corner cubes touch three outer faces.", topic: "Cube counting", difficulty: "advanced" },
+  { q: "A cube is painted on all six faces and cut into 4 × 4 × 4 equal cubes. How many small cubes have exactly two painted faces?", options: ["12", "16", "24", "32"], answer: 2, why: "Each of the 12 edges has 4 − 2 = 2 non-corner cubes. Thus 12 × 2 = 24.", topic: "Cube counting", difficulty: "advanced" }
+
 ];
 
 export const GK: Mcq[] = [
@@ -177,6 +184,9 @@ export const ENGLISH: Mcq[] = [
   { q: "Which option places the introductory comma correctly?", options: ["After the lecture we, discussed the topic.","After the lecture, we discussed the topic.","After, the lecture we discussed the topic.","After the lecture we discussed, the topic."], answer: 1, why: "An introductory phrase is followed by a comma; no comma separates the verb from its object.", topic: "Punctuation", difficulty: "foundation" },
   { q: "Choose the correct comparative form: This explanation is ___ than the previous one.", options: ["clear","more clear","clearest","most clear"], answer: 1, why: "For the adjective clear, more clear is an accepted comparative form; the sentence compares two explanations.", topic: "Comparison", difficulty: "intermediate" },
   { q: "Choose the grammatically correct sentence.", options: ["Neither of the answers are correct.","Neither of the answers is correct.","Neither answers is correct.","Neither of answers are correct."], answer: 1, why: "Neither is treated as singular in standard formal usage here, so it takes is.", topic: "Subject-verb agreement", difficulty: "intermediate" },
+  { q: "Choose the correct completion: If she ___ earlier, she would have caught the train.", options: ["left", "has left", "had left", "would leave"], answer: 2, why: "This is a third conditional: if + past perfect, would have + past participle.", topic: "Conditionals", difficulty: "advanced" },
+  { q: "Choose the correct verb: Neither the manager nor the assistants ___ available yesterday.", options: ["was", "were", "is", "has been"], answer: 1, why: "With neither...nor, the verb commonly agrees with the nearer subject; assistants is plural, so were is used.", topic: "Subject-verb agreement", difficulty: "advanced" }
+
 ];
 
 export const MATHS: Mcq[] = [
@@ -223,6 +233,10 @@ export const MATHS: Mcq[] = [
   { q: "A bag contains 3 red and 5 blue counters. What is the probability of selecting a red counter at random?", options: ["3/5","5/8","3/8","1/3"], answer: 2, why: "There are 8 counters in total and 3 are red, so the probability is 3/8.", topic: "Probability", difficulty: "intermediate" },
   { q: "The perimeter of a rectangle is 34 cm and its length is 10 cm. What is its width?", options: ["5 cm","7 cm","12 cm","14 cm"], answer: 1, why: "2(L + W) = 34, so L + W = 17; W = 17 − 10 = 7 cm.", topic: "Geometry", difficulty: "intermediate" },
   { q: "The mean of five values is 12. What is their total?", options: ["48","50","60","72"], answer: 2, why: "Mean = total ÷ count, so total = 12 × 5 = 60.", topic: "Statistics", difficulty: "foundation" },
+  { q: "A value increases by 20% and then decreases by 20%. What is the net change from the original value?", options: ["No change", "4% decrease", "4% increase", "2% decrease"], answer: 1, why: "Starting from 100, a 20% increase gives 120. A 20% decrease of 120 is 24, leaving 96: a net 4% decrease.", topic: "Percentages", difficulty: "advanced" },
+  { q: "A can complete a job in 12 days and B in 18 days. How long will they take together at constant rates?", options: ["6 days", "7.2 days", "8 days", "9 days"], answer: 1, why: "Their combined daily rate is 1/12 + 1/18 = 5/36 of the job. Time = 36/5 = 7.2 days.", topic: "Work and time", difficulty: "advanced" },
+  { q: "Two fair six-sided dice are rolled. What is the probability that their total is 8?", options: ["1/6", "5/36", "1/9", "7/36"], answer: 1, why: "There are 36 equally likely ordered outcomes. Five give a total of 8: (2,6), (3,5), (4,4), (5,3), (6,2).", topic: "Probability", difficulty: "advanced" }
+
 ];
 
 export const SCIENCE: Mcq[] = [
@@ -246,6 +260,10 @@ export const SCIENCE: Mcq[] = [
   { q: "Which subatomic particle has a negative electric charge?", options: ["Proton","Neutron","Electron","Nucleus"], answer: 2, why: "An electron carries a negative elementary electric charge.", topic: "Physics: atoms", difficulty: "foundation" },
   { q: "Which process changes liquid water into water vapour from the surface of a liquid?", options: ["Condensation","Evaporation","Freezing","Deposition"], answer: 1, why: "Evaporation is the surface change from liquid to gas.", topic: "Earth science", difficulty: "foundation" },
   { q: "Which type of energy is stored in a stretched elastic band?", options: ["Chemical energy","Elastic potential energy","Nuclear energy","Sound energy"], answer: 1, why: "A stretched elastic object stores elastic potential energy.", topic: "Physics: energy", difficulty: "intermediate" },
+  { q: "A 12-volt source is connected across a 4-ohm resistor. What current flows?", options: ["2 A", "3 A", "4 A", "48 A"], answer: 1, why: "Ohm's law gives I = V/R = 12/4 = 3 amperes.", topic: "Physics: electricity", difficulty: "intermediate" },
+  { q: "An object has a mass of 200 g and a volume of 50 cm³. What is its density?", options: ["2 g/cm³", "3 g/cm³", "4 g/cm³", "5 g/cm³"], answer: 2, why: "Density = mass ÷ volume = 200 ÷ 50 = 4 g/cm³.", topic: "Physics: measurement", difficulty: "intermediate" },
+  { q: "What is the main reason Earth experiences seasons?", options: ["Earth's distance from the Sun changes greatly", "Earth's axis is tilted as it orbits the Sun", "The Sun changes its direction every month", "The Moon blocks sunlight at different times"], answer: 1, why: "Earth's axial tilt changes the angle and duration of sunlight received by each hemisphere during its orbit.", topic: "Earth science", difficulty: "advanced" }
+
 ];
 
 export const WAT: WatItem[] = [
