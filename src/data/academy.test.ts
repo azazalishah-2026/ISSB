@@ -495,3 +495,56 @@ test("ICT, Science, Space and Environment Atlas drills each contain ten unique, 
     assert.equal(question.options[question.answer], answer, stem);
   }
 });
+
+test("Pakistan Affairs, civics, Pakistan Movement and international relations Atlas drills are expanded and validated", () => {
+  const expected = [
+    ["pakistan-affairs", 18],
+    ["pakistan-civics", 17],
+    ["pakistan-history-foundations", 15],
+    ["international-relations-foundations", 17],
+  ] as const;
+  for (const [slug, count] of expected) {
+    const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === slug);
+    assert.ok(topic, `missing topic: ${slug}`);
+    assert.equal(topic.questions.length, count, `${slug} question count`);
+    const stems = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+    assert.equal(new Set(stems).size, stems.length, `${slug} duplicate stems`);
+    for (const [index, question] of topic.questions.entries()) {
+      assert.equal(question.options.length, 4, `${slug} question ${index + 1}`);
+      assert.ok(question.options.every((option) => option.trim().length > 0), `${slug} empty option`);
+      assert.equal(new Set(question.options).size, 4, `${slug} duplicate options`);
+      assert.ok(Number.isInteger(question.answer) && question.answer >= 0 && question.answer < 4, `${slug} invalid answer`);
+      assert.ok(question.explanation.trim().length > 15, `${slug} weak explanation`);
+    }
+  }
+
+  const curated: [string, string, string][] = [
+    ["pakistan-affairs", "The Indus River ultimately drains into which sea?", "Arabian Sea"],
+    ["pakistan-affairs", "The Panjnad River joins the Indus near:", "Mithankot"],
+    ["pakistan-civics", "Which constitutional article guarantees the right to a fair trial and due process?", "Article 10A"],
+    ["pakistan-civics", "Article 9 of the Constitution protects a person's:", "Life and liberty"],
+    ["pakistan-civics", "Which article recognises citizens' right to form associations or unions?", "Article 17"],
+    ["pakistan-history-foundations", "The Aligarh Movement is most closely associated with:", "Sir Syed Ahmad Khan"],
+    ["pakistan-history-foundations", "In which year did Muhammad Ali Jinnah present his Fourteen Points?", "1929"],
+    ["pakistan-history-foundations", "The Cabinet Mission Plan was presented in:", "1946"],
+    ["international-relations-foundations", "A written agreement between states governed by international law is generally called a:", "Treaty"],
+    ["international-relations-foundations", "Which UN organ includes representatives of all UN Member States?", "General Assembly"],
+    ["international-relations-foundations", "Which term describes the influence of geography, location and resources on international relations?", "Geopolitics"],
+  ];
+  for (const [slug, stem, answer] of curated) {
+    const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === slug);
+    const question = topic?.questions.find((item) => item.question === stem);
+    assert.ok(question, `missing curated question: ${stem}`);
+    assert.equal(question.options[question.answer], answer, stem);
+  }
+
+  const civics = KNOWLEDGE_TOPICS.find((item) => item.slug === "pakistan-civics");
+  assert.ok(civics);
+  for (const term of ["Article 9", "Article 10A", "Article 17"]) {
+    assert.ok(civics.facts.some((fact) => fact.term === term), `missing constitutional fact: ${term}`);
+  }
+  for (const term of ["Article 9", "Article 10A", "Article 17"]) {
+    const fact = civics.facts.find((item) => item.term === term);
+    assert.ok(fact?.sourceUrls?.some((url) => url === civics.sources?.[0]?.url), `missing official Constitution source for ${term}`);
+  }
+});
