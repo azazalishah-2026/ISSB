@@ -1750,3 +1750,5 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Updated shared MCQ bank regression totals to 400 after the verbal, non-verbal, English and quantitative additions.
 - [x] Made the semicolon and 5×5×5 cube answer checks target their exact newly added questions.
 - [ ] Re-run CI; confirm test, typecheck and build before marking complete.
+
+- [x] Refined the 5×5×5 cube-counting regression lookup to target the exact question rather than an older 3×3×3 item.
