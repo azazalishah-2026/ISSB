@@ -142,7 +142,7 @@ export const saveProfile = createServerFn({ method: "POST" })
     return { ok: true as const, role };
   });
 
-const KIND_OK = new Set(["verbal", "nonverbal", "gk", "english", "maths", "science", "wat", "tat", "srt", "sct", "interview", "lecturette", "gpe", "mock"]);
+const KIND_OK = new Set(["verbal", "nonverbal", "gk", "english", "maths", "science", "ict", "wat", "tat", "srt", "sct", "interview", "lecturette", "gpe", "mock"]);
 export const saveAttempt = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator((input: { kind: string; score: number; total: number; detail: string }) => input)
