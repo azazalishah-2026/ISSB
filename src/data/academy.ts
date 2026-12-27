@@ -10,7 +10,7 @@ export type KnowledgeTopic = {
   title: string;
   category: string;
   summary: string;
-  facts: { term: string; detail: string }[];
+  facts: { term: string; detail: string; sourceUrls?: string[] }[];
   questions: KnowledgeQuestion[];
   sources?: { label: string; url: string }[];
 };
@@ -489,20 +489,20 @@ export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
   },
   {
     slug: "digital-literacy", title: "ICT & digital literacy", category: "Academic awareness",
-    summary: "Computer fundamentals, networks, online safety and everyday technology concepts.",
+    summary: "Computer fundamentals, networks, online safety and everyday technology concepts. Each factual entry links to the reference used for its review.",
     facts: [
-      { term: "Hardware", detail: "The physical components of a computing device, such as its processor, memory and input/output devices." },
-      { term: "Software", detail: "Programs and operating instructions that tell hardware what tasks to perform." },
-      { term: "Operating system", detail: "System software that manages hardware, files, memory and applications." },
-      { term: "RAM", detail: "Volatile working memory used by programs while a device is running." },
-      { term: "Storage", detail: "Non-volatile storage retains files when a device is switched off." },
-      { term: "CPU", detail: "The central processing unit executes instructions and coordinates processing." },
-      { term: "Computer network", detail: "A group of connected devices that can exchange data and share resources." },
-      { term: "Internet", detail: "A global network of interconnected networks using common communication protocols." },
-      { term: "Browser", detail: "Software used to access and interact with websites and web applications." },
-      { term: "Phishing", detail: "A deceptive attempt to trick people into revealing information or opening harmful links." },
-      { term: "Multi-factor authentication", detail: "A sign-in method that asks for more than one independent proof of identity." },
-      { term: "Backup", detail: "A separate copy of important data that can help recover information after loss or damage." },
+      { term: "Hardware", detail: "The physical components of a computing device, such as its processor, memory and input/output devices.", sourceUrls: ["https://csrc.nist.gov/glossary/term/hardware", "https://openstax.org/books/workplace-software-skills/pages/1-2-computer-hardware-and-networks"] },
+      { term: "Software", detail: "Programs and associated data that run on computer hardware and can be modified during execution.", sourceUrls: ["https://csrc.nist.gov/glossary/term/software"] },
+      { term: "Operating system", detail: "System software that manages computer hardware resources and provides common services for programs.", sourceUrls: ["https://csrc.nist.gov/glossary/term/operating_system", "https://openstax.org/books/introduction-computer-science/pages/6-2-fundamental-os-concepts"] },
+      { term: "RAM", detail: "Main memory used to hold program instructions and data temporarily while a computer is operating.", sourceUrls: ["https://openstax.org/books/introduction-computer-science/pages/5-1-computer-systems-organization", "https://openstax.org/books/workplace-software-skills/pages/1-2-computer-hardware-and-networks"] },
+      { term: "Storage", detail: "Secondary storage, such as an SSD or hard drive, retains programs and files when a computer is switched off.", sourceUrls: ["https://openstax.org/books/introduction-computer-science/pages/6-2-fundamental-os-concepts", "https://openstax.org/books/workplace-software-skills/pages/1-2-computer-hardware-and-networks"] },
+      { term: "CPU", detail: "The central processing unit fetches, decodes and executes program instructions.", sourceUrls: ["https://openstax.org/books/introduction-computer-science/pages/5-1-computer-systems-organization"] },
+      { term: "Computer network", detail: "A set of connected computers or devices that communicate and can share information or resources.", sourceUrls: ["https://openstax.org/books/workplace-software-skills/pages/1-2-computer-hardware-and-networks"] },
+      { term: "Internet", detail: "A worldwide system of interconnected computer networks that communicate using standard protocols.", sourceUrls: ["https://openstax.org/books/workplace-software-skills/pages/1-3-the-internet-cloud-computing-and-the-internet-of-things", "https://openstax.org/books/introduction-computer-science/pages/a-appendix-a-network-design-application-of-algorithms"] },
+      { term: "Browser", detail: "Software that requests website resources and presents web content to users.", sourceUrls: ["https://openstax.org/books/introduction-computer-science/pages/5-1-computer-systems-organization"] },
+      { term: "Phishing", detail: "A deceptive online scam that tries to persuade people to disclose private information or take unsafe actions.", sourceUrls: ["https://www.cisa.gov/topics/cyber-threats-and-response/malware-phishing-and-ransomware", "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/teach-employees-avoid-phishing"] },
+      { term: "Multi-factor authentication", detail: "An authentication method that requires two or more credentials or factors to verify a user's identity.", sourceUrls: ["https://www.cisa.gov/topics/cybersecurity-best-practices/multifactor-authentication"] },
+      { term: "Backup", detail: "A separate copy of important data, stored apart from the primary system, that can be used to restore information after loss.", sourceUrls: ["https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data"] },
     ],
     questions: [
       { question: "Which component executes program instructions?", options: ["Monitor", "CPU", "Keyboard", "Printer"], answer: 1, explanation: "The CPU executes instructions." },
@@ -512,14 +512,19 @@ export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
       { question: "Why are backups useful?", options: ["They make passwords public", "They preserve a separate copy of important data", "They disable all updates", "They replace every security measure"], answer: 1, explanation: "Backups help recover data after accidental loss or damage." },
     ],
     sources: [
-      { label: "ODNI — Cyber Explore: computer components and systems", url: "https://www.odni.gov/ncsc/e-Learning_CyberExplore/pdf/Cyber_Explore_Transcript.pdf" },
-      { label: "IETF — Domain Names: Concepts and Facilities (RFC 1034)", url: "https://www.rfc-editor.org/rfc/rfc1034" },
-      { label: "IETF — HTTP Semantics (RFC 9110)", url: "https://www.rfc-editor.org/rfc/rfc9110" },
-      { label: "CISA — Cybersecurity 101", url: "https://www.cisa.gov/sites/default/files/publications/cybersecurity_101_tip_sheet_2022_092022.pdf" },
-      { label: "NIST — Cybersecurity Basics", url: "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics" },
+      { label: "NIST Computer Security Resource Center — Hardware glossary", url: "https://csrc.nist.gov/glossary/term/hardware" },
+      { label: "NIST Computer Security Resource Center — Software glossary", url: "https://csrc.nist.gov/glossary/term/software" },
+      { label: "NIST Computer Security Resource Center — Operating-system glossary", url: "https://csrc.nist.gov/glossary/term/operating_system" },
+      { label: "OpenStax — Computer Systems Organization (CPU, RAM and browser)", url: "https://openstax.org/books/introduction-computer-science/pages/5-1-computer-systems-organization" },
+      { label: "OpenStax — Fundamental OS Concepts (memory and persistent storage)", url: "https://openstax.org/books/introduction-computer-science/pages/6-2-fundamental-os-concepts" },
+      { label: "OpenStax — Computer Hardware and Networks", url: "https://openstax.org/books/workplace-software-skills/pages/1-2-computer-hardware-and-networks" },
+      { label: "OpenStax — The Internet, Cloud Computing and the Internet of Things", url: "https://openstax.org/books/workplace-software-skills/pages/1-3-the-internet-cloud-computing-and-the-internet-of-things" },
+      { label: "OpenStax — Network Design Application of Algorithms", url: "https://openstax.org/books/introduction-computer-science/pages/a-appendix-a-network-design-application-of-algorithms" },
+      { label: "CISA — Malware, Phishing and Ransomware", url: "https://www.cisa.gov/topics/cyber-threats-and-response/malware-phishing-and-ransomware" },
+      { label: "CISA — Multifactor Authentication", url: "https://www.cisa.gov/topics/cybersecurity-best-practices/multifactor-authentication" },
+      { label: "CISA — Back Up Business Data", url: "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data" },
     ],
   },
-  {
     slug: "english-maths", title: "English & mathematics", category: "Academics",
     summary: "A short reference for grammar and common quantitative methods.",
     facts: [
