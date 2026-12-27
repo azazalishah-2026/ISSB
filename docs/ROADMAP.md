@@ -1542,7 +1542,8 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Identified an architecture gap: ICT currently exists as Atlas notes only. The typed practice-bank `Kind`, bank map and Practice Centre expose a dedicated Science set but no dedicated ICT set. Do not mix ICT questions into Science or General Knowledge just to make them appear in the quiz.
 - [x] P2 implementation: added a separate `ICT` MCQ bank and `ict` practice kind end-to-end (type registry, practice topic filtering, drill flow, Practice Centre card, server attempt allowlist, and adaptive recommendations). Existing learner records and schedules remain unchanged; the existing local Mistake Notebook and Spaced Revision workflows accept ICT topics through their shared topic model.
 - [ ] Expand science foundations in balanced batches across physics, chemistry, biology, Earth/environment and scientific reasoning; add curated answer-key checks and source links where claims need them.
-- [ ] Add authoritative topic-level references for science, ICT/digital literacy, space technology and environment/climate; distinguish stable fundamentals from time-sensitive technology facts.
+- [x] Added a five-reference topic-level source list to ICT & Digital Literacy (ODNI, IETF, CISA and NIST). Source presence does not mean every fact has been claim-by-claim verified.
+- [ ] Add authoritative topic-level references for Everyday Science, Space & Modern Technology, and Environment & Climate; distinguish stable fundamentals from time-sensitive technology facts.
 - [ ] Keep browser/responsive testing pending until the full P2 implementation is complete. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
 ## Dedicated ICT practice integration — 27 December 2026
 
@@ -1554,5 +1555,7 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Final bank inventory: verbal 49, non-verbal 40, general knowledge 107, English 55, mathematics 56, science 36 and ICT 13 (**356 MCQs total**). The 13 ICT questions include 9 source-linked questions, bringing the bank to **109 source-linked MCQs**.
 - [x] Added regression tests for all 13 ICT answer keys, required topic labels, source presence, focused topic filtering, adaptive starter recommendations and bank registration.
 - [x] Full GitHub Actions verification [52099116431](https://github.com/azazalishah-2026/ISSB/actions/runs/52099116431) passed `npm test`, `npm run typecheck` and `npm run build` on code commit `617ea2cb2df5f17f561f44209943f116299168ae`.
-- [ ] Remaining: add topic-level source lists to the ICT Knowledge Atlas article and verify all facts there; source-check Science, Space and Environment Atlas topics separately.
+- [x] After adding the ICT Knowledge Atlas references, final GitHub Actions run [52099228921](https://github.com/azazalishah-2026/ISSB/actions/runs/52099228921) passed `npm test`, `npm run typecheck` and `npm run build` on code commit `b89e853a145bf3bbf0bb33bb3a5214bfa758d720`.
+- [x] Added five topic-level ICT references to the Knowledge Atlas article and a regression test for the source list.
+- [ ] Verify the ICT Atlas facts claim by claim against those references; source presence alone is not a verified status. Add source lists and perform the same review for Science, Space and Environment.
 - [ ] Mobile/desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
