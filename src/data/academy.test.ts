@@ -47,7 +47,7 @@ test("Defence Services Awareness is expanded, constitutionally sourced and struc
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "defence-services-awareness");
   assert.ok(topic);
   assert.equal(topic.facts.length, 18);
-  assert.equal(topic.questions.length, 15);
+  assert.equal(topic.questions.length, 25);
   assert.ok(topic.sources && topic.sources.length >= 4);
   const sourceUrls = new Set(topic.sources.map((source) => source.url));
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
@@ -468,6 +468,10 @@ test("Pakistan international relations coverage is source-backed and validates k
   for (const term of ["article 40", "30 september 1947", "21 may 1951", "cpec", "gwadar", "economic diplomacy", "unanimity", "oic charter"]) {
     assert.ok(factText.includes(term), "missing Pakistan international relations fact: " + term);
   }
+  assert.ok(topic.facts.length >= 22);
+  assert.ok(topic.sources && topic.sources.length >= 2);
+  const grammarTerms = topic.facts.map((fact) => fact.term.toLowerCase());
+  for (const term of ["present perfect", "past continuous", "articles", "pronoun agreement", "adjective and adverb", "conditional sentences"]) assert.ok(grammarTerms.includes(term), `missing grammar fact: ${term}`);
   const stems = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(stems).size, stems.length);
   for (const question of topic.questions) {
@@ -688,6 +692,12 @@ test("English and mathematics Atlas topic expands with non-duplicated foundation
     ["Convert 2.5 kilometres into metres.", "2,500 m"],
     ["What is the next term in the arithmetic sequence 4, 9, 14, 19, ...?", "24"],
     ["Choose the sentence in the active voice.", "Amina prepared the report."],
+    ["Choose the sentence that correctly uses the present perfect.", "She has completed the assignment."],
+    ["Choose the correct past continuous sentence.", "They were waiting for the bus."],
+    ["Select the correct article: 'She is ___ honest student.'", "an"],
+    ["In the sentence 'The careful driver responded calmly,' which word is an adverb?", "calmly"],
+    ["Choose the correct conjunction: 'I revised carefully, ___ I wanted to improve my result.'", "because"],
+    ["Choose the correct preposition: 'The students are interested ___ science.'", "in"],
   ];
   for (const [stem, answer] of curated) {
     const question: (typeof topic.questions)[number] | undefined = topic.questions.find((item) => item.question === stem);
