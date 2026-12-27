@@ -1350,3 +1350,16 @@ All 32 added questions are original practice material, not official ISSB questio
 - [x] Final code-head workflow [52078558186](https://github.com/azazalishah-2026/ISSB/actions/runs/52078558186) passed `npm test`, `npm run typecheck` and `npm run build`.
 - [ ] Remaining: expand non-constitutional Pakistan Studies coverage, audit legacy answer keys and metadata, and perform responsive browser testing.
 - [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
+
+
+## Pakistan Movement history and chronology — 27 December 2026
+
+- [x] Added **15 original Pakistan Movement / Pakistan history MCQs**, increasing the overall bank from 250 to **265**.
+- [x] Coverage includes the Aligarh Movement, Simla Deputation (1906), founding of the All-India Muslim League at Dhaka (1906), Morley–Minto reforms (1909), Lucknow Pact (1916), Khilafat Movement, Jinnah's Fourteen Points (1929), Iqbal's Allahabad Address (1930), Government of India Act (1935), 1937 provincial elections, Lahore Resolution (1940), Cripps Mission (1942), Cabinet Mission (1946), 3 June Plan (1947), and first Constituent Assembly session (10 August 1947).
+- [x] Each question includes a topic, difficulty, explanation and official institutional source from the Embassy of Pakistan / Ministry of Information and Broadcasting or National Assembly archives.
+- [x] Added independently curated answer-key and official-source regression checks for all 15 questions.
+- [x] Updated bank quality expectations to **265 total MCQs**, **171 enriched questions**, and **41 questions with sources**.
+- [x] Final integrated code-head workflow [52078881627](https://github.com/azazalishah-2026/ISSB/actions/runs/52078881627) passed `npm test`, `npm run typecheck` and `npm run build`.
+- [ ] Next: expand Pakistan Movement into a structured topic sequence with causes, constitutional milestones, key personalities and chronological revision; audit legacy answer keys and metadata.
+- [ ] Responsive browser testing remains pending.
+- [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
