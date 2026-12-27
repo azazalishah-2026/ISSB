@@ -1396,3 +1396,14 @@ All 32 added questions are original practice material, not official ISSB questio
 - [ ] Continue Pakistan Studies and international affairs expansion, and independently verify legacy factual items against authoritative sources.
 - [ ] Responsive browser testing remains pending.
 - [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
+
+## International affairs and strategic world geography — 27 December 2026
+
+- [x] Added **13 original MCQs**, increasing the bank from 302 to **315** questions.
+- [x] Coverage: the UN's six principal organs, General Assembly, Security Council responsibilities and composition, International Court of Justice, IMF, World Bank Group, WTO, Strait of Hormuz, Strait of Malacca, Bab el-Mandeb, Suez Canal and Panama Canal.
+- [x] Added topic, difficulty, explanatory feedback and authoritative source URLs to every new question.
+- [x] Added curated answer-key and source regression checks for all 13 questions; updated total, metadata and sourced-question assertions to **315**.
+- [x] Final integrated code-head workflow [52081485126](https://github.com/azazalishah-2026/ISSB/actions/runs/52081485126) passed `npm test`, `npm run typecheck` and `npm run build`.
+- [ ] Next content pass: deepen international relations and regional organisations with Pakistan-focused context, then review Knowledge Atlas coverage for overlap and gaps.
+- [ ] Mobile/desktop browser testing remains pending.
+- [ ] No production database, migration, deployment, main-branch merge, paid service or CSS track change was made.
