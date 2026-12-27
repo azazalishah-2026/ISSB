@@ -1523,3 +1523,12 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Follow-up quality pass: review near-duplicate learning objectives (including repeated introductory-comma and adjective-identification patterns), audit distractor quality and broaden reading-comprehension passage types.
 - [ ] Mobile/desktop browser testing remains pending.
 - [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+## Quantitative aptitude expansion — 27 December 2026
+
+- [x] Audited the existing 46-question mathematics bank by actual runtime array contents and topic labels before adding material.
+- [x] Added **10 original applied-mathematics MCQs**, taking Maths from **46 to 56** and the combined MCQ bank from **333 to 343**.
+- [x] New coverage: decimal operations, fraction division, profit and loss, compound interest, age problems, mixture problems, cuboid volume, basic data interpretation and inverse work-rate application.
+- [x] Added independently checked answer-key tests for all 10 questions and regression checks for the new topic labels.
+- [ ] Full GitHub Actions verification is pending for this batch. Run 52093510085 was queued; do not mark the Maths batch CI-passed until npm test, typecheck and build succeed.
+- [ ] Follow-up: add graduated multi-step data interpretation and geometry practice, and audit existing repeated discount/percentage and work-rate question objectives before adding further volume.
+- [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
