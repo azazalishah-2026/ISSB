@@ -1234,3 +1234,18 @@ All questions are original learning material, not official ISSB test questions. 
 - [ ] Production migration 0004 activation remains pending target DB verification, backup/restore confirmation, non-production rehearsal and explicit release authorization.
 - [ ] Browser tests and DB-backed concurrency tests remain pending.
 
+
+
+### Execution log update — Migration 0004 rehearsal safety and isolated SQL test (27 December 2026)
+
+- [x] Re-confirm that `npm run build` runs Vite only and does not apply database migrations; the manual `npm run db:migrate` path is separate.
+- [x] Correct the stale migrator header so it no longer claims migrations run during every Vercel build.
+- [x] Add a fail-closed opt-in: a configured `DATABASE_URL` requires the exact `MIGRATIONS_APPROVED=true` acknowledgement before the manual PostgreSQL migration runner can connect.
+- [x] Add unit coverage for the migration approval gate.
+- [x] Add an isolated PGLite integration test for migration 0004: required tables, canonical URL uniqueness, preservation of an owner-disabled feature flag, enabled defaults and idempotent re-application.
+- [x] Update the migration audit and activation guide to distinguish CI/PGLite verification from a provider-backed non-production rehearsal.
+- [ ] Verify the new migration safety and integration tests in GitHub Actions, then review any failures before marking complete.
+- [ ] Still required: provider-backed non-production rehearsal, exact production target and migration-history verification, backup/restore proof, database-backed retry/concurrency tests, and mobile/desktop browser tests.
+- [ ] Production migration, Current Affairs sync, AI summaries, deployment and main-branch merge remain disabled/not performed pending their separate release gates and explicit authorization.
+
+No production database was connected or changed, no migration was applied, no secret/environment variable was read or changed, and no sync or deployment was triggered.
