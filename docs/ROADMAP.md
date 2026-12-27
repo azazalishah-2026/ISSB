@@ -1581,6 +1581,17 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added 11 references to Environment & Climate, spanning NOAA climate definitions, NASA greenhouse-effect material, IPCC, IPBES, FAO, U.S. Department of Energy, USGS and UNEP.
 - [x] Added regression tests requiring the three topics to retain their source lists, HTTPS URLs and expected authoritative source hosts.
 - [x] Full GitHub Actions run [52107365956](https://github.com/azazalishah-2026/ISSB/actions/runs/52107365956) passed `npm test`, `npm run typecheck` and `npm run build` on code commit `a341244d8aa75b1a45ee3c34c33b3f9e0d72cdbb`.
-- [ ] Perform claim-by-claim mapping for Science, Space and Environment; this pass adds topic bibliographies only and does not mark their facts verified.
+- [x] Completed claim-by-claim source mapping for all 14 Everyday Science facts, all 10 Space & Modern Technology facts, and all 10 Environment & Climate facts. Each fact now has one or more source URLs mapped to its topic bibliography.
 - [ ] Continue review of ICT claim-level references and wording during the next content-quality pass.
+- [ ] Mobile/desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+
+
+## Claim-level source mapping — Science, Space and Environment — 27 December 2026
+
+- [x] Everyday Science: mapped all **14 facts** to OpenStax, NIST, NOAA, NASA and NHGRI references. Clarified standard gravity as the defined standard value (9.80665 m/s²) and stated the exact speed of light in vacuum (299,792,458 m/s), with the approximate value retained for recall.
+- [x] Space & Modern Technology: mapped all **10 facts** to NASA, GPS.gov, NIST and FTC references. Refined GPS, AI, cloud computing, encryption and digital-footprint wording to align more closely with cited definitions.
+- [x] Environment & Climate: mapped all **10 facts** to NOAA, NASA, IPCC, IPBES, FAO, U.S. Department of Energy, USGS and UNEP references. Clarified climate normals, greenhouse effect, biodiversity, deforestation, ecosystems and glacier descriptions.
+- [x] Regression tests now require every fact in ICT, Science, Space and Environment to have one or more HTTPS source URLs, require each URL to appear in the topic bibliography, and reject unused topic references.
+- [x] Full GitHub Actions run [52107852048](https://github.com/azazalishah-2026/ISSB/actions/runs/52107852048) passed `npm test`, `npm run typecheck` and `npm run build` on code commit `cb51efe1c21e30b458365aeb1f9f695fdfd0785b`.
+- [ ] Conduct a second editorial pass for age-appropriate explanations, source freshness and any over-broad wording; source mapping is not independent expert certification.
 - [ ] Mobile/desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
