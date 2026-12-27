@@ -59,7 +59,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 232);
+  assert.equal(all.length, 242);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -70,7 +70,7 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 138);
+  assert.equal(enriched.length, 148);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -80,10 +80,32 @@ test("new enriched questions include topic, difficulty and valid reference URLs 
     }
   }
   const sourced = enriched.filter((question) => question.sources?.length);
-  assert.equal(sourced.length, 8);
+  assert.equal(sourced.length, 18);
 });
 
 
+
+
+test("Pakistan constitutional rights and institutions questions match the cited official Constitution", () => {
+  const checks: [string, string][] = [
+    ["Under Article 9", "Only in accordance with law"],
+    ["right to a fair trial", "Article 10A"],
+    ["Article 14", "Dignity of man and, subject to law, privacy of home"],
+    ["freedom of association", "Article 17"],
+    ["Article 19A", "Right to information"],
+    ["Under Article 20", "Freedom to practise and profess religion and manage religious institutions"],
+    ["Article 25 of Pakistan's Constitution", "All citizens are equal before law and entitled to equal protection of law"],
+    ["Article 25A", "Five to sixteen years"],
+    ["Which constitutional body has the duty under Article 218", "Election Commission of Pakistan"],
+    ["Which constitutional body is responsible for conducting elections", "Election Commission of Pakistan"],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = GK.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing constitutional question: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.sources?.some((source) => source.url.includes("pakistancode.gov.pk")), stem);
+  }
+});
 
 test("new advanced and applied questions have independently checked answer keys", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
