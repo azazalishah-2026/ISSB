@@ -1558,7 +1558,8 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] After adding the ICT Knowledge Atlas references, final GitHub Actions run [52099228921](https://github.com/azazalishah-2026/ISSB/actions/runs/52099228921) passed `npm test`, `npm run typecheck` and `npm run build` on code commit `b89e853a145bf3bbf0bb33bb3a5214bfa758d720`.
 - [x] Added five topic-level ICT references to the Knowledge Atlas article and a regression test for the source list.
 - [x] Completed a claim-by-claim source-mapping pass for all 12 ICT Atlas facts. Each fact now carries one or more direct reference URLs, and the regression test checks that every fact is linked to the topic source list with no unused references. This establishes traceability to sources, not an external peer-review or a blanket guarantee of correctness.
-- [ ] Add authoritative topic-level references and perform the same claim-level source-mapping review for Everyday Science, Space & Modern Technology, and Environment & Climate.
+- [x] Added authoritative topic-level reference lists for Everyday Science, Space & Modern Technology, and Environment & Climate, with regression tests for expected reference hosts and HTTPS URLs.
+- [ ] Complete claim-by-claim source mapping for those three topics; topic-level bibliography presence is not a claim-verification status.
 - [ ] Mobile/desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
 
 
@@ -1570,4 +1571,16 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Strengthened `academy.test.ts`: exact ICT fact inventory, every fact must have at least one HTTPS source, each fact URL must exist in the topic bibliography, and every bibliography entry must support at least one fact.
 - [ ] Review the wording and source coverage again during the next curriculum quality pass; claim-level links improve traceability but do not substitute for independent expert review.
 - [ ] Add equivalent source mapping for Everyday Science, Space & Modern Technology and Environment & Climate.
+- [ ] Mobile/desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+
+
+## Science, Space and Environment reference-list expansion — 27 December 2026
+
+- [x] Added 11 references to Everyday Science, spanning OpenStax Chemistry and Biology, OpenStax Physics, NIST constants, NOAA instruments and NASA Earth facts.
+- [x] Added 9 references to Space & Modern Technology, spanning NASA solar-system/satellite/telescope material, GPS.gov, NIST AI/cloud/encryption definitions and FTC online-tracking guidance.
+- [x] Added 11 references to Environment & Climate, spanning NOAA climate definitions, NASA greenhouse-effect material, IPCC, IPBES, FAO, U.S. Department of Energy, USGS and UNEP.
+- [x] Added regression tests requiring the three topics to retain their source lists, HTTPS URLs and expected authoritative source hosts.
+- [x] Full GitHub Actions run [52107365956](https://github.com/azazalishah-2026/ISSB/actions/runs/52107365956) passed `npm test`, `npm run typecheck` and `npm run build` on code commit `a341244d8aa75b1a45ee3c34c33b3f9e0d72cdbb`.
+- [ ] Perform claim-by-claim mapping for Science, Space and Environment; this pass adds topic bibliographies only and does not mark their facts verified.
+- [ ] Continue review of ICT claim-level references and wording during the next content-quality pass.
 - [ ] Mobile/desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
