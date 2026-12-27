@@ -1436,3 +1436,11 @@ All 32 added questions are original practice material, not official ISSB questio
 - [ ] Verify source URLs and factual claims in priority topics against primary/official sources; separately flag volatile facts for dated Current Affairs treatment.
 - [ ] Improve topic progression and add targeted original questions only where a documented coverage gap exists; include answer-key/source regression tests.
 - [ ] Responsive browser interaction testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS track or learner data was changed.
+
+
+### Curriculum evidence-status clarification — 27 December 2026
+
+- [x] Inspected `src/data/curriculum.ts` alongside the Atlas inventory.
+- [x] Recorded a semantic limitation: the current registry labels a Knowledge Atlas topic `source-checked` whenever it has at least one source URL. That is a presence-of-sources indicator, not proof that every fact, answer key or lesson has been independently verified. Treat the status as provisional until the registry can distinguish source presence from claim-level review.
+- [ ] Future registry refinement: introduce explicit evidence states such as `sources-present`, `partially-reviewed` and `verified` (or equivalent), with per-topic/per-claim review evidence; do not silently upgrade existing topics to verified.
+- [ ] Keep the ISSB/CSS shared-topic map under review; track coverage should reflect actual syllabus relevance rather than topic availability alone.
