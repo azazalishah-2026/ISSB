@@ -1260,7 +1260,8 @@ No production database was connected or changed, no migration was applied, no se
 - [x] Add 8 original Verbal Intelligence questions covering analogies, coding, logical deduction, dictionary order, family relationships, direction sense, number series and calendar reasoning.
 - [x] Add 8 original Non-Verbal Intelligence questions covering symmetry, grids, cube counting, mirror reflection, position patterns, folding and rotation.
 - [x] Update bank validation for 218 total MCQs, 124 enriched questions and expanded minimum counts / topic coverage.
-- [ ] Verify the new bank and test commits in GitHub Actions: `npm test`, TypeScript typecheck and production build.
+- [x] Resolve the first CI failure: the uniqueness test found one repeated punctuation-question stem; reworded the new stem to make it unique.
+- [x] Verify the corrected final code head `e94df83a73a37914cca39855cb2315d7b714e8c1` in GitHub Actions [52055806361](https://github.com/azazalishah-2026/ISSB/actions/runs/52055806361): `npm test`, `npm run typecheck` and `npm run build` all passed.
 - [ ] Continue browser testing of practice filters, question rendering, answer explanations and responsive layouts.
 - [ ] Continue Migration 0004 provider-backed non-production rehearsal only after a safe disposable database target is available; no production migration or sync activation.
   
