@@ -515,6 +515,43 @@ test("quantitative aptitude expansion has independently checked applied answer k
   for (const topic of requiredTopics) assert.ok(available.has(topic), `missing maths subtopic: ${topic}`);
 });
 
+test("new verbal and non-verbal reasoning additions have curated answer keys", () => {
+  const verbalChecks: [string, string][] = [
+    ["3, 7, 15, 31", "63"],
+    ["EAST is coded as FBTU", "XFTU"],
+    ["A is the father of B. C is the mother of A", "Grandmother"],
+    ["1 January is a Monday in a non-leap year", "Thursday"],
+    ["Author : Book :: Composer", "Symphony"],
+    ["All engineers are graduates", "No engineer is under 18"],
+    ["Sara is 8th from the left", "18"],
+    ["walks 6 km south, then 8 km east", "10 km"],
+    ["comes first in dictionary order: careful", "careful"],
+    ["2, 6, 12, 20, 30, 42", "56"],
+  ];
+  for (const [stem, answer] of verbalChecks) {
+    const question = VERBAL.find((item) => item.q.includes(stem));
+    assert.ok(question, stem);
+    assert.equal(question.options[question.answer], answer, stem);
+  }
+  const visualChecks: [string, string][] = [
+    ["one, two, three and four dots", "5"],
+    ["points north-east", "South-east"],
+    ["'↗'", "↖"],
+    ["5 × 5 × 5 equal cubes", "27"],
+    ["folded once along its vertical centre line", "Its width"],
+    ["capital letter has horizontal line symmetry", "B"],
+    ["top-left, bottom-left, bottom-right, top-right", "Bottom-left"],
+    ["3 × 3 grid has all nine cells", "1"],
+    ["exactly one painted face", "54"],
+    ["rotated 360 degrees around its centre", "Same as its starting orientation"],
+  ];
+  for (const [stem, answer] of visualChecks) {
+    const question = NONVERBAL.find((item) => item.q.includes(stem));
+    assert.ok(question, stem);
+    assert.equal(question.options[question.answer], answer, stem);
+  }
+});
+
 test("ICT bank answer keys, explanations, metadata and source references are complete", () => {
   const checks: [string, string][] = [
     ["What does the abbreviation ICT stand for?", "Information and Communication Technology"],
