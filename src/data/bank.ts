@@ -483,6 +483,67 @@ export const MATHS: Mcq[] = [
     difficulty: "intermediate"
   },
 
+
+  {
+    q: "A number is divisible by both 6 and 8. Which is the smallest positive number it could be?",
+    options: ["12", "18", "24", "36"], answer: 2,
+    why: "The smallest common multiple of 6 and 8 is 24, so 24 is the least positive number divisible by both.",
+    topic: "LCM and divisibility", difficulty: "foundation"
+  },
+  {
+    q: "What is the highest common factor of 42 and 56?",
+    options: ["7", "12", "14", "21"], answer: 2,
+    why: "42 = 3 × 14 and 56 = 4 × 14; the greatest common factor is 14.",
+    topic: "HCF and divisibility", difficulty: "foundation"
+  },
+  {
+    q: "Evaluate: 3² + 2³.",
+    options: ["13", "15", "17", "25"], answer: 2,
+    why: "3² = 9 and 2³ = 8; 9 + 8 = 17.",
+    topic: "Powers and roots", difficulty: "foundation"
+  },
+  {
+    q: "A test has 40 questions. A learner answers 34 correctly. What percentage is correct?",
+    options: ["80%", "82.5%", "85%", "87.5%"], answer: 2,
+    why: "34 ÷ 40 × 100 = 85%.",
+    topic: "Percentages", difficulty: "foundation"
+  },
+  {
+    q: "A journey of 2 hours 30 minutes is how many minutes?",
+    options: ["120", "130", "150", "180"], answer: 2,
+    why: "Two hours are 120 minutes; adding 30 minutes gives 150 minutes.",
+    topic: "Time and unit conversion", difficulty: "foundation"
+  },
+  {
+    q: "A circular garden has radius 7 m. Using π = 22/7, what is its circumference?",
+    options: ["22 m", "44 m", "49 m", "154 m"], answer: 1,
+    why: "Circumference = 2πr = 2 × 22/7 × 7 = 44 m.",
+    topic: "Mensuration", difficulty: "intermediate"
+  },
+  {
+    q: "Solve: x/3 + 4 = 9.",
+    options: ["12", "15", "18", "21"], answer: 1,
+    why: "Subtract 4 from both sides: x/3 = 5. Multiply by 3 to get x = 15.",
+    topic: "Algebra", difficulty: "intermediate"
+  },
+  {
+    q: "A vehicle travels 72 km in 90 minutes. What is its average speed in km/h?",
+    options: ["36", "42", "48", "54"], answer: 2,
+    why: "90 minutes = 1.5 hours. Speed = 72 ÷ 1.5 = 48 km/h.",
+    topic: "Speed, distance and time", difficulty: "intermediate"
+  },
+  {
+    q: "A box contains 4 green, 3 yellow and 5 red balls. What is the probability of NOT selecting a yellow ball?",
+    options: ["1/4", "1/3", "3/4", "5/12"], answer: 2,
+    why: "There are 12 balls; 9 are not yellow. The probability is 9/12 = 3/4.",
+    topic: "Probability", difficulty: "intermediate"
+  },
+  {
+    q: "A shop gives successive discounts of 10% and then 20% on an item marked Rs. 1,000. What is the final price?",
+    options: ["Rs. 700", "Rs. 720", "Rs. 750", "Rs. 800"], answer: 1,
+    why: "After 10% off, the price is Rs. 900. A further 20% discount gives 900 × 0.80 = Rs. 720.",
+    topic: "Percentages", difficulty: "advanced"
+  },
 ];
 
 export const SCIENCE: Mcq[] = [
