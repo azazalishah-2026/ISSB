@@ -47,11 +47,7 @@ test("Defence Services Awareness is expanded, constitutionally sourced and struc
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "defence-services-awareness");
   assert.ok(topic);
   assert.equal(topic.facts.length, 18);
-  assert.equal(topic.questions.length, 25);
-  const grammarTerms = topic.facts.map((fact) => fact.term.toLowerCase());
-  for (const term of ["present perfect", "past continuous", "articles", "pronoun agreement", "adjective and adverb", "conditional sentences"]) {
-    assert.ok(grammarTerms.includes(term), `missing English grammar fact: ${term}`);
-  }
+  assert.equal(topic.questions.length, 15);
   assert.ok(topic.sources && topic.sources.length >= 4);
   const sourceUrls = new Set(topic.sources.map((source) => source.url));
   assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
@@ -677,7 +673,11 @@ test("Pakistan Affairs, civics, Pakistan Movement and international relations At
 test("English and mathematics Atlas topic expands with non-duplicated foundational drills", () => {
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "english-maths");
   assert.ok(topic);
-  assert.equal(topic.questions.length, 15);
+  assert.equal(topic.questions.length, 25);
+  const grammarTerms = topic.facts.map((fact) => fact.term.toLowerCase());
+  for (const term of ["present perfect", "past continuous", "articles", "pronoun agreement", "adjective and adverb", "conditional sentences"]) {
+    assert.ok(grammarTerms.includes(term), "missing English grammar fact: " + term);
+  }
   const stems = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(stems).size, stems.length);
   for (const [index, question] of topic.questions.entries()) {
