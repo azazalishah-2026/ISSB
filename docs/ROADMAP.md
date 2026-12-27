@@ -1518,7 +1518,8 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added independent answer-key regression checks for all 10 new questions and required-topic checks for the new English subskills.
 - [x] Preserved the 100 existing source-linked MCQs; the new language questions do not assert changing factual claims or invent source citations.
 - [x] Corrected five existing English topic classifications where the label did not match the tested skill (including passive voice, punctuation, comparison, adverbs and reported speech).
-- [ ] Full GitHub Actions verification for the latest content commit is pending: run 52093245351 was queued when this note was written. Do not treat the batch as CI-passed until npm test, typecheck and build all succeed.
-- [ ] Follow-up quality pass: review the English bank for near-duplicate learning objectives (including repeated introductory-comma and adjective-identification patterns), audit distractor quality and broaden reading-comprehension passage types.
+- [x] Final integrated GitHub Actions run [52093362540](https://github.com/azazalishah-2026/ISSB/actions/runs/52093362540) passed `npm test`, `npm run typecheck` and `npm run build` on code commit `8d15fbc563eaa51d07dc7b21b78c74b2542acb5b`.
+- [x] The first CI attempt exposed one exact duplicate English stem and one stale curated-test lookup; both were corrected before the final passing run. The global uniqueness regression test now passes.
+- [ ] Follow-up quality pass: review near-duplicate learning objectives (including repeated introductory-comma and adjective-identification patterns), audit distractor quality and broaden reading-comprehension passage types.
 - [ ] Mobile/desktop browser testing remains pending.
 - [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
