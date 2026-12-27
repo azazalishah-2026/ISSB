@@ -529,7 +529,7 @@ test("latest English and quantitative additions have curated answer keys", () =>
     ["correct subject-verb agreement", "The list of items is on the desk."],
     ["committee has reached", "its"],
     ["Had I known about the delay", "would have left"],
-    ["semicolons correctly", "I was tired; I finished the assignment."],
+    ["semicolon correctly", "I was tired; I finished the assignment."],
     ["closest meaning of 'concise'", "Brief and clear"],
     ["He said, 'I am studying.'", "He said that he was studying."],
     ["Identify the adverb", "Carefully"],
