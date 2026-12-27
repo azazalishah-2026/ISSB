@@ -1274,5 +1274,6 @@ All 32 added questions are original practice material, not official ISSB questio
 - [x] Focused sessions include all questions for the selected topic; the existing mixed-session sizes and behaviour remain unchanged.
 - [x] Hide the selector once a learner begins answering so changing topics cannot silently discard an in-progress attempt.
 - [x] Add tests for unique/sorted topic lists, valid filtering, missing topics and invalid-topic handling.
-- [ ] Verify tests, typecheck and build in GitHub Actions; browser interaction testing remains pending.
+- [x] Verify the corrected final code head `021101a69ed50b2b0f65b4b8edf484debcdaeaa4` in GitHub Actions [52057568316](https://github.com/azazalishah-2026/ISSB/actions/runs/52057568316): `npm test`, `npm run typecheck` and `npm run build` all passed. The first test run exposed a Node ESM path-alias issue; the helper import was corrected and the final workflow passed.
+- [ ] Browser interaction testing remains pending.
 
