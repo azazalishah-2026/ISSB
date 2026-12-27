@@ -1251,3 +1251,17 @@ All questions are original learning material, not official ISSB test questions. 
 - [ ] Production migration, Current Affairs sync, AI summaries, deployment and main-branch merge remain disabled/not performed pending their separate release gates and explicit authorization.
 
 No production database was connected or changed, no migration was applied, no secret/environment variable was read or changed, and no sync or deployment was triggered.
+
+
+### Execution log update — ISSB academic and intelligence practice expansion (27 December 2026)
+
+- [x] Add 8 original English Grammar questions covering articles, prepositions, active/passive voice, reported speech, parts of speech, punctuation, comparison and subject–verb agreement.
+- [x] Add 8 original Quantitative Aptitude questions covering discount percentages, ratios, simple interest, combined work rates, algebra, probability, geometry and mean.
+- [x] Add 8 original Verbal Intelligence questions covering analogies, coding, logical deduction, dictionary order, family relationships, direction sense, number series and calendar reasoning.
+- [x] Add 8 original Non-Verbal Intelligence questions covering symmetry, grids, cube counting, mirror reflection, position patterns, folding and rotation.
+- [x] Update bank validation for 218 total MCQs, 124 enriched questions and expanded minimum counts / topic coverage.
+- [ ] Verify the new bank and test commits in GitHub Actions: `npm test`, TypeScript typecheck and production build.
+- [ ] Continue browser testing of practice filters, question rendering, answer explanations and responsive layouts.
+- [ ] Continue Migration 0004 provider-backed non-production rehearsal only after a safe disposable database target is available; no production migration or sync activation.
+  
+All 32 added questions are original practice material, not official ISSB questions. No production database, deployment, main branch, learner records or paid service was changed.
