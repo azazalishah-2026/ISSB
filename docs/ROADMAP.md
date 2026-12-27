@@ -1314,3 +1314,14 @@ All 32 added questions are original practice material, not official ISSB questio
 - [x] Added regression tests for individual imports, duplicate prevention, schedule preservation, malformed inputs and legacy storage compatibility.
 - [x] Final integrated workflow [52077513642](https://github.com/azazalishah-2026/ISSB/actions/runs/52077513642) passed `npm test`, `npm run typecheck` and `npm run build`.
 - [ ] Browser testing of reveal/hide interactions, mobile layout and local-storage persistence remains pending.
+
+
+## Question-bank quality and difficulty expansion — 27 December 2026
+
+- [x] Expanded the MCQ bank from 218 to **232 original questions** with 14 new items across verbal reasoning, non-verbal reasoning, English, mathematics and science.
+- [x] Added advanced verbal logic, factorial series and alphabet-opposite coding; advanced percentage change, combined work-rate and two-dice probability; advanced cube counting; advanced conditional grammar and subject–verb agreement; and applied electricity / measurement questions.
+- [x] Added independent explanations and topic/difficulty metadata to every new item.
+- [x] Strengthened regression checks for 232 total MCQs, 138 topic/difficulty-enriched entries, normalized option uniqueness and advanced-level coverage in core banks.
+- [x] Resolved a missing comma caught by CI in the science bank; final workflow [52078103015](https://github.com/azazalishah-2026/ISSB/actions/runs/52078103015) passed `npm test`, `npm run typecheck` and `npm run build`.
+- [ ] Remaining quality work: independently audit answer keys across the complete bank, improve metadata coverage for the 94 legacy untagged questions, and test question rendering / difficulty filters in desktop and mobile browsers.
+- [ ] No production database, migration, deployment, main-branch merge or paid service was changed.
