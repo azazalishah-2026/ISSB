@@ -59,7 +59,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 218);
+  assert.equal(all.length, 230);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -70,7 +70,7 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 124);
+  assert.equal(enriched.length, 136);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -84,12 +84,32 @@ test("new enriched questions include topic, difficulty and valid reference URLs 
 });
 
 
+test("answer options remain distinct after case and whitespace normalization", () => {
+  const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
+  for (const [index, question] of all.entries()) {
+    const normalized = question.options.map((option) => option.toLocaleLowerCase().replace(/\\s+/g, " ").trim());
+    assert.equal(new Set(normalized).size, 4, `question ${index + 1}: options collide after normalization`);
+  }
+});
+
+test("advanced practice exists across core academic and reasoning banks", () => {
+  for (const [name, bank] of [
+    ["verbal", VERBAL],
+    ["non-verbal", NONVERBAL],
+    ["English", ENGLISH],
+    ["mathematics", MATHS],
+    ["science", SCIENCE],
+  ] as const) {
+    assert.ok(bank.filter((question) => question.difficulty === "advanced").length >= 2, name);
+  }
+});
+
 test("expanded English, quantitative aptitude and intelligence banks cover named skills", () => {
   const expected = [
-    [ENGLISH, 38, ["Subject-verb agreement", "Articles", "Prepositions", "Active and passive voice", "Reported speech", "Conditionals", "Parts of speech", "Punctuation", "Vocabulary", "Comparison"]],
-    [MATHS, 38, ["Percentages", "Fractions", "Unitary method", "Algebra", "Speed, distance and time", "Ratios", "Geometry", "Statistics", "Simple interest", "Work and time", "Probability"]],
-    [VERBAL, 43, ["Number series", "Letter series", "Coding and decoding", "Logical deduction", "Alphabetical order", "Blood relations", "Calendar reasoning", "Analogies", "Direction sense"]],
-    [NONVERBAL, 38, ["Visual sequences", "Rotation", "Cube reasoning", "Spatial counting", "Paper folding", "Symmetry", "Cube counting", "Position patterns", "Mirror images"]],
+    [ENGLISH, 45, ["Subject-verb agreement", "Articles", "Prepositions", "Active and passive voice", "Reported speech", "Conditionals", "Parts of speech", "Punctuation", "Vocabulary", "Comparison"]],
+    [MATHS, 46, ["Percentages", "Fractions", "Unitary method", "Algebra", "Speed, distance and time", "Ratios", "Geometry", "Statistics", "Simple interest", "Work and time", "Probability"]],
+    [VERBAL, 49, ["Number series", "Letter series", "Coding and decoding", "Logical deduction", "Alphabetical order", "Blood relations", "Calendar reasoning", "Analogies", "Direction sense"]],
+    [NONVERBAL, 40, ["Visual sequences", "Rotation", "Cube reasoning", "Spatial counting", "Paper folding", "Symmetry", "Cube counting", "Position patterns", "Mirror images"]],
   ] as const;
   for (const [bank, minimum, topics] of expected) {
     assert.ok(bank.length >= minimum);
