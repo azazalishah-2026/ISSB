@@ -388,7 +388,7 @@ test("Pakistan economy and general science expansion has curated answer keys and
     ["What is the SI unit of frequency", "Hertz"],
     ["Which unit measures electrical resistance", "Ohm"],
     ["What is the SI unit of pressure", "Pascal"],
-    ["Which process changes liquid water into water vapour", "Evaporation"],
+    ["During the water cycle, what is the name of the process", "Evaporation"],
     ["What is the primary role of DNA", "To store hereditary information"],
     ["Why can sound not travel through a perfect vacuum", "It requires a material medium to transmit vibrations"],
   ];
