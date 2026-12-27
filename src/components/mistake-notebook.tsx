@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { BookOpenCheck, Check, RotateCcw, Trash2 } from "lucide-react";
 import { Btn, Card, Field, inputCls } from "@/components/shell";
-import { createMistakeNote, parseMistakeNotes, serializeMistakeNotes, type MistakeNote } from "@/data/mistake-notebook";
+import { createMistakeNote, filterMistakeNotes, parseMistakeNotes, serializeMistakeNotes, type MistakeNote, type MistakeReviewFilter } from "@/data/mistake-notebook";
 
 function storageKey(userId: string) {
   return `issb-mistake-notebook:v1:${userId}`;
@@ -15,6 +15,8 @@ export function MistakeNotebook({ userId }: { userId: string }) {
   const [correction, setCorrection] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [message, setMessage] = useState("");
+  const [topicFilter, setTopicFilter] = useState("");
+  const [reviewFilter, setReviewFilter] = useState<MistakeReviewFilter>("all");
 
   useEffect(() => {
     try {
@@ -66,6 +68,9 @@ export function MistakeNotebook({ userId }: { userId: string }) {
     persist(notes.filter((note) => note.id !== id));
   }
 
+  const topics = [...new Set(notes.map((note) => note.topic))].sort((a, b) => a.localeCompare(b));
+  const visibleNotes = filterMistakeNotes(notes, topicFilter, reviewFilter);
+
   function clearNotebook() {
     try {
       window.localStorage.removeItem(storageKey(userId));
@@ -106,8 +111,13 @@ export function MistakeNotebook({ userId }: { userId: string }) {
               <span className="text-xs text-muted">{notes.length}/100 entries</span>
             </div>
           </div>
-          <div className="mt-5 space-y-3">
-            {notes.length ? notes.map((note) => (
+          <div className="mt-5 grid gap-2 sm:grid-cols-2">
+            <Field label="Filter by topic"><select className={inputCls} value={topicFilter} onChange={(event) => setTopicFilter(event.target.value)}><option value="">All topics</option>{topics.map((item) => <option key={item} value={item}>{item}</option>)}</select></Field>
+            <Field label="Review status"><select className={inputCls} value={reviewFilter} onChange={(event) => setReviewFilter(event.target.value as MistakeReviewFilter)}><option value="all">All entries</option><option value="needs-review">Needs review</option><option value="reviewed">Reviewed</option></select></Field>
+          </div>
+          <p className="mt-2 text-xs text-muted" aria-live="polite">Showing {visibleNotes.length} of {notes.length} saved entries.</p>
+          <div className="mt-3 space-y-3">
+            {visibleNotes.length ? visibleNotes.map((note) => (
               <article key={note.id} className="rounded-2xl border border-line p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
@@ -128,7 +138,7 @@ export function MistakeNotebook({ userId }: { userId: string }) {
                   <Btn type="button" tone="ghost" onClick={() => removeNote(note.id)}><Trash2 className="mr-2 size-4" />Delete</Btn>
                 </div>
               </article>
-            )) : <p className="rounded-xl border border-dashed border-line p-4 text-sm text-muted">No mistakes saved yet. Add a question after practice and write the correct explanation in your own words.</p>}
+            )) : <p className="rounded-xl border border-dashed border-line p-4 text-sm text-muted">{notes.length ? "No entries match these filters. Choose All topics and All entries to see the full notebook." : "No mistakes saved yet. Add a question after practice and write the correct explanation in your own words."}</p>}
           </div>
           {notes.length ? <div className="mt-4 flex justify-end"><Btn type="button" tone="ghost" onClick={clearNotebook}>Clear notebook</Btn></div> : null}
           <p aria-live="polite" className="mt-3 text-xs text-muted">{message || "Save entries manually. Review them before your next practice session."}</p>
