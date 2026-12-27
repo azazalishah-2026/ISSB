@@ -1723,3 +1723,12 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Re-run full CI and inspect all remaining failures; typecheck/build are not marked complete until verified.
 - [ ] Next: raise English practice depth to its intended minimum and finish quantitative bank count/coverage alignment.
 - [ ] No database, migration, production deployment, main-branch merge, paid service, CSS implementation or learner records changed.
+
+
+## English and quantitative bank depth — 27 December 2026
+
+- [x] Quantitative Aptitude bank expanded from 54 to **56 MCQs** (+2), adding unitary method and simultaneous equations.
+- [x] English bank expanded from 43 to **55 MCQs** (+12), adding sentence correction, pronoun agreement, conditionals, punctuation, vocabulary, reported speech, adverbs, prepositions, modifiers and relative clauses.
+- [x] Added curated answer-key regression checks for all 14 additions.
+- [x] Corrected a non-verbal cube-counting option so the mathematically correct answer (54 face-centre cubes) is actually selectable.
+- [ ] Latest full CI run and rerun remain to be checked; do not mark tests/typecheck/build successful until run reports success.
