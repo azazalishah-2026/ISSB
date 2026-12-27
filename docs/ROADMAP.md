@@ -1420,3 +1420,19 @@ All 32 added questions are original practice material, not official ISSB questio
 - [ ] Next: audit the Knowledge Atlas and practice-bank topic map for duplicated coverage, missing ISSB-relevant international relations themes and source freshness.
 - [ ] Mobile/desktop browser testing remains pending.
 - [ ] No production database, migration, deployment, main-branch merge, paid service or CSS track change was made.
+
+
+## Knowledge Atlas structural audit — 27 December 2026
+
+- [x] Read the active-branch Knowledge Atlas registry, its regression tests, the full MCQ bank and the roadmap before proposing content changes.
+- [x] Inventory the 22 authored Knowledge Atlas topics: Pakistan affairs/history/civics/economy/geography, international relations and organisations, science, ICT, defence awareness, English/mathematics, world knowledge/history, environment, space and culture.
+- [x] Structural inventory: 22 authored knowledge topics contain 420 fact entries and 201 Atlas practice-question entries; separate curriculum registry nodes are not counted as fact/topic cards.
+- [x] Identified two exact duplicate question stems across the Atlas: the Afghanistan-capital question and the SAARC Secretariat-location question. These are recorded for contextual deduplication, not cosmetically reworded without checking the learning objective.
+- [x] Identified 43 repeated fact-term labels across the Atlas. Many are deliberate cross-topic references (for example Tirich Mir, Indus River, UN and regional organisations); the next pass must distinguish useful reinforcement from redundant duplicate teaching.
+- [x] Identified uneven source coverage: 12 of 22 topics currently have no topic-level source list. Priority is to add authoritative references to factual/civic/defence/science topics before expanding question volume; source links must be checked, not guessed.
+- [x] Identified uneven practice depth: multiple topics have only 4–5 Atlas questions despite covering broad subjects. Expansion should follow a syllabus-to-topic map and use beginner-to-advanced sequencing rather than arbitrary count targets.
+- [ ] Next audit pass: build an ISSB syllabus coverage matrix across verbal/non-verbal reasoning, English, quantitative aptitude, general knowledge, Pakistan Studies, everyday science, current affairs, interview/PIQ, psychological tests, group discussion/planning and outdoor/team tasks. Mark each as covered, partial or missing, and distinguish Atlas notes from dedicated practice-bank/course coverage.
+- [ ] Review exact duplicate stems and overlapping fact entries with topic context; preserve intentional cross-links and avoid deleting unique explanations.
+- [ ] Verify source URLs and factual claims in priority topics against primary/official sources; separately flag volatile facts for dated Current Affairs treatment.
+- [ ] Improve topic progression and add targeted original questions only where a documented coverage gap exists; include answer-key/source regression tests.
+- [ ] Responsive browser interaction testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS track or learner data was changed.
