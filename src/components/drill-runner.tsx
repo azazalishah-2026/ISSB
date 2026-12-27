@@ -6,6 +6,7 @@ import {
   GK,
   GPE,
   INTERVIEW,
+  ICT,
   LECTURETTE,
   MATHS,
   NONVERBAL,
@@ -57,6 +58,7 @@ function buildSteps(kind: Kind, topic?: string): Step[] {
   if (kind === "english") return shuffle(selected ?? ENGLISH).map((q) => ({ mode: "mcq", title: "English", q }));
   if (kind === "maths") return shuffle(selected ?? MATHS).map((q) => ({ mode: "mcq", title: "Mathematics", q }));
   if (kind === "science") return shuffle(selected ?? SCIENCE).map((q) => ({ mode: "mcq", title: "Everyday science", q }));
+  if (kind === "ict") return shuffle(selected ?? ICT).map((q) => ({ mode: "mcq", title: "ICT & digital literacy", q }));
   if (kind === "wat")
     return shuffle(WAT)
       .slice(0, 10)
