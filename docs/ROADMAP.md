@@ -1610,3 +1610,17 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Full expert review of every Knowledge Atlas claim and every source page remains ongoing; this targeted editorial pass is not independent certification.
 - [ ] Mobile and desktop browser testing remains pending.
 - [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
+
+
+## Knowledge Atlas practice drill expansion — 27 December 2026
+
+- [x] Expanded ICT & Digital Literacy from 5 to **10** original practice questions.
+- [x] Expanded Everyday Science from 5 to **10** original practice questions.
+- [x] Expanded Space & Modern Technology from 5 to **10** original practice questions.
+- [x] Expanded Environment & Climate from 5 to **10** original practice questions.
+- [x] Added 20 questions covering operating systems, DNS, HTTPS/TLS, RAM versus persistent storage, multi-factor authentication, molecular composition, standard gravity, speed of light, blood and heart basics, Earth's orbit, telescopes, AI, cloud computing, encryption, greenhouse effect, climate normals, deforestation and ecosystems.
+- [x] Added regression checks requiring ten questions per topic, unique stems, four distinct non-empty options, valid answer indexes and useful explanations; curated answer-key assertions cover representative new questions.
+- [x] GitHub Actions run [52110029437](https://github.com/azazalishah-2026/ISSB/actions/runs/52110029437) passed `npm test`, `npm run typecheck` and `npm run build` on commit `a881dbbf8510411f65f8eccaeb771483e68944a7`.
+- [ ] Expand the remaining Knowledge Atlas topics with uneven question depth, prioritising Pakistan Affairs, constitutional foundations, Pakistan Movement and international relations; avoid duplicating the 356-question practice bank.
+- [ ] Continue independent claim-level review of source wording and all answer keys. The new structural tests do not independently prove every answer across the full question inventory.
+- [ ] Mobile and desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
