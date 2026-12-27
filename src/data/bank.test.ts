@@ -206,7 +206,7 @@ test("advanced practice exists across core academic and reasoning banks", () => 
 test("expanded English, quantitative aptitude and intelligence banks cover named skills", () => {
   const expected = [
     [ENGLISH, 55, ["Subject-verb agreement", "Articles", "Prepositions", "Active and passive voice", "Reported speech", "Conditionals", "Parts of speech", "Punctuation", "Vocabulary", "Comparison"]],
-    [MATHS, 54, ["Percentages", "Fractions", "Unitary method", "Algebra", "Speed, distance and time", "Ratios", "Geometry", "Statistics", "Simple interest", "Work and time", "Probability"]],
+    [MATHS, 56, ["Percentages", "Fractions", "Unitary method", "Algebra", "Speed, distance and time", "Ratios", "Geometry", "Statistics", "Simple interest", "Work and time", "Probability"]],
     [VERBAL, 49, ["Number series", "Letter series", "Coding and decoding", "Logical deduction", "Alphabetical order", "Blood relations", "Calendar reasoning", "Analogies", "Direction sense"]],
     [NONVERBAL, 40, ["Visual sequences", "Rotation", "Cube reasoning", "Spatial counting", "Paper folding", "Symmetry", "Cube counting", "Position patterns", "Mirror images"]],
     [ICT, 13, ["ICT fundamentals", "Hardware and software", "Computer hardware", "Memory and storage", "Operating systems", "Computer networks", "Internet and networking", "Web and internet", "Cyber safety", "Data management and safety"]],
@@ -513,6 +513,37 @@ test("quantitative aptitude expansion has independently checked applied answer k
   ];
   const available = new Set(MATHS.map((question) => question.topic));
   for (const topic of requiredTopics) assert.ok(available.has(topic), `missing maths subtopic: ${topic}`);
+});
+
+test("latest English and quantitative additions have curated answer keys", () => {
+  const mathsChecks: [string, string][] = [
+    ["5 notebooks cost Rs. 450", "Rs. 720"],
+    ["simultaneous equations x + y = 14", "9"],
+  ];
+  for (const [stem, answer] of mathsChecks) {
+    const question = MATHS.find((item) => item.q.includes(stem));
+    assert.ok(question, stem);
+    assert.equal(question.options[question.answer], answer, stem);
+  }
+  const englishChecks: [string, string][] = [
+    ["correct subject-verb agreement", "The list of items is on the desk."],
+    ["committee has reached", "its"],
+    ["Had I known about the delay", "would have left"],
+    ["semicolons correctly", "I was tired; I finished the assignment."],
+    ["closest meaning of 'concise'", "Brief and clear"],
+    ["He said, 'I am studying.'", "He said that he was studying."],
+    ["Identify the adverb", "Carefully"],
+    ["meeting begins", "at"],
+    ["correctly punctuated sentence", "Let's eat, everyone."],
+    ["evidence was", "persuasive"],
+    ["correctly placed modifier", "Walking to school, Amina noticed the rain."],
+    ["correct relative pronoun", "who"],
+  ];
+  for (const [stem, answer] of englishChecks) {
+    const question = ENGLISH.find((item) => item.q.includes(stem));
+    assert.ok(question, stem);
+    assert.equal(question.options[question.answer], answer, stem);
+  }
 });
 
 test("new verbal and non-verbal reasoning additions have curated answer keys", () => {
