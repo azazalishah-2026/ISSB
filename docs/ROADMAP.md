@@ -1510,3 +1510,15 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Add independent answer-key checks for every new batch, then run the complete CI workflow.
 
 **Current state:** no question-bank code was changed in this pass. The last recorded integrated code workflow for commit `a9c3107f2a2354db2fccddd6e2cabbe76c8e0ab6` reports `npm test`, typecheck and build steps as successful in GitHub Actions run [52082187333](https://github.com/azazalishah-2026/ISSB/actions/runs/52082187333). This does not replace a fresh CI run after future content changes.
+## English practice-bank expansion — 27 December 2026
+
+- [x] Reconciled the six runtime MCQ arrays against the regression-test inventory before editing: verbal 49, non-verbal 40, general knowledge 107, English 45, mathematics 46 and science 36 (**323 total**).
+- [x] Added **10 original English MCQs**, taking English from **45 to 55** and the combined MCQ bank from **323 to 333**.
+- [x] New coverage: two short-passage comprehension questions, sentence correction, contextual vocabulary/cloze, error identification, conjunctions, relative clauses, modifier placement, tense/aspect and mixed grammar application.
+- [x] Added independent answer-key regression checks for all 10 new questions and required-topic checks for the new English subskills.
+- [x] Preserved the 100 existing source-linked MCQs; the new language questions do not assert changing factual claims or invent source citations.
+- [x] Corrected five existing English topic classifications where the label did not match the tested skill (including passive voice, punctuation, comparison, adverbs and reported speech).
+- [ ] Full GitHub Actions verification for the latest content commit is pending: run 52093245351 was queued when this note was written. Do not treat the batch as CI-passed until npm test, typecheck and build all succeed.
+- [ ] Follow-up quality pass: review the English bank for near-duplicate learning objectives (including repeated introductory-comma and adjective-identification patterns), audit distractor quality and broaden reading-comprehension passage types.
+- [ ] Mobile/desktop browser testing remains pending.
+- [ ] No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
