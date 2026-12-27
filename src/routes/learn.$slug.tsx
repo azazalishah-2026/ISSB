@@ -44,7 +44,7 @@ function ChapterPage() {
         {known ? (
           <Link
             to="/drill"
-            search={{ kind: drill as Kind, topic: undefined }}
+            search={{ kind: drill as Kind, topic: "" }}
             className="min-h-11 rounded-xl bg-gold px-4 py-3 text-center text-sm font-semibold text-gold-ink"
           >
             Practice this topic
