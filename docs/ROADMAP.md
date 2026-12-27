@@ -1647,7 +1647,8 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Expanded English & Mathematics from 5 to **15 Atlas questions** with 10 original additions: active voice, reading inference, prefixes, order of operations, highest common factor, square roots, unit conversion, arithmetic sequences and applied comprehension.
 - [x] Added concise reference facts for voice, inference, order of operations, HCF, square roots, unit conversion and arithmetic sequences.
 - [x] Added regression tests for exact count, unique stems, four distinct options, valid answer indexes, explanation quality and curated answer keys.
-- [x] GitHub Actions run [52110782486](https://github.com/azazalishah-2026/ISSB/actions/runs/52110782486) started for code/test commit `24792256133287b17d213751524f395fdc16eb7d`. Dependency installation and `npm test` passed; typecheck and build were still running at the time of this roadmap update.
+- [x] GitHub Actions run [52110782486](https://github.com/azazalishah-2026/ISSB/actions/runs/52110782486) confirmed `npm ci` and all 140 tests passed, but TypeScript flagged an implicit-any inference in the new curated-answer test; the test variable was given an explicit topic-question type in follow-up commit `307800e8c403f2f742fcf504b10899a743a068fc`.
+- [ ] Follow-up GitHub Actions run [52110887024](https://github.com/azazalishah-2026/ISSB/actions/runs/52110887024) is rechecking the type fix; final typecheck/build result is pending.
 - [ ] Confirm the complete CI result before treating this batch as fully verified.
 - [ ] Continue with remaining thin Atlas topics and the independent full-bank answer-key review.
 - [ ] Mobile and desktop browser testing remains pending. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed.
