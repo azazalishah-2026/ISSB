@@ -7,7 +7,7 @@ import {
   VERBAL,
   type Kind,
   type Mcq,
-} from "@/data/bank";
+} from "../../data/bank.ts";
 
 const BANKS: Partial<Record<Kind, readonly Mcq[]>> = {
   verbal: VERBAL,
