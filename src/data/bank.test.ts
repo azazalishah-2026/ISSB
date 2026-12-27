@@ -390,7 +390,7 @@ test("Pakistan economy and general science expansion has curated answer keys and
     ["What is the SI unit of pressure", "Pascal"],
     ["During the water cycle, what is the name of the process", "Evaporation"],
     ["What is the primary role of DNA", "To store hereditary information"],
-    ["Which condition is necessary for a sound wave to travel", "It requires a material medium"],
+    ["Why is a material medium required for sound to propagate", "It requires a material medium"],
   ];
   assert.equal(checks.length, 24);
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
