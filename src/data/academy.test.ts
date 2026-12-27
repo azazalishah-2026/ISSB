@@ -361,3 +361,15 @@ test("Pakistan international relations coverage is source-backed and validates k
   assert.ok(topic.sources?.some((source) => source.url.includes("cpec.gov.pk")));
   assert.ok(topic.sources?.some((source) => source.url.includes("un.org/en/about-us/member-states")));
 });
+
+test("ICT and digital-literacy Atlas topic includes authoritative reference links", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "digital-literacy");
+  assert.ok(topic);
+  assert.ok(topic.facts.length >= 10);
+  assert.ok(topic.questions.length >= 5);
+  assert.ok(topic.sources && topic.sources.length >= 5);
+  assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  for (const host of ["odni.gov", "rfc-editor.org", "cisa.gov", "nist.gov"]) {
+    assert.ok(topic.sources.some((source) => source.url.includes(host)), `missing ICT source host: ${host}`);
+  }
+});
