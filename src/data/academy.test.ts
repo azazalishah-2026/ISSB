@@ -458,3 +458,40 @@ test("Environment and Climate facts have claim-level sources mapped to the topic
     assert.ok(topic.sources.some((source) => source.url.includes(host)), `missing Environment source host: ${host}`);
   }
 });
+
+
+test("ICT, Science, Space and Environment Atlas drills each contain ten unique, valid questions", () => {
+  const expectedTopics = ["digital-literacy", "science", "space-technology", "environment-climate"];
+  for (const slug of expectedTopics) {
+    const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === slug);
+    assert.ok(topic, `missing topic: ${slug}`);
+    assert.equal(topic.questions.length, 10, `${slug} should contain ten practice questions`);
+    const stems = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+    assert.equal(new Set(stems).size, stems.length, `${slug} has duplicate question stems`);
+    for (const [index, question] of topic.questions.entries()) {
+      const label = `${slug} question ${index + 1}`;
+      assert.equal(question.options.length, 4, label);
+      assert.ok(question.options.every((option) => option.trim().length > 0), label);
+      assert.equal(new Set(question.options).size, 4, `${label}: duplicate options`);
+      assert.ok(Number.isInteger(question.answer) && question.answer >= 0 && question.answer < 4, label);
+      assert.ok(question.explanation.trim().length > 15, label);
+    }
+  }
+
+  const expectedAnswers: [string, string, string][] = [
+    ["digital-literacy", "What is the main purpose of DNS?", "Translating domain names into information used to locate internet services"],
+    ["digital-literacy", "Which option is an example of multi-factor authentication?", "A password and a fingerprint"],
+    ["science", "A carbon dioxide molecule contains:", "One carbon atom and two oxygen atoms"],
+    ["science", "How many chambers does the human heart have?", "Four"],
+    ["space-technology", "Earth completes one orbit around the Sun in approximately:", "365.25 days"],
+    ["space-technology", "Cloud computing provides:", "On-demand access over a network to shared computing resources"],
+    ["environment-climate", "Climate averages are commonly assessed over a period of about:", "30 years"],
+    ["environment-climate", "Deforestation means:", "Converting forest land to another land use"],
+  ];
+  for (const [slug, stem, answer] of expectedAnswers) {
+    const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === slug);
+    const question = topic?.questions.find((item) => item.question === stem);
+    assert.ok(question, `missing curated question: ${stem}`);
+    assert.equal(question.options[question.answer], answer, stem);
+  }
+});
