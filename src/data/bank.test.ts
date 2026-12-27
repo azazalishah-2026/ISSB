@@ -59,7 +59,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 315);
+  assert.equal(all.length, 323);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -70,7 +70,7 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 315);
+  assert.equal(enriched.length, 323);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -80,7 +80,7 @@ test("new enriched questions include topic, difficulty and valid reference URLs 
     }
   }
   const sourced = enriched.filter((question) => question.sources?.length);
-  assert.equal(sourced.length, 92);
+  assert.equal(sourced.length, 100);
 });
 
 
@@ -421,6 +421,25 @@ test("international affairs and strategic geography questions have curated answe
   for (const [stem, expected] of checks) {
     const question = GK.find((item) => item.q.includes(stem));
     assert.ok(question, `missing international affairs/geography question: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.sources?.some((source) => source.url.startsWith("https://")), stem);
+  }
+});
+
+test("Pakistan international relations questions have curated answer keys and official sources", () => {
+  const checks: [string, string][] = [
+    ["On which date did Pakistan become a member of the United Nations", "30 September 1947"],
+    ["Which article of Pakistan's Constitution sets out guidelines", "Article 40"],
+    ["Which principle is explicitly included in Pakistan's stated foreign-policy approach", "Respect for sovereignty and territorial integrity"],
+    ["In which year did Pakistan and China establish diplomatic relations", "1951"],
+    ["Which description best captures the stated purpose of the China-Pakistan Economic Corridor", "A regional connectivity framework involving infrastructure, transport and energy cooperation"],
+    ["Which Pakistani port is specifically addressed through a dedicated area of cooperation", "Gwadar Port"],
+    ["Which statement correctly describes SAARC's formal decision-making rule", "Unanimity, with bilateral and contentious issues excluded from deliberations"],
+    ["What is the central purpose of the Organisation of Islamic Cooperation", "To strengthen solidarity and coordinate cooperation among member states"],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = GK.find((item) => item.q.includes(stem));
+    assert.ok(question, "missing Pakistan international relations question: " + stem);
     assert.equal(question.options[question.answer], expected, stem);
     assert.ok(question.sources?.some((source) => source.url.startsWith("https://")), stem);
   }
