@@ -571,7 +571,7 @@ test("English and mathematics Atlas topic expands with non-duplicated foundation
     ["Choose the sentence in the active voice.", "Amina prepared the report."],
   ];
   for (const [stem, answer] of curated) {
-    const question = topic.questions.find((item) => item.question === stem);
+    const question: (typeof topic.questions)[number] | undefined = topic.questions.find((item) => item.question === stem);
     assert.ok(question, `missing curated question: ${stem}`);
     assert.equal(question.options[question.answer], answer, stem);
   }
