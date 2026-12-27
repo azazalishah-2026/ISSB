@@ -206,7 +206,7 @@ test("advanced practice exists across core academic and reasoning banks", () => 
 test("expanded English, quantitative aptitude and intelligence banks cover named skills", () => {
   const expected = [
     [ENGLISH, 55, ["Subject-verb agreement", "Articles", "Prepositions", "Active and passive voice", "Reported speech", "Conditionals", "Parts of speech", "Punctuation", "Vocabulary", "Comparison"]],
-    [MATHS, 56, ["Percentages", "Fractions", "Unitary method", "Algebra", "Speed, distance and time", "Ratios", "Geometry", "Statistics", "Simple interest", "Work and time", "Probability"]],
+    [MATHS, 66, ["Percentages", "Fractions", "Unitary method", "Algebra", "Speed, distance and time", "Ratios", "Geometry", "Statistics", "Simple interest", "Work and time", "Probability"]],
     [VERBAL, 49, ["Number series", "Letter series", "Coding and decoding", "Logical deduction", "Alphabetical order", "Blood relations", "Calendar reasoning", "Analogies", "Direction sense"]],
     [NONVERBAL, 40, ["Visual sequences", "Rotation", "Cube reasoning", "Spatial counting", "Paper folding", "Symmetry", "Cube counting", "Position patterns", "Mirror images"]],
     [ICT, 13, ["ICT fundamentals", "Hardware and software", "Computer hardware", "Memory and storage", "Operating systems", "Computer networks", "Internet and networking", "Web and internet", "Cyber safety", "Data management and safety"]],
@@ -490,6 +490,16 @@ test("quantitative aptitude expansion has independently checked applied answer k
     ["cuboid is 5 cm long", "60 cm³"],
     ["reading group records the following books", "50"],
     ["Four identical machines complete a fixed job", "3 hours"],
+    ["number is divisible by both 6 and 8", "24"],
+    ["highest common factor of 42 and 56", "14"],
+    ["Evaluate: 3² + 2³", "17"],
+    ["40 questions. A learner answers 34 correctly", "85%"],
+    ["2 hours 30 minutes", "150"],
+    ["circular garden has radius 7 m", "44 m"],
+    ["Solve: x/3 + 4 = 9", "15"],
+    ["travels 72 km in 90 minutes", "48"],
+    ["NOT selecting a yellow ball", "3/4"],
+    ["successive discounts of 10% and then 20%", "Rs. 720"],
   ];
   for (const [stem, expected] of checks) {
     const question = MATHS.find((item) => item.q.includes(stem));
