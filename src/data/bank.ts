@@ -400,7 +400,88 @@ export const MATHS: Mcq[] = [
   { q: "The mean of five values is 12. What is their total?", options: ["48","50","60","72"], answer: 2, why: "Mean = total ÷ count, so total = 12 × 5 = 60.", topic: "Statistics", difficulty: "foundation" },
   { q: "A value increases by 20% and then decreases by 20%. What is the net change from the original value?", options: ["No change", "4% decrease", "4% increase", "2% decrease"], answer: 1, why: "Starting from 100, a 20% increase gives 120. A 20% decrease of 120 is 24, leaving 96: a net 4% decrease.", topic: "Percentages", difficulty: "advanced" },
   { q: "A can complete a job in 12 days and B in 18 days. How long will they take together at constant rates?", options: ["6 days", "7.2 days", "8 days", "9 days"], answer: 1, why: "Their combined daily rate is 1/12 + 1/18 = 5/36 of the job. Time = 36/5 = 7.2 days.", topic: "Work and time", difficulty: "advanced" },
-  { q: "Two fair six-sided dice are rolled. What is the probability that their total is 8?", options: ["1/6", "5/36", "1/9", "7/36"], answer: 1, why: "There are 36 equally likely ordered outcomes. Five give a total of 8: (2,6), (3,5), (4,4), (5,3), (6,2).", topic: "Probability", difficulty: "advanced" }
+  { q: "Two fair six-sided dice are rolled. What is the probability that their total is 8?", options: ["1/6", "5/36", "1/9", "7/36"], answer: 1, why: "There are 36 equally likely ordered outcomes. Five give a total of 8: (2,6), (3,5), (4,4), (5,3), (6,2).", topic: "Probability", difficulty: "advanced" },
+
+  {
+    q: "Calculate 2.75 + 1.6.",
+    options: ["3.35", "4.25", "4.35", "4.45"],
+    answer: 2,
+    why: "Write 1.6 as 1.60, then add 2.75 + 1.60 = 4.35.",
+    topic: "Decimal operations",
+    difficulty: "foundation"
+  },
+  {
+    q: "What is 3/4 divided by 1/2?",
+    options: ["3/8", "2/3", "3/2", "1/4"],
+    answer: 2,
+    why: "Divide by a fraction by multiplying by its reciprocal: 3/4 × 2/1 = 6/4 = 3/2.",
+    topic: "Fraction operations",
+    difficulty: "intermediate"
+  },
+  {
+    q: "A shopkeeper buys an item for Rs. 600 and sells it for Rs. 690. What is the profit percentage?",
+    options: ["10%", "12%", "15%", "18%"],
+    answer: 2,
+    why: "Profit = 690 − 600 = Rs. 90. Profit percentage = 90/600 × 100 = 15%.",
+    topic: "Profit and loss",
+    difficulty: "foundation"
+  },
+  {
+    q: "An item bought for Rs. 1,200 is sold for Rs. 1,020. What is the loss percentage?",
+    options: ["10%", "12%", "15%", "18%"],
+    answer: 2,
+    why: "Loss = 1,200 − 1,020 = Rs. 180. Loss percentage = 180/1,200 × 100 = 15%.",
+    topic: "Profit and loss",
+    difficulty: "intermediate"
+  },
+  {
+    q: "What is the compound interest on Rs. 1,000 for 2 years at 10% per year, compounded annually?",
+    options: ["Rs. 200", "Rs. 210", "Rs. 220", "Rs. 121"],
+    answer: 1,
+    why: "Amount = 1,000 × 1.10 × 1.10 = Rs. 1,210. Compound interest = 1,210 − 1,000 = Rs. 210.",
+    topic: "Compound interest",
+    difficulty: "intermediate"
+  },
+  {
+    q: "A father is three times as old as his child. In 10 years, he will be twice as old as the child. How old is the child now?",
+    options: ["8 years", "10 years", "12 years", "15 years"],
+    answer: 1,
+    why: "Let the child's age be x. Then 3x + 10 = 2(x + 10), so x = 10.",
+    topic: "Age problems",
+    difficulty: "intermediate"
+  },
+  {
+    q: "Two litres of a 20% solution are mixed with three litres of a 40% solution. What is the concentration of the resulting mixture?",
+    options: ["28%", "30%", "32%", "35%"],
+    answer: 2,
+    why: "The pure component is 0.20×2 + 0.40×3 = 1.6 litres in 5 litres total. 1.6/5 × 100 = 32%.",
+    topic: "Mixture problems",
+    difficulty: "advanced"
+  },
+  {
+    q: "A cuboid is 5 cm long, 4 cm wide and 3 cm high. What is its volume?",
+    options: ["12 cm³", "20 cm³", "47 cm³", "60 cm³"],
+    answer: 3,
+    why: "Volume of a cuboid = length × width × height = 5 × 4 × 3 = 60 cm³.",
+    topic: "Mensuration",
+    difficulty: "foundation"
+  },
+  {
+    q: "A reading group records the following books read in one month: Ali 12, Sara 15, Hamza 9 and Noor 14. How many books were read altogether?",
+    options: ["46", "48", "50", "52"],
+    answer: 2,
+    why: "Add the four values: 12 + 15 + 9 + 14 = 50 books.",
+    topic: "Data interpretation",
+    difficulty: "foundation"
+  },
+  {
+    q: "Four identical machines complete a fixed job in 6 hours. If eight identical machines work at the same rate, how long should the job take?",
+    options: ["2 hours", "3 hours", "4 hours", "12 hours"],
+    answer: 1,
+    why: "For a fixed job, machines and time are inversely proportional. Doubling the machines halves the time: 6 ÷ 2 = 3 hours.",
+    topic: "Work and time",
+    difficulty: "intermediate"
+  },
 
 ];
 
