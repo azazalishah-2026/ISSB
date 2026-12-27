@@ -21,3 +21,15 @@ test("missing and unknown topic filters fail safely", () => {
   assert.deepEqual(getTopicFilteredQuestions("english", "not-a-real-topic"), []);
   assert.deepEqual(getTopicFilteredQuestions("wat", "not-a-real-topic"), []);
 });
+
+test("ICT topic lists and focused drills use only the dedicated ICT bank", async () => {
+  const { ICT } = await import("../../data/bank.ts");
+  const topics = getPracticeTopics("ict");
+  assert.ok(topics.length >= 5);
+  assert.deepEqual(topics, [...new Set(topics)].sort((a, b) => a.localeCompare(b)));
+  const questions = getTopicFilteredQuestions("ict", "Cyber safety");
+  assert.ok(questions && questions.length >= 2);
+  assert.ok(questions.every((question) => question.topic === "Cyber safety"));
+  assert.equal(questions.length, ICT.filter((question) => question.topic === "Cyber safety").length);
+  assert.deepEqual(getTopicFilteredQuestions("ict", "not-a-real-topic"), []);
+});
