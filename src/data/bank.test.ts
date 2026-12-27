@@ -573,7 +573,7 @@ test("new verbal and non-verbal reasoning additions have curated answer keys", (
     ["capital letter has horizontal line symmetry", "B"],
     ["top-left, bottom-left, bottom-right, top-right", "Bottom-left"],
     ["3 × 3 grid has all nine cells", "1"],
-    ["5 × 5 × 5 equal cubes have exactly one painted face", "54"],
+    ["cut into 5 × 5 × 5 equal cubes. How many small cubes have exactly one painted face", "54"],
     ["rotated 360 degrees around its centre", "Same as its starting orientation"],
   ];
   for (const [stem, answer] of visualChecks) {
