@@ -1304,3 +1304,13 @@ All 32 added questions are original practice material, not official ISSB questio
 - [x] Final integrated code-head workflow [52077370555](https://github.com/azazalishah-2026/ISSB/actions/runs/52077370555) passed `npm test`, `npm run typecheck`, and `npm run build`.
 - [ ] Mobile and desktop browser interaction testing remains pending.
 - [ ] Provider-backed Migration 0004 rehearsal remains pending; no production DB, migration, sync, deployment, main-branch merge or paid service was changed.
+
+
+## Mistake-to-revision cards — 27 December 2026
+
+- [x] Each saved Mistake Notebook entry is imported as its own device-local spaced-revision card, rather than collapsing all mistakes in one topic into a single topic reminder.
+- [x] Cards retain the original prompt and correction; the correction is hidden until the learner chooses to reveal it.
+- [x] Imports are idempotent by source mistake ID and preserve an existing card's review schedule; legacy topic-only revision entries remain valid.
+- [x] Added regression tests for individual imports, duplicate prevention, schedule preservation, malformed inputs and legacy storage compatibility.
+- [x] Final integrated workflow [52077513642](https://github.com/azazalishah-2026/ISSB/actions/runs/52077513642) passed `npm test`, `npm run typecheck` and `npm run build`.
+- [ ] Browser testing of reveal/hide interactions, mobile layout and local-storage persistence remains pending.
