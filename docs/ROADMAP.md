@@ -1444,3 +1444,47 @@ All 32 added questions are original practice material, not official ISSB questio
 - [x] Recorded a semantic limitation: the current registry labels a Knowledge Atlas topic `source-checked` whenever it has at least one source URL. That is a presence-of-sources indicator, not proof that every fact, answer key or lesson has been independently verified. Treat the status as provisional until the registry can distinguish source presence from claim-level review.
 - [ ] Future registry refinement: introduce explicit evidence states such as `sources-present`, `partially-reviewed` and `verified` (or equivalent), with per-topic/per-claim review evidence; do not silently upgrade existing topics to verified.
 - [ ] Keep the ISSB/CSS shared-topic map under review; track coverage should reflect actual syllabus relevance rather than topic availability alone.
+
+
+## ISSB syllabus coverage matrix — first pass (27 December 2026)
+
+This is an internal preparation-coverage matrix derived from the academy's existing content inventory. It is **not** represented as a complete or official ISSB syllabus. Official call letters, candidate instructions and current ISSB publications take precedence.
+
+| Preparation domain | Existing coverage | Assessment | Gap / next action |
+|---|---|---|---|
+| Verbal reasoning | Reasoning chapter; verbal practice bank; adaptive recommendations and mistake/revision workflows | **Broad coverage; depth audit pending** | Audit subskills individually (analogy, classification, series, coding, directions, relationships and logical statements); add timed mixed sets and explanations where missing. |
+| Non-verbal reasoning | Reasoning chapter; non-verbal practice bank | **Partial-to-broad** | Audit figure rotation/reflection, pattern progression, classification, matrices and spatial relationships; add original visual items only where coverage is absent. |
+| English language | English chapter; English MCQ bank; language/literature Atlas topic | **Partial** | Expand and separately track grammar, vocabulary, sentence correction, comprehension, cloze/context and practical written communication. Add difficulty progression and answer-key audits. |
+| Quantitative aptitude | Mathematics chapter; Maths MCQ bank; English & mathematics Atlas topic | **Partial** | Build a subtopic map for arithmetic, fractions/decimals, percentages, ratio/proportion, averages, profit/loss, interest, time/work, speed/distance, algebra and geometry. Identify under-tested areas before adding questions. |
+| General knowledge / world awareness | Countries/capitals, world geography, oceans/waterways, organisations, world history and related Atlas topics; GK bank | **Broad topic breadth; verification pending** | Improve cross-topic coverage and balanced mixed practice; source-check factual claims and flag changing information for dated current affairs. |
+| Pakistan Studies / Pakistan Affairs | Pakistan affairs, history, civics, economy, regional geography and strategic geography topics; GK bank | **Broad topic breadth; uneven practice depth** | Map history, geography, constitutional structure, institutions, economy and national development to explicit learning objectives; expand only evidenced gaps. |
+| Everyday science | Science chapter; science bank; science, environment and space Atlas topics | **Partial** | Separate physics, chemistry, biology, human-body basics, environment and scientific method; add foundational explanations and a wider original question set with answer-key checks. |
+| ICT / digital literacy | Science and technology chapter; digital-literacy and space-technology Atlas topics | **Partial** | Add computer fundamentals, hardware/software, operating systems, memory/storage, networks, internet concepts, data safety and responsible digital use. |
+| Current affairs | Current-affairs chapter and centre; freshness labels, archive search and sync controls | **Feature foundation exists; live feed not active** | Keep static facts separate from dated developments. Sync remains disabled until the migration, backup, non-production rehearsal and explicit production approval sequence is completed. |
+| Psychological written practice | WAT, TAT and SRT banks; psychological-writing and story-writing chapters | **Partial** | Increase original prompt variety and practice guidance for relevance, clarity and realistic expression. Never teach memorised “ideal” answers or fabricated personality claims. |
+| Interview / PIQ / self-awareness | Interview chapter; biodata worksheet; psychology/reflection and service-awareness content | **Partial** | Build a complete, privacy-conscious PIQ preparation checklist and genuine-experience reflection prompts; improve question coverage for education, interests, responsibilities, motivation and service awareness. |
+| Communication / lecturette | Communication chapter and lecturette bank | **Partial** | Add structured speaking drills for concise openings, connected arguments, examples, conclusions, listening and respectful disagreement. |
+| Group planning / teamwork | Group-planning chapter; GPE and command scenario banks; teamwork content | **Partial** | Add more varied, original scenarios with clear objectives, constraints, role allocation, prioritisation, communication and debrief rubrics. Assess collaboration, not dominance. |
+| Leadership / personal qualities | Selection-area and leadership chapters; reflection and teamwork exercises | **Partial** | Convert broad qualities into observable reflection criteria and practical, age-appropriate group exercises; do not claim to predict official selection. |
+| Service awareness / motivation | Service-awareness chapter and interview guidance | **Partial** | Expand high-level, public, non-operational understanding of the services, their roles, values and public responsibilities using authoritative sources. |
+| Physical readiness / healthy routine | Healthy-routine chapter | **Introductory only** | Keep guidance general, age-appropriate and safety-focused. Do not prescribe strenuous plans or imply that an app can assess medical fitness or official eligibility. |
+
+### Coverage rules for the next development passes
+
+1. Treat **broad** as evidence that a subject exists, not proof that every subtopic is complete or fact-checked.
+2. Mark a subtopic complete only when it has a clear learning objective, an explanation or lesson, suitable original practice, validated answer keys where applicable, and reliable sources for factual claims.
+3. Keep the source of truth in existing registries and banks. Do not create duplicate topic registries or copy existing learner content into a second system.
+4. Prioritise missing foundations first, then intermediate application, then mixed/timed practice.
+5. Keep volatile facts in dated Current Affairs entries rather than embedding them as timeless static facts.
+6. Preserve honest self-reflection. No fabricated PIQ, interview, WAT, TAT or SRT responses and no guaranteed-selection claims.
+
+### Prioritised development queue
+
+- [ ] **P1 — English and quantitative aptitude audit:** create explicit subtopic inventories, count current questions by skill and difficulty, identify empty/weak cells, then add original content with answer-key tests.
+- [ ] **P2 — Science and ICT expansion:** map foundations across physics, chemistry, biology, environment and digital literacy; add source-backed explanations and balanced practice.
+- [ ] **P3 — Psychological writing and interview/PIQ:** expand prompts and practical guidance while protecting honesty and candidate privacy.
+- [ ] **P4 — Group planning and communication:** expand original scenarios and transparent skill-based review rubrics.
+- [ ] **P5 — Factual/source verification:** check high-impact Pakistan Studies, civics, science and international-affairs claims against primary sources; correct any unsupported or ambiguous entries.
+- [ ] **P6 — Browser and responsive testing:** verify mobile and desktop flows after the content work; no browser testing is claimed by this audit.
+
+**Current release boundary:** ISSB remains the only active priority. CSS remains locked. No production database, migration, deployment, main-branch merge, paid service, CSS implementation or learner data was changed by this matrix.
