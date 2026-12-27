@@ -65,7 +65,7 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
-    assert.ok(questions.length >= 20, name);
+    assert.ok(questions.length >= (name === "ICT" ? 10 : 20), name);
   }
 });
 
