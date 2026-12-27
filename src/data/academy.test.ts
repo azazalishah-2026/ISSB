@@ -42,6 +42,45 @@ test("knowledge atlas contains distinct topic cards with facts and practice ques
   }
 });
 
+test("World Geography Atlas topic is expanded, source-mapped and structurally valid", () => {
+  const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "world-geography");
+  assert.ok(topic);
+  assert.equal(topic.facts.length, 18);
+  assert.equal(topic.questions.length, 15);
+  assert.ok(topic.sources && topic.sources.length >= 10);
+  const sourceUrls = new Set(topic.sources.map((source) => source.url));
+  assert.ok(topic.sources.every((source) => source.label.length > 10 && source.url.startsWith("https://")));
+  for (const fact of topic.facts) {
+    assert.ok(fact.sourceUrls && fact.sourceUrls.length > 0, `missing source for ${fact.term}`);
+    for (const url of fact.sourceUrls) assert.ok(sourceUrls.has(url), `unlisted source for ${fact.term}: ${url}`);
+  }
+  const normalized = topic.questions.map((question) => question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
+  assert.equal(new Set(normalized).size, normalized.length, "World Geography question stems should be unique");
+  for (const question of topic.questions) {
+    assert.equal(question.options.length, 4);
+    assert.equal(new Set(question.options).size, 4);
+    assert.ok(question.answer >= 0 && question.answer <= 3);
+    assert.ok(question.explanation.length > 10);
+  }
+  const curatedAnswers: Record<string, number> = {
+    "Which continent contains the world's largest hot desert?": 1,
+    "Which is the largest desert overall, including cold deserts?": 2,
+    "Which mountain range is the longest continental range?": 1,
+    "Which river has the greatest discharge volume?": 2,
+    "The Nile River empties into which sea?": 3,
+    "Latitude measures distance north or south of the:": 1,
+    "Longitude is measured east or west from which reference line?": 2,
+    "Which line divides Earth into the Northern and Southern Hemispheres?": 1,
+    "Which mountain summit is farthest from Earth's centre?": 2,
+    "What is a watershed?": 1,
+  };
+  for (const [stem, answer] of Object.entries(curatedAnswers)) {
+    const question: (typeof topic.questions)[number] | undefined = topic.questions.find((item) => item.question === stem);
+    assert.ok(question, `missing curated question: ${stem}`);
+    assert.equal(question.answer, answer, `incorrect curated answer: ${stem}`);
+  }
+});
+
 test("Islamiyat topic is expanded, source-mapped and structurally valid", () => {
   const topic = KNOWLEDGE_TOPICS.find((item) => item.slug === "islamiyat");
   assert.ok(topic);
