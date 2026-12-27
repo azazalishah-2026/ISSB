@@ -525,6 +525,7 @@ export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
       { label: "CISA — Back Up Business Data", url: "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data" },
     ],
   },
+  {
     slug: "english-maths", title: "English & mathematics", category: "Academics",
     summary: "A short reference for grammar and common quantitative methods.",
     facts: [
