@@ -46,11 +46,11 @@ function Practice() {
         {CATEGORIES.map((item) => <button key={item} type="button" onClick={() => setCategory(item)} className={`min-h-9 rounded-full border px-3 text-xs font-bold ${category === item ? "border-primary bg-primary/10 text-primary" : "border-line bg-surface-2 text-muted"}`}>{item}</button>)}
       </div>
     </div>
-    <div className="mb-3 flex items-center justify-between"><p className="text-sm font-bold">{visible.length} practice sets</p><Link to="/knowledge" search={{ topic: undefined }} className="text-sm font-bold text-primary">Open knowledge atlas <BookOpen className="ml-1 inline size-4" /></Link></div>
+    <div className="mb-3 flex items-center justify-between"><p className="text-sm font-bold">{visible.length} practice sets</p><Link to="/knowledge" search={{ topic: "" }} className="text-sm font-bold text-primary">Open knowledge atlas <BookOpen className="ml-1 inline size-4" /></Link></div>
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {visible.map((item) => {
         const Icon = item.icon;
-        return <Link key={item.kind} to="/drill" search={{ kind: item.kind, topic: undefined }} className="action-card p-4">
+        return <Link key={item.kind} to="/drill" search={{ kind: item.kind, topic: "" }} className="action-card p-4">
           <div className="flex items-start justify-between gap-3"><span className="flex size-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Icon className="size-5" /></span><span className="pill">{item.minutes}</span></div>
           <p className="mt-5 font-display text-lg font-extrabold">{item.title}</p>
           <p className="mt-2 min-h-12 text-sm leading-relaxed text-muted">{item.description}</p>
