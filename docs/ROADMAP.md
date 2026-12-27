@@ -1277,3 +1277,12 @@ All 32 added questions are original practice material, not official ISSB questio
 - [x] Verify the corrected final code head `021101a69ed50b2b0f65b4b8edf484debcdaeaa4` in GitHub Actions [52057568316](https://github.com/azazalishah-2026/ISSB/actions/runs/52057568316): `npm test`, `npm run typecheck` and `npm run build` all passed. The first test run exposed a Node ESM path-alias issue; the helper import was corrected and the final workflow passed.
 - [ ] Browser interaction testing remains pending.
 
+
+
+## Topic-level adaptive recommendations — 27 December 2026
+
+- Focused practice attempts retain the selected topic in the existing attempt detail field; no schema or migration change is required.
+- Progress recommendations group focused attempts by subject and topic, surface repeated low averages as review priorities, and deep-link back into the selected topic.
+- The drill route validates topic names against the selected question bank; unknown topic query values safely fall back to mixed practice.
+- Existing subject-level recommendations and legacy attempts remain supported.
+- Automated verification is pending for this change; browser testing and production deployment remain separate release gates.
