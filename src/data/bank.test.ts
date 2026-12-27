@@ -59,7 +59,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 278);
+  assert.equal(all.length, 302);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -70,7 +70,7 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 278);
+  assert.equal(enriched.length, 302);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -80,7 +80,7 @@ test("new enriched questions include topic, difficulty and valid reference URLs 
     }
   }
   const sourced = enriched.filter((question) => question.sources?.length);
-  assert.equal(sourced.length, 54);
+  assert.equal(sourced.length, 78);
 });
 
 
@@ -251,7 +251,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
 
 test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 278);
+  assert.equal(all.length, 302);
   for (const question of all) {
     assert.ok(question.topic && question.topic.trim().length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -361,5 +361,43 @@ test("legacy MCQ answer keys have been manually audited against their explanatio
     const question = multipleChoiceBanks.flatMap(([, questions]) => questions).find((item) => item.q.includes(stem));
     assert.ok(question, `missing audited legacy question: ${stem}`);
     assert.equal(question.options[question.answer], expected, stem);
+  }
+});
+
+
+test("Pakistan economy and general science expansion has curated answer keys and institutional sources", () => {
+  const checks: [string, string][] = [
+    ["Which institution is responsible for compiling and disseminating Pakistan's official GDP", "Pakistan Bureau of Statistics"],
+    ["Which institution is Pakistan's central bank", "State Bank of Pakistan"],
+    ["Which institution formulates and implements monetary policy in Pakistan", "State Bank of Pakistan"],
+    ["What does Gross Domestic Product (GDP) measure", "The value of final goods and services produced within a country in a period"],
+    ["What does the Consumer Price Index (CPI) primarily track", "Changes in prices paid by consumers for a basket of goods and services"],
+    ["Which institution administers federal taxes in Pakistan", "Federal Board of Revenue"],
+    ["Which ministry publishes the annual Pakistan Economic Survey", "Ministry of Finance"],
+    ["Which statement best describes a fiscal deficit", "Government expenditure exceeds government revenue over a period"],
+    ["A trade balance is commonly calculated", "Exports minus imports of goods"],
+    ["In economic statistics, remittances usually refer", "Money sent by people working or living abroad to recipients in another country"],
+    ["Which of the following is an example of a direct tax", "Personal income tax"],
+    ["What is the main economic role of agriculture", "Supporting food supply, livelihoods and links with other industries"],
+    ["What is the SI base unit of thermodynamic temperature", "Kelvin"],
+    ["What is the SI base unit of electric current", "Ampere"],
+    ["Which SI unit is used to measure power", "Watt"],
+    ["Which SI unit is used to measure energy", "Joule"],
+    ["According to Newton's third law", "Equal in magnitude and opposite in direction"],
+    ["Which formula defines average density", "Mass ÷ volume"],
+    ["What is the SI unit of frequency", "Hertz"],
+    ["Which unit measures electrical resistance", "Ohm"],
+    ["What is the SI unit of pressure", "Pascal"],
+    ["Which process changes liquid water into water vapour", "Evaporation"],
+    ["What is the primary role of DNA", "To store hereditary information"],
+    ["Why can sound not travel through a perfect vacuum", "It requires a material medium to transmit vibrations"],
+  ];
+  assert.equal(checks.length, 24);
+  const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
+  for (const [stem, expected] of checks) {
+    const question = all.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing economy/science question: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.sources?.some((source) => source.url.startsWith("https://")), stem);
   }
 });
