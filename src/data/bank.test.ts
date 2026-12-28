@@ -60,7 +60,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 
 test("interview curriculum includes varied, original and honest self-reflection prompts", () => {
-  assert.equal(INTERVIEW.length, 26);
+  assert.equal(INTERVIEW.length, 25);
   const prompts = INTERVIEW.map((item) => item.prompt.toLocaleLowerCase().trim());
   assert.equal(new Set(prompts).size, prompts.length, "interview prompts should be unique");
   for (const item of INTERVIEW) {
