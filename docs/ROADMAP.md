@@ -1799,3 +1799,11 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added the missing array-item separator in commit `96e83bdc784c128aa237d95f7db21dcd715338f1`.
 - [ ] CI has not yet produced a run for the repair commit; tests, typecheck, build and route verification remain unconfirmed. The three earlier commits remain failed and must not be described as passing.
 - [ ] Next: obtain a fresh CI run for the repaired branch, then build fuller timed mock variants and an original interview curriculum with honest, experience-based practice.
+
+## Communication route registration repair — 29 December 2026
+
+- [x] Inspected CI run #358: all 147 tests passed; TypeScript failed because `/communication` was missing from the generated TanStack route type registry.
+- [x] Registered the communication route in `src/routeTree.gen.ts`, including full-path, route-ID, module augmentation and root-child entries.
+- [ ] A fresh GitHub Actions run has not yet appeared for the route-registry repair; typecheck and build remain pending.
+- [ ] Vercel preview status is pending; do not treat the route as deployed or browser-verified.
+- [ ] Next: confirm the route-registry repair with CI, then continue the timed mock variants and original interview curriculum.
