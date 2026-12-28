@@ -1,7 +1,7 @@
 # ISSB Master Academy — Final Product & Delivery Roadmap
 
 **Document status:** Consolidated master roadmap / source of truth  
-**Last researched and updated:** 27 December 2026  
+**Last researched and updated:** 28 December 2026  
 **Working branch:** `issb/dual-track-redesign`  
 **Product:** One Pakistan-focused preparation academy with two distinct tracks: **ISSB (first priority)** and **CSS (separate, locked until its own release gate)**.  
 **Important:** This is an independent learning platform. It is not affiliated with ISSB, FPSC or the Government of Pakistan and cannot guarantee selection, passing, merit position or service allocation.
@@ -1757,3 +1757,15 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Corrected regression expectations for the 15-question Defence Services topic and 25-question English & Mathematics Atlas topic.
 - [x] Kept grammar-fact assertions attached to the English & Mathematics topic.
 - [x] Distinguished the newly added semicolon item from the older semicolon item in curated answer-key checks.
+
+
+## Regression validation and English/timed practice expansion — 28 December 2026
+
+- [x] Re-ran the previous full GitHub Actions regression pipeline: run [#344](https://github.com/azazalishah-2026/ISSB/actions/runs/52142799352) completed successfully; dependency install, all tests, TypeScript typecheck and production build passed.
+- [x] Added two original reading-comprehension passages with six linked questions, explanations, difficulty levels and a dedicated passage display in the English drill.
+- [x] Added regression checks for passage count, passage uniqueness, structure and all six curated answer keys.
+- [x] Added visible per-question countdowns for verbal reasoning (30 seconds), non-verbal reasoning (35 seconds) and English practice (30 seconds; 60 seconds for passage questions). Expired items can be continued and are recorded as unanswered.
+- [x] Kept the additions inside the existing English/Intelligence drill flows, preserving the existing topic filters and saved-attempt kind.
+- [ ] Verify this new batch with GitHub Actions: tests, typecheck and build must all pass before calling it validated.
+- [ ] Next ISSB priorities: advanced quantitative aptitude sets, larger mixed intelligence mocks, group discussion/lecturette learning guides and deeper source-reviewed interview curriculum.
+- [ ] No production database, migration 0004, production sync, deployment, main-branch merge, CSS implementation, paid service or learner data was changed.

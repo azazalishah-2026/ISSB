@@ -37,7 +37,7 @@ function shuffle<T>(arr: readonly T[]): T[] {
 }
 
 type Step =
-  | { mode: "mcq"; title: string; q: Mcq }
+  | { mode: "mcq"; title: string; q: Mcq; seconds?: number }
   | { mode: "wat"; title: string; word: string; hint: string; seconds: number }
   | { mode: "write"; title: string; prompt: string; teach: string; seconds: number; minWords: number; scorer: "story" | "srt" | "lines" };
 
@@ -45,17 +45,17 @@ function buildSteps(kind: Kind, topic?: string): Step[] {
   const selected = topic ? getTopicFilteredQuestions(kind, topic) ?? [] : undefined;
   if (kind === "verbal") {
     const questions = selected ?? VERBAL;
-    return shuffle(questions).slice(0, topic ? questions.length : 10).map((q) => ({ mode: "mcq", title: "Verbal", q }));
+    return shuffle(questions).slice(0, topic ? questions.length : 10).map((q) => ({ mode: "mcq", title: "Verbal", q, seconds: 30 }));
   }
   if (kind === "nonverbal") {
     const questions = selected ?? NONVERBAL;
-    return shuffle(questions).slice(0, topic ? questions.length : 8).map((q) => ({ mode: "mcq", title: "Non-verbal", q }));
+    return shuffle(questions).slice(0, topic ? questions.length : 8).map((q) => ({ mode: "mcq", title: "Non-verbal", q, seconds: 35 }));
   }
   if (kind === "gk") {
     const questions = selected ?? GK;
     return shuffle(questions).slice(0, topic ? questions.length : 10).map((q) => ({ mode: "mcq", title: "General knowledge", q }));
   }
-  if (kind === "english") return shuffle(selected ?? ENGLISH).map((q) => ({ mode: "mcq", title: "English", q }));
+  if (kind === "english") return shuffle(selected ?? ENGLISH).map((q) => ({ mode: "mcq", title: "English", q, seconds: q.passage ? 60 : 30 }));
   if (kind === "maths") return shuffle(selected ?? MATHS).map((q) => ({ mode: "mcq", title: "Mathematics", q }));
   if (kind === "science") return shuffle(selected ?? SCIENCE).map((q) => ({ mode: "mcq", title: "Everyday science", q }));
   if (kind === "ict") return shuffle(selected ?? ICT).map((q) => ({ mode: "mcq", title: "ICT & digital literacy", q }));
@@ -185,7 +185,7 @@ export function DrillRunner({ kind, initialTopic = "" }: { kind: Kind; initialTo
 
   useEffect(() => {
     if (!step || done) return;
-    const secs = step.mode === "mcq" ? 0 : step.seconds;
+    const secs = step.mode === "mcq" ? (step.seconds ?? 0) : step.seconds;
     setLeft(secs);
     if (!secs) return;
     const id = window.setInterval(() => {
@@ -271,7 +271,7 @@ export function DrillRunner({ kind, initialTopic = "" }: { kind: Kind; initialTo
         <span>
           {step.title} · {i + 1}/{steps.length}
         </span>
-        {step.mode !== "mcq" ? (
+        {step.mode !== "mcq" || step.seconds != null ? (
           <span className={left <= 5 ? "text-bad" : "text-gold"}>{fmt(left)}</span>
         ) : null}
       </div>
@@ -281,6 +281,7 @@ export function DrillRunner({ kind, initialTopic = "" }: { kind: Kind; initialTo
 
       {step.mode === "mcq" ? (
         <Card>
+          {step.q.passage ? <div className="mb-4 rounded-xl border border-line bg-surface-2 p-4 text-sm leading-relaxed"><p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">Reading passage</p>{step.q.passage}</div> : null}
           <p className="font-display text-xl leading-snug">{step.q.q}</p>
           {step.q.topic || step.q.difficulty ? <div className="mt-3 flex flex-wrap gap-2">
             {step.q.topic ? <span className="pill">{step.q.topic}</span> : null}
@@ -302,7 +303,7 @@ export function DrillRunner({ kind, initialTopic = "" }: { kind: Kind; initialTo
                 <button
                   key={opt}
                   type="button"
-                  disabled={picked != null}
+                  disabled={picked != null || (step.seconds != null && left === 0)}
                   onClick={() => setPicked(idx)}
                   className={`min-h-11 rounded-xl border px-3 py-3 text-left text-sm ${cls}`}
                 >
@@ -311,6 +312,7 @@ export function DrillRunner({ kind, initialTopic = "" }: { kind: Kind; initialTo
               );
             })}
           </div>
+          {step.seconds != null && left === 0 && picked == null ? <div className="mt-4"><p className="text-sm text-bad">Time is up for this question.</p><div className="mt-3"><Btn onClick={() => pushScore(0, `Timed out: ${step.q.topic ?? step.title}`)}>Continue</Btn></div></div> : null}
           {picked != null ? (
             <>
               <p className="mt-4 text-sm text-muted">{step.q.why}</p>

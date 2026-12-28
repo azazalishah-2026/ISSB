@@ -61,7 +61,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 400);
+  assert.equal(all.length, 406);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -513,6 +513,31 @@ test("quantitative aptitude expansion has independently checked applied answer k
   ];
   const available = new Set(MATHS.map((question) => question.topic));
   for (const topic of requiredTopics) assert.ok(available.has(topic), `missing maths subtopic: ${topic}`);
+});
+
+test("English reading-comprehension passages and answer keys are complete", () => {
+  const reading = ENGLISH.filter((question) => question.topic === "Reading comprehension");
+  assert.equal(reading.length, 6);
+  assert.equal(new Set(reading.map((question) => question.passage)).size, 2);
+  for (const question of reading) {
+    assert.ok(question.passage && question.passage.length > 350);
+    assert.ok(question.q.length > 20);
+    assert.ok(question.why.length > 25);
+    assert.ok(["foundation", "intermediate"].includes(question.difficulty ?? ""));
+  }
+  const checks: [string, string][] = [
+    ["library's first practical change", "It reorganised shelves by reading level"],
+    ["How did the library team learn what readers wanted?", "By asking readers and reviewing the register"],
+    ["Which lesson best summarises the library initiative?", "Practical improvements benefit from listening and review"],
+    ["What problem did the science club identify?", "A hose was sometimes left running between tasks"],
+    ["Why did the club discuss its suggestions with school staff?", "To obtain agreement before changing the routine"],
+    ["Which action helped the club assess whether its idea worked?", "Comparing water-use records after a trial"],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = reading.find((item) => item.q.includes(stem));
+    assert.ok(question, stem);
+    assert.equal(question.options[question.answer], expected, stem);
+  }
 });
 
 test("latest English and quantitative additions have curated answer keys", () => {
