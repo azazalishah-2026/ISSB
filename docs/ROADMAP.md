@@ -1826,3 +1826,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Await fresh CI tests, TypeScript check, build and Vercel preview for commits `c407098` and `32d4e35`.
 - [ ] Add regression coverage for each variant's section balance, task totals and timing before marking this work validated.
 - [ ] Next: interview curriculum expansion with evidence-based self-reflection prompts.
+
+
+## Timed mock CI repair and regression coverage — 29 December 2026
+
+- [x] Inspected failed GitHub Actions run #366: all 147 existing tests passed; TypeScript failed because the new required `level` search field was missing from existing course, study, practice and progress links, and the validated route value needed the `MockLevel` union type.
+- [x] Updated the drill route and all affected navigation links to pass the safe default `intermediate` level.
+- [x] Extracted the three mock-level configurations into `src/data/mock-config.ts`, keeping section counts and timing multipliers in one testable source.
+- [x] Added regression tests for each level's section balance, advertised task total (17/22/29), and timing progression; included the test in the standard `npm test` command.
+- [ ] Fresh GitHub Actions tests, typecheck and build remain pending; do not treat the timed mock batch as verified until all checks pass.
+- [ ] Latest Vercel preview for the repair commits must be checked separately; browser-level interaction testing remains outstanding.
+- [ ] Next after verification: expand the original interview curriculum and then continue the answer-key/source audit. No production database, migration, production deployment, main-branch merge, paid service or learner records were changed.
