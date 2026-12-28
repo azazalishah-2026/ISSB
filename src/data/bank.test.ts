@@ -254,7 +254,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
 
 test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 400);
+  assert.equal(all.length, 406);
   for (const question of all) {
     assert.ok(question.topic && question.topic.trim().length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -516,7 +516,7 @@ test("quantitative aptitude expansion has independently checked applied answer k
 });
 
 test("English reading-comprehension passages and answer keys are complete", () => {
-  const reading = ENGLISH.filter((question) => question.topic === "Reading comprehension");
+  const reading = ENGLISH.filter((question) => question.passage);
   assert.equal(ENGLISH.length, 73);
   assert.equal(reading.length, 6);
   assert.equal(new Set(reading.map((question) => question.passage)).size, 2);
