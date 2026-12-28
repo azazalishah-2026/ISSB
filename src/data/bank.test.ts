@@ -59,6 +59,21 @@ test("scenario and interview prompts contain usable instructions", () => {
 });
 
 
+test("interview curriculum includes varied, original and honest self-reflection prompts", () => {
+  assert.equal(INTERVIEW.length, 26);
+  const prompts = INTERVIEW.map((item) => item.prompt.toLocaleLowerCase().trim());
+  assert.equal(new Set(prompts).size, prompts.length, "interview prompts should be unique");
+  for (const item of INTERVIEW) {
+    assert.ok(item.title.trim().length > 2, item.title);
+    assert.ok(item.prompt.trim().length > 15, item.title);
+    assert.ok(item.teach.trim().length > 20, item.title);
+  }
+  for (const title of ["Accountability", "Integrity", "Disagreement", "Adaptability", "Decision-making"]) {
+    assert.ok(INTERVIEW.some((item) => item.title === title), `missing interview theme: ${title}`);
+  }
+  assert.ok(INTERVIEW.some((item) => /real example|genuine example|truthful/i.test(item.teach)));
+});
+
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   assert.equal(all.length, 418);
