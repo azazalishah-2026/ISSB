@@ -1762,11 +1762,11 @@ A topic-label review of the active practice banks shows that both subjects alrea
 ## Regression validation and English/timed practice expansion — 28 December 2026
 
 - [x] Re-ran the previous full GitHub Actions regression pipeline: run [#344](https://github.com/azazalishah-2026/ISSB/actions/runs/52142799352) completed successfully; dependency install, all tests, TypeScript typecheck and production build passed.
-- [x] Added two original reading-comprehension passages with six linked questions, explanations, difficulty levels and a dedicated passage display in the English drill.
+- [x] Added two original reading-comprehension passages with six linked questions, explanations, difficulty levels and a dedicated passage display in the English drill. The English bank now contains 73 questions; the shared MCQ bank contains 406.
 - [x] Added regression checks for passage count, passage uniqueness, structure and all six curated answer keys.
 - [x] Added visible per-question countdowns for verbal reasoning (30 seconds), non-verbal reasoning (35 seconds) and English practice (30 seconds; 60 seconds for passage questions). Expired items can be continued and are recorded as unanswered.
 - [x] Expanded the mixed mock to include timed verbal and non-verbal sections (four questions each), plus timed general knowledge and science questions; the existing WAT/SRT sections remain included.
 - [x] Kept the additions inside the existing English/Intelligence drill flows, preserving the existing topic filters and saved-attempt kind.
-- [ ] Verify the corrected test expectations and latest timed-mock changes with GitHub Actions: tests, typecheck and build must all pass before calling the batch validated.
+- [x] Verified the corrected test expectations and timed-mock changes in GitHub Actions run [#347](https://github.com/azazalishah-2026/ISSB/actions/runs/52353642562): dependency install, full tests, TypeScript typecheck and production build all passed.
 - [ ] Next ISSB priorities: advanced quantitative aptitude sets, larger mixed intelligence mocks, group discussion/lecturette learning guides and deeper source-reviewed interview curriculum.
 - [ ] No production database, migration 0004, production sync, deployment, main-branch merge, CSS implementation, paid service or learner data was changed.
