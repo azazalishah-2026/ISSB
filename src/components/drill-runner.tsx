@@ -169,7 +169,7 @@ function StoryIllustration({ title }: { title: string }) {
   );
 }
 
-type MockLevel = "foundation" | "intermediate" | "advanced";
+export type MockLevel = "foundation" | "intermediate" | "advanced";
 
 export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "intermediate" }: { kind: Kind; initialTopic?: string; initialMockLevel?: MockLevel }) {
   const [topic, setTopic] = useState(initialTopic);
