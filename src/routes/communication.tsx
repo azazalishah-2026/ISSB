@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2, Clock3, Presentation, Users } from "lucide-react";
 import { Card, PageTitle } from "@/components/shell";
+import { InterviewGuide } from "@/components/interview-guide";
 
 export const Route = createFileRoute("/communication")({ component: CommunicationGuides });
 
@@ -38,7 +39,7 @@ const RUBRIC: [string, string][] = [
 
 function CommunicationGuides() {
   const [selected, setSelected] = useState(0);
-  const [mode, setMode] = useState<"discussion" | "lecturette">("discussion");
+  const [mode, setMode] = useState<"discussion" | "lecturette" | "interview">("discussion");
   const [checked, setChecked] = useState<string[]>([]);
   const topic = LECTURETTE_TOPICS[selected]!;
 
@@ -53,6 +54,7 @@ function CommunicationGuides() {
     <div className="flex flex-wrap gap-2">
       <button type="button" onClick={() => setMode("discussion")} className={`rounded-xl border px-4 py-2 text-sm font-bold ${mode === "discussion" ? "border-primary bg-primary/10 text-primary" : "border-line text-muted"}`}><Users className="mr-2 inline size-4" /> Group discussion</button>
       <button type="button" onClick={() => setMode("lecturette")} className={`rounded-xl border px-4 py-2 text-sm font-bold ${mode === "lecturette" ? "border-primary bg-primary/10 text-primary" : "border-line text-muted"}`}><Presentation className="mr-2 inline size-4" /> Lecturette</button>
+      <button type="button" onClick={() => setMode("interview")} className={`rounded-xl border px-4 py-2 text-sm font-bold ${mode === "interview" ? "border-primary bg-primary/10 text-primary" : "border-line text-muted"}`}>Interview practice</button>
     </div>
 
     {mode === "discussion" ? <div className="space-y-5">
@@ -72,9 +74,10 @@ function CommunicationGuides() {
         <Card><h3 className="font-display text-lg font-extrabold">Choose a practice topic</h3><div className="mt-3 space-y-2">{LECTURETTE_TOPICS.map((item, index) => <button key={item.title} type="button" onClick={() => setSelected(index)} className={`w-full rounded-xl border p-3 text-left text-sm font-semibold ${selected === index ? "border-primary bg-primary/10 text-primary" : "border-line hover:bg-surface-2"}`}>{item.title}</button>)}</div></Card>
         <Card><p className="text-xs font-bold uppercase tracking-wider text-primary">Practice outline</p><h3 className="mt-2 font-display text-xl font-extrabold">{topic.title}</h3><p className="mt-2 text-sm text-muted">{topic.angle}</p><h4 className="mt-5 font-bold">Possible points to research and explain</h4><ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted">{topic.points.map((point) => <li key={point}>{point}</li>)}</ol><div className="mt-5 rounded-xl bg-surface-2 p-3"><p className="text-xs font-bold uppercase tracking-wider text-primary">Possible closing idea</p><p className="mt-2 text-sm leading-relaxed">{topic.close}</p></div><p className="mt-3 text-xs text-muted">Develop the points in your own words. Check changing facts from reliable, current sources before presenting them.</p></Card>
       </div>
-    </div>}
+    </div> : <InterviewGuide />}
 
-    <Card><div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-display text-lg font-extrabold">Self-review checklist</h3><p className="text-sm text-muted">Tick the behaviours you demonstrated in your latest practice.</p></div><span className="pill"><CheckCircle2 className="mr-1 inline size-3.5" /> {reflection}/{RUBRIC.length} reviewed</span></div><div className="mt-4 grid gap-3 sm:grid-cols-2">{RUBRIC.map(([key, description]) => <label key={key} className="flex cursor-pointer gap-3 rounded-xl border border-line p-3"><input type="checkbox" checked={checked.includes(key)} onChange={() => toggle(key)} className="mt-1 size-4 accent-current" /><span><span className="block text-sm font-bold">{key}</span><span className="mt-1 block text-xs leading-relaxed text-muted">{description}</span></span></label>)}</div><div className="mt-4 flex items-center justify-between border-t border-line pt-3"><p className="text-xs text-muted">Checklist is a local reflection aid; it is not saved as an official score.</p><button type="button" onClick={() => setChecked([])} className="text-sm font-bold text-primary">Reset checklist</button></div></Card>
+    {mode !== "interview" ? <><Card><div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-display text-lg font-extrabold">Self-review checklist</h3><p className="text-sm text-muted">Tick the behaviours you demonstrated in your latest practice.</p></div><span className="pill"><CheckCircle2 className="mr-1 inline size-3.5" /> {reflection}/{RUBRIC.length} reviewed</span></div><div className="mt-4 grid gap-3 sm:grid-cols-2">{RUBRIC.map(([key, description]) => <label key={key} className="flex cursor-pointer gap-3 rounded-xl border border-line p-3"><input type="checkbox" checked={checked.includes(key)} onChange={() => toggle(key)} className="mt-1 size-4 accent-current" /><span><span className="block text-sm font-bold">{key}</span><span className="mt-1 block text-xs leading-relaxed text-muted">{description}</span></span></label>)}</div><div className="mt-4 flex items-center justify-between border-t border-line pt-3"><p className="text-xs text-muted">Checklist is a local reflection aid; it is not saved as an official score.</p><button type="button" onClick={() => setChecked([])} className="text-sm font-bold text-primary">Reset checklist</button></div></Card>
     <Card><div className="flex items-center gap-3"><Clock3 className="size-5 text-primary" /><div><h3 className="font-bold">Suggested practice routine</h3><p className="text-sm text-muted">Prepare briefly, practise once, then review one improvement.</p></div></div><p className="mt-3 text-sm text-muted">Choose one topic, make a short outline without copying a script, speak aloud, and check clarity, pace, relevance and factual accuracy. Repeat later with a different topic.</p></Card>
+    </Card></> : null}
   </div>;
 }
