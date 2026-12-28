@@ -52,7 +52,7 @@ function Practice() {
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {visible.map((item) => {
         const Icon = item.icon;
-        return <Link key={item.kind} to="/drill" search={{ kind: item.kind, topic: "" }} className="action-card p-4">
+        return <Link key={item.kind} to="/drill" search={{ kind: item.kind, topic: "", level: "intermediate" }} className="action-card p-4">
           <div className="flex items-start justify-between gap-3"><span className="flex size-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Icon className="size-5" /></span><span className="pill">{item.minutes}</span></div>
           <p className="mt-5 font-display text-lg font-extrabold">{item.title}</p>
           <p className="mt-2 min-h-12 text-sm leading-relaxed text-muted">{item.description}</p>
