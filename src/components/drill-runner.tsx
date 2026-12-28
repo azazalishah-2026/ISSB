@@ -56,7 +56,7 @@ function buildSteps(kind: Kind, topic?: string): Step[] {
     return shuffle(questions).slice(0, topic ? questions.length : 10).map((q) => ({ mode: "mcq", title: "General knowledge", q }));
   }
   if (kind === "english") return shuffle(selected ?? ENGLISH).map((q) => ({ mode: "mcq", title: "English", q, seconds: q.passage ? 60 : 30 }));
-  if (kind === "maths") return shuffle(selected ?? MATHS).map((q) => ({ mode: "mcq", title: "Mathematics", q }));
+  if (kind === "maths") return shuffle(selected ?? MATHS).map((q) => ({ mode: "mcq", title: "Mathematics", q, seconds: q.difficulty === "advanced" ? 60 : 45 }));
   if (kind === "science") return shuffle(selected ?? SCIENCE).map((q) => ({ mode: "mcq", title: "Everyday science", q }));
   if (kind === "ict") return shuffle(selected ?? ICT).map((q) => ({ mode: "mcq", title: "ICT & digital literacy", q }));
   if (kind === "wat")
@@ -95,13 +95,14 @@ function buildSteps(kind: Kind, topic?: string): Step[] {
   const nonverbal = shuffle(NONVERBAL).slice(0, 4).map((q) => ({ mode: "mcq" as const, title: "Mock · Non-verbal", q, seconds: 35 }));
   const gk = shuffle(GK).slice(0, 3).map((q) => ({ mode: "mcq" as const, title: "Mock · General knowledge", q, seconds: 30 }));
   const science = shuffle(SCIENCE).slice(0, 2).map((q) => ({ mode: "mcq" as const, title: "Mock · Science", q, seconds: 30 }));
+  const maths = shuffle(MATHS).slice(0, 3).map((q) => ({ mode: "mcq" as const, title: "Mock · Quantitative aptitude", q, seconds: q.difficulty === "advanced" ? 60 : 45 }));
   const wat = shuffle(WAT)
     .slice(0, 4)
     .map((w) => ({ mode: "wat" as const, title: "Mock · WAT", word: w.w, hint: w.hint, seconds: 20 }));
   const srt = shuffle(SRT)
     .slice(0, 2)
     .map((s) => ({ mode: "write" as const, title: "Mock · SRT", prompt: s.s, teach: s.teach, seconds: 40, minWords: 4, scorer: "srt" as const }));
-  return [...verbal, ...nonverbal, ...gk, ...science, ...wat, ...srt];
+  return [...verbal, ...nonverbal, ...gk, ...science, ...maths, ...wat, ...srt];
 }
 
 function fmt(sec: number) {

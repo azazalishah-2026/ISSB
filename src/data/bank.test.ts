@@ -61,7 +61,7 @@ test("scenario and interview prompts contain usable instructions", () => {
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 406);
+  assert.equal(all.length, 418);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -72,7 +72,7 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 406);
+  assert.equal(enriched.length, 418);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -254,7 +254,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
 
 test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 406);
+  assert.equal(all.length, 418);
   for (const question of all) {
     assert.ok(question.topic && question.topic.trim().length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -513,6 +513,33 @@ test("quantitative aptitude expansion has independently checked applied answer k
   ];
   const available = new Set(MATHS.map((question) => question.topic));
   for (const topic of requiredTopics) assert.ok(available.has(topic), `missing maths subtopic: ${topic}`);
+});
+
+test("advanced quantitative aptitude set has checked calculations and topic coverage", () => {
+  const checks: [string, string][] = [
+    ["marks an item 25% above its cost price", "12.5%"],
+    ["becomes Rs. 1,331 after 3 years", "Rs. 1,000"],
+    ["average of 8 numbers is 15", "14"],
+    ["first 60 km at 30 km/h", "40 km/h"],
+    ["15 workers finish a task in 12 days", "20"],
+    ["scale of 1:50,000", "2 km"],
+    ["rectangular tank is 2 m long", "3,000 L"],
+    ["4 white, 3 black and 5 red balls", "3/4"],
+    ["simultaneous equations: 2x + y = 11", "4"],
+    ["decreased by 10% and then increased by 10%", "1% decrease"],
+    ["ratio of the ages of A and B is 4:5", "25 years"],
+    ["data set contains 4, 7, 7, 9, 13 and 20", "7"],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = MATHS.find((item) => item.q.includes(stem));
+    assert.ok(question, stem);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.why.length > 25, stem);
+  }
+  for (const topic of ["Scale and proportion", "Mensuration", "Ratios and ages"]) {
+    assert.ok(MATHS.some((question) => question.topic === topic), topic);
+  }
+  assert.equal(MATHS.length, 80);
 });
 
 test("English reading-comprehension passages and answer keys are complete", () => {

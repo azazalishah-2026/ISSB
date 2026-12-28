@@ -1770,3 +1770,13 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Verified the corrected test expectations and timed-mock changes in GitHub Actions run [#347](https://github.com/azazalishah-2026/ISSB/actions/runs/52353642562): dependency install, full tests, TypeScript typecheck and production build all passed.
 - [ ] Next ISSB priorities: advanced quantitative aptitude sets, larger mixed intelligence mocks, group discussion/lecturette learning guides and deeper source-reviewed interview curriculum.
 - [ ] No production database, migration 0004, production sync, deployment, main-branch merge, CSS implementation, paid service or learner data was changed.
+
+
+## Quantitative aptitude expansion — 29 December 2026
+
+- [x] Added 12 original quantitative aptitude MCQs covering compound interest, profit/loss, averages, average speed, work-rate, map scale, mensuration, probability, simultaneous equations, successive percentages, age ratios and statistics.
+- [x] Added independently checked answer-key regression assertions for all 12 new questions and checked the expanded Mathematics bank count (80).
+- [x] Added timed Mathematics practice: 45 seconds for foundation/intermediate questions and 60 seconds for advanced questions.
+- [x] Added three quantitative aptitude questions to each mixed mock, with difficulty-aware timing.
+- [ ] Verify this batch with GitHub Actions (full tests, typecheck and build) before marking it CI-validated.
+- [ ] Next: build fuller timed mock variants and Group Discussion/Lecturette learning guides with practical evaluation rubrics.
