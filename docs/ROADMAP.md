@@ -1817,3 +1817,12 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Vercel status check for the latest commit is `success`.
 - [ ] Browser-level route and interaction verification remains outstanding; Vercel build readiness alone does not prove every screen works at runtime.
 - [ ] Next: add distinct timed mock formats (foundation, intermediate, advanced), then continue the interview curriculum.
+
+## Timed mixed mock variants — 29 December 2026
+
+- [x] Added Foundation, Intermediate and Advanced mixed-mock choices to the practice runner.
+- [x] Varied section counts across verbal, non-verbal, general knowledge, science, quantitative aptitude, WAT and SRT; total lengths are 17, 22 and 29 tasks respectively.
+- [x] Adjusted per-task time allowances by selected practice level and labelled the formats as academy-created practice, not official ISSB papers or scoring.
+- [ ] Await fresh CI tests, TypeScript check, build and Vercel preview for commits `c407098` and `32d4e35`.
+- [ ] Add regression coverage for each variant's section balance, task totals and timing before marking this work validated.
+- [ ] Next: interview curriculum expansion with evidence-based self-reflection prompts.
