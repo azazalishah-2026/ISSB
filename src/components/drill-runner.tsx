@@ -166,7 +166,7 @@ function StoryIllustration({ title }: { title: string }) {
   );
 }
 
-export export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "intermediate" }: { kind: Kind; initialTopic?: string; initialMockLevel?: MockLevel }) {
+export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "intermediate" }: { kind: Kind; initialTopic?: string; initialMockLevel?: MockLevel }) {
   const [topic, setTopic] = useState(initialTopic);
   const [mockLevel, setMockLevel] = useState<MockLevel>(initialMockLevel);
   const steps = useMemo(() => buildSteps(kind, topic || undefined, mockLevel), [kind, topic, mockLevel]);
