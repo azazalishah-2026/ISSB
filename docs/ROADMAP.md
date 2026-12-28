@@ -1838,3 +1838,12 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Vercel preview for code commit `6149e69ca4c682f1e845f1b66793a595c9e22bb8` reached `READY` at https://issb-master-academy-iwpxnqgjt-azazalishah168-5300.vercel.app.
 - [ ] Browser-level interaction testing remains outstanding; build readiness is not runtime verification.
 - [ ] Next after verification: expand the original interview curriculum and then continue the answer-key/source audit. No production database, migration, production deployment, main-branch merge, paid service or learner records were changed.
+
+
+## Interview curriculum expansion — 29 December 2026
+
+- [x] Expanded the original interview prompt bank from 12 to **25 prompts** across responsibility, disagreement, accountability, initiative, prioritisation, integrity, community contribution, learning, listening, adaptability, decision-making and personal values.
+- [x] Kept guidance grounded in genuine experience, truthful uncertainty, fair reasoning and specific examples; the content does not provide fabricated personal stories or memorised scripts.
+- [x] Added regression checks for the exact prompt count, uniqueness, instruction quality and essential interview themes.
+- [ ] Verify the latest full CI and preview build before marking this curriculum validated.
+- [ ] Next: create a structured interview preparation guide with topic grouping, answer-planning framework and self-review rubric; continue the full answer-key and source audit.
