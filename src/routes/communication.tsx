@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2, Clock3, Presentation, Users } from "lucide-react";
-import { Card, PageTitle, SectionHeading } from "@/components/shell";
+import { Card, PageTitle } from "@/components/shell";
 
 export const Route = createFileRoute("/communication")({ component: CommunicationGuides });
 
@@ -27,7 +27,7 @@ const LECTURETTE_TOPICS: Topic[] = [
   { title: "Community service", angle: "How citizens can contribute to solving practical local problems.", points: ["Start by listening to the community's actual needs.", "Choose a realistic goal and define responsibilities.", "Work with relevant local organisations and follow safety guidance.", "Review results and improve the approach using feedback."], close: "Useful service begins with listening and succeeds through practical, accountable teamwork." },
 ];
 
-const RUBRIC = [
+const RUBRIC: [string, string][] = [
   ["Relevance", "Did I address the actual topic and stay focused?"],
   ["Clarity", "Were my points organised and understandable?"],
   ["Listening", "Did I respond to what others said rather than waiting only to speak?"],
