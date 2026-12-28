@@ -1847,5 +1847,6 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added regression checks for the exact prompt count, uniqueness, instruction quality and essential interview themes.
 - [x] Interview prompt-bank regression suite passed in GitHub Actions run [#384](https://github.com/azazalishah-2026/ISSB/actions/runs/52374371386); this confirms the prompt data and test suite, not the newly added guide interface.
 - [x] Added a structured interview guide with topic groups, experience/judgement answer-planning frameworks and a local self-review rubric.
-- [ ] Verify the new interview-guide tab with CI and Vercel preview; browser-level interaction testing remains outstanding.
+- [x] The interview-guide interface and three-mode communication page passed GitHub Actions run [#387](https://github.com/azazalishah-2026/ISSB/actions/runs/52374549517) and the Vercel preview reached `READY` for code commit `9dcdb38185a3d800d132107539652b229f31a3c5`.
+- [ ] Browser-level interaction testing remains outstanding.
 - [ ] Continue the full answer-key and source audit.
