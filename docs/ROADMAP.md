@@ -1778,5 +1778,5 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added independently checked answer-key regression assertions for all 12 new questions and checked the expanded Mathematics bank count (80).
 - [x] Added timed Mathematics practice: 45 seconds for foundation/intermediate questions and 60 seconds for advanced questions.
 - [x] Added three quantitative aptitude questions to each mixed mock, with difficulty-aware timing.
-- [ ] First CI attempt found a missing comma between the final pre-existing Mathematics item and the new batch; syntax fix committed, awaiting full tests, typecheck and build.
+- [x] Corrected a placement issue found by CI: the 12 advanced questions had been appended to the Non-Verbal bank instead of Mathematics. Moved all 12 into `MATHS`, restoring the intended Non-Verbal count and bringing Mathematics to 80 questions.
 - [ ] Next: build fuller timed mock variants and Group Discussion/Lecturette learning guides with practical evaluation rubrics.
