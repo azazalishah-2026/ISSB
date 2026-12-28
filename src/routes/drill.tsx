@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { KINDS, type Kind } from "@/data/bank";
 import { getPracticeTopics } from "@/lib/issb/topic-practice";
-import { DrillRunner, type MockLevel } from "@/components/drill-runner";
+import { DrillRunner } from "@/components/drill-runner";
+import type { MockLevel } from "@/data/mock-config";
 import { FeatureGate, PageTitle } from "@/components/shell";
 
 const SET = new Set<string>(KINDS);
