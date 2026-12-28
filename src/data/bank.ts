@@ -585,7 +585,7 @@ export const MATHS: Mcq[] = [
     topic: "Percentages", difficulty: "advanced"
   },
 { q: "If 5 notebooks cost Rs. 450, what is the cost of 8 notebooks at the same rate?", options: ["Rs. 680", "Rs. 700", "Rs. 720", "Rs. 750"], answer: 2, why: "One notebook costs 450 ÷ 5 = Rs. 90. Eight cost 8 × 90 = Rs. 720.", topic: "Unitary method", difficulty: "foundation" },
-  { q: "Solve the simultaneous equations x + y = 14 and x − y = 4. What is x?", options: ["5", "7", "9", "10"], answer: 2, why: "Adding the equations gives 2x = 18, so x = 9; then y = 5.", topic: "Algebra", difficulty: "advanced" }
+  { q: "Solve the simultaneous equations x + y = 14 and x − y = 4. What is x?", options: ["5", "7", "9", "10"], answer: 2, why: "Adding the equations gives 2x = 18, so x = 9; then y = 5.", topic: "Algebra", difficulty: "advanced" },
 
   { q: "A shop marks an item 25% above its cost price and then gives a 10% discount on the marked price. What is the profit percentage?", options: ["10%", "12.5%", "15%", "17.5%"], answer: 1, why: "Let cost price be Rs. 100. Marked price = 125; after 10% discount, selling price = 112.5. Profit = 12.5%.", topic: "Profit and loss", difficulty: "advanced" },
   { q: "A sum becomes Rs. 1,331 after 3 years at 10% compound interest per year. What was the principal?", options: ["Rs. 900", "Rs. 1,000", "Rs. 1,100", "Rs. 1,210"], answer: 1, why: "Amount = P × 1.1³ = 1.331P. Therefore P = 1,331 ÷ 1.331 = Rs. 1,000.", topic: "Compound interest", difficulty: "advanced" },
