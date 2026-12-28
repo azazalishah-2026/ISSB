@@ -24,6 +24,7 @@ import { getPracticeTopics, getTopicFilteredQuestions } from "@/lib/issb/topic-p
 import { scoreSrt, scoreStory, scoreWat } from "@/lib/issb/score";
 import { Btn, Card } from "@/components/shell";
 import { useMe } from "@/components/me";
+import { getMockConfig, type MockLevel } from "@/data/mock-config";
 
 function shuffle<T>(arr: readonly T[]): T[] {
   const copy = [...arr];
@@ -91,12 +92,8 @@ function buildSteps(kind: Kind, topic?: string, mockLevel: MockLevel = "intermed
     const q = shuffle(COMMAND)[0]!;
     return [{ mode: "write", title: q.title, prompt: q.prompt, teach: q.teach, seconds: 180, minWords: 20, scorer: "lines" }];
   }
-  const counts = mockLevel === "foundation"
-    ? { verbal: 3, nonverbal: 3, gk: 2, science: 2, maths: 2, wat: 3, srt: 2, time: 1.25 }
-    : mockLevel === "advanced"
-      ? { verbal: 5, nonverbal: 5, gk: 4, science: 3, maths: 4, wat: 5, srt: 3, time: 0.85 }
-      : { verbal: 4, nonverbal: 4, gk: 3, science: 2, maths: 3, wat: 4, srt: 2, time: 1 };
-  const timed = (seconds: number) => Math.max(10, Math.round(seconds * counts.time));
+  const counts = getMockConfig(mockLevel);
+  const timed = (seconds: number) => Math.max(10, Math.round(seconds * counts.timeMultiplier));
   const verbal = shuffle(VERBAL).slice(0, counts.verbal).map((q) => ({ mode: "mcq" as const, title: "Mock · Verbal", q, seconds: timed(30) }));
   const nonverbal = shuffle(NONVERBAL).slice(0, counts.nonverbal).map((q) => ({ mode: "mcq" as const, title: "Mock · Non-verbal", q, seconds: timed(35) }));
   const gk = shuffle(GK).slice(0, counts.gk).map((q) => ({ mode: "mcq" as const, title: "Mock · General knowledge", q, seconds: timed(30) }));
@@ -169,9 +166,7 @@ function StoryIllustration({ title }: { title: string }) {
   );
 }
 
-export type MockLevel = "foundation" | "intermediate" | "advanced";
-
-export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "intermediate" }: { kind: Kind; initialTopic?: string; initialMockLevel?: MockLevel }) {
+export export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "intermediate" }: { kind: Kind; initialTopic?: string; initialMockLevel?: MockLevel }) {
   const [topic, setTopic] = useState(initialTopic);
   const [mockLevel, setMockLevel] = useState<MockLevel>(initialMockLevel);
   const steps = useMemo(() => buildSteps(kind, topic || undefined, mockLevel), [kind, topic, mockLevel]);
