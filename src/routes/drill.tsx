@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { KINDS, type Kind } from "@/data/bank";
 import { getPracticeTopics } from "@/lib/issb/topic-practice";
-import { DrillRunner } from "@/components/drill-runner";
+import { DrillRunner, type MockLevel } from "@/components/drill-runner";
 import { FeatureGate, PageTitle } from "@/components/shell";
 
 const SET = new Set<string>(KINDS);
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/drill")({
     const topic = typeof search.topic === "string" && getPracticeTopics(kind).includes(search.topic) ? search.topic : undefined;
     const rawLevel = typeof search.level === "string" ? search.level : "intermediate";
     const level = rawLevel === "foundation" || rawLevel === "advanced" ? rawLevel : "intermediate";
-    return { kind, topic, level };
+    return { kind, topic, level: level as MockLevel };
   },
   component: DrillPageGated,
 });
