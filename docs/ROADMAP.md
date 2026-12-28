@@ -1834,6 +1834,7 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Updated the drill route and all affected navigation links to pass the safe default `intermediate` level.
 - [x] Extracted the three mock-level configurations into `src/data/mock-config.ts`, keeping section counts and timing multipliers in one testable source.
 - [x] Added regression tests for each level's section balance, advertised task total (17/22/29), and timing progression; included the test in the standard `npm test` command.
-- [ ] Fresh GitHub Actions tests, typecheck and build remain pending; do not treat the timed mock batch as verified until all checks pass.
-- [ ] Latest Vercel preview for the repair commits must be checked separately; browser-level interaction testing remains outstanding.
+- [x] GitHub Actions run [#379](https://github.com/azazalishah-2026/ISSB/actions/runs/52374097555) passed dependency install, all 350 tests (200 script tests + 150 TypeScript tests), TypeScript typecheck and production build on code commit `6149e69ca4c682f1e845f1b66793a595c9e22bb8`.
+- [x] Vercel preview for code commit `6149e69ca4c682f1e845f1b66793a595c9e22bb8` reached `READY` at https://issb-master-academy-iwpxnqgjt-azazalishah168-5300.vercel.app.
+- [ ] Browser-level interaction testing remains outstanding; build readiness is not runtime verification.
 - [ ] Next after verification: expand the original interview curriculum and then continue the answer-key/source audit. No production database, migration, production deployment, main-branch merge, paid service or learner records were changed.
