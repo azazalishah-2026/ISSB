@@ -71,7 +71,6 @@ export interface FileRoutesByFullPath {
   '/api-center': typeof ApiCenterRoute
   '/coach': typeof CoachRoute
   '/communication': typeof CommunicationRoute
-  '/communication': typeof CommunicationRoute
   '/courses': typeof CoursesRouteWithChildren
   '/courses/$slug': typeof CoursesSlugRoute
   '/drill': typeof DrillRoute
@@ -101,6 +100,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/api-center': typeof ApiCenterRoute
   '/coach': typeof CoachRoute
+  '/communication': typeof CommunicationRoute
   '/courses': typeof CoursesRouteWithChildren
   '/courses/$slug': typeof CoursesSlugRoute
   '/drill': typeof DrillRoute
