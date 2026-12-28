@@ -1780,3 +1780,13 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added three quantitative aptitude questions to each mixed mock, with difficulty-aware timing.
 - [x] Corrected a placement issue found by CI: the 12 advanced questions had been appended to the Non-Verbal bank instead of Mathematics. Moved all 12 into `MATHS`, restoring the intended Non-Verbal count and bringing Mathematics to 80 questions.
 - [ ] Next: build fuller timed mock variants and Group Discussion/Lecturette learning guides with practical evaluation rubrics.
+
+
+## Communication preparation — Group Discussion and Lecturette — 29 December 2026
+
+- [x] Added a dedicated Group Discussion guide with a six-step contribution method, constructive disagreement, listening, inclusion and practical behaviour guidance.
+- [x] Added a Lecturette guide with a clear opening/body/conclusion structure and eight original practice topics with research angles, key points and closing ideas.
+- [x] Added a local self-review checklist for relevance, clarity, listening, respect, evidence and team contribution; it is explicitly a reflection aid, not an official assessment score.
+- [x] Linked the new guide from the Practice Centre; no new database tables or learner-record changes were introduced.
+- [ ] Run the full test suite, TypeScript typecheck and production build; verify the new route and navigation before marking the module validated.
+- [ ] Next: expand timed mock variants and add original interview curriculum with honest, experience-based answer practice.
