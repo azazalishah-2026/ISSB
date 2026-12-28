@@ -6,6 +6,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiCenterRouteImport } from './routes/api-center'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as CoursesSlugRouteImport } from './routes/courses.$slug'
+import { Route as CommunicationRouteImport } from './routes/communication'
 import { Route as FeedbackRouteImport } from './routes/feedback'
 import { Route as KnowledgeRouteImport } from './routes/knowledge'
 import { Route as CurrentAffairsRouteImport } from './routes/current-affairs'
@@ -31,6 +32,7 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 const IndexRoute = IndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => rootRouteImport } as any)
 const ApiCenterRoute = ApiCenterRouteImport.update({ id: '/api-center', path: '/api-center', getParentRoute: () => rootRouteImport } as any)
 const CoursesRoute = CoursesRouteImport.update({ id: '/courses', path: '/courses', getParentRoute: () => rootRouteImport } as any)
+const CommunicationRoute = CommunicationRouteImport.update({ id: '/communication', path: '/communication', getParentRoute: () => rootRouteImport } as any)
 const CoursesSlugRoute = CoursesSlugRouteImport.update({ id: '/$slug', path: '/$slug', getParentRoute: () => CoursesRoute } as any)
 const FeedbackRoute = FeedbackRouteImport.update({ id: '/feedback', path: '/feedback', getParentRoute: () => rootRouteImport } as any)
 const KnowledgeRoute = KnowledgeRouteImport.update({ id: '/knowledge', path: '/knowledge', getParentRoute: () => rootRouteImport } as any)
@@ -68,6 +70,8 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/api-center': typeof ApiCenterRoute
   '/coach': typeof CoachRoute
+  '/communication': typeof CommunicationRoute
+  '/communication': typeof CommunicationRoute
   '/courses': typeof CoursesRouteWithChildren
   '/courses/$slug': typeof CoursesSlugRoute
   '/drill': typeof DrillRoute
@@ -138,6 +142,7 @@ export interface RootRouteChildren {
   AccountRoute: typeof AccountRoute
   AdminRoute: typeof AdminRoute
   CoachRoute: typeof CoachRoute
+  CommunicationRoute: typeof CommunicationRoute
   DrillRoute: typeof DrillRoute
   LearnRoute: typeof LearnRouteWithChildren
   LoginRoute: typeof LoginRoute
@@ -166,6 +171,7 @@ declare module '@tanstack/react-router' {
     '/account': { id: '/account'; path: '/account'; fullPath: '/account'; preLoaderRoute: typeof AccountRouteImport; parentRoute: typeof rootRouteImport }
     '/admin': { id: '/admin'; path: '/admin'; fullPath: '/admin'; preLoaderRoute: typeof AdminRouteImport; parentRoute: typeof rootRouteImport }
     '/coach': { id: '/coach'; path: '/coach'; fullPath: '/coach'; preLoaderRoute: typeof CoachRouteImport; parentRoute: typeof rootRouteImport }
+    '/communication': { id: '/communication'; path: '/communication'; fullPath: '/communication'; preLoaderRoute: typeof CommunicationRouteImport; parentRoute: typeof rootRouteImport }
     '/drill': { id: '/drill'; path: '/drill'; fullPath: '/drill'; preLoaderRoute: typeof DrillRouteImport; parentRoute: typeof rootRouteImport }
     '/learn': { id: '/learn'; path: '/learn'; fullPath: '/learn'; preLoaderRoute: typeof LearnRouteImport; parentRoute: typeof rootRouteImport }
     '/learn/$slug': { id: '/learn/$slug'; path: '/$slug'; fullPath: '/learn/$slug'; preLoaderRoute: typeof LearnSlugRouteImport; parentRoute: typeof LearnRoute }
@@ -194,6 +200,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccountRoute,
   AdminRoute,
   CoachRoute,
+  CommunicationRoute,
   DrillRoute,
   LearnRoute: LearnRouteWithChildren,
   LoginRoute,
