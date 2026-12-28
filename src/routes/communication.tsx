@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { BookOpen, CheckCircle2, Clock3, MessageCircle, Presentation, Users } from "lucide-react";
+import { CheckCircle2, Clock3, Presentation, Users } from "lucide-react";
 import { Card, PageTitle, SectionHeading } from "@/components/shell";
 
 export const Route = createFileRoute("/communication")({ component: CommunicationGuides });
@@ -41,7 +41,6 @@ function CommunicationGuides() {
   const [mode, setMode] = useState<"discussion" | "lecturette">("discussion");
   const [checked, setChecked] = useState<string[]>([]);
   const topic = LECTURETTE_TOPICS[selected]!;
-  const completed = checked.length;
 
   const reflection = useMemo(() => RUBRIC.filter(([key]) => checked.includes(key)).length, [checked]);
 
