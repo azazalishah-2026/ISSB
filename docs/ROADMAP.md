@@ -1807,3 +1807,13 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] A fresh GitHub Actions run has not yet appeared for the route-registry repair; typecheck and build remain pending.
 - [ ] Vercel preview status is pending; do not treat the route as deployed or browser-verified.
 - [ ] Next: confirm the route-registry repair with CI, then continue the timed mock variants and original interview curriculum.
+
+## Vercel preview and CI verification — 29 December 2026
+
+- [x] Reviewed Vercel failure notifications in the primary Gmail account. The failures corresponded to earlier commits before the communication route registry repair.
+- [x] Confirmed the latest preview deployment for commit `0ca950364b9f4473d54fd9a46395cb3c9da3b62d` is `READY`.
+- [x] Inspected Vercel build events: install, Vite/TanStack build and deployment completed successfully.
+- [x] GitHub Actions run #362 passed: `npm ci`, `npm test`, `npm run typecheck`, and `npm run build`.
+- [x] Vercel status check for the latest commit is `success`.
+- [ ] Browser-level route and interaction verification remains outstanding; Vercel build readiness alone does not prove every screen works at runtime.
+- [ ] Next: add distinct timed mock formats (foundation, intermediate, advanced), then continue the interview curriculum.
