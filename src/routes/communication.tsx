@@ -50,7 +50,7 @@ function CommunicationGuides() {
   }
 
   return <div className="space-y-7">
-    <PageTitle kicker="ISSB COMMUNICATION SKILLS" title="Group discussion & lecturette guides" lede="Learn to organise ideas, listen actively and communicate clearly. These are independent learning exercises, not official board questions or a prediction of selection." />
+    <PageTitle kicker="ISSB COMMUNICATION SKILLS" title="Communication & interview preparation" lede="Practise group discussion, lecturette and honest interview responses. These are independent learning exercises, not official board questions or a prediction of selection." />
     <div className="flex flex-wrap gap-2">
       <button type="button" onClick={() => setMode("discussion")} className={`rounded-xl border px-4 py-2 text-sm font-bold ${mode === "discussion" ? "border-primary bg-primary/10 text-primary" : "border-line text-muted"}`}><Users className="mr-2 inline size-4" /> Group discussion</button>
       <button type="button" onClick={() => setMode("lecturette")} className={`rounded-xl border px-4 py-2 text-sm font-bold ${mode === "lecturette" ? "border-primary bg-primary/10 text-primary" : "border-line text-muted"}`}><Presentation className="mr-2 inline size-4" /> Lecturette</button>
