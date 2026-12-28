@@ -853,6 +853,19 @@ export const INTERVIEW: PromptItem[] = [
   { title: "Current affairs", prompt: "Discuss one recent issue you have researched.", teach: "State the event date, source, confirmed facts, context and what remains uncertain." },
   { title: "Unknown answer", prompt: "What would you do if you were asked a question you could not answer?", teach: "Acknowledge uncertainty respectfully. Do not invent an answer; explain how you would verify it." },
   { title: "Final question", prompt: "Is there anything you would like to add or ask?", teach: "Add a relevant point only if it is useful. A brief, polite response is sufficient." },
+  { title: "Responsibility", prompt: "Describe a responsibility you have handled consistently.", teach: "Use a real example. Explain what was expected, how you organised yourself and how you followed through." },
+  { title: "Disagreement", prompt: "Tell me about a respectful disagreement in a team or class.", teach: "Describe the different views fairly, explain how you listened and state the actual outcome without blaming others." },
+  { title: "Accountability", prompt: "Describe a mistake you recognised and how you responded.", teach: "Be truthful and proportionate. Explain how you took responsibility, corrected what you could and reduced the chance of repeating it." },
+  { title: "Initiative", prompt: "Give an example of noticing a need and taking a constructive first step.", teach: "Use an event that genuinely happened. Distinguish your own contribution from the work of the wider group." },
+  { title: "Priorities", prompt: "How do you decide what to do first when several tasks are due?", teach: "Explain how you compare urgency, importance, available time and consequences, then communicate if a deadline is at risk." },
+  { title: "Integrity", prompt: "What would you do if a friend asked you to hide an important mistake?", teach: "Consider honesty, fairness, safety and appropriate reporting. Do not claim you would take an action you would not actually take." },
+  { title: "Community contribution", prompt: "What is one practical way you have helped, or could responsibly help, your community?", teach: "Use a realistic example or clearly label a future idea. Avoid exaggerating impact or claiming work you did not do." },
+  { title: "Learning from difficulty", prompt: "Describe a difficult task that taught you something useful.", teach: "Explain the task, the approach you tried, what changed and the lesson you can apply again." },
+  { title: "Listening", prompt: "How do you respond when someone gives a view that differs from yours?", teach: "Describe how you listen, clarify the point, assess evidence and respond respectfully while remaining open to correction." },
+  { title: "Adaptability", prompt: "Tell me about a time plans changed and you had to adjust.", teach: "Use a genuine example and explain what changed, how you reassessed priorities and what you learned." },
+  { title: "Long-term learning", prompt: "Which skill would you most like to develop over the next year, and how?", teach: "Choose a genuine learning goal. Give a manageable practice plan and a way to review progress." },
+  { title: "Decision-making", prompt: "Describe how you would make a fair decision when information is incomplete.", teach: "Identify what is known, what is uncertain, who is affected and how you would seek reliable information before deciding." },
+  { title: "Personal values", prompt: "Which value guides your decisions when a task becomes difficult?", teach: "Choose a value you genuinely try to practise and connect it to a specific, truthful example." },
 ];
 
 export const LECTURETTE: PromptItem[] = [
