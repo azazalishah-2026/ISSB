@@ -1845,5 +1845,7 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Expanded the original interview prompt bank from 12 to **25 prompts** across responsibility, disagreement, accountability, initiative, prioritisation, integrity, community contribution, learning, listening, adaptability, decision-making and personal values.
 - [x] Kept guidance grounded in genuine experience, truthful uncertainty, fair reasoning and specific examples; the content does not provide fabricated personal stories or memorised scripts.
 - [x] Added regression checks for the exact prompt count, uniqueness, instruction quality and essential interview themes.
-- [ ] Verify the latest full CI and preview build before marking this curriculum validated.
-- [ ] Next: create a structured interview preparation guide with topic grouping, answer-planning framework and self-review rubric; continue the full answer-key and source audit.
+- [x] Interview prompt-bank regression suite passed in GitHub Actions run [#384](https://github.com/azazalishah-2026/ISSB/actions/runs/52374371386); this confirms the prompt data and test suite, not the newly added guide interface.
+- [x] Added a structured interview guide with topic groups, experience/judgement answer-planning frameworks and a local self-review rubric.
+- [ ] Verify the new interview-guide tab with CI and Vercel preview; browser-level interaction testing remains outstanding.
+- [ ] Continue the full answer-key and source audit.
