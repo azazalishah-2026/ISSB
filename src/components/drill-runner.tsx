@@ -41,7 +41,7 @@ type Step =
   | { mode: "wat"; title: string; word: string; hint: string; seconds: number }
   | { mode: "write"; title: string; prompt: string; teach: string; seconds: number; minWords: number; scorer: "story" | "srt" | "lines" };
 
-function buildSteps(kind: Kind, topic?: string): Step[] {
+function buildSteps(kind: Kind, topic?: string, mockLevel: MockLevel = "intermediate"): Step[] {
   const selected = topic ? getTopicFilteredQuestions(kind, topic) ?? [] : undefined;
   if (kind === "verbal") {
     const questions = selected ?? VERBAL;
@@ -91,17 +91,19 @@ function buildSteps(kind: Kind, topic?: string): Step[] {
     const q = shuffle(COMMAND)[0]!;
     return [{ mode: "write", title: q.title, prompt: q.prompt, teach: q.teach, seconds: 180, minWords: 20, scorer: "lines" }];
   }
-  const verbal = shuffle(VERBAL).slice(0, 4).map((q) => ({ mode: "mcq" as const, title: "Mock · Verbal", q, seconds: 30 }));
-  const nonverbal = shuffle(NONVERBAL).slice(0, 4).map((q) => ({ mode: "mcq" as const, title: "Mock · Non-verbal", q, seconds: 35 }));
-  const gk = shuffle(GK).slice(0, 3).map((q) => ({ mode: "mcq" as const, title: "Mock · General knowledge", q, seconds: 30 }));
-  const science = shuffle(SCIENCE).slice(0, 2).map((q) => ({ mode: "mcq" as const, title: "Mock · Science", q, seconds: 30 }));
-  const maths = shuffle(MATHS).slice(0, 3).map((q) => ({ mode: "mcq" as const, title: "Mock · Quantitative aptitude", q, seconds: q.difficulty === "advanced" ? 60 : 45 }));
-  const wat = shuffle(WAT)
-    .slice(0, 4)
-    .map((w) => ({ mode: "wat" as const, title: "Mock · WAT", word: w.w, hint: w.hint, seconds: 20 }));
-  const srt = shuffle(SRT)
-    .slice(0, 2)
-    .map((s) => ({ mode: "write" as const, title: "Mock · SRT", prompt: s.s, teach: s.teach, seconds: 40, minWords: 4, scorer: "srt" as const }));
+  const counts = mockLevel === "foundation"
+    ? { verbal: 3, nonverbal: 3, gk: 2, science: 2, maths: 2, wat: 3, srt: 2, time: 1.25 }
+    : mockLevel === "advanced"
+      ? { verbal: 5, nonverbal: 5, gk: 4, science: 3, maths: 4, wat: 5, srt: 3, time: 0.85 }
+      : { verbal: 4, nonverbal: 4, gk: 3, science: 2, maths: 3, wat: 4, srt: 2, time: 1 };
+  const timed = (seconds: number) => Math.max(10, Math.round(seconds * counts.time));
+  const verbal = shuffle(VERBAL).slice(0, counts.verbal).map((q) => ({ mode: "mcq" as const, title: "Mock · Verbal", q, seconds: timed(30) }));
+  const nonverbal = shuffle(NONVERBAL).slice(0, counts.nonverbal).map((q) => ({ mode: "mcq" as const, title: "Mock · Non-verbal", q, seconds: timed(35) }));
+  const gk = shuffle(GK).slice(0, counts.gk).map((q) => ({ mode: "mcq" as const, title: "Mock · General knowledge", q, seconds: timed(30) }));
+  const science = shuffle(SCIENCE).slice(0, counts.science).map((q) => ({ mode: "mcq" as const, title: "Mock · Science", q, seconds: timed(30) }));
+  const maths = shuffle(MATHS).slice(0, counts.maths).map((q) => ({ mode: "mcq" as const, title: "Mock · Quantitative aptitude", q, seconds: timed(q.difficulty === "advanced" ? 60 : 45) }));
+  const wat = shuffle(WAT).slice(0, counts.wat).map((w) => ({ mode: "wat" as const, title: "Mock · WAT", word: w.w, hint: w.hint, seconds: timed(20) }));
+  const srt = shuffle(SRT).slice(0, counts.srt).map((s) => ({ mode: "write" as const, title: "Mock · SRT", prompt: s.s, teach: s.teach, seconds: timed(40), minWords: 4, scorer: "srt" as const }));
   return [...verbal, ...nonverbal, ...gk, ...science, ...maths, ...wat, ...srt];
 }
 
@@ -167,9 +169,12 @@ function StoryIllustration({ title }: { title: string }) {
   );
 }
 
-export function DrillRunner({ kind, initialTopic = "" }: { kind: Kind; initialTopic?: string }) {
+type MockLevel = "foundation" | "intermediate" | "advanced";
+
+export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "intermediate" }: { kind: Kind; initialTopic?: string; initialMockLevel?: MockLevel }) {
   const [topic, setTopic] = useState(initialTopic);
-  const steps = useMemo(() => buildSteps(kind, topic || undefined), [kind, topic]);
+  const [mockLevel, setMockLevel] = useState<MockLevel>(initialMockLevel);
+  const steps = useMemo(() => buildSteps(kind, topic || undefined, mockLevel), [kind, topic, mockLevel]);
   const { signedIn } = useMe();
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -265,6 +270,17 @@ export function DrillRunner({ kind, initialTopic = "" }: { kind: Kind; initialTo
 
   return (
     <div>
+      {kind === "mock" && i === 0 && scores.length === 0 ? (
+        <div className="surface-card mb-4 p-3">
+          <label htmlFor="mock-level" className="mb-2 block text-xs font-bold uppercase tracking-wide text-muted">Mock difficulty</label>
+          <select id="mock-level" value={mockLevel} onChange={(event) => setMockLevel(event.target.value as MockLevel)} className="form-control">
+            <option value="foundation">Foundation · 17 tasks · more time</option>
+            <option value="intermediate">Intermediate · 22 tasks</option>
+            <option value="advanced">Advanced · 29 tasks · tighter time</option>
+          </select>
+          <p className="mt-2 text-xs text-muted">Academy practice variants, not official ISSB paper formats or scoring standards.</p>
+        </div>
+      ) : null}
       {canChooseTopic ? (
         <div className="surface-card mb-4 p-3">
           <label htmlFor="practice-topic" className="mb-2 block text-xs font-bold uppercase tracking-wide text-muted">Choose a practice topic</label>
