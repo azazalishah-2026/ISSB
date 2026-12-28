@@ -38,7 +38,7 @@ function Practice() {
 
   return <div>
     <PageTitle kicker="PRACTICE CENTRE" title="Build understanding through practice" lede="Choose a short practice set. Read the explanation after each question and use your results as a learning record, not an official assessment score." />
-    <Link to="/communication" className="action-card mb-5 flex items-center gap-4 p-4"><span className="flex size-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Users className="size-5" /></span><span className="min-w-0 flex-1"><span className="block font-display text-lg font-extrabold">Group discussion & lecturette guides</span><span className="mt-1 block text-sm text-muted">Speaking structure, teamwork, sample topics and self-review.</span></span><span className="text-sm font-bold text-primary">Open →</span></Link>
+    <Link to="/communication" className="action-card mb-5 flex items-center gap-4 p-4"><span className="flex size-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Users className="size-5" /></span><span className="min-w-0 flex-1"><span className="block font-display text-lg font-extrabold">Group discussion, lecturette & interview guides</span><span className="mt-1 block text-sm text-muted">Speaking structure, teamwork, interview questions and self-review.</span></span><span className="text-sm font-bold text-primary">Open →</span></Link>
     <div className="surface-card mb-5 p-4">
       <label className="relative block">
         <Search className="pointer-events-none absolute left-3 top-3.5 size-4 text-muted" />
