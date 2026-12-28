@@ -72,7 +72,7 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 400);
+  assert.equal(enriched.length, 406);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -517,6 +517,7 @@ test("quantitative aptitude expansion has independently checked applied answer k
 
 test("English reading-comprehension passages and answer keys are complete", () => {
   const reading = ENGLISH.filter((question) => question.topic === "Reading comprehension");
+  assert.equal(ENGLISH.length, 73);
   assert.equal(reading.length, 6);
   assert.equal(new Set(reading.map((question) => question.passage)).size, 2);
   for (const question of reading) {

@@ -91,16 +91,17 @@ function buildSteps(kind: Kind, topic?: string): Step[] {
     const q = shuffle(COMMAND)[0]!;
     return [{ mode: "write", title: q.title, prompt: q.prompt, teach: q.teach, seconds: 180, minWords: 20, scorer: "lines" }];
   }
-  const verbal = shuffle(VERBAL).slice(0, 5).map((q) => ({ mode: "mcq" as const, title: "Mock · Verbal", q }));
-  const gk = shuffle(GK).slice(0, 3).map((q) => ({ mode: "mcq" as const, title: "Mock · General knowledge", q }));
-  const science = shuffle(SCIENCE).slice(0, 2).map((q) => ({ mode: "mcq" as const, title: "Mock · Science", q }));
+  const verbal = shuffle(VERBAL).slice(0, 4).map((q) => ({ mode: "mcq" as const, title: "Mock · Verbal", q, seconds: 30 }));
+  const nonverbal = shuffle(NONVERBAL).slice(0, 4).map((q) => ({ mode: "mcq" as const, title: "Mock · Non-verbal", q, seconds: 35 }));
+  const gk = shuffle(GK).slice(0, 3).map((q) => ({ mode: "mcq" as const, title: "Mock · General knowledge", q, seconds: 30 }));
+  const science = shuffle(SCIENCE).slice(0, 2).map((q) => ({ mode: "mcq" as const, title: "Mock · Science", q, seconds: 30 }));
   const wat = shuffle(WAT)
     .slice(0, 4)
     .map((w) => ({ mode: "wat" as const, title: "Mock · WAT", word: w.w, hint: w.hint, seconds: 20 }));
   const srt = shuffle(SRT)
     .slice(0, 2)
     .map((s) => ({ mode: "write" as const, title: "Mock · SRT", prompt: s.s, teach: s.teach, seconds: 40, minWords: 4, scorer: "srt" as const }));
-  return [...verbal, ...gk, ...science, ...wat, ...srt];
+  return [...verbal, ...nonverbal, ...gk, ...science, ...wat, ...srt];
 }
 
 function fmt(sec: number) {
@@ -189,7 +190,13 @@ export function DrillRunner({ kind, initialTopic = "" }: { kind: Kind; initialTo
     setLeft(secs);
     if (!secs) return;
     const id = window.setInterval(() => {
-      setLeft((n) => (n <= 1 ? 0 : n - 1));
+      setLeft((n) => {
+        if (n <= 1) {
+          window.clearInterval(id);
+          return 0;
+        }
+        return n - 1;
+      });
     }, 1000);
     return () => window.clearInterval(id);
   }, [i, done, step]);
