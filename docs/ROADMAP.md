@@ -1790,3 +1790,12 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Linked the new guide from the Practice Centre; no new database tables or learner-record changes were introduced.
 - [ ] Run the full test suite, TypeScript typecheck and production build; verify the new route and navigation before marking the module validated.
 - [ ] Next: expand timed mock variants and add original interview curriculum with honest, experience-based answer practice.
+
+
+## CI failure investigation and quantitative syntax repair — 29 December 2026
+
+- [x] Inspected the failed CI runs associated with the quantitative correction and communication-guide roadmap commits.
+- [x] Identified the blocking cause: a missing comma after the final simultaneous-equations record in `src/data/bank.ts`, which caused Node's TypeScript parser to fail before the bank-dependent test files could load.
+- [x] Added the missing array-item separator in commit `96e83bdc784c128aa237d95f7db21dcd715338f1`.
+- [ ] CI has not yet produced a run for the repair commit; tests, typecheck, build and route verification remain unconfirmed. The three earlier commits remain failed and must not be described as passing.
+- [ ] Next: obtain a fresh CI run for the repaired branch, then build fuller timed mock variants and an original interview curriculum with honest, experience-based practice.
