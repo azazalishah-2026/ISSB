@@ -1888,3 +1888,16 @@ A topic-label review of the active practice banks shows that both subjects alrea
 2. Continue auditing answer-key logic, distractor quality, topic/difficulty labels and explanations across the remaining banks.
 3. Expand non-verbal reasoning with original, accessible visual items and validated SVG assets; then strengthen quantitative aptitude.
 4. Keep production deployment, database migration, main-branch merge and CSS release locked behind their separate approval gates.
+
+---
+
+## 2026-12-29 — original non-verbal diagram batch
+
+- [x] Added six original diagram-backed non-verbal reasoning items: shape progression, clockwise arrow cycle, increasing dot pattern, vertical-mirror reflection, clockwise corner path and quarter-turn arrow rotation.
+- [x] Added a shared responsive SVG renderer in the practice runner with accessible image descriptions; the question bank stores a constrained visual key rather than arbitrary markup.
+- [x] Added regression checks for all six visual keys, answer explanations, distinct options and updated bank totals (439 MCQs; verbal 71; non-verbal at least 56).
+- [ ] Verify GitHub Actions test, typecheck and lint results for this batch.
+- [ ] Verify the Vercel preview build for the latest commit and inspect the diagrams on a small Android viewport.
+- [ ] Review the visual answer keys independently before marking this batch fully validated.
+
+**Status:** Code and regression-test updates committed to `issb/dual-track-redesign`. This batch is implemented but not yet fully verified; no production deployment or database change was made.
