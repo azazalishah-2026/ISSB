@@ -2150,3 +2150,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Production build passed.
 - [x] PGlite runtime asset check passed.
 - [ ] Live Preview verification remains blocked until Vercel's deployment API quota resets; no deployment or production change was made.
+
+
+## 2026-12-29 — Constitutional and Pakistan Movement GK source refresh
+
+- [x] Updated constitutional question references to the current consolidated Pakistan Code text, including the Twenty-seventh Amendment 2025; removed stale "2024 edition" labels.
+- [x] Rechecked Article 90, 91, 129, 140A, 153, 154, 160 and 175 against the consolidated official text. Article 175(2) wording remains valid; the current Article 175 also reflects the Federal Constitutional Court structure.
+- [x] Improved Pakistan Movement references: Aligarh Movement uses the Pakistan Embassy historical overview; Simla Deputation, Muslim League founding, 1909 separate electorates, Lucknow Pact and Ali Brothers now cite the Pakistan High Commission in New Delhi historical overview.
+- [x] Added regression tests for these source mappings and the answer keys.
+- [x] GitHub Actions run #543 passed on commit `aa324bfca8b9be274b2ec0e3e194a6166cf0737b`: tests, typecheck, production build and PGlite runtime asset check all passed.
+- [ ] Continue item-by-item source verification for the remaining GK questions, including later Pakistan Movement chronology and international affairs.
+- [ ] Live Preview remains unverified because Vercel's daily deployment API quota blocker has not yet been cleared. No production deployment or database change was made.
