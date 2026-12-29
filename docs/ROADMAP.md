@@ -1,7 +1,7 @@
 # ISSB Master Academy — Final Product & Delivery Roadmap
 
 **Document status:** Consolidated master roadmap / source of truth  
-**Last researched and updated:** 28 December 2026  
+**Last researched and updated:** 29 December 2026  
 **Working branch:** `issb/dual-track-redesign`  
 **Product:** One Pakistan-focused preparation academy with two distinct tracks: **ISSB (first priority)** and **CSS (separate, locked until its own release gate)**.  
 **Important:** This is an independent learning platform. It is not affiliated with ISSB, FPSC or the Government of Pakistan and cannot guarantee selection, passing, merit position or service allocation.
@@ -2161,3 +2161,12 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] GitHub Actions run #543 passed on commit `aa324bfca8b9be274b2ec0e3e194a6166cf0737b`: tests, typecheck, production build and PGlite runtime asset check all passed.
 - [ ] Continue item-by-item source verification for the remaining GK questions, including later Pakistan Movement chronology and international affairs.
 - [ ] Live Preview remains unverified because Vercel's daily deployment API quota blocker has not yet been cleared. No production deployment or database change was made.
+
+## 2026-12-29 — Pakistan Movement chronology source regression coverage
+
+- [x] Added focused regression checks for 13 historical chronology items spanning the Nehru Report, Round Table Conferences, Muslim League reorganisation, 1945–46 elections, Interim Government, Indian Independence Act, first Constituent Assembly and Objectives Resolution.
+- [x] Each check asserts both the selected answer and an appropriate source domain, reducing the risk of unrelated references being attached to factual questions.
+- [x] Documented the scope and limitations in `docs/ISSB-CURRICULUM-COVERAGE-AUDIT.md`.
+- [ ] Await CI #561 for the latest answer-key/source regression checks; do not mark these checks CI-verified until the workflow passes.
+- [ ] Continue source-to-claim review for the remaining GK items. The focused chronology checks do not complete the full 107-item GK audit.
+- [ ] Vercel Preview and Android end-to-end verification remain blocked/outstanding. No production deployment, migration or production database change was made.
