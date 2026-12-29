@@ -196,7 +196,7 @@ test("Pakistan Movement chronology questions have independently checked answers 
     ["Jinnah's Fourteen Points of 1929", "Safeguards for Muslim political rights within a constitutional arrangement"],
     ["Allama Muhammad Iqbal deliver his famous presidential address", "Allahabad session of 1930"],
     ["Which Act provided the constitutional framework", "Government of India Act 1935"],
-    ["provincial elections of 1937", "Debates over Congress ministries and Muslim political safeguards"],
+    ["Which political development after the 1937 provincial elections", "Disagreements over coalition arrangements and the policies of Congress-led provincial ministries"],
     ["Lahore Resolution adopted in March 1940", "Minto Park, Lahore"],
     ["Cripps Mission", "Sir Stafford Cripps"],
     ["Cabinet Mission that arrived in India in 1946", "To propose a constitutional framework and transfer-of-power arrangement"],
@@ -208,7 +208,7 @@ test("Pakistan Movement chronology questions have independently checked answers 
     assert.ok(question, `missing Pakistan Movement question: ${stem}`);
     assert.equal(question.options[question.answer], expected, stem);
     assert.ok(question.sources?.some((source) =>
-      source.url.includes("pakemb.de") || source.url.includes("na.gov.pk") || source.url.includes("pakhcnewdelhi.org.pk")
+      source.url.includes("pakemb.de") || source.url.includes("na.gov.pk") || source.url.includes("pakhcnewdelhi.org.pk") || source.url.includes("tile.loc.gov") || source.url.includes("cambridge.org")
     ), stem);
   }
 });
