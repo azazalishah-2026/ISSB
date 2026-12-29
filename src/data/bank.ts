@@ -7,7 +7,7 @@ export type Mcq = {
   difficulty?: "foundation" | "intermediate" | "advanced";
   sources?: { label: string; url: string }[];
   passage?: string;
-  visual?: "shape-sequence" | "arrow-cycle" | "dot-matrix" | "mirror-arrow" | "corner-path" | "rotation-arrow";
+  visual?: "shape-sequence" | "arrow-cycle" | "dot-matrix" | "mirror-arrow" | "corner-path" | "rotation-arrow" | "shape-matrix" | "cube-net" | "embedded-figure";
 };
 export type WatItem = { w: string; hint: string };
 export type SrtItem = { s: string; teach: string };
@@ -146,6 +146,10 @@ export const NONVERBAL: Mcq[] = [
   { q: "A vertical mirror is placed between the two panels. Which direction should the reflected arrow point?", options: ["Up-left", "Up-right", "Down-left", "Down-right"], answer: 0, why: "Reflection across a vertical line reverses the horizontal component while keeping the vertical component unchanged. Up-right becomes up-left.", topic: "Mirror images", difficulty: "intermediate", visual: "mirror-arrow" },
   { q: "A dot moves clockwise around the four corners of the square. Which corner is visited fourth?", options: ["Top-left", "Top-right", "Bottom-right", "Bottom-left"], answer: 3, why: "The clockwise order is top-left, top-right, bottom-right, then bottom-left.", topic: "Position patterns", difficulty: "foundation", visual: "corner-path" },
   { q: "The arrow is rotated 90 degrees clockwise. Which direction will it point?", options: ["Up", "Right", "Down", "Left"], answer: 1, why: "A 90-degree clockwise rotation moves an upward-pointing arrow to the right.", topic: "Rotation", difficulty: "foundation", visual: "rotation-arrow" },
+
+  { q: "Each row follows the same cycle: circle, triangle, square; triangle, square, circle; square, circle, __. Which shape completes the matrix?", options: ["Circle", "Triangle", "Square", "Pentagon"], answer: 1, why: "Each row is a cyclic shift of the same three shapes. The third row starts with square, then circle, so triangle completes it.", topic: "Figure matrices", difficulty: "advanced", visual: "shape-matrix" },
+  { q: "A cube net has face A in the centre, B above A, C below A, D left of A, E right of A, and F attached to the outer edge of E. Which face is opposite A when folded?", options: ["B", "D", "E", "F"], answer: 3, why: "When the net folds, the square attached beyond E wraps around to the face opposite the central square A.", topic: "Cube nets", difficulty: "advanced", visual: "cube-net" },
+  { q: "The target is a right-angled triangle with its vertical side on the left and its base along the bottom. Which labelled figure contains the same complete outline?", options: ["A", "B", "C", "D"], answer: 2, why: "Only panel C contains the complete target outline with the vertical left side, horizontal base and matching diagonal.", topic: "Embedded figures", difficulty: "advanced", visual: "embedded-figure" },
 
 ];
 
