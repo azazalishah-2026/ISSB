@@ -7,6 +7,7 @@ export type Mcq = {
   difficulty?: "foundation" | "intermediate" | "advanced";
   sources?: { label: string; url: string }[];
   passage?: string;
+  visual?: "shape-sequence" | "arrow-cycle" | "dot-matrix" | "mirror-arrow" | "corner-path" | "rotation-arrow";
 };
 export type WatItem = { w: string; hint: string };
 export type SrtItem = { s: string; teach: string };
@@ -138,6 +139,13 @@ export const NONVERBAL: Mcq[] = [
   { q: "A 3 × 3 grid has all nine cells filled. How many cells are not on the outer border?", options: ["0", "1", "3", "4"], answer: 1, why: "Only the centre cell is not on the outer border of a 3 × 3 grid.", topic: "Spatial counting", difficulty: "intermediate" },
   { q: "A cube is painted on all faces and cut into 5 × 5 × 5 equal cubes. How many small cubes have exactly one painted face?", options: ["6", "24", "36", "54"], answer: 3, why: "Each face has (5 − 2)² = 9 interior face cubes. Across six faces: 6 × 9 = 54. [Correction: the matching option must be 54.]".replace("54. [Correction: the matching option must be 54.","54."), topic: "Cube counting", difficulty: "advanced" },
   { q: "A triangle is rotated 360 degrees around its centre. What is its final orientation?", options: ["Upside down", "Mirrored", "Same as its starting orientation", "Turned 90 degrees"], answer: 2, why: "A full 360-degree rotation returns a shape to its original orientation.", topic: "Rotation", difficulty: "foundation" },
+
+  { q: "Study the figures from left to right. Which shape completes the sequence?", options: ["Hexagon", "Octagon", "Circle", "Rectangle"], answer: 0, why: "The number of straight sides increases by one: 3, 4, 5, then 6. The missing figure is a hexagon.", topic: "Visual sequences", difficulty: "foundation", visual: "shape-sequence" },
+  { q: "The arrow turns one quarter-turn clockwise at each step. Which direction comes next?", options: ["Left", "Up", "Right", "Down"], answer: 0, why: "The sequence turns up, right, down, then left. Each step is a 90-degree clockwise turn.", topic: "Direction patterns", difficulty: "foundation", visual: "arrow-cycle" },
+  { q: "Each cell contains one more dot than the previous cell. How many dots belong in the final cell?", options: ["2", "3", "4", "5"], answer: 2, why: "The first three cells contain one, two and three dots. The next cell therefore contains four dots.", topic: "Position patterns", difficulty: "foundation", visual: "dot-matrix" },
+  { q: "A vertical mirror is placed between the two panels. Which direction should the reflected arrow point?", options: ["Up-left", "Up-right", "Down-left", "Down-right"], answer: 0, why: "Reflection across a vertical line reverses the horizontal component while keeping the vertical component unchanged. Up-right becomes up-left.", topic: "Mirror images", difficulty: "intermediate", visual: "mirror-arrow" },
+  { q: "A dot moves clockwise around the four corners of the square. Which corner is visited fourth?", options: ["Top-left", "Top-right", "Bottom-right", "Bottom-left"], answer: 3, why: "The clockwise order is top-left, top-right, bottom-right, then bottom-left.", topic: "Position patterns", difficulty: "foundation", visual: "corner-path" },
+  { q: "The arrow is rotated 90 degrees clockwise. Which direction will it point?", options: ["Up", "Right", "Down", "Left"], answer: 1, why: "A 90-degree clockwise rotation moves an upward-pointing arrow to the right.", topic: "Rotation", difficulty: "foundation", visual: "rotation-arrow" },
 
 ];
 
