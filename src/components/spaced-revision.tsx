@@ -38,8 +38,14 @@ export function SpacedRevision({ userId, attempts }: { userId: string; attempts:
   }
   function addTopic() {
     if (items.length >= 200) { setMessage("The revision list is full. Remove an item before adding another."); return; }
+    const normalizedTopic = topic.trim().toLocaleLowerCase();
+    if (!normalizedTopic) { setMessage("Enter a topic before adding it."); return; }
+    if (items.some((item) => item.topic.trim().toLocaleLowerCase() === normalizedTopic)) {
+      setMessage("That topic is already in your revision queue.");
+      return;
+    }
     const item = createRevisionItem({ id: `revision-${Date.now()}`, topic });
-    if (!item) { setMessage("Enter a topic before adding it."); return; }
+    if (!item) { setMessage("Enter a valid topic before adding it."); return; }
     persist([item, ...items], "Added to your revision queue on this device.");
     setTopic("");
   }
