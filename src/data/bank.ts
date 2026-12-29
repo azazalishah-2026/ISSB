@@ -293,20 +293,22 @@ export const ENGLISH: Mcq[] = [
   { q: "Choose the correct verb: Neither the manager nor the assistants ___ available yesterday.", options: ["was", "were", "is", "has been"], answer: 1, why: "With neither...nor, the verb commonly agrees with the nearer subject; assistants is plural, so were is used.", topic: "Subject-verb agreement", difficulty: "advanced" },
 
   {
-    q: "Read the passage: A library extended its evening hours after students said daytime access was difficult. Visits increased, especially during examination weeks. Which conclusion is best supported?",
+    q: "Which conclusion is best supported by the library's extended evening hours?",
     options: ["The library removed all daytime services.", "The longer hours made the library more accessible to some students.", "Every student visited the library each evening.", "Examinations were held inside the library."],
     answer: 1,
     why: "The passage links extended evening access with increased visits; it does not support the broader claims in the other options.",
     topic: "Reading comprehension",
-    difficulty: "foundation"
+    difficulty: "foundation",
+    passage: "A neighbourhood library extended its evening opening hours after several students explained that their daytime classes made it difficult to visit before closing. Staff recorded visitor numbers for several weeks before and after the change. The records showed that visits increased, particularly during examination periods, while daytime services continued as usual. The library did not claim that every student used the new hours; instead, it treated the increase as evidence that a wider schedule gave some learners more opportunities to borrow books and study in a quiet place."
   },
   {
-    q: "Read the passage: The school garden uses collected rainwater. During a dry month, volunteers watered young plants less often and added mulch to reduce evaporation. What was the main purpose of the mulch?",
+    q: "What was the main purpose of adding mulch in the school garden?",
     options: ["To increase evaporation", "To reduce moisture loss from the soil", "To replace the rainwater tank", "To stop plants receiving sunlight"],
     answer: 1,
-    why: "The passage explicitly says mulch was added to reduce evaporation, helping soil retain moisture.",
+    why: "The passage explains that mulch was added to reduce evaporation, helping the soil retain moisture.",
     topic: "Reading comprehension",
-    difficulty: "intermediate"
+    difficulty: "intermediate",
+    passage: "A school garden uses collected rainwater to support vegetables and young trees. During a particularly dry month, the student volunteers noticed that the soil around some plants was drying quickly between watering sessions. They agreed with the garden supervisor to water carefully, avoid unnecessary use of the hose and add a layer of mulch around the plants. The mulch was not intended to replace the rainwater tank or block sunlight; it helped reduce evaporation from the soil so that moisture remained available for longer."
   },
   {
     q: "Choose the best corrected sentence: 'The list of required books are on the desk.'",
