@@ -391,6 +391,33 @@ export const ENGLISH: Mcq[] = [
   { q: "What problem did the science club identify?", options: ["Rainwater damaged the garden", "A hose was sometimes left running between tasks", "The school had no outdoor area", "Students refused to record observations"], answer: 1, why: "The club observed that a running hose was often left on while people changed tasks.", topic: "Reading comprehension", difficulty: "foundation", passage: "A school science club studied how much water was being used to clean its outdoor area. Members observed the routine for several days and found that a running hose was often left on while people changed tasks. They suggested using a bucket for small jobs and collecting rainwater for the garden where appropriate. The club discussed the idea with school staff before making changes. After a trial period, the members compared water-use records and shared the results in a short presentation. They learned that careful observation and cooperation can turn a simple concern into a measurable improvement." },
   { q: "Why did the club discuss its suggestions with school staff?", options: ["To obtain agreement before changing the routine", "To cancel the science club", "To avoid measuring water use", "To replace the garden with a laboratory"], answer: 0, why: "The passage says the club discussed its idea with staff before making changes.", topic: "Reading comprehension", difficulty: "intermediate", passage: "A school science club studied how much water was being used to clean its outdoor area. Members observed the routine for several days and found that a running hose was often left on while people changed tasks. They suggested using a bucket for small jobs and collecting rainwater for the garden where appropriate. The club discussed the idea with school staff before making changes. After a trial period, the members compared water-use records and shared the results in a short presentation. They learned that careful observation and cooperation can turn a simple concern into a measurable improvement." },
   { q: "Which action helped the club assess whether its idea worked?", options: ["Counting the number of classrooms", "Comparing water-use records after a trial", "Buying a larger hose", "Ending the project immediately"], answer: 1, why: "After a trial period, members compared water-use records and presented the results.", topic: "Reading comprehension", difficulty: "intermediate", passage: "A school science club studied how much water was being used to clean its outdoor area. Members observed the routine for several days and found that a running hose was often left on while people changed tasks. They suggested using a bucket for small jobs and collecting rainwater for the garden where appropriate. The club discussed the idea with school staff before making changes. After a trial period, the members compared water-use records and shared the results in a short presentation. They learned that careful observation and cooperation can turn a simple concern into a measurable improvement." },
+  {
+    q: "What was the main reason the transport committee collected feedback before changing the bus schedule?",
+    options: ["To understand how the existing timings affected students", "To remove every afternoon service", "To avoid speaking with drivers", "To replace the timetable with an examination plan"],
+    answer: 0,
+    why: "The passage explains that the committee gathered feedback to understand the effects of current timings before proposing a change.",
+    topic: "Reading comprehension",
+    difficulty: "foundation",
+    passage: "A college transport committee received several comments that the afternoon bus schedule did not match the end of some practical classes. Rather than changing the timetable immediately, the committee recorded class finishing times, asked students and drivers about common delays, and reviewed the available vehicles. It then proposed a small adjustment to two routes and tested the change for three weeks. The committee compared arrival records and invited further feedback before deciding whether to keep the new schedule. The process showed the value of gathering evidence, consulting the people affected and reviewing a change before making it permanent."
+  },
+  {
+    q: "Which evidence did the committee use to review the trial schedule?",
+    options: ["The colour of the buses", "Arrival records and further feedback", "The number of college subjects", "A list of examination results"],
+    answer: 1,
+    why: "The passage states that the committee compared arrival records and invited further feedback after the three-week trial.",
+    topic: "Reading comprehension",
+    difficulty: "intermediate",
+    passage: "A college transport committee received several comments that the afternoon bus schedule did not match the end of some practical classes. Rather than changing the timetable immediately, the committee recorded class finishing times, asked students and drivers about common delays, and reviewed the available vehicles. It then proposed a small adjustment to two routes and tested the change for three weeks. The committee compared arrival records and invited further feedback before deciding whether to keep the new schedule. The process showed the value of gathering evidence, consulting the people affected and reviewing a change before making it permanent."
+  },
+  {
+    q: "Which principle is best illustrated by the committee's approach?",
+    options: ["Make permanent changes before collecting information", "Avoid consulting people affected by a decision", "Test a practical change and review evidence before deciding", "Assume one complaint represents every passenger"],
+    answer: 2,
+    why: "The committee consulted affected people, tested a limited change and reviewed evidence before making a final decision.",
+    topic: "Reading comprehension",
+    difficulty: "advanced",
+    passage: "A college transport committee received several comments that the afternoon bus schedule did not match the end of some practical classes. Rather than changing the timetable immediately, the committee recorded class finishing times, asked students and drivers about common delays, and reviewed the available vehicles. It then proposed a small adjustment to two routes and tested the change for three weeks. The committee compared arrival records and invited further feedback before deciding whether to keep the new schedule. The process showed the value of gathering evidence, consulting the people affected and reviewing a change before making it permanent."
+  },
 
 ];
 
