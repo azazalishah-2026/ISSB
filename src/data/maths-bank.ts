@@ -1,4 +1,4 @@
-import type { Mcq } from "./question-types";
+import type { Mcq } from "./question-types.ts";
 
 export const MATHS: Mcq[] = [
   { q: "What is 25% of 240?", options: ["40", "50", "60", "80"], answer: 2, why: "25% is one quarter; 240 ÷ 4 = 60." , topic: "Percentages", difficulty: "foundation" },
