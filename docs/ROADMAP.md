@@ -2071,3 +2071,16 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Add independently reviewed Urdu passage exercises and practice items in a later content batch.
 
 **Status:** Urdu communication lessons and regression coverage are committed and CI-validated on the ISSB working branch. The matching preview build remains in progress. This does not complete the wider curriculum audit or release gate. No production deployment, database migration, main-branch merge or learner-data change was made.
+
+
+## 2026-12-29 — English and general-knowledge answer-key audit expansion
+
+- [x] Reviewed the full English bank structure: 76 questions, including 11 passage-based comprehension questions.
+- [x] Spot-checked grammar, vocabulary, punctuation, modifier, tense, reported-speech and comprehension keys.
+- [x] Reviewed all 107 general-knowledge stems and answer selections for basic internal consistency; this is a manual review, not a substitute for external source verification of every factual claim.
+- [x] Confirmed the KP population question labels its figure as a 2023 census result and explicitly warns that it is not a current estimate.
+- [x] Added regression checks for 11 additional English grammar/comprehension items and 19 general-knowledge facts, plus the dated census-source guard.
+- [ ] Run CI and confirm the matching preview.
+- [ ] Continue primary-source verification for all 107 general-knowledge claims and all remaining English answer keys.
+
+**Status:** Expanded answer-key spot-checks and regression tests are committed to the ISSB working branch. CI/preview verification is pending. No production deployment, production database change, migration or main-branch merge was made.
