@@ -76,7 +76,7 @@ test("interview curriculum includes varied, original and honest self-reflection 
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 457);
+  assert.equal(all.length, 462);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -108,7 +108,7 @@ test("English reading comprehension covers stand-alone and multi-question passag
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 457);
+  assert.equal(enriched.length, 462);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -621,7 +621,7 @@ test("advanced quantitative aptitude set has checked calculations and topic cove
   for (const topic of ["Scale and proportion", "Mensuration", "Ratios and ages"]) {
     assert.ok(MATHS.some((question) => question.topic === topic), topic);
   }
-  assert.equal(MATHS.length, 93);
+  assert.equal(MATHS.length, 98);
 });
 
 test("latest quantitative aptitude batch has independently checked calculations", () => {
@@ -641,6 +641,23 @@ test("latest quantitative aptitude batch has independently checked calculations"
     assert.equal(question.options[question.answer], expected, stem);
     assert.ok(question.why.length > 35, stem);
     assert.ok(question.topic && question.difficulty, stem);
+  }
+});
+
+test("multi-table data-interpretation questions have checked calculations", () => {
+  const checks: [string, string][] = [
+    ["A school records attendance in three classes", "Class C"],
+    ["A school records attendance: Class A 36/40", "Class C"],
+    ["A shop records weekly sales: Monday Rs. 4,500", "Rs. 20,000"],
+    ["By what percentage did sales rise from Wednesday to Thursday", "100%"],
+    ["A transport survey records 18 learners travelling by bus", "3/10"],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = MATHS.find((item) => item.q.includes(stem));
+    assert.ok(question, "missing multi-table data item: " + stem);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.why.length > 25, stem);
+    assert.equal(question.topic, "Data interpretation", stem);
   }
 });
 
