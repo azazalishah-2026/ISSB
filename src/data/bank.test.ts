@@ -208,7 +208,7 @@ test("Pakistan Movement chronology questions have independently checked answers 
     assert.ok(question, `missing Pakistan Movement question: ${stem}`);
     assert.equal(question.options[question.answer], expected, stem);
     assert.ok(question.sources?.some((source) =>
-      source.url.includes("pakemb.de") || source.url.includes("na.gov.pk")
+      source.url.includes("pakemb.de") || source.url.includes("na.gov.pk") || source.url.includes("pakhcnewdelhi.org.pk")
     ), stem);
   }
 });
