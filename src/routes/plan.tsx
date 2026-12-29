@@ -57,13 +57,13 @@ function StudyPlanPage() {
   }
 
   if (authPending) return <div className="skeleton h-56 rounded-3xl" />;
-  if (!signedIn) return <div><PageTitle kicker="YOUR ROUTINE" title="Build a study plan" lede="Sign in to save a personal 7, 14 or 30-day schedule and its check-ins." /><Link to="/login" className="btn-primary">Sign in to save your plan <ArrowRight className="size-4" /></Link></div>;
+  if (!signedIn) return <div><PageTitle kicker="YOUR ROUTINE" title="Build a study plan" lede="Sign in to save a personal 7, 14, 30 or 45-day schedule and its check-ins." /><Link to="/login" className="btn-primary">Sign in to save your plan <ArrowRight className="size-4" /></Link></div>;
 
   return <div className="space-y-7">
     <PageTitle kicker="PERSONAL LEARNING PATH" title="A plan you can actually follow" lede="Choose a time horizon, then complete short learning tasks at your own pace. This is a study planner, not an official ISSB timetable." />
     {error ? <p role="alert" className="rounded-xl border border-bad/30 bg-bad/10 p-3 text-sm text-bad">{error}</p> : null}
     {message ? <p className="rounded-xl border border-good/30 bg-good/10 p-3 text-sm text-good">{message}</p> : null}
-    <section className="grid gap-3 md:grid-cols-3">
+    <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {PLAN_OPTIONS.map((option) => <button key={option.code} type="button" onClick={() => setCode(option.code)} className={`action-card p-4 text-left ${code === option.code ? "border-primary/60 bg-primary/5" : ""}`}>
         <div className="flex items-center justify-between"><span className="rounded-xl bg-primary/10 p-2 text-primary"><CalendarDays className="size-5" /></span>{code === option.code ? <CheckCircle2 className="size-5 text-primary" /> : null}</div>
         <p className="mt-4 font-display text-lg font-extrabold">{option.title}</p>
