@@ -76,7 +76,7 @@ test("interview curriculum includes varied, original and honest self-reflection 
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 444);
+  assert.equal(all.length, 452);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -108,7 +108,7 @@ test("English reading comprehension covers stand-alone and multi-question passag
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 444);
+  assert.equal(enriched.length, 452);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -336,7 +336,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
 
 test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 444);
+  assert.equal(all.length, 452);
   for (const question of all) {
     assert.ok(question.topic && question.topic.trim().length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -621,7 +621,27 @@ test("advanced quantitative aptitude set has checked calculations and topic cove
   for (const topic of ["Scale and proportion", "Mensuration", "Ratios and ages"]) {
     assert.ok(MATHS.some((question) => question.topic === topic), topic);
   }
-  assert.equal(MATHS.length, 80);
+  assert.equal(MATHS.length, 88);
+});
+
+test("latest quantitative aptitude batch has independently checked calculations", () => {
+  const checks: [string, string][] = [
+    ["fair coin is tossed twice", "1/2"],
+    ["Tap A can fill a tank in 6 hours", "2 hours"],
+    ["train 180 metres long passes a stationary pole", "12 seconds"],
+    ["side of a square is 10 cm", "10√2 cm"],
+    ["20 students have an average score of 60", "66"],
+    ["increases by 20% and then decreases by 20%", "4% decrease"],
+    ["Rs. 2,400 is divided", "Rs. 1,500"],
+    ["Solve 3(2x − 1) = 21", "4"],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = MATHS.find((item) => item.q.includes(stem));
+    assert.ok(question, "missing new quantitative item: " + stem);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.why.length > 35, stem);
+    assert.ok(question.topic && question.difficulty, stem);
+  }
 });
 
 test("English reading-comprehension passages and answer keys are complete", () => {
