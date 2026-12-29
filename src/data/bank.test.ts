@@ -943,8 +943,15 @@ test("foundational GK references are mapped to claim-relevant government and pri
   assert.ok(sourceFor("Tirich Mir belongs")[0].url.includes("Provincial-Census-Report-2023-KP.pdf"));
 
   const parliament = sourceFor("Article 50 of Pakistan's Constitution");
-  assert.ok(parliament[0].label.includes("Composition of Parliament"));
+  assert.ok(parliament[0].label.includes("consolidated text"));
+  assert.ok(parliament[0].url.includes("pakistancode.gov.pk"));
   assert.ok(!parliament[0].label.includes("Article 9"));
+
+  for (const stem of ["Article 10A", "Article 14", "Article 90", "Article 91", "Article 129", "Article 140A", "Article 153", "Article 154", "Article 160", "Article 175"]) {
+    const sources = sourceFor(stem);
+    assert.ok(sources.some((source) => source.url === "https://pakistancode.gov.pk/pdffiles/administrator9d8e2ecc414c6d3371ac41114b61a2c4.pdf"), stem);
+    assert.ok(sources.some((source) => source.label.includes("27th Amendment 2025")), stem);
+  }
 
   for (const [index, question] of GK.slice(0, 20).entries()) {
     assert.ok(question.sources?.length, `foundational GK item ${index + 1} lacks a source`);
