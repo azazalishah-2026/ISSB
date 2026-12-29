@@ -76,7 +76,7 @@ test("interview curriculum includes varied, original and honest self-reflection 
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 462);
+  assert.equal(all.length, 469);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -108,7 +108,7 @@ test("English reading comprehension covers stand-alone and multi-question passag
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 462);
+  assert.equal(enriched.length, 469);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -621,7 +621,7 @@ test("advanced quantitative aptitude set has checked calculations and topic cove
   for (const topic of ["Scale and proportion", "Mensuration", "Ratios and ages"]) {
     assert.ok(MATHS.some((question) => question.topic === topic), topic);
   }
-  assert.equal(MATHS.length, 98);
+  assert.equal(MATHS.length, 105);
 });
 
 test("latest quantitative aptitude batch has independently checked calculations", () => {
@@ -641,6 +641,38 @@ test("latest quantitative aptitude batch has independently checked calculations"
     assert.equal(question.options[question.answer], expected, stem);
     assert.ok(question.why.length > 35, stem);
     assert.ok(question.topic && question.difficulty, stem);
+  }
+});
+
+test("quantitative curriculum retains coverage across core and extended aptitude topics", () => {
+  const requiredTopics = [
+    "Arithmetic", "Fractions", "Decimal operations", "Percentages", "Ratios",
+    "Averages", "Statistics", "Algebra", "Algebraic inequalities", "Geometry",
+    "Mensuration", "Speed, distance and time", "Work and time", "Probability",
+    "Simple interest", "Compound interest", "Profit and loss", "Data interpretation",
+    "Sets", "Coordinate geometry", "Direct proportion", "Trigonometry",
+  ];
+  const present = new Set(MATHS.map((question) => question.topic));
+  for (const topic of requiredTopics) {
+    assert.ok(present.has(topic) || [...present].some((value) => value.startsWith(topic)), "missing quantitative topic: " + topic);
+  }
+});
+
+test("new quantitative extension questions have independently checked answer keys", () => {
+  const checks: [string, string][] = [
+    ["Sets A = {1, 2, 3, 4}", "2"],
+    ["Find the midpoint of the line segment", "(4, 6)"],
+    ["Solve the inequality 3x + 2", "x < 4"],
+    ["Five kilograms of rice cost", "Rs. 1,200"],
+    ["A data set contains 4, 7, 9, 13 and 17", "13"],
+    ["the side opposite a 30° angle", "1/2"],
+    ["A student's savings were Rs. 2,500", "60%"],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = MATHS.find((item) => item.q.includes(stem));
+    assert.ok(question, "missing quantitative extension item: " + stem);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.why.length > 25, stem);
   }
 });
 
