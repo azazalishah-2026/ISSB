@@ -28,6 +28,25 @@ test("all eight academy courses have a complete original six-lesson outline", ()
   }
 });
 
+test("ISSB communication course includes Urdu expression, comprehension and bilingual discussion", () => {
+  const course = COURSE_CURRICULA.find((item) => item.slug === "communication-and-teamwork");
+  assert.ok(course);
+  const lessons = new Map(course.lessons.map((lesson) => [lesson.key, lesson]));
+  for (const key of ["urdu-expression", "urdu-comprehension", "bilingual-communication", "urdu-discussion"]) {
+    const lesson = lessons.get(key);
+    assert.ok(lesson, `missing Urdu communication lesson: ${key}`);
+    assert.ok(lesson.title.length > 5);
+    assert.ok(lesson.summary.length > 10);
+    assert.ok(lesson.points.length >= 4);
+    assert.ok(lesson.points.every((point) => point.trim().length > 10));
+  }
+  const urduContent = ["urdu-expression", "urdu-comprehension", "bilingual-communication", "urdu-discussion"]
+    .map((key) => lessons.get(key)!.points.join(" "))
+    .join(" ");
+  assert.match(urduContent, /[\u0600-\u06FF]/, "Urdu lessons should include readable Urdu-script guidance");
+  assert.ok(urduContent.includes("اپنے الفاظ") || urduContent.includes("فطری انداز"));
+});
+
 test("knowledge atlas contains distinct topic cards with facts and practice questions", () => {
   assert.ok(KNOWLEDGE_TOPICS.length >= 12);
   const slugs = KNOWLEDGE_TOPICS.map((topic) => topic.slug);
