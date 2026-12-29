@@ -76,7 +76,7 @@ test("interview curriculum includes varied, original and honest self-reflection 
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 442);
+  assert.equal(all.length, 444);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -252,6 +252,8 @@ test("original non-verbal visual diagrams are mapped to supported accessible ren
     ["Each row follows the same cycle", "shape-matrix"],
     ["A cube net has face A in the centre", "cube-net"],
     ["The target is a right-angled triangle", "embedded-figure"],
+    ["A die is shown in two positions", "dice-views"],
+    ["In the dot matrix, each row increases", "number-matrix"],
   ];
   assert.equal(NONVERBAL.filter((question) => question.visual).length, expected.length);
   for (const [stem, visual] of expected) {
@@ -288,7 +290,7 @@ test("expanded English, quantitative aptitude and intelligence banks cover named
     [ENGLISH, 55, ["Subject-verb agreement", "Articles", "Prepositions", "Active and passive voice", "Reported speech", "Conditionals", "Parts of speech", "Punctuation", "Vocabulary", "Comparison"]],
     [MATHS, 56, ["Percentages", "Fractions", "Unitary method", "Algebra", "Speed, distance and time", "Ratios", "Geometry", "Statistics", "Simple interest", "Work and time", "Probability"]],
     [VERBAL, 71, ["Number series", "Letter series", "Coding and decoding", "Logical deduction", "Alphabetical order", "Blood relations", "Calendar reasoning", "Analogies", "Direction sense"]],
-    [NONVERBAL, 59, ["Visual sequences", "Rotation", "Cube reasoning", "Spatial counting", "Paper folding", "Symmetry", "Cube counting", "Position patterns", "Mirror images", "Figure matrices", "Cube nets", "Embedded figures"]],
+    [NONVERBAL, 61, ["Visual sequences", "Rotation", "Cube reasoning", "Spatial counting", "Paper folding", "Symmetry", "Cube counting", "Position patterns", "Mirror images", "Figure matrices", "Cube nets", "Embedded figures", "Dice orientation", "Multi-rule matrices"]],
     [ICT, 13, ["ICT fundamentals", "Hardware and software", "Computer hardware", "Memory and storage", "Operating systems", "Computer networks", "Internet and networking", "Web and internet", "Cyber safety", "Data management and safety"]],
   ] as const;
   for (const [bank, minimum, topics] of expected) {
@@ -334,7 +336,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
 
 test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 442);
+  assert.equal(all.length, 444);
   for (const question of all) {
     assert.ok(question.topic && question.topic.trim().length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -708,6 +710,8 @@ test("new verbal and non-verbal reasoning additions have curated answer keys", (
     ["3 × 3 grid has all nine cells", "1"],
     ["cut into 5 × 5 × 5 equal cubes. How many small cubes have exactly one painted face", "54"],
     ["rotated 360 degrees around its centre", "Same as its starting orientation"],
+    ["A die is shown in two positions", "4"],
+    ["In the dot matrix, each row increases", "5"],
   ];
   for (const [stem, answer] of visualChecks) {
     const question = NONVERBAL.find((item) => item.q.includes(stem));
