@@ -1945,7 +1945,7 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Covered totals, highest-value comparison, percentage increase, mean and ratio simplification.
 - [x] Added independent answer-key checks and explanation-length/topic assertions.
 - [x] Updated bank totals to 457 MCQs, including 93 mathematics questions.
-- [ ] Run full GitHub Actions tests, typecheck and build.
-- [ ] Confirm the matching Vercel preview reaches READY.
+- [x] GitHub Actions run #437 passed on commit 790b6ef1: 356 tests passed (200 script tests + 156 data/application tests), typecheck passed and production build passed.
+- [x] Matching Vercel preview reached READY for commit 790b6ef1 (preview only).
 
-**Status:** Source and test changes committed on the working branch; validation pending. Preview only; no production deployment, database migration, main-branch merge or learner-data change.
+**Status:** Source and test changes committed; automated validation passed and preview is READY. Android viewport inspection remains open. Preview only; no production deployment, database migration, main-branch merge or learner-data change.
