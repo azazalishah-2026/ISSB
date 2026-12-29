@@ -665,6 +665,13 @@ export const MATHS: Mcq[] = [
   { q: "Rs. 2,400 is divided between two people in the ratio 3:5. How much does the person with the larger share receive?", options: ["Rs. 900", "Rs. 1,200", "Rs. 1,500", "Rs. 1,800"], answer: 2, why: "There are 8 equal parts. One part is 2,400 ÷ 8 = Rs. 300. The larger share is 5 × 300 = Rs. 1,500.", topic: "Ratios", difficulty: "foundation" },
   { q: "Solve 3(2x − 1) = 21. What is the value of x?", options: ["3", "4", "5", "6"], answer: 1, why: "Divide by 3 to get 2x − 1 = 7. Add 1: 2x = 8, so x = 4.", topic: "Algebra", difficulty: "foundation" },
 
+
+  { q: "A library records books borrowed as follows: January 120, February 150, March 180 and April 150. How many books were borrowed in total?", options: ["540", "570", "600", "620"], answer: 2, why: "Add the four monthly values: 120 + 150 + 180 + 150 = 600 books.", topic: "Data interpretation", difficulty: "foundation" },
+  { q: "Using the library data (January 120, February 150, March 180, April 150), in which month were the most books borrowed?", options: ["January", "February", "March", "April"], answer: 2, why: "March has 180 books, the largest value in the four-month data set.", topic: "Data interpretation", difficulty: "foundation" },
+  { q: "Library borrowing rose from 120 books in January to 180 in March. What was the percentage increase?", options: ["25%", "40%", "50%", "60%"], answer: 2, why: "The increase is 180 − 120 = 60. Percentage increase = (60 ÷ 120) × 100 = 50%.", topic: "Data interpretation", difficulty: "intermediate" },
+  { q: "The library borrowed 120, 150, 180 and 150 books from January to April. What was the average number borrowed per month?", options: ["140", "145", "150", "155"], answer: 2, why: "The total is 600 books across four months. Average = 600 ÷ 4 = 150 books.", topic: "Data interpretation", difficulty: "intermediate" },
+  { q: "In the library data, February had 150 books borrowed and April also had 150. What is the ratio of February to April borrowing in simplest form?", options: ["1:2", "2:1", "1:1", "3:2"], answer: 2, why: "Both months recorded 150 books. The ratio 150:150 simplifies to 1:1.", topic: "Data interpretation", difficulty: "foundation" },
+
 ];
 
 export const SCIENCE: Mcq[] = [
