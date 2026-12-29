@@ -213,25 +213,26 @@ test("Pakistan Movement chronology questions have independently checked answers 
   }
 });
 
-test("Pakistan Movement 1928–1949 chronology items retain focused source mappings", () => {
-  const sourceChecks: [string, string][] = [
-    ["Who chaired the committee that prepared the Nehru Report of 1928?", "nihcr.edu.pk"],
-    ["How many Round Table Conferences on India's constitutional future", "pakhcnewdelhi.org.pk"],
-    ["Which major political leader represented the Indian National Congress at the Second Round Table Conference", "na.gov.pk"],
-    ["Which political organisation reorganised itself under Muhammad Ali Jinnah's leadership after his return to India in 1934?", "pakhcnewdelhi.org.pk"],
-    ["In the 1945–46 elections, how many Muslim seats in the Central Legislature", "pakemb.de"],
-    ["Where did the All-India Muslim League hold its convention of newly elected central and provincial legislators", "pakemb.de"],
-    ["In which month and year was the Interim Government formed", "pakemb.de"],
-    ["On what date did the Indian Independence Act 1947 receive Royal Assent?", "legislation.gov.uk"],
-    ["On 11 August 1947, what office did Muhammad Ali Jinnah assume", "na.gov.pk"],
-    ["Which important national symbol was formally approved by Pakistan's first Constituent Assembly", "na.gov.pk"],
-    ["What special committee did Pakistan's first Constituent Assembly appoint on 12 August 1947?", "na.gov.pk"],
-    ["Who was sworn in as Pakistan's first Governor-General on 15 August 1947?", "na.gov.pk"],
-    ["Who introduced the Objectives Resolution in Pakistan's first Constituent Assembly on 7 March 1949?", "na.gov.pk"],
+test("Pakistan Movement 1928–1949 chronology items retain correct answers and focused sources", () => {
+  const checks: [string, string, string][] = [
+    ["Who chaired the committee that prepared the Nehru Report of 1928?", "Motilal Nehru", "nihcr.edu.pk"],
+    ["How many Round Table Conferences on India's constitutional future", "Three", "pakhcnewdelhi.org.pk"],
+    ["Which major political leader represented the Indian National Congress at the Second Round Table Conference", "Mahatma Gandhi", "na.gov.pk"],
+    ["Which political organisation reorganised itself under Muhammad Ali Jinnah's leadership after his return to India in 1934?", "All-India Muslim League", "pakhcnewdelhi.org.pk"],
+    ["In the 1945–46 elections, how many Muslim seats in the Central Legislature", "All 30", "pakemb.de"],
+    ["Where did the All-India Muslim League hold its convention of newly elected central and provincial legislators", "Delhi", "pakemb.de"],
+    ["In which month and year was the Interim Government formed", "October 1946", "pakemb.de"],
+    ["On what date did the Indian Independence Act 1947 receive Royal Assent?", "18 July 1947", "legislation.gov.uk"],
+    ["On 11 August 1947, what office did Muhammad Ali Jinnah assume", "President of the Constituent Assembly", "na.gov.pk"],
+    ["Which important national symbol was formally approved by Pakistan's first Constituent Assembly", "The National Flag", "na.gov.pk"],
+    ["What special committee did Pakistan's first Constituent Assembly appoint on 12 August 1947?", "Committee on Fundamental Rights of Citizens and Minorities", "na.gov.pk"],
+    ["Who was sworn in as Pakistan's first Governor-General on 15 August 1947?", "Muhammad Ali Jinnah", "na.gov.pk"],
+    ["Who introduced the Objectives Resolution in Pakistan's first Constituent Assembly on 7 March 1949?", "Liaquat Ali Khan", "na.gov.pk"],
   ];
-  for (const [stem, domain] of sourceChecks) {
+  for (const [stem, expectedAnswer, domain] of checks) {
     const question = GK.find((item) => item.q.includes(stem));
-    assert.ok(question, `missing chronology source check: ${stem}`);
+    assert.ok(question, `missing chronology check: ${stem}`);
+    assert.equal(question.options[question.answer], expectedAnswer, `${stem}: answer key`);
     assert.ok(question.sources?.some((source) => source.url.includes(domain)), `${stem}: expected source domain ${domain}`);
   }
 });
