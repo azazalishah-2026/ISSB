@@ -2059,3 +2059,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Complete non-production 45-day persistence testing and real Android learner-flow testing.
 
 **Status:** The official-source baseline and honest coverage matrix are documented. This is an audit baseline, not a claim that all ISSB topics are complete or that the platform is release-ready. No production database, migration, production deployment, main-branch merge or learner data was changed. CSS remains locked.
+
+
+## 2026-12-29 — Urdu and bilingual communication expansion
+
+- [x] Expanded the existing ISSB communication course with four original lessons: clear Urdu expression, Urdu reading comprehension, meaning-preserving Urdu/English communication and respectful Urdu discussion.
+- [x] Kept the guidance focused on authentic expression, evidence, listening and respectful participation rather than memorised scripts.
+- [x] Added regression tests for all four lessons, required learning points and Urdu-script content.
+- [ ] Validate the code and tests through GitHub Actions and check the matching Vercel preview.
+- [ ] Add independently reviewed Urdu passage exercises and practice items in a later content batch.
+
+**Status:** Urdu communication lessons and regression coverage are committed to the ISSB working branch. CI and preview verification are pending. This does not complete the wider curriculum audit or release gate. No production deployment, database migration, main-branch merge or learner-data change was made.
