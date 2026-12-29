@@ -323,6 +323,7 @@ export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "inter
   const [done, setDone] = useState(false);
   const [saveMsg, setSaveMsg] = useState("");
   const saved = useRef(false);
+  const questionOutcomes = useRef<string[]>([]);
   const step = steps[i];
   const topics = getPracticeTopics(kind);
   const canChooseTopic = topics.length > 0 && i === 0 && scores.length === 0 && picked === null && text.trim() === "" && !done;
@@ -366,7 +367,7 @@ export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "inter
     }
     try {
       await saveAttempt({
-        data: { kind, score: avg, total: all.length, detail: (topic ? "topic:" + topic + "\n" : "") + notes.slice(0, 6).join(" ") },
+        data: { kind, score: avg, total: all.length, detail: (topic ? "topic:" + topic + "\n" : "") + notes.slice(0, 6).join(" ") + (questionOutcomes.current.length ? "\nquestion_results:" + questionOutcomes.current.join(",") : "") },
       });
       setSaveMsg("Your result has been saved to your learning record.");
     } catch {
@@ -474,7 +475,7 @@ export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "inter
               );
             })}
           </div>
-          {step.seconds != null && left === 0 && picked == null ? <div className="mt-4"><p className="text-sm text-bad">Time is up for this question.</p><div className="mt-3"><Btn onClick={() => pushScore(0, `Timed out: ${step.q.topic ?? step.title}`)}>Continue</Btn></div></div> : null}
+          {step.seconds != null && left === 0 && picked == null ? <div className="mt-4"><p className="text-sm text-bad">Time is up for this question.</p><div className="mt-3"><Btn onClick={() => { questionOutcomes.current.push(`${step.q.id ?? "legacy"}:timeout`); pushScore(0, `Timed out: ${step.q.topic ?? step.title}`); }}>Continue</Btn></div></div> : null}
           {picked != null ? (
             <>
               <p className="mt-4 text-sm text-muted">{step.q.why}</p>
@@ -483,7 +484,7 @@ export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "inter
                 <ul className="mt-2 space-y-1">{step.q.sources.map((source) => <li key={source.url}><a className="text-xs font-semibold text-primary underline" href={source.url} target="_blank" rel="noreferrer">{source.label}</a></li>)}</ul>
               </div> : null}
               <div className="mt-4">
-                <Btn onClick={() => pushScore(picked === step.q.answer ? 100 : 0)}>Next</Btn>
+                <Btn onClick={() => { const correct = picked === step.q.answer; questionOutcomes.current.push(`${step.q.id ?? "legacy"}:${correct ? "correct" : "incorrect"}`); pushScore(correct ? 100 : 0); }}>Next</Btn>
               </div>
             </>
           ) : null}
