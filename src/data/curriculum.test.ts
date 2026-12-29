@@ -6,6 +6,7 @@ import {
   curriculumNodeById,
   knowledgeTopicBySlug,
 } from "./curriculum.ts";
+import { getPracticeTopics } from "../lib/issb/topic-practice.ts";
 
 test("curriculum registry has unique stable node IDs and complete navigation metadata", () => {
   const ids = CURRICULUM_NODES.map((node) => node.id);
@@ -38,6 +39,12 @@ test("ISSB and CSS curriculum mappings remain distinct while sharing foundationa
   assert.ok(practice.length > 0, "practice topics should be represented in the curriculum");
   assert.ok(practice.every((node) => node.sourceCount > 0 && node.route === "/practice"));
   assert.ok(practice.every((node) => node.tracks.length === 1 && node.tracks[0] === "issb"), "CSS practice mapping stays locked until its release gate");
+  for (const kind of ["verbal", "nonverbal", "gk", "english", "maths", "science", "ict"] as const) {
+    for (const topic of getPracticeTopics(kind)) {
+      assert.ok(practice.some((node) => node.sourceSlug === `${kind}:${topic}`), `missing curriculum practice node: ${kind}:${topic}`);
+    }
+  }
+
 
   assert.ok(issb.every((node) => node.tracks.includes("issb")));
 });
