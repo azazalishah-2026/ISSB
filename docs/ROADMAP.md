@@ -2138,5 +2138,15 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added claim-source regression checks for the corrected mappings and HTTPS source presence in the first 20 GK items.
 - [x] Added the detailed audit note in `docs/ISSB-CURRICULUM-COVERAGE-AUDIT.md`.
 - [ ] Continue exact claim-to-source verification for the remaining 87 GK items; source presence is not equivalent to factual validation.
-- [ ] CI #530 is running for the new GK source regression tests; record success only after all test, typecheck, build and PGlite asset-check steps complete.
+- [x] CI #530 exposed a test expectation mismatch for the Article 50 source label; the source was strengthened to the National Assembly of Pakistan's Parliament composition page and the regression assertion was corrected.
 - [ ] New Vercel Preview deployment remains blocked by the daily deployment API quota; no live Preview or production deployment is claimed.
+
+
+### GK source audit CI result
+
+- [x] GitHub Actions run #534 passed on commit `6ec5cce48a0b420c825a6a9cc722f9cb26f6b2d3`.
+- [x] 200 application tests passed and 172 data-bank tests passed; zero failures.
+- [x] TypeScript typecheck passed.
+- [x] Production build passed.
+- [x] PGlite runtime asset check passed.
+- [ ] Live Preview verification remains blocked until Vercel's deployment API quota resets; no deployment or production change was made.
