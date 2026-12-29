@@ -126,11 +126,22 @@ test("new enriched questions include topic, difficulty and valid reference URLs 
     }
   }
   const sourced = enriched.filter((question) => question.sources?.length);
-  assert.equal(sourced.length, 109);
+  assert.equal(sourced.length, 129);
 });
 
 
 
+
+test("every General Knowledge question has a traceable reference source", () => {
+  assert.equal(GK.length, 107);
+  for (const question of GK) {
+    assert.ok(question.sources && question.sources.length > 0, `missing source: ${question.q}`);
+    for (const source of question.sources) {
+      assert.ok(source.label.length > 8, question.q);
+      assert.ok(source.url.startsWith("https://"), question.q);
+    }
+  }
+});
 
 test("Pakistan constitutional rights and institutions questions match the cited official Constitution", () => {
   const checks: [string, string][] = [
