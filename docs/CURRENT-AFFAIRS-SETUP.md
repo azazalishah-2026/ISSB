@@ -21,11 +21,12 @@ The production-only, encrypted `CRON_SECRET` has been configured in the Vercel p
 
 1. Confirm the exact production PostgreSQL project and branch.
 2. Take a provider backup/snapshot and verify a restore path.
-3. Review the complete `migrations/0004_current_affairs.sql` file. CI also runs an isolated PGLite test of the migration's SQL, uniqueness constraint, feature-flag preservation and re-application behavior; this does not replace the provider-backed rehearsal in step 4.
+3. Review the complete `migrations/0004_current_affairs.sql` file. CI also runs an isolated PGLite test of the migration's SQL, uniqueness constraint, feature-flag preservation, disabled fresh-install default and re-application behavior; this does not replace the provider-backed rehearsal in step 4.
 4. Apply the migration explicitly to a non-production database first. Test the article archive and sync-run tables there.
 5. Only after the non-production test succeeds, apply migration 0004 to the intended production database using the separately approved migration process. The normal `npm run build` does not apply migrations. The manual runner is `MIGRATIONS_APPROVED=true npm run db:migrate`; it refuses a configured `DATABASE_URL` unless that exact acknowledgement is supplied. This acknowledgement does not replace target verification, backup/restore confirmation or explicit production authorization.
 6. In Vercel Project Settings → Environment Variables, set `CURRENT_AFFAIRS_SYNC_ENABLED=true` for **Production** only, then redeploy the production branch.
-7. Confirm the next scheduled POST is accepted and check the latest row in `current_affairs_sync_runs`.
+7. Enable the owner feature-control row for `current-affairs` only after the migration and archive read checks pass.
+8. Confirm the next scheduled POST is accepted and check the latest row in `current_affairs_sync_runs`.
 
 The schedule runs at 01:00 UTC (06:00 Pakistan Standard Time). It is one daily schedule on the existing Hobby project; no plan upgrade or paid infrastructure has been added.
 
