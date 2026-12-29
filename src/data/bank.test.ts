@@ -654,7 +654,7 @@ test("quantitative curriculum retains coverage across core and extended aptitude
   ];
   const present = new Set(MATHS.map((question) => question.topic));
   for (const topic of requiredTopics) {
-    assert.ok(present.has(topic) || [...present].some((value) => value.startsWith(topic)), "missing quantitative topic: " + topic);
+    assert.ok(present.has(topic) || [...present].some((value) => value?.startsWith(topic)), "missing quantitative topic: " + topic);
   }
 });
 
