@@ -2127,3 +2127,16 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] A new Preview deployment could not be created: Vercel returned HTTP 402 `payment_required`, stating the free-plan API deployment quota (more than 100 deployments) is exhausted and resets in 24 hours.
 - [ ] Do not retry deployment creation until the quota resets or the account owner resolves the Vercel plan/quota requirement.
 - [ ] The previous READY Preview still contains the old auth guard and remains broken; it must not be presented as the corrected build.
+
+
+## 2026-12-29 — Foundational GK source mapping
+
+- [x] Replaced the inaccessible/less suitable capital-list reference with the official Türkiye Ministry of Interior countries-and-capitals list for the seven world-capital questions using that source.
+- [x] Replaced the Brazil capital reference with the Government of Brazil's Brasília profile.
+- [x] Corrected the PBS KP census report URL for Peshawar and Tirich Mir.
+- [x] Corrected the Constitution source label attached to the Article 50 Parliament question.
+- [x] Added claim-source regression checks for the corrected mappings and HTTPS source presence in the first 20 GK items.
+- [x] Added the detailed audit note in `docs/ISSB-CURRICULUM-COVERAGE-AUDIT.md`.
+- [ ] Continue exact claim-to-source verification for the remaining 87 GK items; source presence is not equivalent to factual validation.
+- [ ] CI #530 is running for the new GK source regression tests; record success only after all test, typecheck, build and PGlite asset-check steps complete.
+- [ ] New Vercel Preview deployment remains blocked by the daily deployment API quota; no live Preview or production deployment is claimed.
