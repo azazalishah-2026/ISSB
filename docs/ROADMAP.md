@@ -1907,8 +1907,8 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added three original, answer-explained non-verbal items: a 3×3 shape matrix, a cube-net folding question and an embedded-figure comparison.
 - [x] Added dedicated SVG renderers with accessible labels for all three new visual types.
 - [x] Added regression coverage for the three renderer mappings and updated question-bank totals.
-- [ ] Re-run full CI (tests, typecheck and build) on the latest commit.
-- [ ] Confirm the matching Vercel preview reaches READY and inspect the diagrams on a small Android viewport.
+- [x] Full CI passed on commit `73fe8844`: 354 tests passed (200 script tests + 154 data/application tests), typecheck passed and production build passed.
+- [x] Matching Vercel preview reached READY for commit `73fe8844` (preview only). [ ] Inspect the diagrams on a small Android viewport.
 - [ ] Continue with additional dice-orientation and multi-rule matrix items after the current validation gate.
 
-**Current authored MCQ bank target:** 442 total (71 verbal, 59 non-verbal, 107 general knowledge, 76 English, 80 mathematics, 36 science, 13 ICT). This is a source-code count, not a claim that every item has been browser-tested. Preview deployment only; no production deployment, database migration or learner-data change is part of this batch.
+**Current authored MCQ bank target:** 442 total (71 verbal, 59 non-verbal, 107 general knowledge, 76 English, 80 mathematics, 36 science, 13 ICT). This is a source-code count, not a claim that every item has been browser-tested. CI passed and the preview build is READY; Android viewport inspection remains open. Preview deployment only; no production deployment, database migration or learner-data change is part of this batch.
