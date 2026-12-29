@@ -331,7 +331,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
     ["how many Muslim seats in the Central Legislature", "All 30"],
     ["convention of newly elected central and provincial legislators", "Delhi"],
     ["Interim Government formed in British India", "October 1946"],
-    ["pass the Indian Independence Act 1947", "18 July 1947"],
+    ["receive Royal Assent", "18 July 1947"],
     ["what office did Muhammad Ali Jinnah assume by unanimous election", "President of the Constituent Assembly"],
     ["national symbol was formally approved", "The National Flag"],
     ["What special committee did Pakistan's first Constituent Assembly appoint", "Committee on Fundamental Rights of Citizens and Minorities"],
@@ -347,7 +347,8 @@ test("later Pakistan Movement and early state-formation questions have curated a
       source.url.includes("na.gov.pk") ||
       source.url.includes("senate.gov.pk") ||
       source.url.includes("pakhcnewdelhi.org.pk") ||
-      source.url.includes("nihcr.edu.pk")
+      source.url.includes("nihcr.edu.pk") ||
+      source.url.includes("legislation.gov.uk")
     ), stem);
   }
 });
