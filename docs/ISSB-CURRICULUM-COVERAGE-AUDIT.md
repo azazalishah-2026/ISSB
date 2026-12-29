@@ -151,3 +151,9 @@ The question identifying personal income tax as a direct tax previously linked o
 - Replaced broad Pakistan-history links with the Library of Congress country study and a Cambridge University Press historical study on Congress–League relations in 1937–39.
 - Added regression checks for the neutral stem, answer, balanced explanation and both focused sources.
 - The item presents the disagreement as one contributing factor in later mobilisation, not a complete explanation of the Pakistan Movement.
+
+### Pakistan Movement chronology — focused source regression coverage
+
+A focused regression suite now checks that the 1928–1949 chronology items keep topic-matched references: the Nehru Report item points to the National Institute of Historical and Cultural Research; Round Table Conference and Muslim League reorganisation items point to the Pakistan High Commission historical account; the Second Round Table Conference item points to the National Assembly Gazette; election and convention details use the Embassy of Pakistan historical account; the Indian Independence Act date uses the original UK legislation record; and the 1947 Constituent Assembly and Objectives Resolution items use National Assembly material.
+
+These checks validate that the intended source domains remain attached to the relevant questions. They do not establish that every historical interpretation is uncontested, nor do they replace a full source-text review of all GK items.
