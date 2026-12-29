@@ -1912,3 +1912,15 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Continue with additional dice-orientation and multi-rule matrix items after the current validation gate.
 
 **Current authored MCQ bank target:** 442 total (71 verbal, 59 non-verbal, 107 general knowledge, 76 English, 80 mathematics, 36 science, 13 ICT). This is a source-code count, not a claim that every item has been browser-tested. CI passed and the preview build is READY; Android viewport inspection remains open. Preview deployment only; no production deployment, database migration or learner-data change is part of this batch.
+
+## 2026-12-29 — Dice orientation and multi-rule matrix batch
+
+- [x] Added an original two-view dice-orientation problem with a worked opposite-face explanation.
+- [x] Added an original 3×3 dot matrix combining row and column progression rules.
+- [x] Added accessible SVG diagrams for both question types using constrained visual keys.
+- [x] Added answer-key and renderer regression checks; corrected an awkward legacy explanation in a cube-counting item.
+- [ ] Verify full GitHub Actions suite (tests, typecheck and build) on the latest code.
+- [ ] Verify the matching Vercel preview reaches READY.
+- [ ] Complete Android small-screen inspection of the visual practice runner.
+
+**Current authored MCQ bank target:** 444 total (71 verbal, 61 non-verbal, 107 general knowledge, 76 English, 80 mathematics, 36 science, 13 ICT). Automated checks and preview status are pending; this is not a production release. No database migration, production deployment, main-branch merge or learner-data change is included.
