@@ -2088,3 +2088,20 @@ A topic-label review of the active practice banks shows that both subjects alrea
 
 
 **CI correction note:** The first audit-test run exposed a test-selector wording mismatch (the expected question begins “Choose the word…”, while the selector omitted “Choose”). The underlying bank item was present and the new general-knowledge checks passed. The selector was corrected; rerun verification is pending.
+
+
+## 2026-12-29 — Preview 500 investigation, PGlite packaging fix and Urdu/GK expansion
+
+- [x] Investigated the reported HTTP 500 using Vercel deployment/runtime diagnostics. Historical error groups showed PGlite's `pglite.data` missing from the deployed function; the `DATABASE_URL` message also belonged to an older deployment, not the newest source revision.
+- [x] Added a Vite build plugin to copy PGlite `.data` and `.wasm` runtime assets beside Nitro's bundled `_libs` files in the Vercel function output.
+- [x] Added `scripts/check-pglite-runtime-assets.mjs` and wired it into CI after the production build, so missing assets fail verification rather than appearing only at runtime.
+- [x] GitHub Actions run #514 passed: full test suite, TypeScript typecheck, production build and the new PGlite asset-output check. Build log confirmed 3 PGlite runtime assets copied and verified.
+- [x] Matching Vercel preview reached READY for commit `ed72b48a799eafaccc2204d99ef11b537174b34b`.
+- [x] Added one original Urdu reading passage with four comprehension prompts and explained answers; regression tests cover its presence and inference question.
+- [x] Added reference metadata to 20 foundational General Knowledge questions and added a test requiring all 107 GK items to carry a traceable HTTPS source reference.
+- [ ] Independently open and verify each of the 20 newly attached references against its exact question; metadata presence alone is not proof of source support.
+- [ ] Complete source-by-source audit of the remaining 87 GK items and the remaining English answer keys.
+- [ ] Re-test the newest READY preview's live server response and database bootstrap. Vercel's previous runtime error groups refer to an older deployment; no fresh runtime error evidence has yet confirmed the new preview works end-to-end.
+- [ ] Complete safe non-production database persistence checks, mobile viewport inspection and learner-flow testing.
+
+**Status:** The PGlite asset packaging defect is addressed by a verified build-output copy step, and the latest branch preview is READY. CI validates the asset files exist in the actual Vercel function output. This is not yet proof of successful live database initialization or end-to-end learner use; user-side retest and remaining release gates are still required. No production deployment, production database change, migration application, main-branch merge or learner-data change was made. CSS remains locked.
