@@ -1968,7 +1968,16 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added seven original questions for set operations, coordinate geometry, linear inequalities, direct proportion, statistical range, right-triangle trigonometry and a second independent data set.
 - [x] Added curated answer-key regression checks and a topic-coverage guard so future additions do not silently remove core aptitude areas.
 - [x] Updated inventory assertions to 469 total MCQs and 105 mathematics MCQs.
-- [ ] Verify the full CI suite, typecheck and build for the latest branch commit.
-- [ ] Verify the corresponding Vercel preview reaches READY; mobile visual inspection remains pending.
+- [x] GitHub Actions run #449 passed on commit 93817a03: 200 script tests and 159 data/application tests passed; typecheck and production build passed.
+- [x] Matching Vercel preview reached READY for commit 93817a03 (preview only).
+- [ ] Inspect the updated practice content and diagrams on a small Android viewport; browser interaction review remains open.
 
-**Status:** Quantitative coverage expansion is committed to the ISSB development branch. Automated checks and preview verification are pending. The curriculum remains an academy preparation framework, not a claim that this is an official examination question list. No production deployment, database migration, main-branch merge or learner-data change.
+**Status:** Quantitative coverage expansion is validated in CI and its preview is READY. The curriculum is an academy preparation framework, not a claim that this is an official examination question list. No production deployment, database migration, main-branch merge or learner-data change.
+
+
+## Next architecture priority — modular curriculum content
+
+- [ ] Split the monolithic question bank into subject-level modules while preserving existing exports and drill behaviour.
+- [ ] Introduce stable content identifiers and a shared topic/curriculum registry before large-scale further expansion.
+- [ ] Add coverage checks that compare required learning outcomes against available lessons, examples and practice—not question counts alone.
+- [ ] Keep ISSB and CSS track mappings distinct while reusing shared foundational subjects and content where appropriate.
