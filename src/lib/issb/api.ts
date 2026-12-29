@@ -260,7 +260,7 @@ export const listPlanCheckins = createServerFn({ method: "GET" })
       where user_id = ${context.userId} and plan_code = ${plan[0].plan_code}
       order by day_number, task_key
     `;
-    return rows.map((r) => ({ dayNumber: Number(r.day_number), taskKey: r.task_key, completed: r.completed }));
+    return rows.map((r) => ({ dayNumber: Number(r.task_key.match(/day-(\\d+)-task-/)?.[1] ?? r.day_number), taskKey: r.task_key, completed: r.completed }));
   });
 
 export const setPlanCheckin = createServerFn({ method: "POST" })
@@ -268,17 +268,21 @@ export const setPlanCheckin = createServerFn({ method: "POST" })
   .validator((input: { dayNumber: number; taskKey: string; completed: boolean }) => input)
   .handler(async ({ context, data }) => {
     await assertActive(context.userId, "plans");
-    const dayNumber = Math.max(1, Math.min(30, Math.round(Number(data.dayNumber) || 1)));
+    const dayNumber = Math.max(1, Math.min(45, Math.round(Number(data.dayNumber) || 1)));
     const taskKey = (data.taskKey || "").trim().slice(0, 60);
     if (!/^[a-z0-9-]{2,60}$/.test(taskKey)) throw new Error("Invalid task identifier.");
     const sql = await getSql();
     const plan = await sql<{ plan_code: string; plan_days: number }>`
-      select plan_code, case plan_code when '7-day' then 7 when '14-day' then 14 else 30 end as plan_days
+      select plan_code, case plan_code when '7-day' then 7 when '14-day' then 14 when '30-day' then 30 when '45-day' then 45 else 30 end as plan_days
       from user_study_plans where user_id = ${context.userId}
     `;
-    if (!plan[0] || dayNumber > Number(plan[0].plan_days)) throw new Error("Choose a day inside your active study plan.");
+    const taskDay = Number(taskKey.match(/day-(\\d+)-task-/)?.[1] ?? dayNumber);
+    if (!plan[0] || dayNumber > Number(plan[0].plan_days) || taskDay !== dayNumber) throw new Error("Choose a day inside your active study plan.");
+    // The existing database constraint allows storage days 1–30. Keep the logical
+    // 31–45 day in the versioned task key and map it into the second 1–15 slot range.
+    const storageDayNumber = ((dayNumber - 1) % 30) + 1;
     await sql`insert into study_plan_checkins (user_id, plan_code, day_number, task_key, completed, updated_at)
-      values (${context.userId}, ${plan[0].plan_code}, ${dayNumber}, ${taskKey}, ${Boolean(data.completed)}, now())
+      values (${context.userId}, ${plan[0].plan_code}, ${storageDayNumber}, ${taskKey}, ${Boolean(data.completed)}, now())
       on conflict (user_id, plan_code, day_number, task_key) do update set completed = ${Boolean(data.completed)}, updated_at = now()`;
     return { ok: true as const };
   });
