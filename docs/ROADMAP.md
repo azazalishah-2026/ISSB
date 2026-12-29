@@ -1981,3 +1981,16 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Introduce stable content identifiers and a shared topic/curriculum registry before large-scale further expansion.
 - [ ] Add coverage checks that compare required learning outcomes against available lessons, examples and practice—not question counts alone.
 - [ ] Keep ISSB and CSS track mappings distinct while reusing shared foundational subjects and content where appropriate.
+
+
+## 2026-12-29 — Modular mathematics content foundation
+
+- [x] Extracted the mathematics question bank into `src/data/maths-bank.ts`.
+- [x] Centralized the shared MCQ schema in `src/data/question-types.ts`.
+- [x] Preserved the existing `MATHS` and `Mcq` public exports from `src/data/bank.ts` for backward compatibility.
+- [x] GitHub Actions run #456 passed: 200 script tests and 159 data/application tests; typecheck and production build passed.
+- [ ] Verify the matching Vercel preview for commit `bc31fe74` reaches READY.
+- [ ] Extract the remaining subject banks in small, independently tested steps.
+- [ ] Add stable question IDs and a curriculum registry before the next major content expansion.
+
+**Status:** Mathematics content is now independently maintainable without changing existing consumers. Automated validation passed; matching preview is still building. No production deployment, database migration, main-branch merge or learner-data change.
