@@ -1919,8 +1919,8 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Added an original 3×3 dot matrix combining row and column progression rules.
 - [x] Added accessible SVG diagrams for both question types using constrained visual keys.
 - [x] Added answer-key and renderer regression checks; corrected an awkward legacy explanation in a cube-counting item.
-- [ ] Verify full GitHub Actions suite (tests, typecheck and build) on the latest code.
-- [ ] Verify the matching Vercel preview reaches READY.
+- [x] GitHub Actions run #430 passed on commit `3fb496d3`: 354 tests passed (200 script tests + 154 data/application tests), typecheck passed and production build passed.
+- [x] Matching Vercel preview reached READY for commit `3fb496d3` (preview only).
 - [ ] Complete Android small-screen inspection of the visual practice runner.
 
-**Current authored MCQ bank target:** 444 total (71 verbal, 61 non-verbal, 107 general knowledge, 76 English, 80 mathematics, 36 science, 13 ICT). Automated checks and preview status are pending; this is not a production release. No database migration, production deployment, main-branch merge or learner-data change is included.
+**Current authored MCQ bank target:** 444 total (71 verbal, 61 non-verbal, 107 general knowledge, 76 English, 80 mathematics, 36 science, 13 ICT). Automated tests, typecheck, build and preview build passed. Android small-screen inspection remains open; no production release, database migration, main-branch merge or learner-data change is included.
