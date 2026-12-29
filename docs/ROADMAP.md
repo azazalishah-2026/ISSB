@@ -1865,3 +1865,5 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Standardised one ambiguous English comparative item to **clearer** and added a regression assertion for its answer key.
 
 - [x] Updated the pre-existing English-bank inventory assertions to account for the 76-item English bank and its 9 passage-backed questions; the broader reading-comprehension test also accounts for two short passage-in-question items.
+
+- [x] Converted the two earlier short comprehension items into dedicated passage fields so all 11 reading questions display their source text separately from the question. Regression checks now cover five passages, including single-question and three-question sets.
