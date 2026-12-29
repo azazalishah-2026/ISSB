@@ -1949,3 +1949,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Matching Vercel preview reached READY for commit 790b6ef1 (preview only).
 
 **Status:** Source and test changes committed; automated validation passed and preview is READY. Android viewport inspection remains open. Preview only; no production deployment, database migration, main-branch merge or learner-data change.
+
+
+## 2026-12-29 — Multi-dataset quantitative interpretation
+
+- [x] Added five original data-interpretation questions using attendance, weekly sales and transport-survey tables described directly in each question.
+- [x] Covered percentage comparison, lowest attendance, totals, percentage change and fractions from categorical data.
+- [x] Added curated answer-key and explanation regression checks; updated the shared MCQ inventory expectation to 462 and Mathematics to 98.
+- [ ] Run GitHub Actions tests, TypeScript typecheck and production build; correct any issues before marking this batch validated.
+- [ ] Verify the matching Vercel preview build. Android small-screen and browser interaction checks remain separate open tasks.
+
+**Status:** Source, tests and roadmap updated on the ISSB development branch. Automated validation and preview readiness are pending. No production deployment, database migration, main-branch merge or learner-data change.
