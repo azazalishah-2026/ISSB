@@ -2084,3 +2084,6 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Continue primary-source verification for all 107 general-knowledge claims and all remaining English answer keys.
 
 **Status:** Expanded answer-key spot-checks and regression tests are committed to the ISSB working branch. CI/preview verification is pending. No production deployment, production database change, migration or main-branch merge was made.
+
+
+**CI correction note:** The first audit-test run exposed a test-selector wording mismatch (the expected question begins “Choose the word…”, while the selector omitted “Choose”). The underlying bank item was present and the new general-knowledge checks passed. The selector was corrected; rerun verification is pending.
