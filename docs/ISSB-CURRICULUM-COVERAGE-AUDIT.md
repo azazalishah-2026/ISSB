@@ -105,3 +105,15 @@ The first 20 GK items were reviewed for whether the attached reference is releva
 - The other 87 GK items still require item-by-item source-to-claim verification, including historical dates, constitutional wording, economics, international organisations and geography.
 - A dated source must be identified as historical/edition-specific where the underlying fact can change.
 - A URL that merely loads, or a source bibliography that exists, is not sufficient evidence that it supports the exact answer.
+
+
+### Constitutional GK items — current-text refresh
+
+A further review found that the prior Constitution references were labelled as a 2024 edition, which is not suitable for a 2026 learner-facing reference after the Constitution (Twenty-seventh Amendment) Act, 2025.
+
+- Updated the Article 50 item and the constitutional GK items to the current consolidated Pakistan Code PDF, whose contents include the Twenty-seventh Amendment 2025.
+- Rechecked the wording relevant to Articles 90, 91, 129, 140A, 153, 154, 160 and 175 against the consolidated text. In particular, Article 175(2) still states that court jurisdiction must be conferred by the Constitution or by/under law, while Article 175 now also reflects the Federal Constitutional Court structure introduced by the 2025 amendment.
+- The Article 50 source label no longer points to Article 9 or to an outdated edition.
+- Regression checks now require the consolidated Pakistan Code source for the sampled constitutional items and the current-amendment label.
+
+This source refresh improves legal currency but is not legal advice. Constitutional facts must be rechecked when future amendments are enacted.
