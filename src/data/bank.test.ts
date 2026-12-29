@@ -782,7 +782,7 @@ test("English grammar and comprehension answer keys pass an expanded independent
     ["By the time the lecture began", "had completed"],
     ["standard formal construction for this contrast", "Despite the delay, the meeting started on time."],
     ["The committee has reached", "its"],
-    ["The word closest in meaning to 'diligent'", "Hard-working"],
+    ["word closest in meaning to 'diligent'", "Hard-working"],
     ["antonym of 'temporary'", "Permanent"],
     ["correct verb: The information", "is"],
     ["correct completion: Had I known about the delay", "would have left"],
