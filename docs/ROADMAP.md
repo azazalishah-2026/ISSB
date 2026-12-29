@@ -2177,3 +2177,12 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - The existing learner-facing revision component already imports saved mistakes and repeated weak topics into the queue, reveals saved corrections, and stores schedules in per-user browser-local storage. This is local-device functionality, not cross-device account synchronisation.
 - CI for the new tests is running; do not mark this batch complete until the run reports success.
 - No production deployment, migration, database write, or learner-data change was made.
+
+### 2026-12-29 — preview build and revision queue correction
+
+- Vercel Preview deployment for commit `64e6827f654d6538d4c1f5e816b22e73f070c463` completed with `READY`: https://issb-master-academy-i5v4uxnr5-azazalishah168-5300.vercel.app
+- Build output confirms the three PGlite runtime assets were copied into the serverless function. This verifies packaging/build success only; it does not prove live database initialization or end-to-end account persistence.
+- Preview runtime logs were empty because no request had reached the deployment during the inspected window. The project has Preview SSO protection enabled; it was not disabled.
+- Spaced Revision manual topic entry now uses the same tested case-insensitive de-duplication helper as automatic topic imports, preventing duplicate manual entries.
+- CI #563 and #564 passed. The revision-entry correction is a newer commit and requires its own CI run before it is treated as verified.
+- No production deployment, database migration, production data write, or secret change was made.
