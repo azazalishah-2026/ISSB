@@ -41,6 +41,14 @@ test("every MCQ has four distinct options and a valid explained answer", () => {
   }
 });
 
+test("every MCQ has a deterministic, subject-scoped stable identifier", () => {
+  for (const [bankName, questions] of multipleChoiceBanks) {
+    const ids = questions.map((question) => question.id);
+    assert.ok(ids.every((id) => typeof id === "string" && id.startsWith(bankName === "general knowledge" ? "gk:" : bankName === "English" ? "english:" : bankName === "mathematics" ? "maths:" : bankName === "science" ? "science:" : bankName === "ICT" ? "ict:" : bankName === "nonverbal" ? "nonverbal:" : "verbal:")), bankName);
+    assert.equal(new Set(ids).size, ids.length, `${bankName} IDs must be unique`);
+  }
+});
+
 test("scenario and interview prompts contain usable instructions", () => {
   for (const [name, items] of [
     ["group planning", GPE],
