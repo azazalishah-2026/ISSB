@@ -1,0 +1,86 @@
+# ISSB Curriculum Coverage Audit — 29 December 2026
+
+**Purpose:** Convert the broad ISSB content blueprint into an evidence-led coverage register. This is an internal product audit, not an official ISSB syllabus or a prediction of confidential assessment content.
+
+## 1. Official-source baseline checked
+
+The following official ISSB pages were reviewed on 29 December 2026:
+
+| Source | Verified guidance relevant to the academy |
+|---|---|
+| [ISSB Selection System](https://www.issb.gov.pk/selection-system) | ISSB describes a flexible selection process using individual and group assessment methods. Activities may be adjusted to service requirements. Do not publish a guaranteed fixed sequence or universal timetable. |
+| [ISSB Candidate Guidelines](https://issb.gov.pk/guidelines) | Highlights clear thinking, calmness, teamwork, participation, honesty, academic ability, self-confidence, leadership, communication in Urdu and English, sincere motivation and general knowledge. It explicitly warns against false projection, unfair means and rigid private coaching. |
+| [Official Joining Instructions PDF](https://www.issb.gov.pk/documents/Joining-Instructions.pdf) | Provides candidate reporting, document and conduct guidance. The PDF contains dated/entry-dependent instructions; learners must follow their current call letter and current official instructions rather than treating this copy as universally current. |
+| [ISSB official home](https://www.issb.gov.pk/) | Primary starting point for official notices and selection information. |
+
+**Interpretation rule:** The academy teaches broad academic foundations, reasoning, communication, self-reflection and informed candidate literacy. It must not claim that its question formats, mock timing, activity sequence, rubrics or question counts are official ISSB content. The official board says its activity design is flexible.
+
+## 2. Current repository coverage snapshot
+
+The branch currently contains:
+- Seven modular MCQ banks: verbal, non-verbal, general knowledge, English, mathematics, science and ICT.
+- Stable subject-scoped question IDs and per-question attempt outcomes.
+- A curriculum registry that maps all distinct topics in those seven banks to ISSB practice nodes.
+- Course lessons, study-library chapters, Knowledge Atlas topics, Pakistan-history notes, communication/interview guides and a 45-day study pathway.
+- A source-aware Current Affairs Centre whose archive synchronisation remains gated pending safe database review.
+
+This confirms that the learning areas exist in the product. It does **not** mean every subtopic in the content blueprint is fully taught, independently fact-checked or complete.
+
+## 3. Coverage matrix
+
+Status meanings:
+- **Present — partial:** a relevant module or practice content exists, but depth, breadth or independent review remains.
+- **Present — review required:** a learner-facing foundation exists; content needs answer-key/source audit.
+- **Gap / expansion required:** the blueprint names more coverage than the current learner content demonstrates.
+- **Operational gate:** content exists but current official instructions or safe integration testing are still required.
+
+| Curriculum area | Existing implementation evidence | Audit status | Next work required |
+|---|---|---|---|
+| ISSB process and candidate literacy | `issb-foundations` course; `overview`, `selection-areas` and `service-awareness` library chapters | Present — review required | Recheck every statement against current official pages; label entry-specific and time-sensitive instructions; link directly to official sources. |
+| Verbal reasoning | Verbal bank, reasoning course/library chapter, stable IDs and mistake outcomes | Present — partial | Expand and separately tag series, analogies, classification, coding, vocabulary, verbal logic, ordering, directions, inference and timed review. |
+| Non-verbal and spatial reasoning | Original visual MCQs and accessible SVG renderers | Present — partial | Add broader original matrices, figure analogies/classification, embedded figures, paper-folding concepts, cube nets, spatial views and multi-rule sets; verify mobile legibility and alt descriptions. |
+| Quantitative aptitude | Mathematics bank, worked foundational notes and data-interpretation questions | Present — partial | Expand arithmetic fluency, fractions/decimals, HCF/LCM, percentage applications, algebra, geometry, mensuration, probability, statistics and multi-step interpretation. |
+| English language | English bank, comprehension passages and English study chapter | Present — review required | Audit every key; expand grammar subskills, vocabulary in context, cloze, sentence correction, paragraph completion, inference, tone and evidence-based comprehension. |
+| Urdu communication and expression | Official guidance identifies Urdu and English communication | Gap / expansion required | Add original Urdu comprehension, clear-expression and discussion exercises with appropriate language review. |
+| Everyday science and ICT | Dedicated science and ICT banks; science/technology library chapter | Present — partial | Deepen physics, chemistry, biology, environment, measurement, computing fundamentals, networks and digital/media literacy with authoritative references. |
+| WAT, TAT, SCT, SRT and self-reflection | Original prompts and reflective guidance in the question bank and library | Present — review required | Improve prompt variety and reflection guidance; never provide model personality scripts, fabricated examples or personality predictions. |
+| Group communication and leadership | Communication guide, discussion topics, group-planning and leadership chapters | Present — partial | Add more structured listening, turn-taking, evidence, respectful disagreement, summarising, planning and feedback exercises; use a learning rubric only. |
+| Interview and personal profile awareness | Interview prompt bank and interview/PIQ chapters | Present — partial | Expand follow-up practice, service awareness and Urdu/English expression; keep personal details private and answers authentic. |
+| Pakistan knowledge | Knowledge Atlas, Pakistan history, civics, economy and regional geography topics | Present — partial | Expand provincial/regional geography, constitutional institutions, governance, economy, society and sourced historical context; independently check all answer keys. |
+| World knowledge | Countries/capitals, geography, waterways, organisations, world history, science and other atlas topics | Present — partial | Broaden country/territory coverage, capitals with special status, currencies, regional bodies, maps and cross-topic context; date volatile facts. |
+| Current affairs and source literacy | Current Affairs Centre, source-aware item structure and reference links | Operational gate | Audit source quality and event/publication dates; add freshness labels and archive tests; keep automated archive sync disabled until non-production rehearsal and explicit production approval. |
+| Candidate reporting and document readiness | Joining-instruction reference material and candidate checklist foundations | Operational gate | Do not hard-code old PDF requirements as current. Build a checklist from the learner's own current call letter and link to the official source. |
+| Study planning and adaptive revision | 7/14/30/45-day plans, stable question IDs and recorded outcomes | Present — partial | Test saved 45-day check-ins on a disposable database; complete due-revision scheduling and weak-topic recommendations. |
+| Mobile accessibility and complete learner flow | Responsive application components and preview builds | Operational gate | Real Android device and small-screen testing, keyboard/accessibility review and end-to-end learner-flow testing remain outstanding. |
+
+## 4. Required content quality gates
+
+A topic is not considered complete merely because it appears in the curriculum registry. Before marking a topic reviewed, require:
+
+1. A clear learning objective and prerequisite level.
+2. An original explanation with at least one worked example where applicable.
+3. Practice questions at appropriate difficulty levels.
+4. An independently checked answer key and explanation for every question.
+5. A revision prompt or retrieval-practice link.
+6. Source metadata for factual claims: publisher, URL, checked date and volatility/freshness note.
+7. A learner-facing route and a verified working action.
+8. Mobile-readable presentation and accessible text alternatives for diagrams.
+9. A clear distinction between official guidance, general academic practice and academy-authored mock material.
+
+## 5. Priority order
+
+1. Independently audit existing MCQ answer keys and explanations, beginning with factual and quantitative items.
+2. Complete a detailed subtopic matrix for verbal, non-verbal, mathematics, English, science and ICT.
+3. Expand Urdu communication and authentic self-reflection resources.
+4. Improve Pakistan/world knowledge source traceability and volatile-fact freshness.
+5. Test saved 45-day progress and revision outcomes against a disposable non-production database.
+6. Complete real-device Android, accessibility and end-to-end learner-flow testing.
+7. Review the Current Affairs migration and archive-sync security separately; no production migration or sync activation without explicit approval.
+
+## 6. Release integrity
+
+- This audit does not certify the academy as an official ISSB syllabus.
+- A practice-bank count is not proof of syllabus completeness.
+- A passing CI run or READY preview is not proof of real-device usability.
+- No production database, learner data, migration, deployment or main-branch merge is authorised by this audit.
+- CSS remains locked until the separate ISSB release gate is met.
