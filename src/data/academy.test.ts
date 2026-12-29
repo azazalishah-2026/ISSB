@@ -337,15 +337,20 @@ test("study plans progress through distinct phases without repeating a seven-day
   const seven = buildPlanDays("7-day");
   const fourteen = buildPlanDays("14-day");
   const thirty = buildPlanDays("30-day");
+  const fortyFive = buildPlanDays("45-day");
   assert.equal(seven.length, 7);
   assert.equal(fourteen.length, 14);
   assert.equal(thirty.length, 30);
+  assert.equal(fortyFive.length, 45);
   assert.deepEqual(seven, fourteen.slice(0, 7));
   assert.deepEqual(fourteen, thirty.slice(0, 14));
+  assert.deepEqual(thirty, fortyFive.slice(0, 30));
   assert.equal(new Set(thirty.map((day) => day.title)).size, 30);
-  const keys = thirty.flatMap((day) => day.tasks.map((item) => item.key));
+  assert.equal(new Set(fortyFive.map((day) => day.title)).size, 45);
+  assert.match(fortyFive[44]!.title, /ongoing mastery/i);
+  const keys = fortyFive.flatMap((day) => day.tasks.map((item) => item.key));
   assert.equal(new Set(keys).size, keys.length);
-  assert.ok(thirty.every((day) => day.tasks.length >= 2 && day.tasks.every((item) => item.minutes > 0 && item.href.startsWith("/"))));
+  assert.ok(fortyFive.every((day) => day.tasks.length >= 2 && day.tasks.every((item) => item.minutes > 0 && item.href.startsWith("/"))));
 });
 
 test("adaptive recommendations prioritize repeated weak areas and ignore invalid attempts", () => {
