@@ -2194,3 +2194,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - The new source tests verify the bank's source mapping; they do not independently validate every sentence on every linked page. The complete 107-question, claim-by-claim source audit remains open.
 - Manual revision-topic entry now shares the tested de-duplication helper used by automatic topic imports.
 - Preview build `64e6827` is READY; Preview SSO remains enabled. The next preview must be built from the latest tested commit before its link can represent these subsequent source and UI corrections.
+
+## 2026-12-29 — Current-affairs activation safety correction
+
+- [x] Changed migration 0004's first-install feature-control row to default **disabled**, with an explicit owner-activation message.
+- [x] Added an isolated PGlite regression test proving a fresh database does not enable the current-affairs archive automatically.
+- [x] Preserved conflict-ignore behaviour so a previously configured owner lock is not overwritten.
+- [ ] CI verification for this change — pending.
+- [ ] Database 0004 rehearsal against the full disposable PostgreSQL schema and migration history — pending.
+- [ ] Production database backup, migration approval and owner activation — not performed; production remains unchanged.
+
+**Safety rationale:** The UI says archive activation waits for reviewed database setup. The migration must match that promise and must not enable the feature on a fresh database before owner review.
