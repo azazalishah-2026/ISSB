@@ -101,7 +101,7 @@ test("English reading comprehension covers stand-alone and multi-question passag
   assert.equal(passageGroups.size, 5);
   for (const [passage, questions] of passageGroups) {
     assert.ok([1, 3].includes(questions.length), passage.slice(0, 60));
-    assert.equal(new Set(questions.map((question) => question.q)).size, 3);
+    assert.equal(new Set(questions.map((question) => question.q)).size, questions.length);
   }
 });
 
@@ -489,8 +489,8 @@ test("Pakistan international relations questions have curated answer keys and of
 
 test("English expansion covers comprehension, editing, contextual vocabulary and applied grammar with audited answers", () => {
   const checks: [string, string][] = [
-    ["Which conclusion is best supported?", "The longer hours made the library more accessible to some students."],
-    ["What was the main purpose of the mulch?", "To reduce moisture loss from the soil"],
+    ["Which conclusion is best supported by the library's extended evening hours?", "The longer hours made the library more accessible to some students."],
+    ["What was the main purpose of adding mulch in the school garden?", "To reduce moisture loss from the soil"],
     ["Choose the best corrected sentence", "The list of required books is on the desk."],
     ["The detour was therefore a", "prudent"],
     ["Identify the part containing the grammatical error", "have received"],
