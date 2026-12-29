@@ -114,9 +114,10 @@ function normalizeArticleUrl(raw: string, feedUrl: string): string | null {
   try {
     const url = new URL(decodeEntities(raw.trim()));
     if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    if (url.username || url.password || url.port) return null;
     const feedHost = new URL(feedUrl).hostname.replace(/^www\./i, "").toLowerCase();
     const articleHost = url.hostname.replace(/^www\./i, "").toLowerCase();
-    if (articleHost !== feedHost && !articleHost.endsWith(`.${feedHost}`)) return null;
+    if (articleHost !== feedHost) return null;
     url.hash = "";
     for (const key of [...url.searchParams.keys()]) {
       if (/^(utm_|fbclid$|gclid$|mc_cid$|mc_eid$)/i.test(key)) url.searchParams.delete(key);
