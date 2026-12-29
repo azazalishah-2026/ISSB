@@ -40,6 +40,11 @@ test("ISSB communication course includes Urdu expression, comprehension and bili
     assert.ok(lesson.points.length >= 4);
     assert.ok(lesson.points.every((point) => point.trim().length > 10));
   }
+  const passage = lessons.get("urdu-passage-practice-01");
+  assert.ok(passage, "original Urdu passage exercise should exist");
+  assert.ok(passage.points.some((point) => point.includes("عبارت:")));
+  assert.ok(passage.points.some((point) => point.includes("جوابات:")));
+  assert.ok(passage.points.some((point) => point.includes("کیا عبارت ثابت کرتی ہے")));
   const urduContent = ["urdu-expression", "urdu-comprehension", "bilingual-communication", "urdu-discussion"]
     .map((key) => lessons.get(key)!.points.join(" "))
     .join(" ");
