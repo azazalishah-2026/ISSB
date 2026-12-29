@@ -1924,3 +1924,16 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Complete Android small-screen inspection of the visual practice runner.
 
 **Current authored MCQ bank target:** 444 total (71 verbal, 61 non-verbal, 107 general knowledge, 76 English, 80 mathematics, 36 science, 13 ICT). Automated tests, typecheck, build and preview build passed. Android small-screen inspection remains open; no production release, database migration, main-branch merge or learner-data change is included.
+
+
+## 2026-12-29 — Quantitative aptitude expansion
+
+- [x] Added eight original applied problems covering probability, combined work rates, train-speed conversion, Pythagorean geometry, weighted averages, successive percentage changes, ratios and linear equations.
+- [x] Included step-by-step worked explanations and foundation/intermediate/advanced labels.
+- [x] Added dedicated regression checks for all eight answer keys and explanations.
+- [x] Updated bank-total assertions to reflect 452 authored MCQs (71 verbal, 61 non-verbal, 107 general knowledge, 76 English, 88 mathematics, 36 science, 13 ICT).
+- [ ] Run full GitHub Actions tests, typecheck and build for this batch.
+- [ ] Verify the matching Vercel preview reaches READY.
+- [ ] Continue the answer-key audit across older quantitative items and expand data interpretation.
+
+**Status:** Source and test changes committed on the working branch; validation pending. Preview-only work; no production deployment, database migration, main-branch merge or learner-data change.
