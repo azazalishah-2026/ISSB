@@ -22,6 +22,9 @@
 9. **AI fallback.** AI summarisation is gated by both a server-only provider key and `CURRENT_AFFAIRS_AI_ENABLED === 'true'`; the feed excerpts remain the fallback. No provider key or AI activation was inspected or changed in this audit.
 10. **Retry/lease behavior.** The sync implementation supports retry of failed/partial runs and fences ledger completion/failure updates using the claimed `started_at` timestamp. This protects ledger state from stale attempts, but it does not prove that an expired worker cannot still finish article upserts after a newer worker has claimed the ledger. Database-backed concurrency tests remain a release requirement.
 
+
+11. **Publisher-link validation — tightened on branch.** Feed article links must use the exact reviewed publisher hostname (with optional `www` normalization); credential-bearing URLs, non-standard ports and unreviewed subdomains are rejected. Regression cases cover these inputs.
+
 ## Release gates still required
 
 - Confirm the exact production Vercel project, server-side `DATABASE_URL` target, PostgreSQL provider, and database branch without disclosing credentials.
