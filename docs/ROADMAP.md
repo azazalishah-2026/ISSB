@@ -1994,3 +1994,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Add stable question IDs and a curriculum registry before the next major content expansion.
 
 **Status:** Mathematics content is now independently maintainable without changing existing consumers. Automated validation passed; matching preview is still building. No production deployment, database migration, main-branch merge or learner-data change.
+
+## 2026-12-29 — Verbal and non-verbal subject modularization
+
+- [x] Extracted the verbal reasoning bank into `src/data/verbal-bank.ts` and preserved its public export.
+- [x] GitHub Actions runs #458 and #459 passed for the verbal extraction commits.
+- [x] Both matching Vercel previews reached READY; preview only.
+- [x] Extracted the non-verbal reasoning bank into `src/data/nonverbal-bank.ts` and preserved its public export.
+- [ ] Validate the non-verbal extraction through CI and its matching Vercel preview.
+- [ ] Continue subject extraction and implement stable question IDs plus the track-aware curriculum registry.
+
+**Status:** Verbal extraction is validated. Non-verbal extraction awaits automated verification. No production deployment, database migration, main-branch merge or learner-data change.
