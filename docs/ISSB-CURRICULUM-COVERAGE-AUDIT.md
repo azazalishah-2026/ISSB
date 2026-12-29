@@ -117,3 +117,11 @@ A further review found that the prior Constitution references were labelled as a
 - Regression checks now require the consolidated Pakistan Code source for the sampled constitutional items and the current-amendment label.
 
 This source refresh improves legal currency but is not legal advice. Constitutional facts must be rechecked when future amendments are enacted.
+
+
+### Pakistan Movement history items — focused source mapping
+
+- The Aligarh Movement question retains the Pakistan Embassy's historical overview, which explicitly describes Sir Syed Ahmad Khan's educational reform and the movement associated with his work.
+- The Simla Deputation, Muslim League founding, 1909 separate-electorate reform, Lucknow Pact and Ali Brothers items now cite the Pakistan High Commission in New Delhi's historical overview, which covers those topics directly.
+- Regression checks confirm these five question stems retain the focused High Commission source.
+- This review validates the source-to-topic mapping for these questions; it does not yet constitute a full independent audit of every detail in the remaining Pakistan Movement timeline.
