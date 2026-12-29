@@ -775,6 +775,77 @@ test("latest English and quantitative additions have curated answer keys", () =>
   }
 });
 
+test("English grammar and comprehension answer keys pass an expanded independent spot-check", () => {
+  const englishChecks: [string, string][] = [
+    ["correct relative clause", "The student who won the debate thanked the team."],
+    ["places the modifier clearly", "Walking to the station, Amina noticed the dark clouds."],
+    ["By the time the lecture began", "had completed"],
+    ["standard formal construction for this contrast", "Despite the delay, the meeting started on time."],
+    ["The committee has reached", "its"],
+    ["The word closest in meaning to 'diligent'", "Hard-working"],
+    ["antonym of 'temporary'", "Permanent"],
+    ["correct verb: The information", "is"],
+    ["correct completion: Had I known about the delay", "would have left"],
+    ["evidence was", "persuasive"],
+    ["correct relative pronoun: The student", "who"],
+  ];
+  for (const [stem, expected] of englishChecks) {
+    const question = ENGLISH.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing English review item: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+  }
+
+  const passageChecks: [string, string][] = [
+    ["library's extended evening hours", "The longer hours made the library more accessible to some students."],
+    ["main purpose of adding mulch", "To reduce moisture loss from the soil"],
+    ["transport committee collected feedback", "To understand how the existing timings affected students"],
+    ["evidence did the committee use to review the trial schedule", "Arrival records and further feedback"],
+    ["principle is best illustrated by the committee's approach", "Test a practical change and review evidence before deciding"],
+  ];
+  for (const [stem, expected] of passageChecks) {
+    const question = ENGLISH.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing English passage item: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.passage && question.passage.length > 350, stem);
+  }
+});
+
+test("general-knowledge geography, institutions and dated census keys are internally consistent", () => {
+  const checks: [string, string][] = [
+    ["largest ocean", "Pacific"],
+    ["southern coastline", "Arabian Sea"],
+    ["Suez Canal connects the Mediterranean Sea", "Red Sea"],
+    ["ocean surrounds Antarctica", "Southern"],
+    ["capital of Khyber Pakhtunkhwa", "Peshawar"],
+    ["Tirich Mir belongs", "Hindu Kush"],
+    ["United Nations come into existence", "1945"],
+    ["capital of Türkiye", "Ankara"],
+    ["central bank", "State Bank of Pakistan"],
+    ["institution formulates and implements monetary policy", "State Bank of Pakistan"],
+    ["Consumer Price Index", "Changes in prices paid by consumers for a basket of goods and services"],
+    ["fiscal deficit", "Government expenditure exceeds government revenue over a period"],
+    ["six bodies are established as the principal organs", "General Assembly, Security Council, ECOSOC, Trusteeship Council, ICJ and Secretariat"],
+    ["Security Council have", "15"],
+    ["Pakistan become a member of the United Nations", "30 September 1947"],
+    ["Strait of Hormuz", "Persian Gulf and Gulf of Oman"],
+    ["Bab el-Mandeb Strait", "Gulf of Aden"],
+    ["Pakistan and China establish diplomatic relations", "1951"],
+    ["SAARC's formal decision-making rule", "Unanimity, with bilateral and contentious issues excluded from deliberations"],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = GK.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing general-knowledge review item: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+  }
+
+  const census = GK.find((item) => item.q.includes("2023 census") && item.q.includes("Khyber Pakhtunkhwa"));
+  assert.ok(census);
+  assert.equal(census.options[census.answer], "40,856,097");
+  assert.match(census.why, /2023 census report/);
+  assert.match(census.why, /not a current estimate/);
+  assert.ok(census.sources?.some((source) => source.url.includes("pbs.gov.pk")));
+});
+
 test("new verbal and non-verbal reasoning additions have curated answer keys", () => {
   const verbalChecks: [string, string][] = [
     ["3, 7, 15, 31", "63"],
