@@ -8,6 +8,30 @@ import { PGlite } from "@electric-sql/pglite";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const migration = await readFile(join(root, "migrations/0004_current_affairs.sql"), "utf8");
 
+
+test("migration 0004 keeps current affairs disabled on a fresh database until owner activation", async (t) => {
+  const db = new PGlite();
+  t.after(async () => db.close());
+
+  await db.exec(`
+    create table feature_controls (
+      feature_key text primary key,
+      enabled boolean not null default true,
+      lock_message text not null default '',
+      updated_by text not null default '',
+      updated_at timestamptz not null default now()
+    );
+  `);
+
+  await db.exec(migration);
+  const flag = await db.query(
+    "select enabled, lock_message from feature_controls where feature_key = 'current-affairs'",
+  );
+  assert.equal(flag.rows.length, 1);
+  assert.equal(flag.rows[0]?.enabled, false);
+  assert.equal(flag.rows[0]?.lock_message, "Awaiting owner activation after database review");
+});
+
 test("migration 0004 creates its schema, preserves an owner lock and is re-runnable", async (t) => {
   const db = new PGlite();
   t.after(async () => db.close());
