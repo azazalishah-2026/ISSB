@@ -1855,7 +1855,7 @@ A topic-label review of the active practice banks shows that both subjects alrea
 ## English comprehension and reasoning audit — 29 December 2026
 
 - [x] Added a third original reading passage on evidence-led timetable review, with foundation, intermediate and advanced questions.
-- [x] Expanded English reading comprehension from 6 to **9 questions across 3 passages**, with each passage supporting three distinct questions.
+- [x] Expanded English reading comprehension from 6 to **11 questions across 5 passages**: two shorter passages with one question each and three longer passages with three questions each. All passages now render in a dedicated reading panel.
 - [x] Added regression checks for passage length, grouping, question uniqueness and difficulty coverage; updated the overall MCQ inventory expectation from 418 to 421.
 - [x] Clarified a blood-relations item by explicitly stating that all three people are siblings; added an answer-key regression check.
 - [ ] Fresh CI verification for these changes is pending.
