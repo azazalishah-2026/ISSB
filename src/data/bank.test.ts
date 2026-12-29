@@ -785,7 +785,7 @@ test("English grammar and comprehension answer keys pass an expanded independent
     ["word closest in meaning to 'diligent'", "Hard-working"],
     ["antonym of 'temporary'", "Permanent"],
     ["correct verb: The information", "is"],
-    ["correct completion: Had I known about the delay", "would have left"],
+    ["Had I known about the delay", "would have left"],
     ["evidence was", "persuasive"],
     ["correct relative pronoun: The student", "who"],
   ];
