@@ -1960,3 +1960,15 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Verify the matching Vercel preview build. Android small-screen and browser interaction checks remain separate open tasks.
 
 **Status:** Source, tests and roadmap updated on the ISSB development branch. Automated validation and preview readiness are pending. No production deployment, database migration, main-branch merge or learner-data change.
+
+
+## 2026-12-29 — Quantitative syllabus breadth and answer-key audit
+
+- [x] Audited the existing mathematics topic labels and retained coverage for arithmetic, fractions, decimals, percentages, ratios, averages, statistics, algebra, geometry, mensuration, rates, probability, finance mathematics and data interpretation.
+- [x] Added seven original questions for set operations, coordinate geometry, linear inequalities, direct proportion, statistical range, right-triangle trigonometry and a second independent data set.
+- [x] Added curated answer-key regression checks and a topic-coverage guard so future additions do not silently remove core aptitude areas.
+- [x] Updated inventory assertions to 469 total MCQs and 105 mathematics MCQs.
+- [ ] Verify the full CI suite, typecheck and build for the latest branch commit.
+- [ ] Verify the corresponding Vercel preview reaches READY; mobile visual inspection remains pending.
+
+**Status:** Quantitative coverage expansion is committed to the ISSB development branch. Automated checks and preview verification are pending. The curriculum remains an academy preparation framework, not a claim that this is an official examination question list. No production deployment, database migration, main-branch merge or learner-data change.
