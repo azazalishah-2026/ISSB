@@ -2005,3 +2005,21 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Continue subject extraction and implement stable question IDs plus the track-aware curriculum registry.
 
 **Status:** Verbal extraction is validated. Non-verbal extraction awaits automated verification. No production deployment, database migration, main-branch merge or learner-data change.
+
+## 2026-12-29 — Subject-bank modularization and question identity
+
+- [x] Extracted all seven MCQ banks into dedicated modules: mathematics, verbal, non-verbal, general knowledge, English, science and ICT.
+- [x] Preserved the established public exports from `src/data/bank.ts`; existing drill and topic-practice consumers remain compatible.
+- [x] Added a shared deterministic question-ID helper. IDs are subject-scoped and remain stable across option, explanation and ordering edits; changing a question stem intentionally creates a new identity.
+- [x] Added regression checks for ID presence and uniqueness across every MCQ bank.
+- [x] Persisted question IDs and per-question outcomes (correct, incorrect or timed out) in the existing practice-attempt detail field; no database schema change was required.
+- [x] Extended the curriculum registry with a node for every distinct practice topic, including its subject, route and question count.
+- [x] Kept CSS practice mappings locked; only explicitly shared knowledge topics remain mapped to both tracks.
+- [x] Added registry tests for unique IDs, route metadata, track separation and complete practice-topic coverage.
+- [x] GitHub Actions runs #461–#477 passed for subject extraction, curriculum tests, stable IDs and attempt outcome persistence.
+- [x] GitHub Actions run #481 passed on commit `4db5e923`: tests, TypeScript typecheck and production build.
+- [x] Vercel preview for commit `d353c4b2` reached READY (preview only); later changes in this batch are test-only.
+- [ ] Run CI for the final practice-topic coverage test and verify its matching preview.
+- [ ] Complete real-device Android viewport and learner-flow testing; isolated browser testing remains constrained by Vercel deployment protection.
+
+**Status:** Subject content is modular, question identity is deterministic, and practice outcomes can be linked to stable IDs. Automated validation passed through #481; final coverage-test validation is pending. No production deployment, database migration, main-branch merge or learner-data change.
