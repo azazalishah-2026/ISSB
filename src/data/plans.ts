@@ -1,4 +1,4 @@
-export type PlanOption = { code: "7-day" | "14-day" | "30-day"; title: string; subtitle: string; days: number; workload: string };
+export type PlanOption = { code: "7-day" | "14-day" | "30-day" | "45-day"; title: string; subtitle: string; days: number; workload: string };
 export type PlanTask = { key: string; label: string; minutes: number; kind: string; href: string };
 export type PlanDay = { day: number; title: string; focus: string; tasks: PlanTask[] };
 
@@ -6,6 +6,7 @@ export const PLAN_OPTIONS: PlanOption[] = [
   { code: "7-day", title: "7-day starter", subtitle: "A manageable first week to build a routine.", days: 7, workload: "2 short tasks a day" },
   { code: "14-day", title: "14-day guided", subtitle: "Build foundations, then apply and review them.", days: 14, workload: "2–3 tasks a day" },
   { code: "30-day", title: "30-day foundation", subtitle: "A progressive month: diagnose, learn, apply, consolidate and assess.", days: 30, workload: "2–3 tasks a day" },
+  { code: "45-day", title: "45-day mastery pathway", subtitle: "Build, apply, review and transition into ongoing adaptive practice.", days: 45, workload: "2–3 flexible tasks a day" },
 ];
 
 type DayTemplate = Omit<PlanDay, "day" | "tasks"> & { tasks: Omit<PlanTask, "key">[] };
@@ -43,6 +44,21 @@ const DAYS: DayTemplate[] = [
   { title: "Mistake correction", focus: "Turn repeated errors into targeted revision.", tasks: [task("Relearn your three most common error types", 15, "review", "/progress"), task("Attempt fresh questions in those areas", 12, "practice", "/practice")] },
   { title: "Interview and communication review", focus: "Check clarity, sincerity and consistency.", tasks: [task("Practise two interview prompts", 12, "interview", "/drill?kind=interview"), task("Review your personal reflection notes", 8, "reflection", "/piq")] },
   { title: "Final consolidation and next steps", focus: "Measure progress and continue with an adaptive cycle.", tasks: [task("Repeat a short baseline-style assessment", 20, "assessment", "/practice"), task("Choose the next three weak topics to study", 10, "planning", "/progress")] },
+  { title: "Pakistan constitutional foundations", focus: "Understand institutions, rights and responsibilities without memorising slogans.", tasks: [task("Study constitutional structure and federal responsibilities", 15, "pakistan-studies", "/knowledge"), task("Practise sourced civics questions", 10, "gk", "/drill?kind=gk")] },
+  { title: "Reading for evidence", focus: "Separate a passage's stated facts from assumptions.", tasks: [task("Complete a reading-comprehension set", 15, "english", "/drill?kind=english"), task("Summarise the central claim in three sentences", 8, "writing", "/knowledge")] },
+  { title: "Multi-step quantitative reasoning", focus: "Show each step and check whether the answer is reasonable.", tasks: [task("Practise multi-step quantitative questions", 18, "maths", "/drill?kind=maths"), task("Rework one incorrect solution without looking", 8, "review", "/progress")] },
+  { title: "Science and evidence", focus: "Use basic scientific reasoning to explain everyday observations.", tasks: [task("Review one physics, chemistry or biology topic", 15, "science", "/knowledge"), task("Complete a science practice set", 10, "science", "/drill?kind=science")] },
+  { title: "Consolidation checkpoint", focus: "Use mistakes and recall to choose the next learning targets.", tasks: [task("Review the mistake notebook and spaced-revision queue", 12, "review", "/progress"), task("Complete a short mixed retrieval set", 15, "mixed", "/practice")] },
+  { title: "Source-aware current affairs", focus: "Check publication dates and distinguish confirmed facts from developing reports.", tasks: [task("Read one dated current-affairs briefing", 12, "current-affairs", "/current-affairs"), task("Record the source and last-checked date", 5, "source-review", "/current-affairs")] },
+  { title: "Advanced spatial reasoning", focus: "Break unfamiliar visual problems into rotation, reflection and position rules.", tasks: [task("Attempt a focused non-verbal set", 15, "nonverbal", "/drill?kind=nonverbal"), task("Explain the rule behind two difficult items", 8, "review", "/progress")] },
+  { title: "Verbal logic and inference", focus: "Check what follows from the information given, not what merely sounds plausible.", tasks: [task("Practise syllogisms and logical deductions", 15, "verbal", "/drill?kind=verbal"), task("Review assumptions and distractors", 8, "review", "/progress")] },
+  { title: "Clear written communication", focus: "Organise ideas into a concise opening, supporting points and conclusion.", tasks: [task("Write a short balanced response to a current topic", 12, "writing", "/communication"), task("Review clarity, evidence and structure", 8, "review", "/communication")] },
+  { title: "Group discussion skills", focus: "Practise listening, relevant contributions and respectful disagreement.", tasks: [task("Study the group-discussion guide", 12, "communication", "/communication"), task("Prepare a balanced outline for one discussion topic", 10, "discussion", "/communication")] },
+  { title: "Planning and prioritisation", focus: "Identify objectives, constraints, resources and safe priorities in a scenario.", tasks: [task("Practise a planning exercise", 15, "planning", "/drill?kind=gpe"), task("Review whether priorities are realistic and justified", 8, "review", "/progress")] },
+  { title: "Digital and general knowledge", focus: "Strengthen practical ICT literacy and broad factual understanding.", tasks: [task("Complete an ICT practice set", 12, "ict", "/drill?kind=ict"), task("Review one general-knowledge topic", 10, "gk", "/knowledge")] },
+  { title: "Mixed timed assessment", focus: "Apply core knowledge across subjects while maintaining careful accuracy.", tasks: [task("Complete a timed mixed mock", 25, "mock", "/drill?kind=mock&level=intermediate"), task("Mark uncertain questions for revision", 8, "review", "/progress")] },
+  { title: "Evidence-based review", focus: "Compare your recent results with earlier attempts and identify repeat errors.", tasks: [task("Review progress and repeated mistakes", 12, "review", "/progress"), task("Reattempt questions from two weak topics", 15, "practice", "/practice")] },
+  { title: "Transition to ongoing mastery", focus: "Build a sustainable cycle of learning, practice, feedback and rest.", tasks: [task("Choose three priority topics using your progress evidence", 10, "planning", "/progress"), task("Schedule the next spaced-revision reviews", 8, "revision", "/progress"), task("Choose a realistic weekly learning rhythm", 5, "planning", "/plan")] },
 ];
 
 export function buildPlanDays(code: string): PlanDay[] {
