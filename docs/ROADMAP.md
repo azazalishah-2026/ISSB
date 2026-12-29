@@ -2170,3 +2170,10 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Await CI #561 for the latest answer-key/source regression checks; do not mark these checks CI-verified until the workflow passes.
 - [ ] Continue source-to-claim review for the remaining GK items. The focused chronology checks do not complete the full 107-item GK audit.
 - [ ] Vercel Preview and Android end-to-end verification remain blocked/outstanding. No production deployment, migration or production database change was made.
+
+### 2026-12-29 — spaced-revision quality gate
+
+- Expanded deterministic regression coverage for the existing spaced-revision engine: Again/Hard/Good/Easy interval rules, interval cap, due-item ordering, non-mutating sorting, invalid clock handling, case-insensitive topic de-duplication, and the 200-item bound.
+- The existing learner-facing revision component already imports saved mistakes and repeated weak topics into the queue, reveals saved corrections, and stores schedules in per-user browser-local storage. This is local-device functionality, not cross-device account synchronisation.
+- CI for the new tests is running; do not mark this batch complete until the run reports success.
+- No production deployment, migration, database write, or learner-data change was made.
