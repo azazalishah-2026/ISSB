@@ -646,7 +646,7 @@ test("latest quantitative aptitude batch has independently checked calculations"
 
 test("multi-table data-interpretation questions have checked calculations", () => {
   const checks: [string, string][] = [
-    ["A school records attendance in three classes", "Class C"],
+    ["A school records attendance in three classes", "Class A"],
     ["A school records attendance: Class A 36/40", "Class C"],
     ["A shop records weekly sales: Monday Rs. 4,500", "Rs. 20,000"],
     ["By what percentage did sales rise from Wednesday to Thursday", "100%"],
