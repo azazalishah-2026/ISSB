@@ -2205,3 +2205,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Production database backup, migration approval and owner activation — not performed; production remains unchanged.
 
 **Safety rationale:** The UI says archive activation waits for reviewed database setup. The migration must match that promise and must not enable the feature on a fresh database before owner review.
+
+## 2026-12-29 — Current Affairs feed-link hardening and activation docs
+
+- [x] Restrict imported article links to exact reviewed publisher hostnames, allowing only the optional `www` normalization.
+- [x] Reject credential-bearing URLs, non-standard ports and unreviewed publisher subdomains.
+- [x] Add regression cases for hostile subdomain, embedded credentials and non-standard port links.
+- [x] Align migration audit and setup documentation with the disabled fresh-install feature flag.
+- [x] Put owner feature activation before enabling the production cron switch in the documented release sequence.
+- [x] CI run #577 passed tests, TypeScript typecheck, production build and PGlite runtime-asset validation for the feed-link hardening commit.
+- [ ] Final documentation-only CI run after the last wording/order edits — pending.
+- [ ] Disposable PostgreSQL rehearsal, database-backed sync/lease tests, production backup/restore and live runtime/browser checks — pending.
