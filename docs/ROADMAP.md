@@ -1863,3 +1863,5 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Continue the systematic answer-key review across verbal, non-verbal, English, mathematics, science, ICT and general knowledge; separately review source freshness for time-sensitive material.
 
 - [x] Standardised one ambiguous English comparative item to **clearer** and added a regression assertion for its answer key.
+
+- [x] Updated the pre-existing English-bank inventory assertions to account for the 76-item English bank and its 9 passage-backed questions; the broader reading-comprehension test also accounts for two short passage-in-question items.
