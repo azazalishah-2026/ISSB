@@ -4,6 +4,7 @@ import { COURSE_CURRICULA, KNOWLEDGE_TOPICS } from "./academy.ts";
 import { CHAPTERS } from "./manual.ts";
 import { ENGLISH, GK, ICT, KINDS, MATHS, NONVERBAL, SCIENCE, SRT, TAT, VERBAL, WAT } from "./bank.ts";
 import { CURRICULUM_NODES, curriculumForTrack, curriculumNodeById } from "./curriculum.ts";
+import { getPracticeTopics } from "../lib/issb/topic-practice.ts";
 import { buildPlanDays } from "./plans.ts";
 import { buildAdaptiveRecommendations } from "./adaptive-learning.ts";
 import { createMistakeNote, parseMistakeNotes, serializeMistakeNotes } from "./mistake-notebook.ts";
@@ -320,7 +321,8 @@ test("study library and practice banks have sufficient English-language coverage
 
 
 test("expandable curriculum registry maps existing content without duplicate identifiers", () => {
-  assert.equal(CURRICULUM_NODES.length, COURSE_CURRICULA.length + KNOWLEDGE_TOPICS.length + CHAPTERS.length + 1);
+  const practiceTopicCount = (["verbal", "nonverbal", "gk", "english", "maths", "science", "ict"] as const).reduce((total, kind) => total + getPracticeTopics(kind).length, 0);
+  assert.equal(CURRICULUM_NODES.length, COURSE_CURRICULA.length + KNOWLEDGE_TOPICS.length + CHAPTERS.length + 1 + practiceTopicCount);
   const ids = CURRICULUM_NODES.map((node) => node.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.ok(curriculumForTrack("issb").length > 0);
