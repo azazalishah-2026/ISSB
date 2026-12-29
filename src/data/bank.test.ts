@@ -88,8 +88,8 @@ test("English reading comprehension covers stand-alone and multi-question passag
   const comprehension = ENGLISH.filter((question) => question.topic === "Reading comprehension");
   assert.equal(comprehension.length, 11);
   const passageBacked = comprehension.filter((question) => question.passage);
-  assert.equal(passageBacked.length, 9);
-  assert.equal(comprehension.filter((question) => !question.passage).length, 2);
+  assert.equal(passageBacked.length, 11);
+  assert.equal(comprehension.filter((question) => !question.passage).length, 0);
   const passageGroups = new Map<string, Mcq[]>();
   for (const question of passageBacked) {
     assert.ok(question.passage && question.passage.trim().length >= 350, question.q);
@@ -98,9 +98,9 @@ test("English reading comprehension covers stand-alone and multi-question passag
     group.push(question);
     passageGroups.set(question.passage, group);
   }
-  assert.equal(passageGroups.size, 3);
+  assert.equal(passageGroups.size, 5);
   for (const [passage, questions] of passageGroups) {
-    assert.equal(questions.length, 3, passage.slice(0, 60));
+    assert.ok([1, 3].includes(questions.length), passage.slice(0, 60));
     assert.equal(new Set(questions.map((question) => question.q)).size, 3);
   }
 });
@@ -583,8 +583,8 @@ test("advanced quantitative aptitude set has checked calculations and topic cove
 test("English reading-comprehension passages and answer keys are complete", () => {
   const reading = ENGLISH.filter((question) => question.passage);
   assert.equal(ENGLISH.length, 76);
-  assert.equal(reading.length, 9);
-  assert.equal(new Set(reading.map((question) => question.passage)).size, 3);
+  assert.equal(reading.length, 11);
+  assert.equal(new Set(reading.map((question) => question.passage)).size, 5);
   for (const question of reading) {
     assert.ok(question.passage && question.passage.length > 350);
     assert.ok(question.q.length > 20);
