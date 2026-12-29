@@ -7,7 +7,7 @@ export type Mcq = {
   difficulty?: "foundation" | "intermediate" | "advanced";
   sources?: { label: string; url: string }[];
   passage?: string;
-  visual?: "shape-sequence" | "arrow-cycle" | "dot-matrix" | "mirror-arrow" | "corner-path" | "rotation-arrow" | "shape-matrix" | "cube-net" | "embedded-figure";
+  visual?: "shape-sequence" | "arrow-cycle" | "dot-matrix" | "mirror-arrow" | "corner-path" | "rotation-arrow" | "shape-matrix" | "cube-net" | "embedded-figure" | "dice-views" | "number-matrix";
 };
 export type WatItem = { w: string; hint: string };
 export type SrtItem = { s: string; teach: string };
@@ -137,7 +137,7 @@ export const NONVERBAL: Mcq[] = [
   { q: "Which capital letter has horizontal line symmetry in standard block form?", options: ["A", "B", "F", "L"], answer: 1, why: "A standard block capital B can have horizontal symmetry when its upper and lower lobes match.", topic: "Symmetry", difficulty: "intermediate" },
   { q: "A dot moves around a square: top-left, bottom-left, bottom-right, top-right, then repeats. What is the sixth position?", options: ["Top-left", "Bottom-left", "Bottom-right", "Top-right"], answer: 1, why: "The fifth position returns to top-left; the sixth is bottom-left.", topic: "Position patterns", difficulty: "foundation" },
   { q: "A 3 × 3 grid has all nine cells filled. How many cells are not on the outer border?", options: ["0", "1", "3", "4"], answer: 1, why: "Only the centre cell is not on the outer border of a 3 × 3 grid.", topic: "Spatial counting", difficulty: "intermediate" },
-  { q: "A cube is painted on all faces and cut into 5 × 5 × 5 equal cubes. How many small cubes have exactly one painted face?", options: ["6", "24", "36", "54"], answer: 3, why: "Each face has (5 − 2)² = 9 interior face cubes. Across six faces: 6 × 9 = 54. [Correction: the matching option must be 54.]".replace("54. [Correction: the matching option must be 54.","54."), topic: "Cube counting", difficulty: "advanced" },
+  { q: "A cube is painted on all faces and cut into 5 × 5 × 5 equal cubes. How many small cubes have exactly one painted face?", options: ["6", "24", "36", "54"], answer: 3, why: "Each face has (5 − 2)² = 9 interior face cubes. Across six faces: 6 × 9 = 54.", topic: "Cube counting", difficulty: "advanced" },
   { q: "A triangle is rotated 360 degrees around its centre. What is its final orientation?", options: ["Upside down", "Mirrored", "Same as its starting orientation", "Turned 90 degrees"], answer: 2, why: "A full 360-degree rotation returns a shape to its original orientation.", topic: "Rotation", difficulty: "foundation" },
 
   { q: "Study the figures from left to right. Which shape completes the sequence?", options: ["Hexagon", "Octagon", "Circle", "Rectangle"], answer: 0, why: "The number of straight sides increases by one: 3, 4, 5, then 6. The missing figure is a hexagon.", topic: "Visual sequences", difficulty: "foundation", visual: "shape-sequence" },
@@ -150,6 +150,10 @@ export const NONVERBAL: Mcq[] = [
   { q: "Each row follows the same cycle: circle, triangle, square; triangle, square, circle; square, circle, __. Which shape completes the matrix?", options: ["Circle", "Triangle", "Square", "Pentagon"], answer: 1, why: "Each row is a cyclic shift of the same three shapes. The third row starts with square, then circle, so triangle completes it.", topic: "Figure matrices", difficulty: "advanced", visual: "shape-matrix" },
   { q: "A cube net has face A in the centre, B above A, C below A, D left of A, E right of A, and F attached to the outer edge of E. Which face is opposite A when folded?", options: ["B", "D", "E", "F"], answer: 3, why: "When the net folds, the square attached beyond E wraps around to the face opposite the central square A.", topic: "Cube nets", difficulty: "advanced", visual: "cube-net" },
   { q: "The target is a right-angled triangle with its vertical side on the left and its base along the bottom. Which labelled figure contains the same complete outline?", options: ["A", "B", "C", "D"], answer: 2, why: "Only panel C contains the complete target outline with the vertical left side, horizontal base and matching diagonal.", topic: "Embedded figures", difficulty: "advanced", visual: "embedded-figure" },
+
+  { q: "A die is shown in two positions. In the first view, the top is 1, the front is 2 and the right is 3. In the second view, the top is still 1, the front is 3 and the right is 4. Which face is opposite 2?", options: ["1", "3", "4", "Cannot be determined"], answer: 2, why: "Keep face 1 on top and rotate the die around its vertical axis. Face 3 moves from the right to the front; the face that moves into the right position is the old back face, labelled 4. The old front face 2 is therefore opposite 4.", topic: "Dice orientation", difficulty: "advanced", visual: "dice-views" },
+  { q: "In the dot matrix, each row increases by one dot from left to right, and each column increases by one dot from top to bottom. The rows begin 1–2–3, 2–3–4 and 3–4–?. How many dots complete the final cell?", options: ["4", "5", "6", "7"], answer: 1, why: "Both rules agree: moving right from four adds one, and moving down from the top-right three adds two across two rows. The missing cell contains five dots.", topic: "Multi-rule matrices", difficulty: "intermediate", visual: "number-matrix" },
+
 
 ];
 
