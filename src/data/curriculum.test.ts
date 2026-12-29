@@ -34,6 +34,11 @@ test("ISSB and CSS curriculum mappings remain distinct while sharing foundationa
   assert.ok(!css.some((node) => node.sourceKind === "course"), "CSS must not inherit ISSB-only courses");
   assert.ok(css.some((node) => node.sourceKind === "knowledge"), "CSS should include shared knowledge topics");
   assert.ok(css.every((node) => node.tracks.includes("css")));
+  const practice = CURRICULUM_NODES.filter((node) => node.sourceKind === "practice");
+  assert.ok(practice.length > 0, "practice topics should be represented in the curriculum");
+  assert.ok(practice.every((node) => node.sourceCount > 0 && node.route === "/practice"));
+  assert.ok(practice.every((node) => node.tracks.length === 1 && node.tracks[0] === "issb"), "CSS practice mapping stays locked until its release gate");
+
   assert.ok(issb.every((node) => node.tracks.includes("issb")));
 });
 
