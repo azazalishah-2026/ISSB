@@ -1,6 +1,7 @@
 import { MATHS } from "./maths-bank.ts";
 import type { Mcq } from "./question-types.ts";
-export type { Mcq } from "./question-types";
+export type { Mcq } from "./question-types.ts";
+export { MATHS };
 
 export type WatItem = { w: string; hint: string };
 export type SrtItem = { s: string; teach: string };
