@@ -260,7 +260,7 @@ export const listPlanCheckins = createServerFn({ method: "GET" })
       where user_id = ${context.userId} and plan_code = ${plan[0].plan_code}
       order by day_number, task_key
     `;
-    return rows.map((r) => ({ dayNumber: Number(r.task_key.match(/day-(\\d+)-task-/)?.[1] ?? r.day_number), taskKey: r.task_key, completed: r.completed }));
+    return rows.map((r) => ({ dayNumber: Number(r.task_key.match(/day-(\d+)-task-/)?.[1] ?? r.day_number), taskKey: r.task_key, completed: r.completed }));
   });
 
 export const setPlanCheckin = createServerFn({ method: "POST" })
@@ -276,7 +276,7 @@ export const setPlanCheckin = createServerFn({ method: "POST" })
       select plan_code, case plan_code when '7-day' then 7 when '14-day' then 14 when '30-day' then 30 when '45-day' then 45 else 30 end as plan_days
       from user_study_plans where user_id = ${context.userId}
     `;
-    const taskDay = Number(taskKey.match(/day-(\\d+)-task-/)?.[1] ?? dayNumber);
+    const taskDay = Number(taskKey.match(/day-(\d+)-task-/)?.[1] ?? dayNumber);
     if (!plan[0] || dayNumber > Number(plan[0].plan_days) || taskDay !== dayNumber) throw new Error("Choose a day inside your active study plan.");
     // The existing database constraint allows storage days 1–30. Keep the logical
     // 31–45 day in the versioned task key and map it into the second 1–15 slot range.
