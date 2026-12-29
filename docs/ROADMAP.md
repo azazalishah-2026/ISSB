@@ -2033,3 +2033,15 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Real-device Android small-screen inspection and end-to-end learner-flow testing remain outstanding.
 
 **Status:** Modular subject banks, deterministic question IDs, attempt outcome identifiers and practice-topic registry coverage are validated by CI. This does not complete the wider ISSB release checklist or certify every legacy factual answer. No production deployment, database migration, main-branch merge or learner-data change.
+
+## 2026-12-29 — Progressive 45-day ISSB pathway
+
+- [x] Extended the study planner with a distinct 45-day pathway covering baseline, foundations, applied practice, communication, source-aware current affairs, timed assessment and transition to ongoing mastery.
+- [x] Added the 45-day option to the learner interface and server-side plan validation.
+- [x] Preserved the existing database schema and its 1–30 `day_number` constraint: logical days 31–45 are retained in versioned task keys and mapped to storage slots 1–15. The API restores the logical day when listing check-ins.
+- [x] Added tests for 45 unique days, progressive sequencing, unique task keys and backward-compatible day mapping.
+- [x] GitHub Actions run #493 passed: tests, TypeScript typecheck and production build.
+- [x] Matching Vercel preview reached READY for commit `c7de84b0` (preview only).
+- [ ] Verify saved check-ins end-to-end against a safe non-production database and test the plan on a small Android viewport.
+
+**Status:** The 45-day pathway is implemented and build-validated without applying a database migration. Database-backed check-in verification and real-device testing remain open. No production database, migration, production deployment, main-branch merge or learner data was changed.
