@@ -1901,3 +1901,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Review the visual answer keys independently before marking this batch fully validated.
 
 **Status:** Code and regression-test updates committed to `issb/dual-track-redesign`. This batch is implemented but not yet fully verified; no production deployment or database change was made.
+
+## 2026-12-29 — Matrix and spatial reasoning expansion
+
+- [x] Added three original, answer-explained non-verbal items: a 3×3 shape matrix, a cube-net folding question and an embedded-figure comparison.
+- [x] Added dedicated SVG renderers with accessible labels for all three new visual types.
+- [x] Added regression coverage for the three renderer mappings and updated question-bank totals.
+- [ ] Re-run full CI (tests, typecheck and build) on the latest commit.
+- [ ] Confirm the matching Vercel preview reaches READY and inspect the diagrams on a small Android viewport.
+- [ ] Continue with additional dice-orientation and multi-rule matrix items after the current validation gate.
+
+**Current authored MCQ bank target:** 442 total (71 verbal, 59 non-verbal, 107 general knowledge, 76 English, 80 mathematics, 36 science, 13 ICT). This is a source-code count, not a claim that every item has been browser-tested. Preview deployment only; no production deployment, database migration or learner-data change is part of this batch.
