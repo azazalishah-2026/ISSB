@@ -2105,3 +2105,17 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Complete safe non-production database persistence checks, mobile viewport inspection and learner-flow testing.
 
 **Status:** The PGlite asset packaging defect is addressed by a verified build-output copy step, and the latest branch preview is READY. CI validates the asset files exist in the actual Vercel function output. This is not yet proof of successful live database initialization or end-to-end learner use; user-side retest and remaining release gates are still required. No production deployment, production database change, migration application, main-branch merge or learner-data change was made. CSS remains locked.
+
+
+## 2026-12-29 — Vercel Preview database guard correction
+
+- [x] Rechecked fresh runtime logs for the latest READY preview. The current deployment, not only an older deployment, was failing with `DATABASE_URL is required in production`.
+- [x] Traced the guard to `src/lib/auth/server.ts`: Vercel Preview also sets `NODE_ENV=production`, so the existing production-only check incorrectly blocked the documented PGLite Preview fallback.
+- [x] Added an explicit deployment-mode guard: Vercel Preview may use isolated PGLite when no `DATABASE_URL` is configured; Vercel Production and non-Vercel production still require PostgreSQL.
+- [x] Added four regression cases covering Vercel Preview, Vercel Production, non-Vercel production and configured PostgreSQL.
+- [x] GitHub Actions run #525 passed: all 167 tests, TypeScript typecheck, production build and PGlite runtime-asset check.
+- [ ] Confirm a new Vercel Preview for the corrected commit reaches READY and inspect fresh runtime logs for successful server/database bootstrap.
+- [ ] Verify the Preview's main route and authentication endpoints, then recheck the learner flow. PGlite is ephemeral in serverless Preview and must not be treated as durable learner storage.
+- [ ] Production database configuration, production deployment, migrations and main-branch merge remain unchanged and require separate approval.
+
+**Status:** The Preview database guard is corrected and CI-validated. Live Vercel runtime verification is still pending; do not treat the prior 500 as resolved until the corrected Preview starts successfully. CSS remains locked.
