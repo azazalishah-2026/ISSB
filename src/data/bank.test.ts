@@ -943,7 +943,7 @@ test("foundational GK references are mapped to claim-relevant government and pri
   assert.ok(sourceFor("Tirich Mir belongs")[0].url.includes("Provincial-Census-Report-2023-KP.pdf"));
 
   const parliament = sourceFor("Article 50 of Pakistan's Constitution");
-  assert.ok(parliament[0].label.includes("official text"));
+  assert.ok(parliament[0].label.includes("Composition of Parliament"));
   assert.ok(!parliament[0].label.includes("Article 9"));
 
   for (const [index, question] of GK.slice(0, 20).entries()) {
