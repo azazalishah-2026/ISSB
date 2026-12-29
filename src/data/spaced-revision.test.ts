@@ -33,3 +33,41 @@ test("legacy revision entries remain valid and bounded malformed mistake cards a
   const restored = parseRevisionItems(serializeRevisionItems(imported));
   assert.deepEqual(restored, imported);
 });
+
+
+test("revision ratings produce bounded, progressively scheduled intervals", () => {
+  const item = createRevisionItem({ id: "schedule", topic: "Ratios", now: "2026-12-27T00:00:00.000Z" })!;
+  const again = scheduleRevision(item, "again", "2026-12-27T00:00:00.000Z");
+  const hard = scheduleRevision(item, "hard", "2026-12-27T00:00:00.000Z");
+  const good = scheduleRevision(item, "good", "2026-12-27T00:00:00.000Z");
+  const easy = scheduleRevision(item, "easy", "2026-12-27T00:00:00.000Z");
+  assert.equal(again.intervalDays, 1);
+  assert.equal(hard.intervalDays, 2);
+  assert.equal(good.intervalDays, 3);
+  assert.equal(easy.intervalDays, 7);
+  assert.equal(again.repetitions, 0);
+  assert.equal(good.repetitions, 1);
+  assert.equal(scheduleRevision({ ...item, intervalDays: 5000 }, "easy").intervalDays, 3650);
+});
+
+test("due queue is sorted without mutating saved items and rejects invalid clock values", async () => {
+  const { dueRevisionItems, upcomingRevisionCount } = await import("./spaced-revision.ts");
+  const late = { ...createRevisionItem({ id: "late", topic: "Late", now: "2026-12-27T00:00:00.000Z" })!, dueAt: "2026-12-30T00:00:00.000Z" };
+  const early = { ...late, id: "early", dueAt: "2026-12-28T00:00:00.000Z" };
+  const items = [late, early];
+  assert.deepEqual(dueRevisionItems(items, "2026-12-29T00:00:00.000Z").map((item) => item.id), ["early"]);
+  assert.deepEqual(items.map((item) => item.id), ["late", "early"]);
+  assert.equal(upcomingRevisionCount(items, "invalid"), 0);
+  assert.deepEqual(dueRevisionItems(items, "invalid"), []);
+});
+
+test("topic imports are case-insensitive, bounded and preserve existing entries", async () => {
+  const { addRevisionTopics } = await import("./spaced-revision.ts");
+  const existing = createRevisionItem({ id: "existing", topic: "World Geography", now: "2026-12-27T00:00:00.000Z" })!;
+  const merged = addRevisionTopics([existing], ["world geography", "English grammar", "English grammar", "   "], "2026-12-27T00:00:00.000Z");
+  assert.equal(merged.length, 2);
+  assert.equal(merged[0].id, "existing");
+  assert.equal(merged[1].topic, "English grammar");
+  const full = Array.from({ length: 200 }, (_, index) => createRevisionItem({ id: `full-${index}`, topic: `Topic ${index}`, now: "2026-12-27T00:00:00.000Z" })!);
+  assert.equal(addRevisionTopics(full, ["Overflow"], "2026-12-27T00:00:00.000Z").length, 200);
+});
