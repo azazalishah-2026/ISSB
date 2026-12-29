@@ -2186,3 +2186,11 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - Spaced Revision manual topic entry now uses the same tested case-insensitive de-duplication helper as automatic topic imports, preventing duplicate manual entries.
 - CI #563 and #564 passed. The revision-entry correction is a newer commit and requires its own CI run before it is treated as verified.
 - No production deployment, database migration, production data write, or secret change was made.
+
+### 2026-12-29 — source mapping and revision queue checks
+
+- Added a regression suite that checks the source URLs attached to key constitutional, economic, UN, international-organisation, Pakistan-China and maritime-geography questions against their expected primary-source domains.
+- Reviewed the cited EIA reference: it explicitly supports the Strait of Malacca's Indian–Pacific Ocean link, Hormuz's Persian Gulf–Gulf of Oman connection, and the Bab el-Mandeb and Suez Canal connections. Static geography is separated from volatile trade-volume statistics.
+- The new source tests verify the bank's source mapping; they do not independently validate every sentence on every linked page. The complete 107-question, claim-by-claim source audit remains open.
+- Manual revision-topic entry now shares the tested de-duplication helper used by automatic topic imports.
+- Preview build `64e6827` is READY; Preview SSO remains enabled. The next preview must be built from the latest tested commit before its link can represent these subsequent source and UI corrections.
