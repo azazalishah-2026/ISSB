@@ -195,6 +195,7 @@ test("new advanced and applied questions have independently checked answer keys"
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const checks: [string, string][] = [
     ["A, B and C are siblings", "Brother"],
+    ["This explanation is ___ than the previous one", "clearer"],
     ["Find the next term: 1, 2, 6, 24", "720"],
     ["No poets are careless", "Some students are not careless"],
     ["opposite in the alphabet", "XLWV"],
