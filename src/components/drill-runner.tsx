@@ -221,6 +221,33 @@ function NonverbalDiagram({ kind }: { kind: NonNullable<Mcq["visual"]> }) {
         </svg>
       ) : null}
 
+      {kind === "dice-views" ? (
+        <svg viewBox="0 0 620 230" role="img" aria-label="Two labelled die views. View one has top 1, front 2 and right 3. View two has top 1, front 3 and right 4." className="block w-full">
+          <text x="155" y="24" textAnchor="middle" fontSize="16" fontWeight="700" fill={ink}>View 1</text>
+          <text x="465" y="24" textAnchor="middle" fontSize="16" fontWeight="700" fill={ink}>View 2</text>
+          {[
+            {x:45,top:"1",front:"2",right:"3"},
+            {x:355,top:"1",front:"3",right:"4"}
+          ].map((d,i)=><g key={i}>
+            <polygon points={d.x+70+",55 "+d.x+130+",85 "+d.x+70+",115 "+d.x+10+",85"} fill="#e8f0ed" stroke={ink} strokeWidth="3"/>
+            <polygon points={d.x+10+",85 "+d.x+70+",115 "+d.x+70+",185 "+d.x+10+",155"} fill="#d8e5df" stroke={ink} strokeWidth="3"/>
+            <polygon points={d.x+70+",115 "+d.x+130+",85 "+d.x+130+",155 "+d.x+70+",185"} fill="#c7d9d1" stroke={ink} strokeWidth="3"/>
+            <text x={d.x+70} y="91" textAnchor="middle" fontSize="23" fontWeight="700" fill={ink}>{d.top}</text>
+            <text x={d.x+38} y="143" textAnchor="middle" fontSize="23" fontWeight="700" fill={ink}>{d.front}</text>
+            <text x={d.x+100} y="143" textAnchor="middle" fontSize="23" fontWeight="700" fill={ink}>{d.right}</text>
+            <text x={d.x+70} y="213" textAnchor="middle" fontSize="13" fill={ink}>Top / Front / Right</text>
+          </g>)}
+        </svg>
+      ) : null}
+      {kind === "number-matrix" ? (
+        <svg viewBox="0 0 420 300" role="img" aria-label="A three by three dot matrix. Rows show one two three dots, two three four dots, and three four dots followed by a missing cell." className="block w-full">
+          {Array.from({length:9},(_,i)=>{const x=20+(i%3)*130,y=15+Math.floor(i/3)*92;return <rect key={i} x={x} y={y} width="112" height="76" rx="8" fill="#f5f7f6" stroke="#a8b8b1" strokeWidth="2"/>;})}
+          {Array.from({length:8},(_,i)=>{const row=Math.floor(i/3),col=i%3,count=row+col+1,x=76+col*130,y=53+row*92;return <g key={i}>{Array.from({length:count},(_,j)=><circle key={j} cx={x+((j%3)-1)*13} cy={y+(Math.floor(j/3)-1)*13} r="5.5" fill={ink}/>)}</g>;})}
+          <text x="336" y="253" textAnchor="middle" fontSize="38" fontWeight="700" fill={gold}>?</text>
+        </svg>
+      ) : null}
+
+
     </div>
   );
 }
