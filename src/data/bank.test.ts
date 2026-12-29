@@ -922,3 +922,32 @@ test("ICT bank answer keys, explanations, metadata and source references are com
   assert.equal(ICT.length, 13);
   assert.ok(ICT.filter((question) => question.sources?.length).length >= 7);
 });
+
+
+test("foundational GK references are mapped to claim-relevant government and primary sources", () => {
+  const sourceFor = (stem: string) => {
+    const question = GK.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing GK source-check item: ${stem}`);
+    assert.ok(question.sources?.length, `missing GK source: ${stem}`);
+    return question.sources;
+  };
+
+  assert.ok(sourceFor("capital of Afghanistan")[0].url.includes("icisleri.gov.tr"));
+  assert.ok(sourceFor("capital of Türkiye")[0].url.includes("icisleri.gov.tr"));
+  assert.ok(sourceFor("capital of Brazil")[0].url.includes("gov.br/g20"));
+  assert.ok(sourceFor("largest ocean")[0].url.includes("noaa.gov"));
+  assert.ok(sourceFor("Suez Canal connects")[0].url.includes("suezcanal.gov.eg"));
+  assert.ok(sourceFor("federal capital")[0].url.includes("mofa.gov.pk"));
+  assert.ok(sourceFor("largest in Pakistan by area")[0].url.includes("pakistan.gov.pk/provinces"));
+  assert.ok(sourceFor("capital of Khyber Pakhtunkhwa")[0].url.includes("Provincial-Census-Report-2023-KP.pdf"));
+  assert.ok(sourceFor("Tirich Mir belongs")[0].url.includes("Provincial-Census-Report-2023-KP.pdf"));
+
+  const parliament = sourceFor("Article 50 of Pakistan's Constitution");
+  assert.ok(parliament[0].label.includes("official text"));
+  assert.ok(!parliament[0].label.includes("Article 9"));
+
+  for (const [index, question] of GK.slice(0, 20).entries()) {
+    assert.ok(question.sources?.length, `foundational GK item ${index + 1} lacks a source`);
+    assert.ok(question.sources.every((source) => source.label.length > 8 && source.url.startsWith("https://")));
+  }
+});
