@@ -2045,3 +2045,17 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Verify saved check-ins end-to-end against a safe non-production database and test the plan on a small Android viewport.
 
 **Status:** The 45-day pathway is implemented and build-validated without applying a database migration. Database-backed check-in verification and real-device testing remain open. No production database, migration, production deployment, main-branch merge or learner data was changed.
+
+
+## 2026-12-29 — Official-source ISSB curriculum coverage audit
+
+- [x] Rechecked the official ISSB Selection System and Candidate Guidelines pages on 29 December 2026.
+- [x] Recorded the official position that selection activities are flexible and may be adjusted; the academy must not present coaching formats, mock timings or question counts as guaranteed official procedure.
+- [x] Recorded official emphasis on clear thinking, composure, teamwork, participation, honesty, academic readiness, Urdu/English communication, sincere motivation and general knowledge.
+- [x] Added `docs/ISSB-CURRICULUM-COVERAGE-AUDIT.md` with an area-by-area implementation snapshot, explicit gaps, quality gates and ordered next priorities.
+- [x] Distinguished content presence from content verification; registry coverage alone is not treated as syllabus completion.
+- [ ] Independently audit every existing MCQ answer key and explanation.
+- [ ] Expand missing Urdu communication, reasoning, academic and knowledge subtopics.
+- [ ] Complete non-production 45-day persistence testing and real Android learner-flow testing.
+
+**Status:** The official-source baseline and honest coverage matrix are documented. This is an audit baseline, not a claim that all ISSB topics are complete or that the platform is release-ready. No production database, migration, production deployment, main-branch merge or learner data was changed. CSS remains locked.
