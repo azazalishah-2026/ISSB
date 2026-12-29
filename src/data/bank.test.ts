@@ -76,7 +76,7 @@ test("interview curriculum includes varied, original and honest self-reflection 
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 433);
+  assert.equal(all.length, 439);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -108,7 +108,7 @@ test("English reading comprehension covers stand-alone and multi-question passag
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 433);
+  assert.equal(enriched.length, 439);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -241,6 +241,25 @@ test("advanced practice exists across core academic and reasoning banks", () => 
   }
 });
 
+test("original non-verbal visual diagrams are mapped to supported accessible renderers", () => {
+  const expected: [string, NonNullable<Mcq["visual"]>][] = [
+    ["Study the figures from left to right", "shape-sequence"],
+    ["The arrow turns one quarter-turn clockwise", "arrow-cycle"],
+    ["Each cell contains one more dot", "dot-matrix"],
+    ["A vertical mirror is placed between the two panels", "mirror-arrow"],
+    ["A dot moves clockwise around the four corners", "corner-path"],
+    ["The arrow is rotated 90 degrees clockwise", "rotation-arrow"],
+  ];
+  assert.equal(NONVERBAL.filter((question) => question.visual).length, expected.length);
+  for (const [stem, visual] of expected) {
+    const question = NONVERBAL.find((item) => item.q.startsWith(stem));
+    assert.ok(question, `missing visual reasoning item: ${stem}`);
+    assert.equal(question.visual, visual, stem);
+    assert.ok(question.why.trim().length > 20, stem);
+    assert.equal(new Set(question.options).size, 4, stem);
+  }
+});
+
 test("new verbal intelligence expansion has validated keys and distinct options", () => {
   const checks: [string, string][] = [
     ["Find the next term: 5, 9, 17, 33, 65", "129"],
@@ -266,7 +285,7 @@ test("expanded English, quantitative aptitude and intelligence banks cover named
     [ENGLISH, 55, ["Subject-verb agreement", "Articles", "Prepositions", "Active and passive voice", "Reported speech", "Conditionals", "Parts of speech", "Punctuation", "Vocabulary", "Comparison"]],
     [MATHS, 56, ["Percentages", "Fractions", "Unitary method", "Algebra", "Speed, distance and time", "Ratios", "Geometry", "Statistics", "Simple interest", "Work and time", "Probability"]],
     [VERBAL, 71, ["Number series", "Letter series", "Coding and decoding", "Logical deduction", "Alphabetical order", "Blood relations", "Calendar reasoning", "Analogies", "Direction sense"]],
-    [NONVERBAL, 40, ["Visual sequences", "Rotation", "Cube reasoning", "Spatial counting", "Paper folding", "Symmetry", "Cube counting", "Position patterns", "Mirror images"]],
+    [NONVERBAL, 56, ["Visual sequences", "Rotation", "Cube reasoning", "Spatial counting", "Paper folding", "Symmetry", "Cube counting", "Position patterns", "Mirror images"]],
     [ICT, 13, ["ICT fundamentals", "Hardware and software", "Computer hardware", "Memory and storage", "Operating systems", "Computer networks", "Internet and networking", "Web and internet", "Cyber safety", "Data management and safety"]],
   ] as const;
   for (const [bank, minimum, topics] of expected) {
