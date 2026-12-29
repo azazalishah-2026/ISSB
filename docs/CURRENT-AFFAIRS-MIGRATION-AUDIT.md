@@ -30,7 +30,7 @@
 - Confirm the exact production Vercel project, server-side `DATABASE_URL` target, PostgreSQL provider, and database branch without disclosing credentials.
 - Verify the live `_migrations` history and confirm whether migrations 0001–0004 have actually been applied; do not infer state from Git commits.
 - Take a provider backup/snapshot and verify a practical restore path.
-- The new isolated PGLite integration test exercises migration 0004 SQL, table creation, canonical-URL uniqueness, preservation of an owner-disabled feature flag, disabled fresh-install defaults, preservation of an owner-disabled feature flag and safe re-application. This is an embedded PostgreSQL-engine migration smoke test, not a substitute for a disposable provider-backed non-production rehearsal.
+- The isolated PGLite integration test exercises migration 0004 SQL, table creation, canonical-URL uniqueness, preservation of an existing owner-disabled feature flag, the disabled fresh-install default and safe re-application. This is an embedded PostgreSQL-engine migration smoke test, not a substitute for a disposable provider-backed non-production rehearsal.
 - Apply migration 0004 only to a disposable/non-production database first; test archive queries, URL upserts, partial/failed retries, and concurrent lease claims.
 - Add database-backed tests proving disabled/missing feature rows block archive reads and sync before any feed/network work.
 - Confirm the new fresh-install disabled default is covered by the latest passing CI run before any database rehearsal.
