@@ -2080,10 +2080,11 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Reviewed all 107 general-knowledge stems and answer selections for basic internal consistency; this is a manual review, not a substitute for external source verification of every factual claim.
 - [x] Confirmed the KP population question labels its figure as a 2023 census result and explicitly warns that it is not a current estimate.
 - [x] Added regression checks for 11 additional English grammar/comprehension items and 19 general-knowledge facts, plus the dated census-source guard.
-- [ ] Run CI and confirm the matching preview.
+- [x] GitHub Actions run 52541931506 passed: full test suite, TypeScript typecheck and production build. The run completed with 166 tests and zero failures.
+- [x] Matching Vercel preview reached READY for code/test commit `8d474664a2685549a3d9d1baba9f20a90b3d2241`.
 - [ ] Continue primary-source verification for all 107 general-knowledge claims and all remaining English answer keys.
 
-**Status:** Expanded answer-key spot-checks and regression tests are committed to the ISSB working branch. CI/preview verification is pending. No production deployment, production database change, migration or main-branch merge was made.
+**Status:** Expanded answer-key spot-checks and regression tests are committed and CI-validated on the ISSB working branch. The matching preview is READY. The source-by-source fact audit and wider ISSB release gates remain open. No production deployment, production database change, migration or main-branch merge was made.
 
 
 **CI correction note:** The first audit-test run exposed a test-selector wording mismatch (the expected question begins “Choose the word…”, while the selector omitted “Choose”). The underlying bank item was present and the new general-knowledge checks passed. The selector was corrected; rerun verification is pending.
