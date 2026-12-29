@@ -29,6 +29,12 @@ test("Atom links are accepted only from the reviewed feed host", () => {
       <updated>2026-12-25T08:30:00Z</updated><summary>Short report text</summary></entry>
     <entry><title>External redirect</title><link href="https://example.com/redirect"/>
       <summary>Must be ignored</summary></entry>
+    <entry><title>Unreviewed subdomain</title><link href="https://untrusted.news.un.org/story"/>
+      <summary>Must be ignored</summary></entry>
+    <entry><title>Credential URL</title><link href="https://reader@news.un.org/story"/>
+      <summary>Must be ignored</summary></entry>
+    <entry><title>Non-standard port</title><link href="https://news.un.org:8443/story"/>
+      <summary>Must be ignored</summary></entry>
   </feed>`;
   const result = parseRssFeed(xml, feed);
   assert.equal(result.length, 1);
