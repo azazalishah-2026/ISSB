@@ -1,6 +1,7 @@
 import { COURSE_CURRICULA, KNOWLEDGE_TOPICS } from "./academy.ts";
 import { CHAPTERS } from "./manual.ts";
 import { PAKISTAN_HISTORY_TOPIC } from "./pakistan-history.ts";
+import { ENGLISH, GK, ICT, MATHS, NONVERBAL, SCIENCE, VERBAL } from "./bank.ts";
 
 /**
  * Canonical, additive curriculum index.
@@ -9,7 +10,7 @@ import { PAKISTAN_HISTORY_TOPIC } from "./pakistan-history.ts";
  * syllabus requirements and authoritative sources.
  */
 export type CurriculumTrack = "issb" | "css";
-export type CurriculumSourceKind = "course" | "knowledge" | "library" | "history";
+export type CurriculumSourceKind = "course" | "knowledge" | "library" | "history" | "practice";
 export type ReviewStatus = "needs-review" | "source-checked";
 
 export type CurriculumNode = {
@@ -37,6 +38,20 @@ function readableTitle(slug: string): string {
   return slug.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
 }
 
+const practiceBanks = [
+  { kind: "verbal", title: "Verbal reasoning", questions: VERBAL },
+  { kind: "nonverbal", title: "Non-verbal reasoning", questions: NONVERBAL },
+  { kind: "gk", title: "General knowledge", questions: GK },
+  { kind: "english", title: "English", questions: ENGLISH },
+  { kind: "maths", title: "Quantitative aptitude", questions: MATHS },
+  { kind: "science", title: "Everyday science", questions: SCIENCE },
+  { kind: "ict", title: "ICT and digital literacy", questions: ICT },
+] as const;
+
+function topicSlug(topic: string): string {
+  return topic.toLocaleLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 export const CURRICULUM_NODES: CurriculumNode[] = [
   ...COURSE_CURRICULA.map((course) => ({
     id: `course:${course.slug}`,
@@ -60,6 +75,20 @@ export const CURRICULUM_NODES: CurriculumNode[] = [
     status: topic.sources?.length ? "source-checked" as const : "needs-review" as const,
     sourceCount: topic.sources?.length ?? 0,
   })),
+  ...practiceBanks.flatMap((bank) => {
+    const topics = [...new Set(bank.questions.map((question) => question.topic?.trim()).filter((topic): topic is string => Boolean(topic)))];
+    return topics.map((topic) => ({
+      id: `practice:${bank.kind}:${topicSlug(topic)}`,
+      title: topic,
+      category: `${bank.title} practice`,
+      sourceKind: "practice" as const,
+      sourceSlug: `${bank.kind}:${topic}`,
+      route: "/practice",
+      tracks: ["issb"] as CurriculumTrack[],
+      status: "needs-review" as const,
+      sourceCount: bank.questions.filter((question) => question.topic === topic).length,
+    }));
+  }),
   ...CHAPTERS.map((chapter) => ({
     id: `library:${chapter.slug}`,
     title: chapter.title,
