@@ -143,3 +143,11 @@ The question identifying personal income tax as a direct tax previously linked o
 - Replaced the secondary chronology reference with the UK legislation database's original enacted text, which dates the Act to 18 July 1947.
 - Updated the regression test to require the exact revised question and allow the legislation.gov.uk primary source.
 - This validates the date and terminology against the enacted Act; it does not complete the remaining Pakistan Movement chronology audit.
+
+
+### 1937 provincial elections — balanced historical wording and sources
+
+- Reworded the question to focus on documented Congress–Muslim League disagreements over coalition arrangements and provincial ministries, avoiding a loaded or single-cause framing.
+- Replaced broad Pakistan-history links with the Library of Congress country study and a Cambridge University Press historical study on Congress–League relations in 1937–39.
+- Added regression checks for the neutral stem, answer, balanced explanation and both focused sources.
+- The item presents the disagreement as one contributing factor in later mobilisation, not a complete explanation of the Pakistan Movement.
