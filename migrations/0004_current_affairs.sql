@@ -39,5 +39,5 @@ create table if not exists current_affairs_sync_runs (
 );
 
 insert into feature_controls (feature_key, enabled, lock_message)
-values ('current-affairs', true, '')
+values ('current-affairs', false, 'Awaiting owner activation after database review')
 on conflict (feature_key) do nothing;
