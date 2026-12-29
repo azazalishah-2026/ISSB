@@ -135,3 +135,11 @@ A further source-to-claim check found that the Article 40 question was linked to
 ### Pakistan taxation source alignment — direct-tax example
 
 The question identifying personal income tax as a direct tax previously linked only to the FBR homepage. Replaced it with the FBR Revenue Division Yearbook 2024–25, which explicitly categorises direct taxes and identifies income tax as a component. Added a regression check for this source mapping. The yearbook is a dated fiscal-year source and is labelled accordingly; the underlying tax classification should be checked against current law if the question is revised to test statutory detail.
+
+
+### Indian Independence Act date — primary legal source alignment
+
+- Reworded the 1947 Act question to ask when it received Royal Assent, rather than the less precise phrase “passed by Parliament”.
+- Replaced the secondary chronology reference with the UK legislation database's original enacted text, which dates the Act to 18 July 1947.
+- Updated the regression test to require the exact revised question and allow the legislation.gov.uk primary source.
+- This validates the date and terminology against the enacted Act; it does not complete the remaining Pakistan Movement chronology audit.
