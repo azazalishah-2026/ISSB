@@ -75,3 +75,18 @@ export function buildPlanDays(code: string): PlanDay[] {
     })),
   }));
 }
+
+/**
+ * Maps logical 1–45 plan days into the existing database's 1–30 day_number
+ * constraint. Versioned task keys retain the original logical day.
+ */
+export function storedPlanDayNumber(logicalDay: number): number {
+  const day = Math.max(1, Math.min(45, Math.round(Number(logicalDay) || 1)));
+  return ((day - 1) % 30) + 1;
+}
+
+export function logicalPlanDayNumber(taskKey: string, storedDay: number): number {
+  const match = taskKey.match(/day-(\d+)-task-/);
+  const day = match ? Number(match[1]) : Number(storedDay);
+  return Number.isInteger(day) && day >= 1 && day <= 45 ? day : Number(storedDay);
+}
