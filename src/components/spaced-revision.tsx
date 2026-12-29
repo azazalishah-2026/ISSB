@@ -3,7 +3,7 @@ import { CalendarClock, Check, Clock3, Plus, Trash2 } from "lucide-react";
 import { Btn, Card, Field, inputCls, SectionHeading } from "@/components/shell";
 import { parseMistakeNotes } from "@/data/mistake-notebook";
 import { buildAdaptiveRecommendations, type LearningAttempt } from "@/data/adaptive-learning";
-import { addRevisionMistakes, addRevisionTopics, createRevisionItem, dueRevisionItems, parseRevisionItems, scheduleRevision, serializeRevisionItems, upcomingRevisionCount, type RevisionItem, type RevisionRating } from "@/data/spaced-revision";
+import { addRevisionMistakes, addRevisionTopics, dueRevisionItems, parseRevisionItems, scheduleRevision, serializeRevisionItems, upcomingRevisionCount, type RevisionItem, type RevisionRating } from "@/data/spaced-revision";
 
 function keyFor(userId: string) { return `issb-spaced-revision:v1:${userId}`; }
 function dateLabel(value: string) { return new Date(value).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
@@ -38,15 +38,13 @@ export function SpacedRevision({ userId, attempts }: { userId: string; attempts:
   }
   function addTopic() {
     if (items.length >= 200) { setMessage("The revision list is full. Remove an item before adding another."); return; }
-    const normalizedTopic = topic.trim().toLocaleLowerCase();
-    if (!normalizedTopic) { setMessage("Enter a topic before adding it."); return; }
-    if (items.some((item) => item.topic.trim().toLocaleLowerCase() === normalizedTopic)) {
+    if (!topic.trim()) { setMessage("Enter a topic before adding it."); return; }
+    const next = addRevisionTopics(items, [topic]);
+    if (next.length === items.length) {
       setMessage("That topic is already in your revision queue.");
       return;
     }
-    const item = createRevisionItem({ id: `revision-${Date.now()}`, topic });
-    if (!item) { setMessage("Enter a valid topic before adding it."); return; }
-    persist([item, ...items], "Added to your revision queue on this device.");
+    persist(next, "Added to your revision queue on this device.");
     setTopic("");
   }
   function rate(item: RevisionItem, rating: RevisionRating) {
