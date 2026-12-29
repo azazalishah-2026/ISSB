@@ -125,3 +125,8 @@ This source refresh improves legal currency but is not legal advice. Constitutio
 - The Simla Deputation, Muslim League founding, 1909 separate-electorate reform, Lucknow Pact and Ali Brothers items now cite the Pakistan High Commission in New Delhi's historical overview, which covers those topics directly.
 - Regression checks confirm these five question stems retain the focused High Commission source.
 - This review validates the source-to-topic mapping for these questions; it does not yet constitute a full independent audit of every detail in the remaining Pakistan Movement timeline.
+
+
+### Constitutional source alignment — Article 40
+
+A further source-to-claim check found that the Article 40 question was linked to the Ministry of Foreign Affairs' general foreign-policy page. That page is useful context but is not the primary text for a question asking what the Constitution's Article 40 says. The item now points to the consolidated Pakistan Code Constitution text (including the Twenty-seventh Amendment 2025), and the regression test requires that same constitutional source. This corrects the reference mapping; the answer wording should still be revisited if the Constitution is amended again.
