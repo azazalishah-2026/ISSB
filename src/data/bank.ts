@@ -1,5 +1,5 @@
-import { MATHS } from "./maths-bank";
-import type { Mcq } from "./question-types";
+import { MATHS } from "./maths-bank.ts";
+import type { Mcq } from "./question-types.ts";
 export type { Mcq } from "./question-types";
 
 export type WatItem = { w: string; hint: string };
