@@ -182,6 +182,45 @@ function NonverbalDiagram({ kind }: { kind: NonNullable<Mcq["visual"]> }) {
           <text x="480" y="140" textAnchor="middle" fontSize="13" fill={ink}>After 90° clockwise</text>
         </svg>
       ) : null}
+
+      {kind === "shape-matrix" ? (
+        <svg viewBox="0 0 420 300" role="img" aria-label="A three by three shape matrix with the final cell missing" className="block w-full">
+          {Array.from({length:9},(_,i)=>{const x=20+(i%3)*130,y=15+Math.floor(i/3)*92;return <rect key={i} x={x} y={y} width="112" height="76" rx="8" fill="#f5f7f6" stroke="#a8b8b1" strokeWidth="2"/>;})}
+          <circle cx="76" cy="53" r="16" fill={ink}/>
+          <polygon points="206,34 187,69 225,69" fill={ink}/>
+          <rect x="317" y="37" width="30" height="30" fill={ink}/>
+          <polygon points="76,126 57,161 95,161" fill={ink}/>
+          <rect x="187" y="129" width="30" height="30" fill={ink}/>
+          <circle cx="336" cy="145" r="16" fill={ink}/>
+          <rect x="61" y="221" width="30" height="30" fill={ink}/>
+          <circle cx="206" cy="237" r="16" fill={ink}/>
+          <text x="336" y="253" textAnchor="middle" fontSize="38" fontWeight="700" fill={gold}>?</text>
+        </svg>
+      ) : null}
+      {kind === "cube-net" ? (
+        <svg viewBox="0 0 420 250" role="img" aria-label="A cube net with A in the centre, B above, C below, D left, E right and F attached beyond E" className="block w-full">
+          {[
+            {x:145,y:78,t:"A"},{x:145,y:10,t:"B"},{x:145,y:146,t:"C"},
+            {x:77,y:78,t:"D"},{x:213,y:78,t:"E"},{x:281,y:78,t:"F"}
+          ].map((f)=> <g key={f.t}><rect x={f.x} y={f.y} width="66" height="66" fill="#f5f7f6" stroke={ink} strokeWidth="3"/><text x={f.x+33} y={f.y+42} textAnchor="middle" fontSize="24" fontWeight="700" fill={ink}>{f.t}</text></g>)}
+        </svg>
+      ) : null}
+      {kind === "embedded-figure" ? (
+        <svg viewBox="0 0 640 190" role="img" aria-label="A target right triangle and four candidate panels; panel C contains the same complete outline" className="block w-full">
+          <rect x="10" y="22" width="105" height="145" rx="9" fill="#f5f7f6" stroke="#a8b8b1" strokeWidth="2"/>
+          <path d="M35 135 L35 65 L95 135 Z" fill="none" stroke={ink} strokeWidth="5" strokeLinejoin="round"/>
+          <text x="62" y="15" textAnchor="middle" fontSize="12" fill={ink}>Target</text>
+          {["A","B","C","D"].map((label,i)=><g key={label}>
+            <rect x={135+i*124} y="22" width="112" height="145" rx="9" fill="#f5f7f6" stroke="#a8b8b1" strokeWidth="2"/>
+            <text x={191+i*124} y="15" textAnchor="middle" fontSize="12" fill={ink}>{label}</text>
+          </g>)}
+          <path d="M155 135 L155 65 L215 135 M155 65 L215 65" fill="none" stroke={ink} strokeWidth="4"/>
+          <path d="M279 135 L335 65 L335 135 M279 65 L335 65" fill="none" stroke={ink} strokeWidth="4"/>
+          <path d="M403 135 L403 65 L463 135 Z" fill="none" stroke={ink} strokeWidth="5" strokeLinejoin="round"/>
+          <path d="M527 135 L587 65 L587 135 M527 135 L587 65" fill="none" stroke={ink} strokeWidth="4"/>
+        </svg>
+      ) : null}
+
     </div>
   );
 }
