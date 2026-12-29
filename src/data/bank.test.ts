@@ -964,3 +964,13 @@ test("foundational GK references are mapped to claim-relevant government and pri
     assert.ok(question.sources.every((source) => source.label.length > 8 && source.url.startsWith("https://")));
   }
 });
+
+
+test("1937 Congress–League relations question uses neutral wording and focused sources", () => {
+  const question = GK.find((item) => item.q.includes("important point of disagreement between the Congress and the Muslim League"));
+  assert.ok(question);
+  assert.equal(question.options[question.answer], "Disagreements over coalition arrangements and the policies of Congress-led provincial ministries");
+  assert.ok(question.why.includes("one factor"));
+  assert.ok(question.sources?.some((source) => source.url.includes("tile.loc.gov")));
+  assert.ok(question.sources?.some((source) => source.url.includes("cambridge.org")));
+});
