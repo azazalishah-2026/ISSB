@@ -28,6 +28,7 @@ import { getCookie } from "@tanstack/react-start/server";
 import { randomBytes } from "node:crypto";
 import { Pool } from "pg";
 import { ensureDbReady, getPglite } from "../db";
+import { requiresConfiguredDatabase } from "./deployment-db-guard";
 import { emailAndPasswordEnabled } from "./email-password";
 import { GATE_PROVIDER_ID, gateIdentitySessions } from "./gate-session.server";
 import { GROK_PROVIDERS } from "./providers";
@@ -111,7 +112,13 @@ const trustedOrigins: string[] = explicitBaseURL
     ];
 
 const databaseUrl = env("DATABASE_URL");
-if (process.env.NODE_ENV === "production" && !databaseUrl) {
+if (
+  requiresConfiguredDatabase({
+    nodeEnv: process.env.NODE_ENV,
+    vercelEnv: env("VERCEL_ENV"),
+    databaseUrl,
+  })
+) {
   throw new Error("DATABASE_URL is required in production. Configure the PostgreSQL connection before starting ISSB Master.");
 }
 
