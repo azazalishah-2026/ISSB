@@ -110,6 +110,83 @@ function fmt(sec: number) {
   return m > 0 ? `${m}:${String(s).padStart(2, "0")}` : `${s}s`;
 }
 
+function NonverbalDiagram({ kind }: { kind: NonNullable<Mcq["visual"]> }) {
+  const frame = "fill=\"#f5f7f6\" stroke=\"#a8b8b1\" strokeWidth=\"2\"";
+  const ink = "#315d55";
+  const gold = "#d49a43";
+  const arrow = (x: number, y: number, direction: "up" | "right" | "down" | "left") => {
+    const points = {
+      up: `${x},${y-28} ${x-15},${y-7} ${x-6},${y-7} ${x-6},${y+25} ${x+6},${y+25} ${x+6},${y-7} ${x+15},${y-7}`,
+      right: `${x+28},${y} ${x+7},${y-15} ${x+7},${y-6} ${x-25},${y-6} ${x-25},${y+6} ${x+7},${y+6} ${x+7},${y+15}`,
+      down: `${x},${y+28} ${x-15},${y+7} ${x-6},${y+7} ${x-6},${y-25} ${x+6},${y-25} ${x+6},${y+7} ${x+15},${y+7}`,
+      left: `${x-28},${y} ${x-7},${y-15} ${x-7},${y-6} ${x+25},${y-6} ${x+25},${y+6} ${x-7},${y+6} ${x-7},${y+15}`,
+    };
+    return points[direction];
+  };
+  return (
+    <div className="my-4 overflow-hidden rounded-xl border border-line bg-surface-2 p-2">
+      {kind === "shape-sequence" ? (
+        <svg viewBox="0 0 640 150" role="img" aria-label="Figure sequence: triangle, square, pentagon, and a missing final shape" className="block w-full">
+          {[20,175,330,485].map((x) => <rect key={x} x={x} y="18" width="130" height="114" rx="12" {...{frame}} />)}
+          <polygon points="85,42 48,105 122,105" fill={ink}/>
+          <rect x="212" y="42" width="56" height="56" rx="2" fill={ink}/>
+          <polygon points="395,38 430,63 417,105 373,105 360,63" fill={ink}/>
+          <text x="550" y="91" textAnchor="middle" fontSize="44" fontWeight="700" fill={gold}>?</text>
+        </svg>
+      ) : null}
+      {kind === "arrow-cycle" ? (
+        <svg viewBox="0 0 640 150" role="img" aria-label="Four panels showing an upward arrow, rightward arrow, downward arrow, and a missing arrow" className="block w-full">
+          {[20,175,330,485].map((x) => <rect key={x} x={x} y="18" width="130" height="114" rx="12" {...{frame}} />)}
+          <polygon points={arrow(85,75,"up")} fill={ink}/>
+          <polygon points={arrow(240,75,"right")} fill={ink}/>
+          <polygon points={arrow(395,75,"down")} fill={ink}/>
+          <text x="550" y="91" textAnchor="middle" fontSize="44" fontWeight="700" fill={gold}>?</text>
+        </svg>
+      ) : null}
+      {kind === "dot-matrix" ? (
+        <svg viewBox="0 0 640 150" role="img" aria-label="Four panels with one dot, two dots, three dots, and a missing final group" className="block w-full">
+          {[20,175,330,485].map((x) => <rect key={x} x={x} y="18" width="130" height="114" rx="12" {...{frame}} />)}
+          <circle cx="85" cy="75" r="9" fill={ink}/>
+          <circle cx="225" cy="60" r="9" fill={ink}/><circle cx="255" cy="90" r="9" fill={ink}/>
+          <circle cx="370" cy="60" r="9" fill={ink}/><circle cx="420" cy="60" r="9" fill={ink}/><circle cx="395" cy="94" r="9" fill={ink}/>
+          <text x="550" y="91" textAnchor="middle" fontSize="44" fontWeight="700" fill={gold}>?</text>
+        </svg>
+      ) : null}
+      {kind === "mirror-arrow" ? (
+        <svg viewBox="0 0 640 170" role="img" aria-label="An upward-right arrow on the left, a vertical mirror line in the centre, and an empty reflection panel on the right" className="block w-full">
+          <rect x="35" y="15" width="250" height="140" rx="12" {...{frame}}/>
+          <rect x="355" y="15" width="250" height="140" rx="12" {...{frame}}/>
+          <path d="M320 8 V162" stroke={gold} strokeWidth="4" strokeDasharray="8 7"/>
+          <polygon points="190,45 190,91 220,61 207,48" fill={ink}/>
+          <path d="M190 91 L125 125" stroke={ink} strokeWidth="12" strokeLinecap="round"/>
+          <text x="160" y="140" textAnchor="middle" fontSize="13" fill={ink}>Original</text>
+          <text x="480" y="140" textAnchor="middle" fontSize="13" fill={ink}>Reflection?</text>
+        </svg>
+      ) : null}
+      {kind === "corner-path" ? (
+        <svg viewBox="0 0 640 170" role="img" aria-label="A square with numbered positions one at top left, two at top right, three at bottom right, and a question at bottom left" className="block w-full">
+          <rect x="210" y="18" width="220" height="130" rx="8" fill="#f5f7f6" stroke="#a8b8b1" strokeWidth="3"/>
+          <circle cx="210" cy="18" r="15" fill={ink}/><text x="210" y="23" textAnchor="middle" fontSize="14" fill="white">1</text>
+          <circle cx="430" cy="18" r="15" fill={ink}/><text x="430" y="23" textAnchor="middle" fontSize="14" fill="white">2</text>
+          <circle cx="430" cy="148" r="15" fill={ink}/><text x="430" y="153" textAnchor="middle" fontSize="14" fill="white">3</text>
+          <circle cx="210" cy="148" r="15" fill={gold}/><text x="210" y="153" textAnchor="middle" fontSize="14" fill="white">?</text>
+        </svg>
+      ) : null}
+      {kind === "rotation-arrow" ? (
+        <svg viewBox="0 0 640 170" role="img" aria-label="An upward arrow with a clockwise curved rotation indicator and an empty result panel" className="block w-full">
+          <rect x="35" y="15" width="250" height="140" rx="12" {...{frame}}/>
+          <rect x="355" y="15" width="250" height="140" rx="12" {...{frame}}/>
+          <polygon points={arrow(160,85,"up")} fill={ink}/>
+          <path d="M235 55 A62 62 0 0 1 235 115" fill="none" stroke={gold} strokeWidth="5" strokeLinecap="round"/>
+          <path d="M222 105 L235 117 L244 101" fill="none" stroke={gold} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
+          <text x="160" y="140" textAnchor="middle" fontSize="13" fill={ink}>Before</text>
+          <text x="480" y="140" textAnchor="middle" fontSize="13" fill={ink}>After 90° clockwise</text>
+        </svg>
+      ) : null}
+    </div>
+  );
+}
+
 function StoryIllustration({ title }: { title: string }) {
   const scene = title.toLowerCase();
   const library = scene.includes("library") || scene.includes("heritage");
@@ -302,6 +379,7 @@ export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "inter
         <Card>
           {step.q.passage ? <div className="mb-4 rounded-xl border border-line bg-surface-2 p-4 text-sm leading-relaxed"><p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">Reading passage</p>{step.q.passage}</div> : null}
           <p className="font-display text-xl leading-snug">{step.q.q}</p>
+          {step.q.visual ? <NonverbalDiagram kind={step.q.visual} /> : null}
           {step.q.topic || step.q.difficulty ? <div className="mt-3 flex flex-wrap gap-2">
             {step.q.topic ? <span className="pill">{step.q.topic}</span> : null}
             {step.q.difficulty ? <span className="pill">{step.q.difficulty}</span> : null}
