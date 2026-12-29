@@ -76,7 +76,7 @@ test("interview curriculum includes varied, original and honest self-reflection 
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 418);
+  assert.equal(all.length, 421);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -84,10 +84,28 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
   }
 });
 
+test("English reading-comprehension passages have three questions each across three difficulty levels", () => {
+  const comprehension = ENGLISH.filter((question) => question.topic === "Reading comprehension");
+  assert.equal(comprehension.length, 9);
+  const passageGroups = new Map<string, Mcq[]>();
+  for (const question of comprehension) {
+    assert.ok(question.passage && question.passage.trim().length >= 250, question.q);
+    assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
+    const group = passageGroups.get(question.passage) ?? [];
+    group.push(question);
+    passageGroups.set(question.passage, group);
+  }
+  assert.equal(passageGroups.size, 3);
+  for (const [passage, questions] of passageGroups) {
+    assert.equal(questions.length, 3, passage.slice(0, 60));
+    assert.equal(new Set(questions.map((question) => question.q)).size, 3);
+  }
+});
+
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 418);
+  assert.equal(enriched.length, 421);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -269,7 +287,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
 
 test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 418);
+  assert.equal(all.length, 421);
   for (const question of all) {
     assert.ok(question.topic && question.topic.trim().length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
