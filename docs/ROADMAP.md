@@ -1858,8 +1858,9 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Expanded English reading comprehension from 6 to **11 questions across 5 passages**: two shorter passages with one question each and three longer passages with three questions each. All passages now render in a dedicated reading panel.
 - [x] Added regression checks for passage length, grouping, question uniqueness and difficulty coverage; updated the overall MCQ inventory expectation from 418 to 421.
 - [x] Clarified a blood-relations item by explicitly stating that all three people are siblings; added an answer-key regression check.
-- [ ] Fresh CI verification for these changes is pending.
-- [ ] Browser verification is still blocked by Vercel deployment protection in the isolated browser; the preview redirected to Vercel login, so no claim is made about live UI interaction.
+- [x] GitHub Actions run [#405](https://github.com/azazalishah-2026/ISSB/actions/runs/52491899429) passed dependency install, all tests, TypeScript typecheck and production build on code commit `3b1507f51e50742967a50393327bd63fe3b4f14`.
+- [x] Vercel preview for the latest branch code reached `READY` at https://issb-master-academy-8kw6rbqgg-azazalishah168-5300.vercel.app (deployment built from roadmap commit `c8d9af259b9f4bb77d8eb33f1aee54343ed05506`).
+- [ ] Browser verification remains blocked by Vercel deployment protection in the isolated browser; the preview redirected to Vercel login, so no claim is made about live UI interaction.
 - [ ] Continue the systematic answer-key review across verbal, non-verbal, English, mathematics, science, ICT and general knowledge; separately review source freshness for time-sensitive material.
 
 - [x] Standardised one ambiguous English comparative item to **clearer** and added a regression assertion for its answer key.
