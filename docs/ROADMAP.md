@@ -1861,3 +1861,5 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Fresh CI verification for these changes is pending.
 - [ ] Browser verification is still blocked by Vercel deployment protection in the isolated browser; the preview redirected to Vercel login, so no claim is made about live UI interaction.
 - [ ] Continue the systematic answer-key review across verbal, non-verbal, English, mathematics, science, ICT and general knowledge; separately review source freshness for time-sensitive material.
+
+- [x] Standardised one ambiguous English comparative item to **clearer** and added a regression assertion for its answer key.
