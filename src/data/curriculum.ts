@@ -49,7 +49,7 @@ const practiceBanks = [
 ] as const;
 
 function topicSlug(topic: string): string {
-  return topic.toLocaleLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return topic.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 export const CURRICULUM_NODES: CurriculumNode[] = [
