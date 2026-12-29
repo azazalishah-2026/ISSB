@@ -214,7 +214,7 @@ function NonverbalDiagram({ kind }: { kind: NonNullable<Mcq["visual"]> }) {
             <rect x={135+i*124} y="22" width="112" height="145" rx="9" fill="#f5f7f6" stroke="#a8b8b1" strokeWidth="2"/>
             <text x={191+i*124} y="15" textAnchor="middle" fontSize="12" fill={ink}>{label}</text>
           </g>)}
-          <path d="M155 135 L155 65 L215 135 M155 65 L215 65" fill="none" stroke={ink} strokeWidth="4"/>
+          <path d="M155 135 L155 65 L215 65" fill="none" stroke={ink} strokeWidth="4"/>
           <path d="M279 135 L335 65 L335 135 M279 65 L335 65" fill="none" stroke={ink} strokeWidth="4"/>
           <path d="M403 135 L403 65 L463 135 Z" fill="none" stroke={ink} strokeWidth="5" strokeLinejoin="round"/>
           <path d="M527 135 L587 65 L587 135 M527 135 L587 65" fill="none" stroke={ink} strokeWidth="4"/>
