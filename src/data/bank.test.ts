@@ -941,6 +941,10 @@ test("foundational GK references are mapped to claim-relevant government and pri
   assert.ok(sourceFor("largest in Pakistan by area")[0].url.includes("pakistan.gov.pk/provinces"));
   assert.ok(sourceFor("capital of Khyber Pakhtunkhwa")[0].url.includes("Provincial-Census-Report-2023-KP.pdf"));
   assert.ok(sourceFor("Tirich Mir belongs")[0].url.includes("Provincial-Census-Report-2023-KP.pdf"));
+  assert.ok(sourceFor("Aligarh Movement")[0].url.includes("pakemb.de"));
+  for (const stem of ["Simla Deputation", "Muslim League founded in December 1906", "separate electorates for Muslims", "Lucknow Pact of 1916", "Ali Brothers"]) {
+    assert.ok(sourceFor(stem).some((source) => source.url.includes("pakhcnewdelhi.org.pk/history")), stem);
+  }
 
   const parliament = sourceFor("Article 50 of Pakistan's Constitution");
   assert.ok(parliament[0].label.includes("consolidated text"));
