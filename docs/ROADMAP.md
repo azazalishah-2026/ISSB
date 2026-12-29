@@ -2066,7 +2066,8 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Expanded the existing ISSB communication course with four original lessons: clear Urdu expression, Urdu reading comprehension, meaning-preserving Urdu/English communication and respectful Urdu discussion.
 - [x] Kept the guidance focused on authentic expression, evidence, listening and respectful participation rather than memorised scripts.
 - [x] Added regression tests for all four lessons, required learning points and Urdu-script content.
-- [ ] Validate the code and tests through GitHub Actions and check the matching Vercel preview.
+- [x] GitHub Actions run #499 passed: dependency installation, complete test suite, TypeScript typecheck and production build.
+- [ ] Matching Vercel preview is still building; confirm READY before marking preview validation complete.
 - [ ] Add independently reviewed Urdu passage exercises and practice items in a later content batch.
 
-**Status:** Urdu communication lessons and regression coverage are committed to the ISSB working branch. CI and preview verification are pending. This does not complete the wider curriculum audit or release gate. No production deployment, database migration, main-branch merge or learner-data change was made.
+**Status:** Urdu communication lessons and regression coverage are committed and CI-validated on the ISSB working branch. The matching preview build remains in progress. This does not complete the wider curriculum audit or release gate. No production deployment, database migration, main-branch merge or learner-data change was made.
