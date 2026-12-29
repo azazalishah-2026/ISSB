@@ -998,3 +998,40 @@ test("1937 Congress–League relations question uses neutral wording and focused
   assert.ok(question.sources?.some((source) => source.url.includes("tile.loc.gov")));
   assert.ok(question.sources?.some((source) => source.url.includes("cambridge.org")));
 });
+
+test("GK institutional and maritime facts retain claim-matched primary-source references", () => {
+  const sourceFor = (stem: string) => {
+    const question = GK.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing source-audit question: ${stem}`);
+    assert.ok(question.sources?.length, `missing source reference: ${stem}`);
+    return question.sources!.map((source) => source.url);
+  };
+  const includes = (stem: string, fragment: string) => {
+    assert.ok(sourceFor(stem).some((url) => url.includes(fragment)), `${stem}: expected source ${fragment}`);
+  };
+
+  includes("Article 25A", "pakistancode.gov.pk/pdffiles/");
+  includes("Article 218", "pakistancode.gov.pk/pdffiles/");
+  includes("official GDP and national accounts data", "pbs.gov.pk/docs/national-accounts");
+  includes("Consumer Price Index", "pbs.gov.pk/price-statistics");
+  includes("fiscal deficit", "finance.gov.pk");
+  includes("Pakistan Economic Survey", "finance.gov.pk");
+  includes("direct tax", "fbr.gov.pk");
+  includes("principal organs of the United Nations", "un.org/en/about-us/un-charter/chapter-3");
+  includes("main deliberative, policymaking", "un.org/en/about-us/main-bodies");
+  includes("Security Council have", "un.org/en/about-us/main-bodies");
+  includes("International Court of Justice", "un.org/en/about-us/un-charter/full-text");
+  includes("International Monetary Fund", "imf.org");
+  includes("World Bank Group", "worldbank.org");
+  includes("World Trade Organization", "wto.org");
+  includes("Strait of Hormuz", "eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints");
+  includes("Strait of Malacca", "eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints");
+  includes("Bab el-Mandeb Strait", "eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints");
+  includes("Suez Canal connects the Mediterranean Sea", "suezcanal.gov.eg");
+  includes("Panama Canal", "pancanal.com");
+  includes("Pakistan become a member of the United Nations", "un.org/en/about-us/member-states");
+  includes("Pakistan and China establish diplomatic relations", "mofa.gov.pk/china");
+  includes("China-Pakistan Economic Corridor", "cpec.gov.pk");
+  includes("SAARC's formal decision-making rule", "saarc-sec.org");
+  includes("Organisation of Islamic Cooperation", "oic-oci.org");
+});
