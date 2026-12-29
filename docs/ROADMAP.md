@@ -2023,3 +2023,13 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Complete real-device Android viewport and learner-flow testing; isolated browser testing remains constrained by Vercel deployment protection.
 
 **Status:** Subject content is modular, question identity is deterministic, and practice outcomes can be linked to stable IDs. Automated validation passed through #481; final coverage-test validation is pending. No production deployment, database migration, main-branch merge or learner-data change.
+
+## 2026-12-29 — Final curriculum coverage verification
+
+- [x] Added an explicit regression check ensuring every topic in each of the seven MCQ banks has a corresponding ISSB practice node in the curriculum registry.
+- [x] Confirmed practice topic nodes carry non-zero question counts and route metadata; CSS practice remains gated.
+- [x] GitHub Actions run #482 passed on commit `38d95179`: complete test suite, TypeScript typecheck and production build.
+- [x] Matching Vercel preview reached READY for commit `38d95179` (preview only).
+- [ ] Real-device Android small-screen inspection and end-to-end learner-flow testing remain outstanding.
+
+**Status:** Modular subject banks, deterministic question IDs, attempt outcome identifiers and practice-topic registry coverage are validated by CI. This does not complete the wider ISSB release checklist or certify every legacy factual answer. No production deployment, database migration, main-branch merge or learner-data change.
