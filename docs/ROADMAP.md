@@ -1868,3 +1868,23 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Updated the pre-existing English-bank inventory assertions to account for the 76-item English bank and its 9 passage-backed questions; the broader reading-comprehension test also accounts for two short passage-in-question items.
 
 - [x] Converted the two earlier short comprehension items into dedicated passage fields so all 11 reading questions display their source text separately from the question. Regression checks now cover five passages, including single-question and three-question sets.
+
+
+## 14. Latest development log — 29 December 2026
+
+### Verbal intelligence practice expansion
+
+- Expanded the original verbal reasoning bank from 49 to 61 MCQs (+12 original items).
+- Added practice in number-series rules, alphabetical ordering, letter-shift coding, syllogistic deduction, basic arithmetic, ranking, calendar reasoning, clock angles, analogies and logical ordering.
+- Added explicit answer-key regression checks for representative new items and retained the global four-distinct-options validation.
+- Expected combined MCQ bank total: 433, subject to the full CI verification run.
+- Previous roadmap commit CI #407 passed: tests, type-check and production build.
+- The preview for commit `d70d3a39377cd5c135adf250e35f2fb86e9dc229` reached Vercel READY. Browser-level learner-flow verification remains pending because deployment protection redirects the isolated browser to authentication.
+- This content is original academy practice, not an official ISSB paper or a claim about official test composition.
+
+### Next quality gates
+
+1. Run the full CI suite against the new verbal batch; correct any test or type errors before marking it complete.
+2. Continue auditing answer-key logic, distractor quality, topic/difficulty labels and explanations across the remaining banks.
+3. Expand non-verbal reasoning with original, accessible visual items and validated SVG assets; then strengthen quantitative aptitude.
+4. Keep production deployment, database migration, main-branch merge and CSS release locked behind their separate approval gates.
