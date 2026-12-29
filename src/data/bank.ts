@@ -1,13 +1,20 @@
-import { MATHS } from "./maths-bank.ts";
-import { VERBAL } from "./verbal-bank.ts";
-import { NONVERBAL } from "./nonverbal-bank.ts";
-import { GK } from "./gk-bank.ts";
-import { ICT } from "./ict-bank.ts";
-import { SCIENCE } from "./science-bank.ts";
-import { ENGLISH } from "./english-bank.ts";
+import { MATHS as MATHS_RAW } from "./maths-bank.ts";
+import { VERBAL as VERBAL_RAW } from "./verbal-bank.ts";
+import { NONVERBAL as NONVERBAL_RAW } from "./nonverbal-bank.ts";
+import { GK as GK_RAW } from "./gk-bank.ts";
+import { ICT as ICT_RAW } from "./ict-bank.ts";
+import { SCIENCE as SCIENCE_RAW } from "./science-bank.ts";
+import { ENGLISH as ENGLISH_RAW } from "./english-bank.ts";
 import type { Mcq } from "./question-types.ts";
+import { withQuestionIds } from "./question-ids.ts";
 export type { Mcq } from "./question-types.ts";
-export { MATHS, VERBAL, NONVERBAL, GK, ENGLISH, SCIENCE, ICT };
+export const MATHS = withQuestionIds("maths", MATHS_RAW);
+export const VERBAL = withQuestionIds("verbal", VERBAL_RAW);
+export const NONVERBAL = withQuestionIds("nonverbal", NONVERBAL_RAW);
+export const GK = withQuestionIds("gk", GK_RAW);
+export const ENGLISH = withQuestionIds("english", ENGLISH_RAW);
+export const SCIENCE = withQuestionIds("science", SCIENCE_RAW);
+export const ICT = withQuestionIds("ict", ICT_RAW);
 
 export type WatItem = { w: string; hint: string };
 export type SrtItem = { s: string; teach: string };
