@@ -2119,3 +2119,11 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Production database configuration, production deployment, migrations and main-branch merge remain unchanged and require separate approval.
 
 **Status:** The Preview database guard is corrected and CI-validated. Live Vercel runtime verification is still pending; do not treat the prior 500 as resolved until the corrected Preview starts successfully. CSS remains locked.
+
+
+### Deployment verification constraint
+
+- [x] Confirmed GitHub Actions run #525 passed after the Preview guard correction (167 tests, typecheck, production build and PGlite asset check).
+- [ ] A new Preview deployment could not be created: Vercel returned HTTP 402 `payment_required`, stating the free-plan API deployment quota (more than 100 deployments) is exhausted and resets in 24 hours.
+- [ ] Do not retry deployment creation until the quota resets or the account owner resolves the Vercel plan/quota requirement.
+- [ ] The previous READY Preview still contains the old auth guard and remains broken; it must not be presented as the corrected build.
