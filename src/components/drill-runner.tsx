@@ -111,7 +111,6 @@ function fmt(sec: number) {
 }
 
 function NonverbalDiagram({ kind }: { kind: NonNullable<Mcq["visual"]> }) {
-  const frame = "fill=\"#f5f7f6\" stroke=\"#a8b8b1\" strokeWidth=\"2\"";
   const ink = "#315d55";
   const gold = "#d49a43";
   const arrow = (x: number, y: number, direction: "up" | "right" | "down" | "left") => {
@@ -127,7 +126,7 @@ function NonverbalDiagram({ kind }: { kind: NonNullable<Mcq["visual"]> }) {
     <div className="my-4 overflow-hidden rounded-xl border border-line bg-surface-2 p-2">
       {kind === "shape-sequence" ? (
         <svg viewBox="0 0 640 150" role="img" aria-label="Figure sequence: triangle, square, pentagon, and a missing final shape" className="block w-full">
-          {[20,175,330,485].map((x) => <rect key={x} x={x} y="18" width="130" height="114" rx="12" {...{frame}} />)}
+          {[20,175,330,485].map((x) => <rect key={x} x={x} y="18" width="130" height="114" rx="12" fill="#f5f7f6" stroke="#a8b8b1" strokeWidth={2} />)}
           <polygon points="85,42 48,105 122,105" fill={ink}/>
           <rect x="212" y="42" width="56" height="56" rx="2" fill={ink}/>
           <polygon points="395,38 430,63 417,105 373,105 360,63" fill={ink}/>
@@ -136,7 +135,7 @@ function NonverbalDiagram({ kind }: { kind: NonNullable<Mcq["visual"]> }) {
       ) : null}
       {kind === "arrow-cycle" ? (
         <svg viewBox="0 0 640 150" role="img" aria-label="Four panels showing an upward arrow, rightward arrow, downward arrow, and a missing arrow" className="block w-full">
-          {[20,175,330,485].map((x) => <rect key={x} x={x} y="18" width="130" height="114" rx="12" {...{frame}} />)}
+          {[20,175,330,485].map((x) => <rect key={x} x={x} y="18" width="130" height="114" rx="12" fill="#f5f7f6" stroke="#a8b8b1" strokeWidth={2} />)}
           <polygon points={arrow(85,75,"up")} fill={ink}/>
           <polygon points={arrow(240,75,"right")} fill={ink}/>
           <polygon points={arrow(395,75,"down")} fill={ink}/>
@@ -145,7 +144,7 @@ function NonverbalDiagram({ kind }: { kind: NonNullable<Mcq["visual"]> }) {
       ) : null}
       {kind === "dot-matrix" ? (
         <svg viewBox="0 0 640 150" role="img" aria-label="Four panels with one dot, two dots, three dots, and a missing final group" className="block w-full">
-          {[20,175,330,485].map((x) => <rect key={x} x={x} y="18" width="130" height="114" rx="12" {...{frame}} />)}
+          {[20,175,330,485].map((x) => <rect key={x} x={x} y="18" width="130" height="114" rx="12" fill="#f5f7f6" stroke="#a8b8b1" strokeWidth={2} />)}
           <circle cx="85" cy="75" r="9" fill={ink}/>
           <circle cx="225" cy="60" r="9" fill={ink}/><circle cx="255" cy="90" r="9" fill={ink}/>
           <circle cx="370" cy="60" r="9" fill={ink}/><circle cx="420" cy="60" r="9" fill={ink}/><circle cx="395" cy="94" r="9" fill={ink}/>
@@ -154,8 +153,8 @@ function NonverbalDiagram({ kind }: { kind: NonNullable<Mcq["visual"]> }) {
       ) : null}
       {kind === "mirror-arrow" ? (
         <svg viewBox="0 0 640 170" role="img" aria-label="An upward-right arrow on the left, a vertical mirror line in the centre, and an empty reflection panel on the right" className="block w-full">
-          <rect x="35" y="15" width="250" height="140" rx="12" {...{frame}}/>
-          <rect x="355" y="15" width="250" height="140" rx="12" {...{frame}}/>
+          <rect x="35" y="15" width="250" height="140" rx="12" fill="#f5f7f6" stroke="#a8b8b1" strokeWidth={2}/>
+          <rect x="355" y="15" width="250" height="140" rx="12" fill="#f5f7f6" stroke="#a8b8b1" strokeWidth={2}/>
           <path d="M320 8 V162" stroke={gold} strokeWidth="4" strokeDasharray="8 7"/>
           <polygon points="190,45 190,91 220,61 207,48" fill={ink}/>
           <path d="M190 91 L125 125" stroke={ink} strokeWidth="12" strokeLinecap="round"/>
@@ -174,8 +173,8 @@ function NonverbalDiagram({ kind }: { kind: NonNullable<Mcq["visual"]> }) {
       ) : null}
       {kind === "rotation-arrow" ? (
         <svg viewBox="0 0 640 170" role="img" aria-label="An upward arrow with a clockwise curved rotation indicator and an empty result panel" className="block w-full">
-          <rect x="35" y="15" width="250" height="140" rx="12" {...{frame}}/>
-          <rect x="355" y="15" width="250" height="140" rx="12" {...{frame}}/>
+          <rect x="35" y="15" width="250" height="140" rx="12" fill="#f5f7f6" stroke="#a8b8b1" strokeWidth={2}/>
+          <rect x="355" y="15" width="250" height="140" rx="12" fill="#f5f7f6" stroke="#a8b8b1" strokeWidth={2}/>
           <polygon points={arrow(160,85,"up")} fill={ink}/>
           <path d="M235 55 A62 62 0 0 1 235 115" fill="none" stroke={gold} strokeWidth="5" strokeLinecap="round"/>
           <path d="M222 105 L235 117 L244 101" fill="none" stroke={gold} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
