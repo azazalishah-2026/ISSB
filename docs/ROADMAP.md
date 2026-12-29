@@ -1850,3 +1850,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] The interview-guide interface and three-mode communication page passed GitHub Actions run [#387](https://github.com/azazalishah-2026/ISSB/actions/runs/52374549517) and the Vercel preview reached `READY` for code commit `9dcdb38185a3d800d132107539652b229f31a3c5`.
 - [ ] Browser-level interaction testing remains outstanding.
 - [ ] Continue the full answer-key and source audit.
+
+
+## English comprehension and reasoning audit — 29 December 2026
+
+- [x] Added a third original reading passage on evidence-led timetable review, with foundation, intermediate and advanced questions.
+- [x] Expanded English reading comprehension from 6 to **9 questions across 3 passages**, with each passage supporting three distinct questions.
+- [x] Added regression checks for passage length, grouping, question uniqueness and difficulty coverage; updated the overall MCQ inventory expectation from 418 to 421.
+- [x] Clarified a blood-relations item by explicitly stating that all three people are siblings; added an answer-key regression check.
+- [ ] Fresh CI verification for these changes is pending.
+- [ ] Browser verification is still blocked by Vercel deployment protection in the isolated browser; the preview redirected to Vercel login, so no claim is made about live UI interaction.
+- [ ] Continue the systematic answer-key review across verbal, non-verbal, English, mathematics, science, ICT and general knowledge; separately review source freshness for time-sensitive material.
