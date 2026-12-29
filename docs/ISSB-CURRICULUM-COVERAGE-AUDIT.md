@@ -84,3 +84,24 @@ A topic is not considered complete merely because it appears in the curriculum r
 - A passing CI run or READY preview is not proof of real-device usability.
 - No production database, learner data, migration, deployment or main-branch merge is authorised by this audit.
 - CSS remains locked until the separate ISSB release gate is met.
+
+
+## 6. General Knowledge source audit — 29 December 2026
+
+### Foundational set (first 20 questions)
+
+The first 20 GK items were reviewed for whether the attached reference is relevant to the claim, not merely whether a URL exists. Corrections made:
+
+- World-capital items now point to the Türkiye Ministry of Interior's official country-and-capital list rather than the previously used MFA PDF that could not be independently opened during this audit.
+- Brazil's capital item now points to the Government of Brazil's Brasília profile.
+- Khyber Pakhtunkhwa capital and Tirich Mir items now use the verified PBS Provincial Census Report 2023 file path ending in `Provincial-Census-Report-2023-KP.pdf`.
+- The Article 50 Parliament item now has a neutral Constitution-wide source label; the previous label incorrectly said Article 9 even though the question asks about Article 50.
+- Remaining foundational references were checked against the claim category: NOAA for ocean facts, FAO for Pakistan's coastline, Suez Canal Authority for the canal, Pakistan MOFA for Islamabad, Government of Pakistan for provincial geography, UN for the Charter, WHO for its mandate, World Bank for GDP terminology and U.S. EIA for wind energy.
+
+**Regression protection:** `src/data/bank.test.ts` now checks the corrected government/primary-source mappings and confirms the first 20 GK items retain HTTPS references. These checks protect the mapping and source presence; they do not replace future periodic link availability and content rechecks.
+
+### Remaining audit
+
+- The other 87 GK items still require item-by-item source-to-claim verification, including historical dates, constitutional wording, economics, international organisations and geography.
+- A dated source must be identified as historical/edition-specific where the underlying fact can change.
+- A URL that merely loads, or a source bibliography that exists, is not sufficient evidence that it supports the exact answer.
