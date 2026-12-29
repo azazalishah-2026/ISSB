@@ -76,7 +76,7 @@ test("interview curriculum includes varied, original and honest self-reflection 
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 421);
+  assert.equal(all.length, 433);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -108,7 +108,7 @@ test("English reading comprehension covers stand-alone and multi-question passag
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 421);
+  assert.equal(enriched.length, 433);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -241,11 +241,31 @@ test("advanced practice exists across core academic and reasoning banks", () => 
   }
 });
 
+test("new verbal intelligence expansion has validated keys and distinct options", () => {
+  const checks: [string, string][] = [
+    ["Find the next term: 5, 9, 17, 33, 65", "129"],
+    ["letters of the word TRAIN", "N"],
+    ["each letter is replaced by the letter two places after it", "OKPF"],
+    ["All roses are flowers", "No rose is a metal object"],
+    ["A clock shows 3:00", "90°"],
+    ["Some artists are teachers", "Some artists are readers"],
+    ["Bilal is 6th from the front", "14"],
+    ["P is before Q", "R"],
+  ];
+  for (const [stem, expected] of checks) {
+    const question = VERBAL.find((item) => item.q.includes(stem));
+    assert.ok(question, `missing verbal item: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.equal(new Set(question.options).size, 4, stem);
+  }
+  assert.equal(VERBAL.length, 61);
+});
+
 test("expanded English, quantitative aptitude and intelligence banks cover named skills", () => {
   const expected = [
     [ENGLISH, 55, ["Subject-verb agreement", "Articles", "Prepositions", "Active and passive voice", "Reported speech", "Conditionals", "Parts of speech", "Punctuation", "Vocabulary", "Comparison"]],
     [MATHS, 56, ["Percentages", "Fractions", "Unitary method", "Algebra", "Speed, distance and time", "Ratios", "Geometry", "Statistics", "Simple interest", "Work and time", "Probability"]],
-    [VERBAL, 49, ["Number series", "Letter series", "Coding and decoding", "Logical deduction", "Alphabetical order", "Blood relations", "Calendar reasoning", "Analogies", "Direction sense"]],
+    [VERBAL, 61, ["Number series", "Letter series", "Coding and decoding", "Logical deduction", "Alphabetical order", "Blood relations", "Calendar reasoning", "Analogies", "Direction sense"]],
     [NONVERBAL, 40, ["Visual sequences", "Rotation", "Cube reasoning", "Spatial counting", "Paper folding", "Symmetry", "Cube counting", "Position patterns", "Mirror images"]],
     [ICT, 13, ["ICT fundamentals", "Hardware and software", "Computer hardware", "Memory and storage", "Operating systems", "Computer networks", "Internet and networking", "Web and internet", "Cyber safety", "Data management and safety"]],
   ] as const;
@@ -292,7 +312,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
 
 test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 421);
+  assert.equal(all.length, 433);
   for (const question of all) {
     assert.ok(question.topic && question.topic.trim().length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
