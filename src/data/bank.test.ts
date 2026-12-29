@@ -84,12 +84,15 @@ test("expanded academic and reasoning banks have broad coverage and no duplicate
   }
 });
 
-test("English reading-comprehension passages have three questions each across three difficulty levels", () => {
+test("English reading comprehension covers stand-alone and multi-question passages", () => {
   const comprehension = ENGLISH.filter((question) => question.topic === "Reading comprehension");
-  assert.equal(comprehension.length, 9);
+  assert.equal(comprehension.length, 11);
+  const passageBacked = comprehension.filter((question) => question.passage);
+  assert.equal(passageBacked.length, 9);
+  assert.equal(comprehension.filter((question) => !question.passage).length, 2);
   const passageGroups = new Map<string, Mcq[]>();
-  for (const question of comprehension) {
-    assert.ok(question.passage && question.passage.trim().length >= 250, question.q);
+  for (const question of passageBacked) {
+    assert.ok(question.passage && question.passage.trim().length >= 350, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
     const group = passageGroups.get(question.passage) ?? [];
     group.push(question);
@@ -579,14 +582,14 @@ test("advanced quantitative aptitude set has checked calculations and topic cove
 
 test("English reading-comprehension passages and answer keys are complete", () => {
   const reading = ENGLISH.filter((question) => question.passage);
-  assert.equal(ENGLISH.length, 73);
-  assert.equal(reading.length, 6);
-  assert.equal(new Set(reading.map((question) => question.passage)).size, 2);
+  assert.equal(ENGLISH.length, 76);
+  assert.equal(reading.length, 9);
+  assert.equal(new Set(reading.map((question) => question.passage)).size, 3);
   for (const question of reading) {
     assert.ok(question.passage && question.passage.length > 350);
     assert.ok(question.q.length > 20);
     assert.ok(question.why.length > 25);
-    assert.ok(["foundation", "intermediate"].includes(question.difficulty ?? ""));
+    assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""));
   }
   const checks: [string, string][] = [
     ["library's first practical change", "It reorganised shelves by reading level"],
