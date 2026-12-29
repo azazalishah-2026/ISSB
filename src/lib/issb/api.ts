@@ -228,8 +228,8 @@ export const getStudyPlan = createServerFn({ method: "GET" })
     const rows = await sql<{ plan_code: string; started_on: string }>`select plan_code, started_on::text as started_on from user_study_plans where user_id = ${context.userId}`;
     const row = rows[0];
     if (!row) return null;
-    const days: Record<string, number> = { "7-day": 7, "14-day": 14, "30-day": 30 };
-    const names: Record<string, string> = { "7-day": "7-day reset", "14-day": "14-day guided plan", "30-day": "30-day mastery plan" };
+    const days: Record<string, number> = { "7-day": 7, "14-day": 14, "30-day": 30, "45-day": 45 };
+    const names: Record<string, string> = { "7-day": "7-day reset", "14-day": "14-day guided plan", "30-day": "30-day mastery plan", "45-day": "45-day mastery pathway" };
     return { code: row.plan_code, title: names[row.plan_code] ?? "Custom study plan", startDate: row.started_on, days: days[row.plan_code] ?? 14 };
   });
 
@@ -238,7 +238,7 @@ export const saveStudyPlan = createServerFn({ method: "POST" })
   .validator((input: { code: string }) => input)
   .handler(async ({ context, data }) => {
     await assertActive(context.userId, "plans");
-    if (!["7-day", "14-day", "30-day"].includes(data.code)) throw new Error("Choose a valid plan.");
+    if (!["7-day", "14-day", "30-day", "45-day"].includes(data.code)) throw new Error("Choose a valid plan.");
     const sql = await getSql();
     await sql`insert into user_study_plans (user_id, plan_code, started_on, updated_at)
       values (${context.userId}, ${data.code}, current_date, now())
