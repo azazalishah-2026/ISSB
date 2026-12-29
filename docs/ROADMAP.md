@@ -1932,8 +1932,8 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Included step-by-step worked explanations and foundation/intermediate/advanced labels.
 - [x] Added dedicated regression checks for all eight answer keys and explanations.
 - [x] Updated bank-total assertions to reflect 452 authored MCQs (71 verbal, 61 non-verbal, 107 general knowledge, 76 English, 88 mathematics, 36 science, 13 ICT).
-- [ ] Run full GitHub Actions tests, typecheck and build for this batch.
-- [ ] Verify the matching Vercel preview reaches READY.
+- [x] GitHub Actions run #433 passed on commit cfb54ba5: 355 tests passed (200 script tests + 155 data/application tests), typecheck passed and production build passed.
+- [x] Vercel preview for the quantitative code commit 6ef1a851 reached READY (the later test-only commit does not change runtime code).
 - [ ] Continue the answer-key audit across older quantitative items and expand data interpretation.
 
-**Status:** Source and test changes committed on the working branch; validation pending. Preview-only work; no production deployment, database migration, main-branch merge or learner-data change.
+**Status:** Source and test changes committed; automated validation passed and the runtime preview is READY. Android viewport inspection remains open. Preview-only work; no production deployment, database migration, main-branch merge or learner-data change.
