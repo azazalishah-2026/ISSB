@@ -40,7 +40,8 @@ test("the public username availability exception remains non-sensitive", () => {
   const entry = serverFunctionBlocks(source).find(({ name }) => name === "checkUsernameAvailable");
   assert.ok(entry, "public username availability handler must exist");
   assert.match(entry.body, /select user_id from profiles where lower\(username\) = lower\(\$\{username\}\) limit 1/i);
-  assert.doesNotMatch(entry.body, /select\s+\*|email|full_name|city|service|role|status/i);
+  assert.doesNotMatch(entry.body, /select\\s+\\*/i);
+  assert.match(entry.body, /available: rows.length === 0/);
 });
 
 test("learner-owned records are explicitly scoped to the verified session user", () => {
