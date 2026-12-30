@@ -6,7 +6,7 @@
 
 ## Executive finding
 
-The application has a verified-session middleware and most learner queries explicitly bind the authenticated `context.userId`. However, the exported `withUserTransaction()` helper is not yet used by the learner API. Queries still run through the shared pool's `pool.query()`, outside a transaction carrying `app.user_id`. Production currently has RLS disabled on all 20 public tables (see `SECURITY_AUDIT.md`). Therefore the transaction helper is groundwork, **not an active RLS security boundary**.
+The application has verified-session middleware. The first-wave 20 learner-facing handlers in `src/lib/issb/api.ts` now use `withLearnerSql(context.userId, ...)`, which binds protected SQL to one transaction carrying transaction-local `app.user_id`. `checkUsernameAvailable` is a separately classified, authenticated global uniqueness lookup; Better Auth identity reads and admin/owner operations remain separate access classes. Production currently has RLS disabled on all 20 public tables (see `SECURITY_AUDIT.md`). The transaction wrapper is **not an active RLS security boundary** until provider-backed connection-reuse/isolation tests, role separation and policy tests pass.
 
 Do not enable RLS or change Production grants until the migration and isolation gates below pass.
 
@@ -61,7 +61,7 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 
 ## Safe migration sequence
 
-- [ ] Add an automated source audit that enumerates exported server functions and flags SQL handlers lacking auth/role classification.
+- [x] Add a CI source audit that enumerates every exported server function in the centralized ISSB API and requires explicit learner/global-read/admin/owner classification plus verified-session middleware; admin/owner guards must precede DB queries. This does not yet scan server functions outside this centralized file.
 - [x] Migrate the centralized learner data domains (profile, attempts/activity, PIQ/plans, courses/progress, feedback, coach quota) to `withLearnerSql`; do not mix ordinary `getSql()` queries into a protected transaction.
 - [x] Add PGlite embedded tests for user-context reset after commit and concurrent synthetic-user identity isolation.
 - [ ] Add provider-backed PostgreSQL tests with synthetic users and pool size 1: user context reset, concurrent user isolation, rollback, release, and query-client affinity.
@@ -74,7 +74,7 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 ## Completion status
 
 - Static inventory: **complete for the centralized ISSB API file (20 learner handlers migrated to the transaction wrapper; public/admin/auth flows separately classified)**.
-- Full repository-wide server-function discovery: **not yet independently automated**.
+- Centralized API server-function discovery/classification: **automated in CI**; repository-wide discovery outside `src/lib/issb/api.ts`: **not yet automated**.
 - Learner transaction adoption: **first wave complete for 20 centralized learner handlers**; provider-backed PostgreSQL validation pending.
 - PGlite transaction reset, concurrent learner identity and case-insensitive username uniqueness tests: **implemented; latest CI `52841958446` PASS**.
 - Provider-backed PostgreSQL cross-user isolation tests: **pending**.
