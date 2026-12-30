@@ -8,7 +8,7 @@ Status labels describe implementation presence, not release certification.
 | React/TanStack app shell | Implemented | Responsive shell, routes and navigation exist; full visual QA remains open. |
 | ISSB knowledge centre | Partial | Original lessons/topics and official source registry; coverage and per-claim audit incomplete. |
 | Verbal/non-verbal practice | Partial | Subject banks, IDs, explanations, difficulty and timed drills; advanced illustrated bank and mastery UI incomplete. |
-| English/mathematics/GK/science/ICT | Partial | Multiple banks and tests; complete curriculum and claim-by-claim factual audit incomplete. |
+| English/mathematics/GK/science/ICT | Partial | English and maths gained 25 original MCQs each (MCQ total 519); full curriculum and claim-by-claim factual audit incomplete. |
 | Psychology preparation | Partial | WAT/TAT/SRT/SCT prompts and authentic reflection guidance; complete practice history/evaluation incomplete. |
 | Interview/communication | Partial | Interview guide, group discussion and lecturette material; interactive mock interview and voice not implemented. |
 | Study plan/revision | Partial | 7/14/30/45-day pathways, check-ins, spaced revision and mistake notebook; full mastery recommendations incomplete. |
@@ -18,7 +18,7 @@ Status labels describe implementation presence, not release certification.
 | Admin | Partial | Owner/admin allowlists, accounts, courses, section flags, feedback and audit log; full Super Admin/CMS/settings incomplete. |
 | Current Affairs | Partial / locked | Source-linked archive and feed pipeline; migration 0004 not production-applied, feature disabled pending owner activation. |
 | Authentication | Partial | Better Auth email/password and server middleware; phone registration, account recovery UX and logout-all-devices incomplete. |
-| Database request isolation | Partial foundation | PostgreSQL transaction helper and unit tests use one checked-out client with transaction-local identity; learner call-site migration, provider-backed concurrency tests, least-privilege roles and RLS policies remain incomplete. |
+| Database request isolation | Partial / first wave migrated | 19 centralized learner handlers use identity-bound PostgreSQL/PGlite transactions and PGlite reset/concurrency tests; provider-backed PostgreSQL isolation, auth/admin role separation and RLS policies remain incomplete. |
 | Offline learning | Partial | PWA and deterministic local retrieval; not generative AI and not all resources offline. |
 | CSS | Locked / research baseline | Separate track metadata and FPSC source map; no released CSS learner workspace or complete courses. |
 | PMS/Police/FIA/ASF/FPSC/PPSC/KPPSC | Not started | No complete examination-specific catalogue or learner flows. |
@@ -28,6 +28,6 @@ Status labels describe implementation presence, not release certification.
 | Full release QA | Not complete | CI is green; authenticated browser, Android, provider-backed DB and production verification remain open. |
 
 ## Provisional completion estimate
-- **ISSB functional implementation: approximately 31% of the full requested Academy scope.**
+- **ISSB functional implementation: approximately 32% of the full requested Academy scope.**
 - **CSS: approximately 5% (architecture and official-source research only; learner track locked).**
 - These are planning estimates, not test pass rates or official readiness scores. Many existing modules are partial and cannot be counted as complete. Recalculate when each row has explicit acceptance tests and verified user journeys.
