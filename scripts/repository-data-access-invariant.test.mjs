@@ -11,7 +11,7 @@ async function collect(directory) {
     const absolute = join(directory, entry.name);
     if (entry.isDirectory()) {
       await collect(absolute);
-    } else if (/\.(?:ts|tsx)$/.test(entry.name)) {
+    } else if (/\.(?:ts|tsx)$/.test(entry.name) && !/\.test\.(?:ts|tsx)$/.test(entry.name)) {
       sourceFiles.push(absolute);
     }
   }
