@@ -23,10 +23,11 @@
 ## Proposed architecture
 
 ### Phase A — Transaction-scoped identity
-- Extend the server-only SQL abstraction with a transaction callback that checks out one PoolClient, begins a transaction, applies transaction-local identity with parameterised `select set_config('app.user_id', $1, true)`, executes all protected queries on that same client, then commits or rolls back and releases the client.
+- The server-only SQL abstraction now supports a transaction callback on both node-postgres (one checked-out PoolClient) and PGlite (its transaction object). Both apply transaction-local identity with parameterised `select set_config('app.user_id', $1, true)` and execute protected queries on that same transaction object. PostgreSQL commit/rollback/release is explicit; PGlite owns commit/rollback.
 - Expose a request-scoped helper that receives only the user ID returned by verified Better Auth middleware.
-- Ensure every protected read and write runs inside this transaction boundary. A missing identity context must fail closed.
-- Add tests for concurrent users on the same pool, connection reuse after commit/rollback, nested calls, exceptions, and missing context. Assert no cross-request identity leakage.
+- The first 19 centralized learner API handlers now run inside this transaction boundary. Remaining profile reads, public username lookup, Better Auth and admin/owner operations remain classified separately. A missing identity context must fail closed.
+- [x] Add PGlite tests for reset after commit and concurrent synthetic identities.
+- [ ] Add PostgreSQL tests for concurrent users on the same pool, connection reuse after commit/rollback, nested calls, exceptions, and missing context. Assert no cross-request identity leakage.
 - Keep unauthenticated public reads on explicitly separate paths and roles/policies.
 
 ### Phase B — Separate database responsibilities
@@ -68,4 +69,4 @@
 - RLS policies cover all sensitive learner tables and fail closed.
 - Production rollout is separately approved and verified.
 
-**Current disposition:** All phases remain pending. This document is an architecture plan, not evidence that RLS is implemented or that Production is hardened.
+**Current disposition:** Transaction wrapper and first-wave learner call-site adoption are implemented; provider-backed PostgreSQL isolation, auth/admin role separation and RLS policies remain pending. This document is an architecture plan, not evidence that RLS is implemented or that Production is hardened.
