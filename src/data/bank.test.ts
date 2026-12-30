@@ -1080,3 +1080,23 @@ test("GK institutional and maritime facts retain claim-matched primary-source re
   includes("SAARC's formal decision-making rule", "saarc-sec.org");
   includes("Organisation of Islamic Cooperation", "oic-oci.org");
 });
+
+
+test("new Science and ICT items cite directly relevant primary references", () => {
+  const checks: [Mcq[], string, string][] = [
+    [SCIENCE, "Why can sound not travel through a perfect vacuum?", "science.nasa.gov/ems/02_anatomy"],
+    [ICT, "An email claims to be from a trusted service", "cisa.gov/sites/default/files/2024-09/Secure-Our-World-Phishing-Tip-Sheet.pdf"],
+    [ICT, "symbol commonly begins a formula", "support.microsoft.com/en-us/excel/enter-a-formula"],
+    [ICT, "spreadsheet cell reference A1", "support.microsoft.com/en-us/excel/create-or-change-a-cell-reference"],
+    [ICT, "usual role of a presentation slide deck", "support.microsoft.com/en-us/powerpoint/basic-tasks-for-creating-a-powerpoint-presentation"],
+  ];
+
+  for (const [bank, stem, expectedSource] of checks) {
+    const question = bank.find((item) => item.q.toLowerCase().includes(stem.toLowerCase()));
+    assert.ok(question, `missing source-backed item: ${stem}`);
+    assert.ok(
+      question.sources?.some((source) => source.url.includes(expectedSource)),
+      `${stem}: expected direct source ${expectedSource}`,
+    );
+  }
+});
