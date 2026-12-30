@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-30
 
-1. Migration 0004 has not been cleared for Production. Provider-backed rehearsal, backup/restore and read-only migration history are outstanding.
+1. Migration 0004 has not been cleared for Production. Vercel shows a Production-scoped sensitive `DATABASE_URL` whose comment says preview-only; resolve this target mismatch before any database operation. Provider-backed rehearsal, backup/restore and read-only migration history are outstanding.
 2. Latest migration-chain CI is green, but it runs in-memory PGlite, not a real provider database.
 3. Latest Vercel preview is SSO-protected. Authenticated browser and Android QA have not been completed.
 4. Phone number is not collected at registration; profile phone is nullable.
@@ -15,4 +15,4 @@
 11. CSS is deliberately locked; no complete CSS course or essay studio is released.
 12. No signed Android APK has been verified.
 13. Some static GK source mappings exist, but the complete question-by-question claim/source audit remains open.
-14. Previous visual non-verbal lesson work had intermediate Vercel build failures; the corrected branch head CI #606 passed and preview #? requires separate confirmation.
+14. Previous visual non-verbal lesson work had intermediate Vercel build failures; corrected branch head CI #606 passed and its preview reached READY. The later migration-test commit also passed CI #607; documentation commit preview status must be checked separately.
