@@ -24,8 +24,17 @@ const sources = await Promise.all(sourceFiles.map(async (absolute) => ({
   content: await readFile(absolute, "utf8"),
 })));
 
+function executableSource(content) {
+  return content
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/^\s*\/\/.*$/gm, "");
+}
+
 function pathsMatching(pattern) {
-  return sources.filter(({ content }) => pattern.test(content)).map(({ path }) => path).sort();
+  return sources
+    .filter(({ content }) => pattern.test(executableSource(content)))
+    .map(({ path }) => path)
+    .sort();
 }
 
 test("all TanStack server functions remain in the centrally classified ISSB API", () => {
