@@ -25,10 +25,10 @@
 ### Phase A — Transaction-scoped identity
 - The server-only SQL abstraction now supports a transaction callback on both node-postgres (one checked-out PoolClient) and PGlite (its transaction object). Both apply transaction-local identity with parameterised `select set_config('app.user_id', $1, true)` and execute protected queries on that same transaction object. PostgreSQL commit/rollback/release is explicit; PGlite owns commit/rollback.
 - Expose a request-scoped helper that receives only the user ID returned by verified Better Auth middleware.
-- The first 19 centralized learner API handlers now run inside this transaction boundary. Remaining profile reads, public username lookup, Better Auth and admin/owner operations remain classified separately. A missing identity context must fail closed.
+- The first 20 centralized learner API handlers now run inside this transaction boundary. The authenticated global username-availability lookup, Better Auth identity reads and admin/owner operations remain classified separately. A missing identity context must fail closed.
 - [x] Add PGlite tests for reset after commit and concurrent synthetic identities.
 - [ ] Add PostgreSQL tests for concurrent users on the same pool, connection reuse after commit/rollback, nested calls, exceptions, and missing context. Assert no cross-request identity leakage.
-- Keep unauthenticated public reads on explicitly separate paths and roles/policies.
+- Keep genuinely unauthenticated reads (for example, the public Current Affairs archive) on explicitly separate paths and roles/policies. `checkUsernameAvailable` is authenticated but performs a global uniqueness lookup; it needs a deliberate cross-user read design and must not be treated as a learner-owned query.
 
 ### Phase B — Separate database responsibilities
 - Keep `prisma_migration` for controlled schema migrations only; it must not be the web runtime role.
