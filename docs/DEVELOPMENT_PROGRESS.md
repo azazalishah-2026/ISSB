@@ -3,30 +3,35 @@
 **Branch:** `issb/dual-track-redesign`  
 **Last updated:** 2026-12-31
 
-## Verified work added in this development cycle
-- Added a source-reviewed inventory of the centralized ISSB server functions and their data domains at `docs/LEARNER-DATA-ACCESS-INVENTORY.md`.
-- Classified learner-owned reads/writes separately from global feature controls, admin/owner cross-account operations, Better Auth's separate database pool and the Current Affairs cron API.
-- Recorded key gaps: the transaction helper is not yet used by learner call sites; admin/owner database role separation is not implemented; username availability has an application-level race unless backed by a database uniqueness constraint; coach quota reservation and external provider call need separate failure semantics.
-- Updated `docs/NEXT_DEVELOPMENT_TASKS.md` with completed static inventory and explicit remaining provider-backed, transaction-migration, role and RLS gates.
-- Previous code commit `32636c2` remains CI-verified by run `52828505323`: tests, TypeScript typecheck, production build and PGlite asset check passed.
-- Vercel Preview for the latest code remains blocked by account build/deployment rate limits. No new Preview and no Production deployment were made in this cycle.
+## Verified work in this cycle
+- Migrated 19 centralized learner-facing server functions to `withLearnerSql(context.userId, ...)`: profile updates, attempts, activity records, PIQ, study plans/check-ins, course enrolment/progress, feedback, feature-state reads and AI Coach quota reservation.
+- Each migrated handler now keeps its account/feature check and protected SQL in one identity-bound transaction. Existing explicit `user_id = context.userId` predicates remain as defence in depth.
+- Added transaction support for both node-postgres (one checked-out `PoolClient`) and PGlite (one PGlite transaction object). The verified identity is transaction-local; there is no pool-level fallback inside protected handlers.
+- Added PGlite tests for identity reset after commit and concurrent synthetic learner contexts. Static invariant tests require the 19 migrated handlers to use auth middleware and transaction-bound SQL without falling back to `getSql()`.
+- CI run `52839959918` passed tests, TypeScript typecheck, production build and PGlite asset checks for the PGlite transaction implementation and concurrency/reset tests.
+- Earlier code migration CI runs `52839651424`, `52839723123` and static invariant correction run `52839771058` also passed.
+- Added 25 original English grammar/vocabulary MCQs and 25 original quantitative aptitude MCQs. The MCQ bank baseline increases from 469 to **519 questions** (+50, approximately 10.7% bank growth); bank structure/coverage totals were updated.
+- Content expansion CI is running on latest commits; final pass/fail is not yet claimed in this document.
+- Vercel Preview remains blocked by account build/deployment rate limits. No new Preview or Production deployment was made.
 
-## Security status — do not overstate
-- `withUserTransaction()` exists and has unit tests, but no learner server function currently uses it.
-- The inventory is complete for the centralized `src/lib/issb/api.ts` file; repository-wide server-function discovery is not yet automated.
-- Production RLS remains disabled on all 20 public tables. No RLS policy, grant, role, schema, migration or learner data was changed.
-- Provider-backed concurrent-user/connection-reuse isolation tests are pending.
-- Production migration 0004 remains pending and Current Affairs stays disabled by default.
-- Authenticated browser and Android QA remain unverified due Preview access constraints.
+## Security status — remaining gates
+- The first-wave 19 learner functions now use transaction-scoped identity. This is **not the same as enabled RLS**.
+- Production RLS remains disabled on all 20 public tables. No RLS policies, grants, DB roles, schemas, migrations, Production flags or learner records were changed.
+- Provider-backed PostgreSQL connection-reuse and pool-size-one cross-user isolation tests remain pending. PGlite tests provide local transaction coverage but do not replace provider-backed PostgreSQL validation.
+- `getMe`, public username availability, Better Auth routes/pool, admin/owner cross-account operations and the separate Current Affairs cron route remain separately classified. Admin/owner DB roles and grants still need a dedicated design/test cycle.
+- Production migration 0004 remains pending; Current Affairs remains disabled by default.
+- Authenticated desktop/mobile QA remains unverified due Preview access constraints. No signed APK is available.
 
-## Track progress (scope estimates)
-- ISSB: approximately **31%** of the full requested Academy scope.
+## Track progress (planning estimates, not test scores)
+- ISSB: approximately **32%** of the full requested Academy scope.
 - CSS: approximately **5%** (architecture and official-source-backed roadmap only); learner-facing CSS implementation remains locked until ISSB release gates pass.
-- The new inventory improves auditability and makes the security work sequence explicit; it does not justify a percentage-point increase by itself. These estimates are planning estimates, not test-pass rates or release-readiness scores.
+- The increase from 31% to 32% reflects verified first-wave transaction adoption and the tested practice-bank expansion. It is not a 10-point increase in overall Academy completion.
+- The English/maths MCQ bank grew by approximately 10.7%; this narrower metric must not be confused with total project completion.
 
 ## Next priorities
-1. Automate repository-wide discovery of all server functions and SQL access paths.
-2. Migrate a small, low-risk learner data flow to `withUserTransaction` and add provider-backed tests with synthetic users and pool size 1.
-3. Separate auth, learner, admin and owner DB identities before designing table-specific RLS.
-4. Complete authenticated desktop/Android QA and content/source audit.
-5. Resolve the exact Production database connection mapping and perform a non-Production recovery rehearsal before any Production migration.
+1. Complete content CI for the 519-question bank and audit new answer keys/topic metadata.
+2. Automate repository-wide discovery of SQL/server-function access paths beyond the central ISSB API.
+3. Add provider-backed PostgreSQL tests using synthetic learners and a constrained pool, then migrate any remaining learner SQL paths.
+4. Design separate auth, learner, admin and owner database roles; only then write per-table RLS policies.
+5. Complete authenticated desktop/Android QA and ISSB curriculum/source audit.
+6. Resolve the exact Production database connection mapping and perform a non-Production recovery rehearsal before any Production migration.
