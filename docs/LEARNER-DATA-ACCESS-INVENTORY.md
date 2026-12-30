@@ -17,7 +17,7 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 | Function | Data touched | Access class | Transaction migration |
 |---|---|---|---|
 | `getMe` | Better Auth `user`, `profiles` | Own profile read | Profile row uses identity-bound transaction; auth identity lookup remains separate and needs dedicated role/connection plan |
-| `checkUsernameAvailable` | `profiles` | Public availability read | Review enumeration/rate limits; not user-scoped |
+| `checkUsernameAvailable` | `profiles` | Authenticated username availability read | Verified session middleware; global uniqueness lookup only |
 | `saveProfile` | `user`, `profiles` | Own profile write + global uniqueness check | Multi-query atomic transaction; uniqueness constraint should be authoritative |
 | `saveAttempt` | `attempts`, profile/feature gate | Own attempt write | User transaction |
 | `listAttempts` | `attempts` | Own attempt read | User transaction |
