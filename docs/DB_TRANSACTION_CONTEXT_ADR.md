@@ -74,3 +74,16 @@ A transaction callback must not silently fall back to the pool-level query runne
 - Never enable RLS before all relevant queries use the verified transaction context.
 - Never use a client-supplied user ID or admin flag as database identity.
 - Never change Production grants, policies, schema, or connection strings as part of this design-only step.
+
+
+## Provider-backed verification harness
+
+The optional test `src/lib/db-transaction.provider.test.ts` exercises a disposable PostgreSQL database with a non-superuser, non-`BYPASSRLS` role. It creates a uniquely named temporary schema, synthetic learner rows and a forced-RLS policy, then verifies pool-size-one connection reuse and identity reset, rollback, and concurrent isolation on a two-connection pool. The schema is dropped in a `finally` cleanup path.
+
+Run only against a disposable test database, never Production:
+
+```sh
+ISSB_RUN_PROVIDER_DB_TESTS=true ISSB_TEST_DATABASE_URL='postgres://…' npm test
+```
+
+The ordinary CI run intentionally skips this provider test when the explicit opt-in flag and isolated database URL are absent. A passing CI run therefore verifies compilation and the rest of the suite, **not** provider-backed isolation. The provider test remains an open release gate until it has actually executed against an isolated PostgreSQL database.
