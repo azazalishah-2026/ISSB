@@ -2228,3 +2228,16 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Production authentication, session revocation, PostgreSQL persistence, deployment runtime and Android learner-flow tests remain unverified in this session. No production database, account, secret, deployment or learner record was changed.
 
 **Status:** Source-level authentication and user-scope review completed for the main ISSB server-function module; the new automated guard is committed but must pass CI before it is marked verified. This is not a full penetration test or proof of production isolation.
+
+## 2026-12-30 — Authentication hardening and responsive navigation follow-up
+
+- [x] Corrected the username-availability regression assertion after CI #581 showed it was matching a neighbouring type declaration rather than the query itself.
+- [x] Confirmed the corrected source-level authentication checks cover 30 exported ISSB server functions: all private functions require `authMiddleware`; learner-data handlers bind `context.userId`.
+- [x] Added a production guard requiring a stable `BETTER_AUTH_SECRET`; isolated Preview and development retain their intended fallback. Production environment-variable inventory confirms a `BETTER_AUTH_SECRET` entry exists, but its value was not retrieved or exposed.
+- [x] GitHub Actions CI #593 passed on commit `fdb1b9c1189cd1398b616975c94c97d36d168b1a`: `npm test`, `npm run typecheck`, `npm run build`, and `npm run check:pglite-assets` all passed.
+- [x] Frontend shell follow-up: mobile navigation now closes automatically after route changes; its toggle exposes the current expanded state and controlled navigation region to assistive technology.
+- [ ] CI for the subsequent mobile-navigation commit is pending.
+- [ ] Full browser and Android viewport checks remain pending. The current preview deployment is SSO protected, so an unauthenticated isolated browser cannot verify learner screens.
+- [ ] Production promotion remains separate from preview deployment. Current Affairs migration 0004, production DB rehearsal/backup, live learner-flow checks and feature-flag owner activation remain release gates.
+
+**Frontend status:** The existing app already has a dark responsive academy shell, desktop sidebar, mobile bottom navigation, home dashboard, practice catalogue, course/knowledge/plan/progress/account screens. This follow-up fixes mobile menu behaviour and accessibility; a broader page-by-page visual QA and polish pass is still open.
