@@ -7,7 +7,7 @@
 - Migrated 20 centralized learner-facing server functions to `withLearnerSql(context.userId, ...)`: profile reads/updates, attempts, activity records, PIQ, study plans/check-ins, course enrolment/progress, feedback, feature-state reads and AI Coach quota reservation.
 - Each migrated handler now keeps its account/feature check and protected SQL in one identity-bound transaction. Existing explicit `user_id = context.userId` predicates remain as defence in depth.
 - Added transaction support for both node-postgres (one checked-out `PoolClient`) and PGlite (one PGlite transaction object). The verified identity is transaction-local; there is no pool-level fallback inside protected handlers.
-- Added PGlite tests for identity reset after commit and concurrent synthetic learner contexts. Static invariant tests require the 19 migrated handlers to use auth middleware and transaction-bound SQL without falling back to `getSql()`.
+- Added PGlite tests for identity reset after commit and concurrent synthetic learner contexts. Static invariant tests require the 20 migrated handlers to use auth middleware and transaction-bound SQL without falling back to `getSql()`.
 - CI run `52839959918` passed tests, TypeScript typecheck, production build and PGlite asset checks for the PGlite transaction implementation and concurrency/reset tests.
 - Earlier code migration CI runs `52839651424`, `52839723123` and static invariant correction run `52839771058` also passed.
 - Added 25 original English grammar/vocabulary MCQs and 25 original quantitative aptitude MCQs. The MCQ bank baseline increases from 469 to **519 questions** (+50, approximately 10.7% bank growth); bank structure/coverage totals were updated.
@@ -29,7 +29,7 @@
 - The English/maths MCQ bank grew by approximately 10.7%; this narrower metric must not be confused with total project completion.
 
 ## Next priorities
-1. Complete content CI for the 519-question bank and audit new answer keys/topic metadata.
+1. [x] Complete MCQ bank content tests, TypeScript typecheck, production build and PGlite asset verification on commit `28ac1cdc` (run `52840620731` PASS). Audit new answer keys/topic metadata beyond structural tests remains open.
 2. Automate repository-wide discovery of SQL/server-function access paths beyond the central ISSB API.
 3. Add provider-backed PostgreSQL tests using synthetic learners and a constrained pool, then migrate any remaining learner SQL paths.
 4. Design separate auth, learner, admin and owner database roles; only then write per-table RLS policies.
