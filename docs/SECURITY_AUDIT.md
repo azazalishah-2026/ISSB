@@ -1,7 +1,7 @@
 # Security Audit — Source-Level Baseline
 
 **Date:** 2026-12-30  
-**Scope:** Static review of repository code and migrations. This is not a penetration test or production security certification.
+**Scope:** Static review of repository code and read-only deployment metadata. This is not a penetration test or production security certification.
 
 ## Positive controls found
 - Better Auth owns the app session; private server functions in `src/lib/issb/api.ts` use `authMiddleware`.
@@ -22,10 +22,12 @@
 6. **Guest/dev identity configuration.** `VITE_AUTH_ENABLED=false` selects the no-auth demo path. Confirm the effective Production setting read-only before release; never assume source defaults prove deployed settings.
 7. **AI provider governance.** Coach uses server-only `XAI_API_KEY`, model `grok-4.5`, and a three-review daily DB quota. No provider key is required for offline search. Add provider configuration/retention disclosure, abuse limits and timeout handling before general AI rollout.
 
-## Read-only deployment configuration findings
-- Vercel Production environment inventory (decryption disabled) contains a sensitive `DATABASE_URL` scoped to Production, but its comment says it is a preview-only database connection. Do not infer the actual target from that comment; resolve the mismatch before any DB command.
-- Production-scoped entries exist for `BETTER_AUTH_SECRET`, `ISSB_OWNER_USER_IDS`, and `CRON_SECRET`; values were not retrieved.
+## Read-only deployment and database metadata
+- Vercel Production `DATABASE_URL` now has a comment describing a direct connection to the ISSB Master Prisma Postgres production database; its secret value remains undecrypted.
+- A matching-named Prisma project/database and production branch were found, plus a connection-string label `vercel-issb-production-final`. Exact mapping to the Vercel variable is not proven from non-secret metadata.
+- Prisma reports no automated backups for the candidate database, but a 12-hour PITR window is available. Restore was not attempted.
+- Production variables `BETTER_AUTH_SECRET`, `ISSB_OWNER_USER_IDS`, and `CRON_SECRET` exist; values were not read.
 - No visible `CURRENT_AFFAIRS_SYNC_ENABLED`, `XAI_API_KEY`, or `VITE_AUTH_ENABLED` entry was returned. Source default is auth-on; verify again before release.
 
 ## Current disposition
-No secrets were read or exposed. No production environment settings, roles, database rows, storage permissions or sessions were changed. Production security and RLS remain unverified.
+No secrets were read or exposed. No production environment settings, roles, database rows, storage permissions or sessions were changed. The production database was not queried. Production security and RLS remain unverified.
