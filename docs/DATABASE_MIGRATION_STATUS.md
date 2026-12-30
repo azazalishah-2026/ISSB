@@ -1,6 +1,6 @@
 # Database Migration Status
 
-**Last checked:** .0.6-12-30  
+**Last checked:** 2026-12-31  
 **Branch:** `issb/dual-track-redesign`
 
 ## Ordered migration inventory
@@ -11,7 +11,7 @@
 | 0003_academy_accounts_courses.sql | Account/course/admin/feature-control schema | Present; protected | Applied — 2026-12-25 03:13:30.281 UTC |
 | 0004_current_affairs.sql | Current Affairs articles and sync ledger | Present; additive, default-disabled | **Pending — no ledger entry found** |
 
-The candidate database's `public._migrations` table was queried read-only. Its schema contains `name` and `applied_at`; the only rows are migrations 0001, 0002 and 0003. No learner tables or learner records were selected. The exact Vercel-to-Prisma connection mapping remains unproven because the Vercel secret value was not decrypted; the result is therefore recorded as the likely Production database, not a cryptographically confirmed mapping.
+The candidate database's `public._migrations` table was queried read-only. Its schema contains `name` and `applied_at`; the only rows are migrations 0001, 0002 and 0003. No learner tables or learner records were selected. Vercel Production `DATABASE_URL` metadata comment names the ISSB Master Prisma Postgres database. Prisma has production-labelled connection-string metadata, but exact credential-to-connection mapping remains unproven because no secret value was retrieved or validated.
 
 Never edit or reorder 0001–0003. New schema work must be additive and sequenced after 0004.
 
@@ -23,28 +23,27 @@ Never edit or reorder 0001–0003. New schema work must be additive and sequence
 - This acknowledgement is not proof of target identity, backup readiness or approval.
 
 ## Latest code verification
-- GitHub Actions run `52781394137` completed successfully for commit `9980c2cb06d833b3df057bf58a4c379660a0d4ed`: tests, typecheck, production build and PGlite asset check all passed.
-- The added integration coverage verifies concurrent daily sync lease claiming, stale lease takeover, fencing of the previous worker, and successful completion by the replacement worker.
-- GitHub Actions run `52780801969` passed the Study Plan helper/test commit; run `52780845412` passed the corresponding UI integration change.
+- GitHub Actions run `52793034785` passed tests, typecheck, production build and PGlite asset check for lease-fenced article and AI-summary writes.
+- GitHub Actions run `52793106740` passed tests, typecheck, production build and PGlite asset check for stale-worker article/summary write-fencing tests.
+- GitHub Actions run `52793308968` passed the documentation update checks.
+- Run `52781394137` passed concurrent daily sync lease claiming and stale-worker completion fencing.
+- Run `52780845412` passed the Study Plan UI rollback integration change; Preview reached READY.
 - Earlier run `52778365833` passed all verification steps for feature commit `491ee86`.
-- PGlite integration applies 0001–0004 in order and checks legacy profile, attempt and PIQ preservation plus the disabled Current Affairs default. It is not a provider-backed rehearsal.
+- PGlite integration applies 0001–0004 in order and checks legacy profile, attempt and PIQ preservation plus the disabled Current Affairs default.
 
-## Read-only provider and recovery review
-- Vercel Production `DATABASE_URL` is labelled as a direct connection to the ISSB Master Prisma Postgres production database; its secret value remains undecrypted.
-- Prisma read-only inventory found the ISSB Master project, a ready database named ISSB Master and one `main` branch marked production. A production-named connection string exists, but exact mapping to Vercel's secret remains unverified.
-- No automated backups were listed. Prisma reports a 12-hour PITR window. No restore was initiated or tested.
-- A temporary schema-only task database was created from the candidate database and immediately removed after confirming it did not copy the application's custom `_migrations` ledger. No DDL or migration was executed on that temporary database.
-- Provider-backed migration rehearsal remains outstanding. The available database query action is read/data-only and cannot execute schema DDL; do not substitute manual SQL or run a migration on Production.
-- Production variables `BETTER_AUTH_SECRET`, `ISSB_OWNER_USER_IDS` and `CRON_SECRET` exist; values were not retrieved. No visible `CURRENT_AFFAIRS_SYNC_ENABLED`, `XAI_API_KEY` or `VITE_AUTH_ENABLED` entry was returned.
+## Provider-backed rehearsal
+- Prisma project `ISSB Master`, database `ISSB Master`, production branch `main` and database region were inventoried read-only.
+- A disposable Prisma Postgres task database was created from the candidate Production database's schema. It copied 78 schema statements and no application rows. The provider did not copy the application's custom `_migrations` table, RLS policies or grants.
+- Applied the exact additive schema/data statements from `0004_current_affairs.sql` to the task database, then applied them a second time to test idempotence.
+- Verification passed: `current_affairs_articles` has 17 columns; `current_affairs_sync_runs` has 8 columns; feed-order and category-order indexes, primary key and canonical URL unique index exist; `feature_controls.current-affairs.enabled=false` with the expected awaiting-owner message.
+- The task database was permanently deleted after verification. A fresh database inventory confirmed no remaining task database.
+- This is a provider-backed 0004 rehearsal against a schema clone of the candidate 0003 Production database, not a blank-database ordered 0001–0004 run, not a learner-data preservation test, and not an RLS/grant or restore test. The PGlite ordered-chain test covers the blank-database chain and sample legacy-data preservation separately.
 
-## Required before production 0004
-1. Confirm exact Vercel `DATABASE_URL` to Prisma connection mapping without exposing credentials.
-2. Obtain approved read-only evidence of the candidate Production `_migrations` history and target identity.
-3. Document and verify the PITR recovery procedure; note there are no listed automated backups.
-4. Rehearse migrations 0001–0004 on a disposable provider-backed database using an approved DDL-capable migration runner.
-5. Exercise archive queries, URL upserts, disabled feature gating, retries and concurrent sync leases.
-6. Obtain explicit owner approval for target and change window.
-7. Apply only the next pending migration after all gates; verify schema/history and owner flag.
-8. Keep Current Affairs sync disabled until owner activation and smoke checks pass.
+## Recovery and production blockers
+- No automated backups were listed. Prisma reports a 12-hour PITR window; no restore was initiated or tested.
+- Exact Vercel `DATABASE_URL` to Prisma connection mapping remains unverified. Connection names/comments are metadata, not proof of which credential is configured.
+- Review the differences caused by task DB cloning omitting RLS policies and grants before relying on it for production permission safety.
+- Do not run production DDL until target identity is proven, a PITR restore procedure is documented and reviewed, explicit owner approval is recorded, and the deployment/change window is controlled.
+- Keep Current Affairs sync disabled until owner activation and post-migration smoke checks pass.
 
 **No Production schema, migration ledger, learner rows, environment settings or feature flags were changed.**
