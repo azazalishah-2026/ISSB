@@ -1,8 +1,8 @@
 # Next Development Tasks — Strict Priority
 
 ## P0 — Migration 0004 and release safety
-- [x] Audit migrations 0001–0004 without editing protected files.
-- [x] Add isolated PGlite test for 0004 safe default and idempotence.
+  [x] Audit migrations 0001–0004 without editing protected files.
+  [x] Add isolated PGlite test for 0004 safe default and idempotence.
 - [x] Add full ordered 0001–0004 PGlite chain test with sample learner data preservation.
 - [x] CI run `52778365833` passed all checks for feature commit `491ee86`.
 - [x] Read-only query of candidate Production `_migrations`: 0001–0003 applied; 0004 pending.
