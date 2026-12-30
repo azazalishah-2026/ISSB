@@ -17,7 +17,8 @@
 - [ ] Exact Vercel Production `DATABASE_URL` to Prisma connection mapping proven without exposing credentials.
 - [x] PITR recovery procedure documented in `docs/DATABASE_RECOVERY_RUNBOOK.md`.
 - [ ] Recovery rehearsal on a non-production dataset without real learner data.
-- [ ] RLS and grants differences reviewed; task DB rehearsal omitted these.
+- [x] Add optional provider-backed transaction/RLS isolation harness; CI run `52844619633` passes the suite, with provider execution explicitly skipped unless an isolated test URL is configured.
+- [ ] Execute provider-backed transaction/RLS isolation harness on disposable DB; RLS and grants differences reviewed; task DB rehearsal omitted these.
 - [ ] Full blank-database provider-backed 0001–0004 chain and custom migration-ledger rehearsal.
 - [ ] Explicit approval and controlled production migration.
 - [ ] Owner feature activation and archive/sync smoke test.
