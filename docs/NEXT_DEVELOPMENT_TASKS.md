@@ -10,7 +10,8 @@
 - [x] Add sync lease concurrency and stale-worker data-write fencing tests; CI runs `52781394137` and `52793106740` PASS.
 - [x] Provider-backed disposable rehearsal: cloned candidate Production schema without application rows, applied migration 0004 twice, verified expected tables/indexes and Current Affairs disabled flag, then deleted the task database.
 - [ ] Confirm exact mapping between Vercel Production `DATABASE_URL` and Prisma connection without decrypting credentials.
-- [ ] Document PITR restore procedure; no restore has been attempted.
+- [x] Document PITR restore procedure in `docs/DATABASE_RECOVERY_RUNBOOK.md`.
+- [ ] Exercise the recovery procedure on a non-production dataset without real learner data; no restore has been attempted.
 - [ ] Review RLS policies/grants omitted from the task database clone; the rehearsal does not validate permission behavior.
 - [ ] Full blank-database 0001–0004 provider-backed chain rehearsal with custom `_migrations` ledger, if a suitable isolated target and runner are available.
 - [ ] Explicit owner approval before production execution.
