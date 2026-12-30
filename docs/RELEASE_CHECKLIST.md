@@ -7,7 +7,8 @@
 - [x] GitHub Actions run `52793034785`: PGlite runtime assets passed.
 - [x] GitHub Actions run `52793106740`: stale-worker data-write integration tests, typecheck, build and PGlite asset check passed.
 - [x] GitHub Actions run `52846327432`: source-mapping regressions, provider-harness compilation, tests, typecheck, production build and PGlite asset check passed. Provider DB tests are opt-in and skipped without an isolated DB URL.
-- [x] CI run `52844077917` for centralized server access audit code: tests, TypeScript typecheck, production build and PGlite asset check all passed. Later documentation-only commits remain queued/pending their own run.
+- [x] CI run `52844077917` for centralized server access audit code: tests, TypeScript typecheck, production build and PGlite asset check all passed.
+- [x] CI run `52854580273` for repository-wide server-function/database entry-point inventory: tests, TypeScript typecheck, production build and PGlite asset check all passed.
 
 ## Database
 - [x] Protected migration files 0001–0003 left unchanged.
