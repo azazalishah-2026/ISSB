@@ -84,7 +84,7 @@ test("provider PostgreSQL enforces transaction-local learner isolation, reuse, c
 
     await assert.rejects(
       runUserTransaction(one, "learner-a", async (sql) => {
-        await sql`insert into learner_records (user_id, note) values (learner-a, rolled back)`;
+        await sql.query("insert into learner_records (user_id, note) values ($1, $2)", ["learner-a", "rolled back"]);
         throw new Error("synthetic rollback check");
       }),
       /synthetic rollback check/,
