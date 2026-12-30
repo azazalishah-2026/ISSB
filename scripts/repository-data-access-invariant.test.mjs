@@ -1,0 +1,59 @@
+import assert from "node:assert/strict";
+import { readdir, readFile } from "node:fs/promises";
+import { join, relative, sep } from "node:path";
+import test from "node:test";
+
+const sourceRoot = new URL("../src/", import.meta.url);
+const sourceFiles = [];
+
+async function collect(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const absolute = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      await collect(absolute);
+    } else if (/\.(?:ts|tsx)$/.test(entry.name)) {
+      sourceFiles.push(absolute);
+    }
+  }
+}
+
+await collect(sourceRoot.pathname);
+
+const sources = await Promise.all(sourceFiles.map(async (absolute) => ({
+  path: relative(new URL("../", import.meta.url).pathname, absolute).split(sep).join("/"),
+  content: await readFile(absolute, "utf8"),
+})));
+
+function pathsMatching(pattern) {
+  return sources.filter(({ content }) => pattern.test(content)).map(({ path }) => path).sort();
+}
+
+test("all TanStack server functions remain in the centrally classified ISSB API", () => {
+  assert.deepEqual(pathsMatching(/createServerFn\s*\(/), ["src/lib/issb/api.ts"]);
+});
+
+test("all direct application SQL pool access is confined to reviewed server modules", () => {
+  assert.deepEqual(
+    pathsMatching(/\bgetSql\s*\(|\bwithUserTransaction\s*\(/),
+    ["src/lib/current-affairs.server.ts", "src/lib/db.ts", "src/lib/issb/api.ts"],
+  );
+});
+
+test("all direct node-postgres Pool construction is confined to the DB adapter and Better Auth", () => {
+  assert.deepEqual(
+    pathsMatching(/new\s+Pool\s*\(/),
+    ["src/lib/auth/server.ts", "src/lib/db.ts"],
+  );
+});
+
+test("the public Current Affairs route delegates archive reads and guards sync separately", () => {
+  const route = sources.find(({ path }) => path === "src/routes/api/current-affairs.ts");
+  const archive = sources.find(({ path }) => path === "src/lib/current-affairs.server.ts");
+  assert.ok(route, "Current Affairs route must exist");
+  assert.ok(archive, "Current Affairs server data module must exist");
+  assert.match(route.content, /listCurrentAffairs\(/);
+  assert.match(route.content, /matchesCronSecret\(/);
+  assert.match(route.content, /currentAffairsSyncEnvEnabled\(/);
+  assert.match(archive.content, /export async function listCurrentAffairs/);
+  assert.match(archive.content, /export async function syncCurrentAffairs/);
+});
