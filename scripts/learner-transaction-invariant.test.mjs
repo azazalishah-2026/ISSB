@@ -97,12 +97,32 @@ test("every exported centralized server function has an explicit access classifi
       assert.match(block, /getSql\(\)/, `${name} must use the deliberately global uniqueness lookup`);
     } else if (adminReadHandlers.includes(name)) {
       const guard = block.search(/requireAdmin\(context\.userId\)/);
-      const query = block.search(/getSql\(\)/);
+      const query = block.search(/(?:getSql|withDatabaseTransaction)\s*\(/);
       assert.ok(guard !== -1 && (query === -1 || guard < query), `${name} must authorize admin access before database queries`);
     } else if (ownerHandlers.includes(name)) {
       const guard = block.search(/requireOwner\(context\.userId\)/);
       const query = block.search(/getSql\(\)/);
       assert.ok(guard !== -1 && (query === -1 || guard < query), `${name} must authorize owner access before database queries`);
     }
+  }
+});
+
+const auditedMutations = [
+  ["adminSetUserStatus", /update profiles/, /insert into admin_audit_log/],
+  ["adminSetFeature", /insert into feature_controls/, /insert into admin_audit_log/],
+  ["adminAssignCourse", /insert into course_enrollments/, /insert into admin_audit_log/],
+  ["adminSetEnrollmentStatus", /update course_enrollments/, /insert into admin_audit_log/],
+  ["adminSetCourse", /insert into courses/, /insert into admin_audit_log/],
+  ["adminUpdateFeedback", /update app_feedback/, /insert into admin_audit_log/],
+];
+
+test("admin and owner mutations commit their business change and audit record together", () => {
+  for (const [name, changePattern, auditPattern] of auditedMutations) {
+    const block = exportedBlock(api, name);
+    assert.match(block, /withDatabaseTransaction\(async \(sql\) =>/ , `${name} must use an atomic transaction`);
+    const transactionStart = block.indexOf("withDatabaseTransaction(");
+    const transactionBody = block.slice(transactionStart);
+    assert.match(transactionBody, changePattern, `${name} must include its business change inside the transaction`);
+    assert.match(transactionBody, auditPattern, `${name} must include its audit record inside the transaction`);
   }
 });
