@@ -20,9 +20,9 @@
 - [x] Static inventory of centralized learner/admin server functions and their data domains in `docs/LEARNER-DATA-ACCESS-INVENTORY.md`.
 - [x] Implement PostgreSQL transaction-bound SQL helper using one checked-out `PoolClient` and PGlite transaction support; tests cover identity setup, same-client queries, rollback/release and PGlite identity reset/concurrency.
 - [ ] Automate repository-wide server-function discovery; current inventory covers centralized ISSB API, not every possible route/helper.
-- [x] Add PGlite tests proving transaction-local identity resets after commit and concurrent synthetic learners retain separate contexts.
+- [x] Add PGlite tests proving transaction-local identity resets after commit and concurrent synthetic learners retain separate contexts; CI run `52839959918` PASS.
 - [ ] Prove transaction-local identity reset on connection reuse and concurrent-user isolation against provider-backed PostgreSQL.
-- [x] Migrate 19 centralized learner handlers across profile, practice, activity, PIQ, plans, course progress, feedback and coach quota to transaction-bound SQL; retain explicit ownership predicates.
+- [x] Migrate 20 centralized learner handlers across profile, practice, activity, PIQ, plans, course progress, feedback and coach quota to transaction-bound SQL; retain explicit ownership predicates.
 - [ ] Automate full repository-wide SQL/server-function discovery and review routes outside the centralized API.
 - [ ] Separate auth, learner, admin and owner database roles; test every role against a synthetic database.
 - [ ] Review RLS policies/grants omitted from the task DB clone; the rehearsal does not validate permission behavior.
