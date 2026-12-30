@@ -1,0 +1,94 @@
+/**
+ * Request-scoped PostgreSQL transaction helper.
+ *
+ * The supplied client is checked out once and used for BEGIN, transaction-local
+ * identity, every callback query, COMMIT/ROLLBACK and release. Never substitute
+ * pool.query() inside the callback: doing so would escape the transaction.
+ */
+export interface TransactionQueryResult<Row = Record<string, unknown>> {
+  rows: Row[];
+}
+
+export interface TransactionClient {
+  query<Row = Record<string, unknown>>(
+    text: string,
+    params?: unknown[],
+  ): Promise<TransactionQueryResult<Row>>;
+  release(): void;
+}
+
+export interface TransactionPool {
+  connect(): Promise<TransactionClient>;
+}
+
+export interface TransactionSql {
+  <Row = Record<string, unknown>>(
+    strings: TemplateStringsArray,
+    ...values: unknown[]
+  ): Promise<Row[]>;
+  query<Row = Record<string, unknown>>(
+    text: string,
+    params?: unknown[],
+  ): Promise<Row[]>;
+}
+
+function createTransactionSql(client: TransactionClient): TransactionSql {
+  const sql = (async <Row = Record<string, unknown>>(
+    strings: TemplateStringsArray,
+    ...values: unknown[]
+  ): Promise<Row[]> => {
+    let text = strings[0];
+    for (let index = 0; index < values.length; index += 1) {
+      text += `$${index + 1}${strings[index + 1]}`;
+    }
+    const result = await client.query<Row>(text, values);
+    return result.rows;
+  }) as TransactionSql;
+
+  sql.query = async <Row = Record<string, unknown>>(
+    text: string,
+    params: unknown[] = [],
+  ): Promise<Row[]> => {
+    const result = await client.query<Row>(text, params);
+    return result.rows;
+  };
+  return sql;
+}
+
+/**
+ * Run learner-scoped work under a verified identity.
+ * userId must come from server-side auth middleware, never request input.
+ */
+export async function runUserTransaction<Result>(
+  pool: TransactionPool,
+  userId: string,
+  work: (sql: TransactionSql) => Promise<Result>,
+): Promise<Result> {
+  if (typeof userId !== "string" || userId.length === 0 || userId.trim().length === 0) {
+    throw new Error("A verified user identity is required for this database transaction.");
+  }
+
+  const client = await pool.connect();
+  let transactionStarted = false;
+  try {
+    await client.query("BEGIN");
+    transactionStarted = true;
+    await client.query("SELECT set_config('app.user_id', $1, true)", [userId]);
+
+    const result = await work(createTransactionSql(client));
+    await client.query("COMMIT");
+    transactionStarted = false;
+    return result;
+  } catch (error) {
+    if (transactionStarted) {
+      try {
+        await client.query("ROLLBACK");
+      } catch {
+        // Preserve the original failure; release still runs in finally.
+      }
+    }
+    throw error;
+  } finally {
+    client.release();
+  }
+}
