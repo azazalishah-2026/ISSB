@@ -1,6 +1,6 @@
 # Database Migration Status
 
-**Last checked:** 2026-12-30  
+**Last checked:** .0.6-12-30  
 **Branch:** `issb/dual-track-redesign`
 
 ## Ordered migration inventory
