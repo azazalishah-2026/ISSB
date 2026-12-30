@@ -64,7 +64,8 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 - [x] Add a CI source audit that enumerates every exported server function in the centralized ISSB API and requires explicit learner/global-read/admin/owner classification plus verified-session middleware; admin/owner guards must precede DB queries. This does not yet scan server functions outside this centralized file.
 - [x] Migrate the centralized learner data domains (profile, attempts/activity, PIQ/plans, courses/progress, feedback, coach quota) to `withLearnerSql`; do not mix ordinary `getSql()` queries into a protected transaction.
 - [x] Add PGlite embedded tests for user-context reset after commit and concurrent synthetic-user identity isolation.
-- [ ] Add provider-backed PostgreSQL tests with synthetic users and pool size 1: user context reset, concurrent user isolation, rollback, release, and query-client affinity.
+- [x] Implement opt-in provider PostgreSQL test harness with a disposable schema, forced RLS policy, pool-size-one connection reuse/reset, rollback and concurrent synthetic learners; CI run `52844619633` passes with this provider test skipped when no isolated DB URL is supplied.
+- [ ] Execute the provider harness against an isolated PostgreSQL database using a non-superuser, non-`BYPASSRLS` role; do not use Production.
 - [ ] Review and migrate any other repository-level learner SQL routes discovered by the automated audit; `getMe`'s Better Auth identity lookup, admin/owner and Better Auth flows remain separately classified; username availability is now session-authenticated.
 - [ ] Design separate auth, learner, admin and owner DB roles; test every role against a synthetic database.
 - [ ] Add and test table-specific RLS policies only after all access paths are transaction-safe.
@@ -77,6 +78,6 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 - Centralized API server-function discovery/classification: **implemented and CI-verified in run `52844077917`**; repository-wide discovery outside `src/lib/issb/api.ts`: **not yet automated**.
 - Learner transaction adoption: **first wave complete for 20 centralized learner handlers**; provider-backed PostgreSQL validation pending.
 - PGlite transaction reset, concurrent learner identity and case-insensitive username uniqueness tests: **implemented; latest CI `52841958446` PASS; centralized API access-classification audit CI `52844077917` PASS**.
-- Provider-backed PostgreSQL cross-user isolation tests: **pending**.
+- Provider-backed PostgreSQL harness: **implemented and CI-verified; runtime execution pending an isolated database URL**.
 - RLS policy implementation: **blocked by design gates**.
 - Production changes: **none**.
