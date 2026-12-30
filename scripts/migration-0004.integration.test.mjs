@@ -218,17 +218,16 @@ test("Current Affairs sync lease admits one claimant and fences off an expired w
     1,
     "only one concurrent request should acquire the daily lease",
   );
-  const originalClaim = concurrentClaims.find((result) => result.rows.length === 1)!.rows[0] as {
-    sync_date: string;
-    started_at: string;
-  };
+  const originalClaim = concurrentClaims.find((result) => result.rows.length === 1)?.rows[0];
+  assert.ok(originalClaim, "the winning concurrent claim should be present");
 
   await db.query(
     "update current_affairs_sync_runs set started_at = now() - interval '11 minutes' where sync_date = '2026-12-30'::date",
   );
   const takeover = await db.query(claimSql);
   assert.equal(takeover.rows.length, 1, "a stale lease should be recoverable");
-  const replacementClaim = takeover.rows[0] as { sync_date: string; started_at: string };
+  const replacementClaim = takeover.rows[0];
+  assert.ok(replacementClaim, "the replacement claim should be present");
 
   const staleFinish = await db.query(
     `update current_affairs_sync_runs
