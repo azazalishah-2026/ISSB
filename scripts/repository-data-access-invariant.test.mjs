@@ -65,7 +65,7 @@ test("all direct node-postgres Pool construction is confined to the DB adapter a
 
 test("Current Affairs sync can only be invoked by its cron-gated route", () => {
   assert.deepEqual(
-    pathsMatching(/\\bsyncCurrentAffairs\\s*\\(/),
+    pathsMatching(/\bsyncCurrentAffairs\s*\(/),
     ["src/lib/current-affairs.server.ts", "src/routes/api/current-affairs.ts"],
   );
 });
