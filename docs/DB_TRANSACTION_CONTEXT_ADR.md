@@ -1,6 +1,6 @@
 # Database Transaction Context — Architecture Decision Record
 
-**Status:** Proposed; implementation and Production rollout are not approved.
+**Status:** Partially implemented in application code; provider-backed verification and Production rollout are not approved.
 **Date:** 2026-12-31
 **Scope:** Safe request-scoped database identity before any PostgreSQL RLS rollout.
 
@@ -37,7 +37,9 @@ A transaction callback must not silently fall back to the pool-level query runne
 - Keep the existing query API unchanged while introducing the transaction API; migrate call sites incrementally.
 
 ### Stage 2 — Transaction implementation and tests
-- Add a transaction-bound SQL interface with parameterised tagged-template and `.query()` methods.
+- [x] Add a transaction-bound SQL interface with parameterised tagged-template and `.query()` methods.
+- [x] Add unit tests for same-client identity/query ordering, rollback, identity-setting failure, missing identity, BEGIN failure and client release.
+- [ ] Add provider-backed tests for actual transaction-local setting reset on connection reuse, forced pool exhaustion and concurrent-user isolation.
 - Add tests using a real PostgreSQL-compatible test database for commit, rollback, exception handling, client release, and transaction-local setting reset after connection reuse.
 - Run two concurrent synthetic users through a deliberately constrained pool (one or two connections); prove identities never cross.
 - Test missing identity, empty identity, nested transaction rejection, and failure while setting identity.
@@ -59,7 +61,7 @@ A transaction callback must not silently fall back to the pool-level query runne
 ## Release blockers
 
 - No verified exhaustive query-to-table ownership inventory.
-- No transaction-bound SQL API or request-scoped identity implementation.
+- A transaction-bound PostgreSQL API and unit tests now exist in `src/lib/db-transaction.ts`, `src/lib/db-transaction.test.ts`, and `withUserTransaction()` in `src/lib/db.ts`. The API is PostgreSQL-only and deliberately fails closed on PGLite. Unit tests do not replace provider-backed transaction/concurrency/RLS tests.
 - No cross-account integration tests against PostgreSQL RLS.
 - No separated Better Auth runtime role.
 - Production role has broad global read/write memberships.
