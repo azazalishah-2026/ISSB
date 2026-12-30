@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  runEmbeddedUserTransaction,
   runUserTransaction,
+  type EmbeddedTransactionHost,
   type TransactionClient,
   type TransactionPool,
 } from "./db-transaction.ts";
@@ -93,4 +95,64 @@ test("releases the client when BEGIN fails without attempting rollback", async (
   );
   assert.equal(mock.calls.at(-1)?.sql, "BEGIN");
   assert.equal(mock.releases, 1);
+});
+
+
+test("PGlite binds app.user_id inside the embedded transaction and clears it after commit", async () => {
+  const { PGlite } = await import("@electric-sql/pglite");
+  const database = new PGlite();
+  try {
+    const observed = await runEmbeddedUserTransaction(
+      database as unknown as EmbeddedTransactionHost,
+      "embedded-learner",
+      async (sql) => {
+        const rows = await sql.query<{ user_id: string }>(
+          "select current_setting('app.user_id', true) as user_id",
+        );
+        return rows[0]?.user_id;
+      },
+    );
+    assert.equal(observed, "embedded-learner");
+
+    const outside = await database.query<{ user_id: string | null }>(
+      "select current_setting('app.user_id', true) as user_id",
+    );
+    assert.ok(
+      outside.rows[0]?.user_id == null || outside.rows[0]?.user_id === "",
+      "transaction-local identity must not leak into the next request",
+    );
+  } finally {
+    await database.close();
+  }
+});
+
+test("concurrent PGlite learner transactions observe only their own identity", async () => {
+  const { PGlite } = await import("@electric-sql/pglite");
+  const database = new PGlite();
+  try {
+    const readIdentity = (userId: string) =>
+      runEmbeddedUserTransaction(
+        database as unknown as EmbeddedTransactionHost,
+        userId,
+        async (sql) => {
+          const first = await sql.query<{ user_id: string }>(
+            "select current_setting('app.user_id', true) as user_id",
+          );
+          await new Promise((resolve) => setTimeout(resolve, 5));
+          const second = await sql.query<{ user_id: string }>(
+            "select current_setting('app.user_id', true) as user_id",
+          );
+          return [first[0]?.user_id, second[0]?.user_id];
+        },
+      );
+
+    const [learnerA, learnerB] = await Promise.all([
+      readIdentity("learner-a"),
+      readIdentity("learner-b"),
+    ]);
+    assert.deepEqual(learnerA, ["learner-a", "learner-a"]);
+    assert.deepEqual(learnerB, ["learner-b", "learner-b"]);
+  } finally {
+    await database.close();
+  }
 });
