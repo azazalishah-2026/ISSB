@@ -18,7 +18,8 @@
 - [ ] Exercise the recovery procedure on a non-production dataset without real learner data; no restore has been attempted.
 - [x] Record source-verified transaction-context architecture decision and staged acceptance gates in `docs/DB_TRANSACTION_CONTEXT_ADR.md` (design only; no code or Production changes).
 - [ ] Inventory every protected server function/query and map auth context, tables and ownership predicates before implementing the transaction API.
-- [ ] Implement transaction-bound SQL using one checked-out `PoolClient`; prove transaction-local identity reset, rollback, release and concurrent-user isolation before migrating call sites. See `docs/DB_TRANSACTION_CONTEXT_ADR.md` and `docs/RLS_HARDENING_PLAN.md`.
+- [x] Implement the PostgreSQL transaction-bound SQL helper using one checked-out `PoolClient`; unit tests cover identity setup, same-client query execution, rollback and release. See `src/lib/db-transaction.ts` and `src/lib/db-transaction.test.ts`.
+- [ ] Prove transaction-local identity reset on connection reuse and concurrent-user isolation against provider-backed PostgreSQL before migrating learner call sites. See `docs/DB_TRANSACTION_CONTEXT_ADR.md` and `docs/RLS_HARDENING_PLAN.md`.
 - [ ] Review RLS policies/grants omitted from the task DB clone; the rehearsal does not validate permission behavior.
 - [ ] Full blank-database 0001–0004 provider-backed chain rehearsal with custom `_migrations` ledger, if a suitable isolated target and runner are available.
 - [ ] Explicit owner approval before production execution.
