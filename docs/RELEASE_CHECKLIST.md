@@ -15,7 +15,8 @@
 - [x] Candidate Production `_migrations` history read-only verification: 0001–0003 applied; 0004 pending.
 - [x] Provider-backed disposable schema rehearsal: migration 0004 applied twice to a schema-only clone; tables, indexes and disabled feature flag verified; temporary database deleted.
 - [ ] Exact Vercel Production `DATABASE_URL` to Prisma connection mapping proven without exposing credentials.
-- [ ] PITR restore procedure documented and restore rehearsal verified.
+- [x] PITR recovery procedure documented in `docs/DATABASE_RECOVERY_RUNBOOK.md`.
+- [ ] Recovery rehearsal on a non-production dataset without real learner data.
 - [ ] RLS and grants differences reviewed; task DB rehearsal omitted these.
 - [ ] Full blank-database provider-backed 0001–0004 chain and custom migration-ledger rehearsal.
 - [ ] Explicit approval and controlled production migration.
