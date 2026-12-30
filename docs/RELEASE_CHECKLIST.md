@@ -27,6 +27,7 @@
 - [x] Source-level private server-function middleware guard in CI.
 - [x] Main learner-data functions reviewed for verified-user scoping.
 - [x] Current Affairs stale-worker article and AI-summary write fencing covered by integration tests.
+- [x] Current Affairs cron GET/POST authorization-order static regression tests; CI run `52845687185` PASS.
 - [ ] Production auth mode and database role verified.
 - [ ] RLS/database grants review and cross-account isolation tests.
 - [ ] Phone verification and account lifecycle work.
