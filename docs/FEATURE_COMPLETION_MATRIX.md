@@ -18,7 +18,7 @@ Status labels describe implementation presence, not release certification.
 | Admin | Partial | Owner/admin allowlists, accounts, courses, section flags, feedback and audit log; full Super Admin/CMS/settings incomplete. |
 | Current Affairs | Partial / locked | Source-linked archive and feed pipeline; migration 0004 not production-applied, feature disabled pending owner activation. |
 | Authentication | Partial | Better Auth email/password and server middleware; phone registration, account recovery UX and logout-all-devices incomplete. |
-| Database request isolation | Partial / first wave migrated | 19 centralized learner handlers use identity-bound PostgreSQL/PGlite transactions and PGlite reset/concurrency tests; provider-backed PostgreSQL isolation, auth/admin role separation and RLS policies remain incomplete. |
+| Database request isolation | Partial / first wave migrated | 20 centralized learner handlers use identity-bound PostgreSQL/PGlite transactions and PGlite reset/concurrency tests; provider-backed PostgreSQL isolation, auth/admin role separation and RLS policies remain incomplete. |
 | Offline learning | Partial | PWA and deterministic local retrieval; not generative AI and not all resources offline. |
 | CSS | Locked / research baseline | Separate track metadata and FPSC source map; no released CSS learner workspace or complete courses. |
 | PMS/Police/FIA/ASF/FPSC/PPSC/KPPSC | Not started | No complete examination-specific catalogue or learner flows. |
