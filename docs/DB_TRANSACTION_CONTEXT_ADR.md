@@ -87,4 +87,4 @@ Run only against a disposable test database, never Production:
 ISSB_RUN_PROVIDER_DB_TESTS=true ISSB_TEST_DATABASE_URL='postgres://…' npm test
 ```
 
-The ordinary CI run intentionally skips this provider test when the explicit opt-in flag and isolated database URL are absent. A passing CI run therefore verifies compilation and the rest of the suite, **not** provider-backed isolation. The provider test remains an open release gate until it has actually executed against an isolated PostgreSQL database.
+The harness also invokes the actual scripts/migrate.mjs runner against a second isolated schema, checks the four migration-ledger rows and safe Current Affairs default, then invokes it again to verify the runner reports the database up to date. The ordinary CI run intentionally skips this provider test when the explicit opt-in flag and isolated database URL are absent. A passing CI run therefore verifies compilation and the rest of the suite, **not** provider-backed isolation. The provider test remains an open release gate until it has actually executed against an isolated PostgreSQL database.
