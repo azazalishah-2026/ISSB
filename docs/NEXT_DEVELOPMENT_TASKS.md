@@ -28,7 +28,8 @@
 - [ ] Automate full repository-wide SQL/server-function discovery and review routes outside the centralized API.
 - [ ] Separate auth, learner, admin and owner database roles; test every role against a synthetic database.
 - [ ] Review RLS policies/grants omitted from the task DB clone; the rehearsal does not validate permission behavior.
-- [ ] Full blank-database 0001–0004 provider-backed chain rehearsal with custom `_migrations` ledger, if a suitable isolated target and runner are available.
+- [x] Provider-backed blank-public-schema SQL rehearsal of migrations 0001–0004 with a custom _migrations ledger and one synthetic legacy profile; verified four ledger rows, profile preservation/email backfill, 21 application tables, eight seeded courses, expected indexes and Current Affairs disabled. Reapplied 0004 successfully and deleted the temporary task database. See DATABASE_MIGRATION_STATUS.md.
+- [ ] Execute the actual npm run db:migrate runner end-to-end against a disposable provider database; the rehearsal applied exact migration SQL and inserted ledger entries manually.
 - [ ] Explicit owner approval before production execution.
 - [ ] Apply 0004 only after all preceding gates; keep Current Affairs disabled until owner activation.
 
