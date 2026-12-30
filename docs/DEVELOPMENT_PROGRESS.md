@@ -8,6 +8,8 @@
 - GitHub Actions run `52793034785` passed tests, TypeScript typecheck, production build and PGlite asset check for lease-fenced article and AI-summary writes.
 - GitHub Actions run `52793106740` passed stale-worker article/summary write-fencing tests, typecheck, production build and PGlite asset check.
 - GitHub Actions run `52821809608` passed sync retry-state tests, typecheck, production build and PGlite asset check.
+- Current Affairs route-security helper/tests and POST auth-before-feature-gate change passed CI run `52822978706` (tests, typecheck, build, PGlite asset check); helper/test commits `3ba07af` and `dd604e5` also passed runs `52822900581` and `52822907671`.
+- The latest branch Preview still points to READY commit `06b48d8`; it does not include the newer route-security commit `1f4876d`. A manual Preview deployment attempt was blocked by Vercel's `api-deployments-free-per-day` limit (100/day; retry after 24 hours). No Production deployment was attempted.
 - Documentation CI runs `52821580026`, `52821628903`, `52821636913`, `52821654036`, `52822271113`, `52822277981`, `52822284585` and `52822291685` passed.
 - Current Affairs sync locks and checks the active lease row before article upserts and AI-summary writes; a worker whose lease was replaced cannot persist those changes.
 - Integration coverage verifies concurrent claim exclusivity, stale lease takeover, stale worker fencing, retry after failed/partial runs, blocking active duplicate runs and no automatic rerun after completion.
