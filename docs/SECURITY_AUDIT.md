@@ -12,6 +12,7 @@
 - Migration 0004 inserts Current Affairs disabled by default and preserves an existing owner-controlled flag.
 - Current Affairs sync is server-gated, checks a secret bearer token using timing-safe comparison, and has feed allowlisting and response bounds.
 - Current Affairs sync lease ownership is checked under a row lock before feed article upserts and AI-summary writes; stale workers cannot persist after lease takeover.
+- Current Affairs manual POST sync now validates the bearer secret before returning the feature-disabled status, avoiding unauthenticated disclosure of the gate state. Secret comparison and exact fail-closed environment gate have unit tests.
 - No administrator password or provider API key is intentionally embedded in frontend source.
 
 ## Findings / required work
