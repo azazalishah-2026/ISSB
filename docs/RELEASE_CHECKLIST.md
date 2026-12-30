@@ -1,25 +1,30 @@
 # Release Checklist
 
 ## Build and CI
-- [x] GitHub Actions #607: tests passed.
-- [x] GitHub Actions #607: TypeScript typecheck passed.
-- [x] GitHub Actions #607: production build passed.
-- [x] GitHub Actions #607: PGlite runtime assets passed.
+- [x] GitHub Actions run `52793034785`: source-code tests passed.
+- [x] GitHub Actions run `52793034785`: TypeScript typecheck passed.
+- [x] GitHub Actions run `52793034785`: production build passed.
+- [x] GitHub Actions run `52793034785`: PGlite runtime assets passed.
+- [x] GitHub Actions run `52793106740`: stale-worker data-write integration tests, typecheck, build and PGlite asset check passed.
 - [ ] Confirm CI against any subsequent code/documentation commit.
 
 ## Database
-- [x] Protected migration files 0001–0003 left unchanged in this work.
+- [x] Protected migration files 0001–0003 left unchanged.
 - [x] Migration 0004 isolated PGlite test passed.
 - [x] Full ordered 0001–0004 in-memory chain test passed.
-- [ ] Production `_migrations` history read-only verification.
-- [ ] Provider-backed non-production rehearsal.
-- [ ] Backup and restore verified.
+- [x] Candidate Production `_migrations` history read-only verification: 0001–0003 applied; 0004 pending.
+- [x] Provider-backed disposable schema rehearsal: migration 0004 applied twice to a schema-only clone; tables, indexes and disabled feature flag verified; temporary database deleted.
+- [ ] Exact Vercel Production `DATABASE_URL` to Prisma connection mapping proven without exposing credentials.
+- [ ] PITR restore procedure documented and restore rehearsal verified.
+- [ ] RLS and grants differences reviewed; task DB rehearsal omitted these.
+- [ ] Full blank-database provider-backed 0001–0004 chain and custom migration-ledger rehearsal.
 - [ ] Explicit approval and controlled production migration.
 - [ ] Owner feature activation and archive/sync smoke test.
 
 ## Security and identity
 - [x] Source-level private server-function middleware guard in CI.
 - [x] Main learner-data functions reviewed for verified-user scoping.
+- [x] Current Affairs stale-worker article and AI-summary write fencing covered by integration tests.
 - [ ] Production auth mode and database role verified.
 - [ ] RLS/database grants review and cross-account isolation tests.
 - [ ] Phone verification and account lifecycle work.
@@ -35,7 +40,7 @@
 
 ## Deployment
 - [ ] Preview deployment for final release candidate is READY.
-- [ ] SSO protection remains enabled for previews.
+- [x] SSO protection remains enabled for previews.
 - [ ] Production deployment reviewed and explicitly approved.
 - [ ] Rollback and post-deploy monitoring documented.
 - [ ] No production release claim until every applicable gate above is evidenced.
