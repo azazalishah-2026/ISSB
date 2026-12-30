@@ -31,4 +31,4 @@ Every lesson: objective, introduction, explanation, definitions, worked example,
 
 ## Latest verified expansion
 
-- MCQ bank baseline: **534 original items** across verbal, non-verbal, English, mathematics, general knowledge, science and ICT. The latest batch added 25 English, 25 mathematics and 15 verbal-reasoning items. This is content-bank coverage, not full syllabus completion.
+- MCQ bank baseline: **564 original items** across verbal, non-verbal, English, mathematics, general knowledge, science and ICT. The latest batch added 25 English, 25 mathematics, 15 verbal-reasoning, 15 science and 15 ICT items. This is content-bank coverage, not full syllabus completion.
