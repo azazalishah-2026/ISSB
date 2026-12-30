@@ -27,3 +27,8 @@
 
 ## Content standards for new material
 Every lesson: objective, introduction, explanation, definitions, worked example, visual or text alternative, examination relevance, summary, practice, answer explanation and sources. Date volatile claims and store publisher plus verification date. Never present private mock formats as official selection procedure.
+
+
+## Latest verified expansion
+
+- MCQ bank baseline: **519 original items** across verbal, non-verbal, English, mathematics, general knowledge, science and ICT. The latest batch added 25 English and 25 mathematics items. This is content-bank coverage, not full syllabus completion.
