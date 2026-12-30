@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import test from "node:test";
+import { promisify } from "node:util";
 import { Pool } from "pg";
 import {
   runUserTransaction,
@@ -9,11 +11,13 @@ import {
 
 const databaseUrl = process.env.ISSB_TEST_DATABASE_URL;
 const enabled = process.env.ISSB_RUN_PROVIDER_DB_TESTS === "true" && Boolean(databaseUrl);
+const execFileAsync = promisify(execFile);
 
 test("provider PostgreSQL enforces transaction-local learner isolation, reuse, concurrency and rollback", {
   skip: !enabled ? "Set ISSB_RUN_PROVIDER_DB_TESTS=true and ISSB_TEST_DATABASE_URL to an isolated, disposable PostgreSQL database." : false,
 }, async () => {
   const schema = `issb_tx_test_${randomBytes(8).toString("hex")}`;
+  const runnerSchema = `issb_migrate_test_${randomBytes(8).toString("hex")}`;
   const adminPool = new Pool({ connectionString: databaseUrl, max: 1 });
   let singleConnectionPool: Pool | undefined;
   let concurrentPool: Pool | undefined;
@@ -28,6 +32,7 @@ test("provider PostgreSQL enforces transaction-local learner isolation, reuse, c
     assert.equal(role.rows[0]?.rolbypassrls, false, "test role must not bypass row-level security");
 
     await adminPool.query(`create schema "${schema}"`);
+    await adminPool.query(`create schema "${runnerSchema}"`);
     await adminPool.query(`
       create table "${schema}".learner_records (
         id integer generated always as identity primary key,
@@ -114,11 +119,54 @@ test("provider PostgreSQL enforces transaction-local learner isolation, reuse, c
 
     const [a, b] = await Promise.all([overlapRead("learner-a"), overlapRead("learner-b")]);
     assert.deepEqual(a, { before: "learner-a", after: "learner-a", visible: ["learner-a"] });
+
     assert.deepEqual(b, { before: "learner-b", after: "learner-b", visible: ["learner-b"] });
+
+    // Exercise the real migration runner in a second isolated schema. The URL
+    // search_path confines every unqualified migration object to this schema.
+    const runnerUrl = new URL(databaseUrl!);
+    runnerUrl.searchParams.set("options", `-c search_path=${runnerSchema}`);
+    const runnerEnv = {
+      ...process.env,
+      DATABASE_URL: runnerUrl.toString(),
+      MIGRATIONS_APPROVED: "true",
+    };
+    const firstRun = await execFileAsync(process.execPath, ["scripts/migrate.mjs"], {
+      cwd: process.cwd(),
+      env: runnerEnv,
+    });
+    assert.match(firstRun.stdout, /applied 0001_auth\.sql/);
+    assert.match(firstRun.stdout, /applied 0002_issb\.sql/);
+    assert.match(firstRun.stdout, /applied 0003_academy_accounts_courses\.sql/);
+    assert.match(firstRun.stdout, /applied 0004_current_affairs\.sql/);
+    assert.match(firstRun.stdout, /done — 4 migration\(s\) applied/);
+
+    const runnerVerification = await adminPool.query<{
+      migration_count: string;
+      table_count: string;
+      current_affairs_enabled: boolean;
+    }>(
+      `select
+        (select count(*) from "${runnerSchema}"._migrations) as migration_count,
+        (select count(*) from information_schema.tables where table_schema = $1 and table_type = 'BASE TABLE') as table_count,
+        (select enabled from "${runnerSchema}".feature_controls where feature_key = 'current-affairs') as current_affairs_enabled`,
+      [runnerSchema],
+    );
+    assert.equal(runnerVerification.rows[0]?.migration_count, "4");
+    assert.equal(runnerVerification.rows[0]?.table_count, "22");
+    assert.equal(runnerVerification.rows[0]?.current_affairs_enabled, false);
+
+    const secondRun = await execFileAsync(process.execPath, ["scripts/migrate.mjs"], {
+      cwd: process.cwd(),
+      env: runnerEnv,
+    });
+    assert.match(secondRun.stdout, /up to date/);
+
   } finally {
     await concurrentPool?.end();
     await singleConnectionPool?.end();
     await adminPool.query(`drop schema if exists "${schema}" cascade`).catch(() => undefined);
+    await adminPool.query(`drop schema if exists "${runnerSchema}" cascade`).catch(() => undefined);
     await adminPool.end();
   }
 });
