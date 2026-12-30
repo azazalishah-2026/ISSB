@@ -57,3 +57,13 @@ Never edit or reorder 0001–0003. New schema work must be additive and sequence
 - Keep Current Affairs sync disabled until owner activation and post-migration smoke checks pass.
 
 **No Production schema, migration ledger, learner rows, environment settings or feature flags were changed.**
+
+
+### Blank-schema provider rehearsal — 2026-12-31
+- Created a disposable task database from the candidate Production database's schema-only clone; the task database contained no application rows. Dropped the task database's public schema and recreated it empty before applying migrations.
+- Created the custom public._migrations ledger, then applied the exact repository SQL files 0001_auth.sql through 0004_current_affairs.sql in order. After each successful SQL application, inserted that filename into the ledger.
+- Seeded one synthetic Better Auth user and one legacy-format profile between 0002 and 0003. Verified the profile remained present and 0003 backfilled synthetic@example.invalid from the auth user.
+- Verified all 4 ledger entries, 21 migration-created application tables (plus _migrations), 8 seeded courses, the case-insensitive username index, both Current Affairs feed indexes and feature_controls.current-affairs.enabled=false.
+- Reapplied 0004. It completed without error, left exactly 4 ledger rows and one article table, and preserved the disabled feature flag.
+- Deleted the temporary task database and re-listed databases; only the three pre-existing workspace databases remained.
+- Scope caveat: this was a provider-backed SQL-level ordered-chain rehearsal with manual ledger insertion after each migration, not execution of npm run db:migrate against the provider. The runner's exact end-to-end provider invocation remains untested. No Production schema, ledger or learner data was changed.
