@@ -2,7 +2,9 @@
 
 **Repository:** `azazalishah-2026/ISSB`  
 **Active branch:** `issb/dual-track-redesign`  
-**Baseline audited:** 2026-12-30, commit `06c3f84ec95a50070794e0acef8a336f906b7d3e`
+**Latest verified branch commit:** `491ee8616a7357be9aa3f76c8b1f7557af8432ba`  
+**Last verified CI:** run ID `52778365833` — PASS  
+**Latest branch Preview:** READY (Preview only; not Production)
 
 ## Product direction
 Evolve the existing ISSB Master Academy into Pakistan Aspirants Academy without replacing its React/TanStack/TypeScript architecture or discarding learner data. Tagline: **Prepare Better. Perform Better. Achieve More.**
@@ -11,7 +13,7 @@ Evolve the existing ISSB Master Academy into Pakistan Aspirants Academy without 
 - React 19, TanStack Start/Router, TypeScript, Tailwind, Vite/Nitro.
 - Better Auth, server-side TanStack functions, PostgreSQL with isolated PGlite preview/development fallback.
 - Existing migrations 0001–0004, practice banks, course data, study plans, revision queue, current affairs, offline search and admin controls.
-- Shared account; ISSB and CSS are separate tracks. ISSB is active; CSS remains locked until its own release gate.
+- Shared account; ISSB and CSS are separate tracks. ISSB is active; CSS learner-facing implementation remains locked until ISSB release gates pass.
 - Vercel deployment and GitHub Actions CI.
 
 ## Non-negotiable safeguards
@@ -36,5 +38,10 @@ Evolve the existing ISSB Master Academy into Pakistan Aspirants Academy without 
 11. **Phase 10 — AI:** source-grounded tutor, optional providers, secure keys, quotas and fallbacks.
 12. **Phase 11 — Release:** functional, security, accessibility, mobile, performance and deployment verification.
 
+## Track progress (scope estimates)
+- ISSB: approximately 30% of the complete requested Academy scope.
+- CSS: approximately 5% (architecture and roadmap only).
+- These are planning estimates, not test-pass rates or release-readiness scores. Keep track percentages separate.
+
 ## Current release stance
-Preview builds are not production releases. Production database state for migration 0004 is unverified and must remain unchanged. CSS remains locked. See the migration, security, progress and release documents in this folder.
+Latest branch CI is green and its Preview is READY. Preview builds are not production releases. Production database state for migration 0004 is unverified and must remain unchanged until the Production-scoped `DATABASE_URL` target mismatch is resolved, provider-backed rehearsal and backup/restore are evidenced, and explicit owner approval is recorded. See the migration, security, progress and release documents in this folder.
