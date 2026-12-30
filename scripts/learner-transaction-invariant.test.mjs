@@ -126,3 +126,20 @@ test("admin and owner mutations commit their business change and audit record to
     assert.match(transactionBody, auditPattern, `${name} must include its audit record inside the transaction`);
   }
 });
+
+test("admin enrollment and feedback actions audit only rows actually changed", () => {
+  const enrollment = exportedBlock(api, "adminSetEnrollmentStatus");
+  assert.match(enrollment, /returning id/i);
+  assert.match(enrollment, /if \(!updated\.length\) throw new Error\("Enrollment not found\."/);
+  assert.match(enrollment, /data\.active && users\[0\]\.status === "suspended"/);
+
+  const feedback = exportedBlock(api, "adminUpdateFeedback");
+  assert.match(feedback, /returning id/i);
+  assert.match(feedback, /if \(!updated\.length\) throw new Error\("Feedback item not found\."/);
+});
+
+test("admin account and course mutations lock the target learner row before acting", () => {
+  assert.match(exportedBlock(api, "adminSetUserStatus"), /for update of p/i);
+  assert.match(exportedBlock(api, "adminAssignCourse"), /for update/i);
+  assert.match(exportedBlock(api, "adminSetEnrollmentStatus"), /for update of p/i);
+});
