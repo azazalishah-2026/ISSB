@@ -4,7 +4,9 @@
 - [x] Audit migrations 0001–0004 without editing protected files.
 - [x] Add isolated PGlite test for 0004 safe default and idempotence.
 - [x] Add full ordered 0001–0004 PGlite chain test with sample learner data preservation.
-- [x] CI #607 passed tests, typecheck, build and PGlite asset check.
+- [x] CI #612 / `52767276560` passed tests, typecheck, build and PGlite asset check.
+- [x] Latest branch commit `491ee8616a7357be9aa3f76c8b1f7557af8432ba` CI / `52778365833` passed the same verification steps; latest Vercel Preview reached READY.
+- [ ] Resolve Production `DATABASE_URL` scope/comment mismatch using read-only provider metadata; do not decrypt or modify it.
 - [ ] Obtain read-only evidence of Production database target and `_migrations` history.
 - [ ] Provider-backed disposable DB rehearsal, including sync retries/concurrency.
 - [ ] Backup and restore evidence.
@@ -28,7 +30,7 @@
 - [ ] Brand transition and accessible design system.
 - [ ] Complete ISSB modules and biodata workspace.
 - [ ] Full course CMS and entitlements.
-- [ ] CSS only after ISSB release gate.
+- [ ] CSS learner-track implementation only after ISSB release gate; CSS architecture/roadmap may be maintained separately.
 - [ ] Other exams, knowledge library, PDF/media, alerts/tracker and grounded AI.
 
-Do not start P2/P3 work while P0 migration safety is blocked unless it directly reduces a P0 risk.
+Do not start P2/P3 implementation while P0 migration safety is blocked unless it directly reduces a P0 risk.
