@@ -6,7 +6,7 @@
 - [x] GitHub Actions run `52793034785`: production build passed.
 - [x] GitHub Actions run `52793034785`: PGlite runtime assets passed.
 - [x] GitHub Actions run `52793106740`: stale-worker data-write integration tests, typecheck, build and PGlite asset check passed.
-- [ ] Confirm CI against any subsequent code/documentation commit.
+- [x] CI run `52844077917` for centralized server access audit code: tests, TypeScript typecheck, production build and PGlite asset check all passed. Later documentation-only commits remain queued/pending their own run.
 
 ## Database
 - [x] Protected migration files 0001–0003 left unchanged.
