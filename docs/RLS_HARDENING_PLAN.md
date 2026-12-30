@@ -34,6 +34,7 @@
 ### Phase B — Separate database responsibilities
 - Keep `prisma_migration` for controlled schema migrations only; it must not be the web runtime role.
 - Create a least-privilege application runtime role without `pg_read_all_data` or `pg_write_all_data`. Grant only required schema usage and table operations.
+- **External blocker:** the connected provider workflow rejected a disposable `GRANT` with `restricted superuser cannot grant or revoke privileges`; no role-management action is available in this environment. Project-owner/provider-admin role provisioning is required. No Production roles or grants were changed.
 - Better Auth now prefers a separate server-only `BETTER_AUTH_DATABASE_URL` and falls back to `DATABASE_URL` for backwards compatibility. Unit/static tests cover URL precedence and keep the learner pool unchanged (CI run `52854580273` passed the source audit before this change; dedicated-URL code tests are pending current CI). Provision a dedicated role limited to `user`, `session`, `account` and `verification` before setting this variable in any deployment. Do not assume the learner app's transaction context automatically covers Better Auth.
 - Restrict `reset_requests` and `pin_attempts` to the relevant server-side account-recovery flows; never expose direct learner-wide access.
 - Keep `admin_audit_log` and `feature_controls` restricted to owner/admin server operations.
