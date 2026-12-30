@@ -29,6 +29,7 @@ import { randomBytes } from "node:crypto";
 import { Pool } from "pg";
 import { ensureDbReady, getPglite } from "../db";
 import { requiresConfiguredAuthSecret, requiresConfiguredDatabase } from "./deployment-db-guard.ts";
+import { resolveAuthDatabaseUrl } from "./database-url.ts";
 import { emailAndPasswordEnabled } from "./email-password";
 import { GATE_PROVIDER_ID, gateIdentitySessions } from "./gate-session.server";
 import { GROK_PROVIDERS } from "./providers";
@@ -112,6 +113,7 @@ const trustedOrigins: string[] = explicitBaseURL
     ];
 
 const databaseUrl = env("DATABASE_URL");
+const authDatabaseUrl = resolveAuthDatabaseUrl(env("BETTER_AUTH_DATABASE_URL"), databaseUrl);
 const authSecret = env("BETTER_AUTH_SECRET");
 if (
   authConfigured &&
@@ -142,13 +144,13 @@ const grokAuthorizationUrl = `${issuerBase}/api/auth/oauth2/authorize`;
 const grokTokenUrl = `${issuerBase}/api/auth/oauth2/token`;
 const grokUserInfoUrl = `${issuerBase}/api/auth/oauth2/userinfo`;
 
-// Real Postgres when `DATABASE_URL` is set (deployed apps), else the app's
-// embedded PGLite (preview) via a Kysely dialect — so Better Auth persists to the
-// SAME DB as app data, including email/password users. Both use the Better Auth
-// schema from `migrations/auth/0001_auth.sql`, copied into `migrations/` when
-// the app turns sign-in on.
-const database = databaseUrl
-  ? new Pool({ connectionString: databaseUrl })
+// Real Postgres when `BETTER_AUTH_DATABASE_URL` (or the backwards-compatible
+// `DATABASE_URL` fallback) is set; otherwise use the app's embedded PGLite
+// adapter in preview. A dedicated URL supports a future least-privilege auth
+// role without changing the learner application connection. Both URLs must
+// target the same database/schema when auth and learner data share one DB.
+const database = authDatabaseUrl
+  ? new Pool({ connectionString: authDatabaseUrl })
   : { dialect: pgliteDialect(() => getPglite()), type: "postgres" as const };
 
 /** Session token cookie name — also read by the live-preview popup completion page. */
