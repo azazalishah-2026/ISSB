@@ -2216,3 +2216,15 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] CI run #577 passed tests, TypeScript typecheck, production build and PGlite runtime-asset validation for the feed-link hardening commit.
 - [ ] Final documentation-only CI run after the last wording/order edits — pending.
 - [ ] Disposable PostgreSQL rehearsal, database-backed sync/lease tests, production backup/restore and live runtime/browser checks — pending.
+
+## 2026-12-30 — Learner server-function authentication regression gate
+
+- [x] Audited the Better Auth request path: server functions obtain their user ID from a verified Better Auth session through `authMiddleware`; client-supplied user IDs are not accepted as the identity authority.
+- [x] Reviewed representative learner-data handlers for attempts, activity logs, PIQ, study plans/check-ins, course enrolments/progress and feedback. Their database reads and writes are scoped to the verified `context.userId`.
+- [x] Reviewed privileged admin/owner handlers: they require the verified session plus server-side allowlisting before privileged reads or mutations.
+- [x] Added `scripts/server-function-auth.test.mjs`: every exported private server function in `src/lib/issb/api.ts` must declare `authMiddleware`; the only explicit public exception is the username-availability boolean, and its query is constrained to that one field.
+- [ ] CI verification of the new regression test is pending.
+- [ ] Extend the same audit/test coverage to any server functions added outside `src/lib/issb/api.ts`, then add database-backed cross-account isolation tests on a disposable database.
+- [ ] Production authentication, session revocation, PostgreSQL persistence, deployment runtime and Android learner-flow tests remain unverified in this session. No production database, account, secret, deployment or learner record was changed.
+
+**Status:** Source-level authentication and user-scope review completed for the main ISSB server-function module; the new automated guard is committed but must pass CI before it is marked verified. This is not a full penetration test or proof of production isolation.
