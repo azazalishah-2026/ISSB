@@ -1,0 +1,96 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  runUserTransaction,
+  type TransactionClient,
+  type TransactionPool,
+} from "./db-transaction.ts";
+
+function createPool(options: { failOn?: string } = {}) {
+  const calls: Array<{ sql: string; params?: unknown[] }> = [];
+  let releases = 0;
+  const client: TransactionClient = {
+    async query<Row>(sql: string, params: unknown[] = []) {
+      calls.push({ sql, params });
+      if (options.failOn === sql) throw new Error("synthetic database failure");
+      return { rows: [{ value: "ok" }] as Row[] };
+    },
+    release() {
+      releases += 1;
+    },
+  };
+  const pool: TransactionPool = {
+    async connect() {
+      calls.push({ sql: "CONNECT" });
+      return client;
+    },
+  };
+  return { pool, calls, get releases() { return releases; } };
+}
+
+test("uses one checked-out client for identity, tagged queries, parameterized queries and commit", async () => {
+  const mock = createPool();
+  const result = await runUserTransaction(mock.pool, "learner-123", async (sql) => {
+    const tagged = await sql`select * from attempts where user_id = ${"learner-123"}`;
+    const queried = await sql.query("select $1::text as value", ["safe"]);
+    return { tagged, queried };
+  });
+
+  assert.deepEqual(result.tagged, [{ value: "ok" }]);
+  assert.deepEqual(result.queried, [{ value: "ok" }]);
+  assert.deepEqual(mock.calls.map((call) => call.sql), [
+    "CONNECT",
+    "BEGIN",
+    "SELECT set_config('app.user_id', $1, true)",
+    "select * from attempts where user_id = $1",
+    "select $1::text as value",
+    "COMMIT",
+  ]);
+  assert.deepEqual(mock.calls[2].params, ["learner-123"]);
+  assert.deepEqual(mock.calls[3].params, ["learner-123"]);
+  assert.equal(mock.releases, 1);
+});
+
+test("rolls back and releases the client when callback work fails", async () => {
+  const mock = createPool();
+  await assert.rejects(
+    runUserTransaction(mock.pool, "learner-123", async () => {
+      throw new Error("callback failed");
+    }),
+    /callback failed/,
+  );
+  assert.equal(mock.calls.at(-1)?.sql, "ROLLBACK");
+  assert.equal(mock.releases, 1);
+});
+
+test("rolls back when setting the transaction identity fails", async () => {
+  const mock = createPool({ failOn: "SELECT set_config('app.user_id', $1, true)" });
+  await assert.rejects(
+    runUserTransaction(mock.pool, "learner-123", async () => "unreachable"),
+    /synthetic database failure/,
+  );
+  assert.equal(mock.calls.at(-1)?.sql, "ROLLBACK");
+  assert.equal(mock.releases, 1);
+});
+
+test("does not check out a connection for missing or blank identities", async () => {
+  const mock = createPool();
+  for (const identity of ["", "   "]) {
+    await assert.rejects(
+      runUserTransaction(mock.pool, identity, async () => "unreachable"),
+      /verified user identity is required/i,
+    );
+  }
+  assert.deepEqual(mock.calls, []);
+  assert.equal(mock.releases, 0);
+});
+
+test("releases the client when BEGIN fails without attempting rollback", async () => {
+  const mock = createPool({ failOn: "BEGIN" });
+  await assert.rejects(
+    runUserTransaction(mock.pool, "learner-123", async () => "unreachable"),
+    /synthetic database failure/,
+  );
+  assert.equal(mock.calls.at(-1)?.sql, "BEGIN");
+  assert.equal(mock.releases, 1);
+});
