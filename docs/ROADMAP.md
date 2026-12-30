@@ -2222,8 +2222,8 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [x] Audited the Better Auth request path: server functions obtain their user ID from a verified Better Auth session through `authMiddleware`; client-supplied user IDs are not accepted as the identity authority.
 - [x] Reviewed representative learner-data handlers for attempts, activity logs, PIQ, study plans/check-ins, course enrolments/progress and feedback. Their database reads and writes are scoped to the verified `context.userId`.
 - [x] Reviewed privileged admin/owner handlers: they require the verified session plus server-side allowlisting before privileged reads or mutations.
-- [x] Added `scripts/server-function-auth.test.mjs`: every exported private server function in `src/lib/issb/api.ts` must declare `authMiddleware`; the only explicit public exception is the username-availability boolean, and its query is constrained to that one field.
-- [ ] CI verification of the new regression test is pending.
+- [x] Added `scripts/server-function-auth.test.mjs`: every exported private server function in `src/lib/issb/api.ts` must declare `authMiddleware`; a second check requires learner-owned handlers for attempts, activity, PIQ, plans, courses, course progress and feedback to bind `context.userId`. The only explicit public exception is the username-availability boolean, and its query is constrained to that one field.
+- [ ] CI verification of the new regression tests is pending.
 - [ ] Extend the same audit/test coverage to any server functions added outside `src/lib/issb/api.ts`, then add database-backed cross-account isolation tests on a disposable database.
 - [ ] Production authentication, session revocation, PostgreSQL persistence, deployment runtime and Android learner-flow tests remain unverified in this session. No production database, account, secret, deployment or learner record was changed.
 
