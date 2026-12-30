@@ -38,7 +38,11 @@ function pathsMatching(pattern) {
 }
 
 test("all TanStack server functions remain in the centrally classified ISSB API", () => {
-  assert.deepEqual(pathsMatching(/createServerFn\s*\(/), ["src/lib/issb/api.ts"]);
+  assert.deepEqual(pathsMatching(/createServerFn\s*\(/), ["src/lib/app-data/readiness.ts", "src/lib/issb/api.ts"]);
+  const readiness = sources.find(({ path }) => path === "src/lib/app-data/readiness.ts");
+  assert.ok(readiness);
+  assert.match(executableSource(readiness.content), /ready:\s*isConnectorTokenReady\(\)/);
+  assert.doesNotMatch(executableSource(readiness.content), /getSql\s*\(|DATABASE_URL|process\.env/);
 });
 
 test("all direct application SQL pool access is confined to reviewed server modules", () => {
