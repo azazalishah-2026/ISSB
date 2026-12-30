@@ -271,7 +271,13 @@ export async function syncCurrentAffairs(): Promise<{
     let stored: Array<{ id: number; title: string; source_name: string; published_at: string | null; excerpt: string }> = [];
     if (items.length) {
       stored = await sql.query<{ id: number; title: string; source_name: string; published_at: string | null; excerpt: string }>(
-        `insert into current_affairs_articles
+        `with owned_lease as materialized (
+           select sync_date
+             from current_affairs_sync_runs
+            where sync_date = $2::date and started_at = $3::timestamptz and status = 'running'
+            for update
+         )
+         insert into current_affairs_articles
           (source_key, source_name, title, canonical_url, source_guid, published_at, excerpt, category, tags, last_seen_at, updated_at)
          select incoming.source_key, incoming.source_name, incoming.title, incoming.canonical_url,
                 incoming.source_guid, incoming.published_at, incoming.excerpt, incoming.category, incoming.tags, now(), now()
@@ -279,6 +285,7 @@ export async function syncCurrentAffairs(): Promise<{
              source_key text, source_name text, title text, canonical_url text, source_guid text,
              published_at timestamptz, excerpt text, category text, tags text[]
            )
+           cross join owned_lease
          on conflict (canonical_url) do update set
            source_name = excluded.source_name,
            title = excluded.title,
@@ -290,7 +297,7 @@ export async function syncCurrentAffairs(): Promise<{
            last_seen_at = now(),
            updated_at = now()
          returning id, title, source_name, published_at::text as published_at, excerpt`,
-        [JSON.stringify(items)],
+        [JSON.stringify(items), syncDate, claimedAt],
       );
     }
 
@@ -306,17 +313,28 @@ export async function syncCurrentAffairs(): Promise<{
           ai_summary: item.summary,
           key_points: item.keyPoints,
         }));
-        await sql.query(
-          `update current_affairs_articles as article
+        const updatedSummaries = await sql.query<{ id: number }>(
+          `with owned_lease as materialized (
+             select sync_date
+               from current_affairs_sync_runs
+              where sync_date = $2::date and started_at = $3::timestamptz and status = 'running'
+              for update
+           )
+           update current_affairs_articles as article
               set ai_summary = update_row.ai_summary,
                   key_points = update_row.key_points,
                   updated_at = now()
              from jsonb_to_recordset($1::jsonb) as update_row(
                id bigint, ai_summary text, key_points jsonb
              )
-            where article.id = update_row.id`,
-          [JSON.stringify(updates)],
+             cross join owned_lease
+            where article.id = update_row.id
+            returning article.id`,
+          [JSON.stringify(updates), syncDate, claimedAt],
         );
+        if (updatedSummaries.length !== updates.length) {
+          throw new Error("Current Affairs sync lease was replaced before AI summaries could be saved.");
+        }
         aiStatus = "completed";
       } else if (process.env.XAI_API_KEY?.trim() && process.env.CURRENT_AFFAIRS_AI_ENABLED === "true") {
         aiStatus = "no_summary_returned";
