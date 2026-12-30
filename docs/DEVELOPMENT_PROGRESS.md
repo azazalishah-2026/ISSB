@@ -10,7 +10,7 @@
 - Added PGlite tests for identity reset after commit and concurrent synthetic learner contexts. Static invariant tests require the 20 migrated handlers to use auth middleware and transaction-bound SQL without falling back to `getSql()`.
 - CI run `52839959918` passed tests, TypeScript typecheck, production build and PGlite asset checks for the PGlite transaction implementation and concurrency/reset tests.
 - Earlier code migration CI runs `52839651424`, `52839723123` and static invariant correction run `52839771058` also passed.
-- Added 25 original English grammar/vocabulary MCQs and 25 original quantitative aptitude MCQs. The MCQ bank baseline increases from 469 to **519 questions** (+50, approximately 10.7% bank growth); bank structure/coverage totals were updated.
+- Added 25 original English grammar/vocabulary MCQs, 25 quantitative aptitude MCQs and 15 verbal-reasoning MCQs. The MCQ bank baseline increases from 469 to **534 questions** (+65, approximately 13.9% bank growth); duplicate stable IDs were removed and bank structure/coverage tests were updated.
 - Content expansion CI is running on latest commits; final pass/fail is not yet claimed in this document.
 - Vercel Preview remains blocked by account build/deployment rate limits. No new Preview or Production deployment was made.
 
@@ -26,7 +26,7 @@
 - ISSB: approximately **32%** of the full requested Academy scope.
 - CSS: approximately **5%** (architecture and official-source-backed roadmap only); learner-facing CSS implementation remains locked until ISSB release gates pass.
 - The increase from 31% to 32% reflects verified first-wave transaction adoption and the tested practice-bank expansion. It is not a 10-point increase in overall Academy completion.
-- The English/maths MCQ bank grew by approximately 10.7%; this narrower metric must not be confused with total project completion.
+- The English/maths MCQ bank grew by approximately 13.9%; this narrower metric must not be confused with total project completion.
 
 ## Next priorities
 1. [x] Complete MCQ bank content tests, TypeScript typecheck, production build and PGlite asset verification on commit `28ac1cdc` (run `52840620731` PASS). Audit new answer keys/topic metadata beyond structural tests remains open.
