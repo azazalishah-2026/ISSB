@@ -1,6 +1,6 @@
 # Content Coverage
 
-**Date:** 2026-12-30  
+**Date:** 2026-12-31  
 **Principle:** Original explanations, source traceability and versioned volatile facts.
 
 ## ISSB content already present
@@ -32,3 +32,10 @@ Every lesson: objective, introduction, explanation, definitions, worked example,
 ## Latest verified expansion
 
 - MCQ bank baseline: **564 original items** across verbal, non-verbal, English, mathematics, general knowledge, science and ICT. The latest batch added 25 English, 25 mathematics, 15 verbal-reasoning, 15 science and 15 ICT items. This is content-bank coverage, not full syllabus completion.
+
+
+## Representative Science/ICT source audit — 2026-12-31
+- Checked representative NIST SI-unit tables, NASA mechanics/electromagnetic-wave material, USGS water-cycle guidance, NHGRI DNA guidance, ODNI computer-component transcript, IETF DNS/HTTP/TLS RFCs and NIST cybersecurity guidance against the associated question claims.
+- Replaced several broad references with more directly relevant primary sources: NASA electromagnetic-wave material for sound in vacuum, CISA's phishing tip sheet, and specific Microsoft Excel formula, cell-reference and PowerPoint guidance.
+- Added source-mapping regression assertions; CI run `52846327432` passed tests, typecheck, build and PGlite asset verification.
+- This is a representative audit only. Full independent verification of all 564 answers, all 159 source-backed MCQs and the wider lesson corpus remains open.
