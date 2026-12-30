@@ -8,6 +8,7 @@
 - Each migrated handler now keeps its account/feature check and protected SQL in one identity-bound transaction. Existing explicit `user_id = context.userId` predicates remain as defence in depth.
 - Added transaction support for both node-postgres (one checked-out `PoolClient`) and PGlite (one PGlite transaction object). The verified identity is transaction-local; there is no pool-level fallback inside protected handlers.
 - Added PGlite tests for identity reset after commit and concurrent synthetic learner contexts. Static invariant tests require the 20 migrated handlers to use auth middleware and transaction-bound SQL without falling back to `getSql()`.
+- Secured the username-availability endpoint with verified auth middleware and added exact PostgreSQL `23505`/`profiles_username_lower_uidx` conflict mapping in profile saves. Added unit tests and a PGlite concurrent case-insensitive username uniqueness test.
 - CI run `52839959918` passed tests, TypeScript typecheck, production build and PGlite asset checks for the PGlite transaction implementation and concurrency/reset tests.
 - Earlier code migration CI runs `52839651424`, `52839723123` and static invariant correction run `52839771058` also passed.
 - Added 25 original English grammar/vocabulary MCQs, 25 quantitative aptitude MCQs, 15 verbal-reasoning MCQs, 15 science MCQs and 15 ICT MCQs. The MCQ bank baseline increases from 469 to **564 questions** (+95, approximately 20.3% bank growth). All five expanded banks have unique stable IDs; the new science/ICT items carry reference links and curated answer-key tests.
@@ -17,7 +18,7 @@
 ## Security status — remaining gates
 - The first-wave 20 learner functions now use transaction-scoped identity. This is **not the same as enabled RLS**.
 - Production RLS remains disabled on all 20 public tables. No RLS policies, grants, DB roles, schemas, migrations, Production flags or learner records were changed.
-- Provider-backed PostgreSQL connection-reuse and pool-size-one cross-user isolation tests remain pending. PGlite tests provide local transaction coverage but do not replace provider-backed PostgreSQL validation.
+- Provider-backed PostgreSQL connection-reuse and pool-size-one cross-user isolation tests remain pending; PGlite tests now also exercise case-insensitive concurrent username uniqueness. PGlite tests provide local transaction coverage but do not replace provider-backed PostgreSQL validation.
 - `getMe`, public username availability, Better Auth routes/pool, admin/owner cross-account operations and the separate Current Affairs cron route remain separately classified. Admin/owner DB roles and grants still need a dedicated design/test cycle.
 - Production migration 0004 remains pending; Current Affairs remains disabled by default.
 - Authenticated desktop/mobile QA remains unverified due Preview access constraints. No signed APK is available.
