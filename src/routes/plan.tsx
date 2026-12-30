@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, CheckCircle2, Circle, Clock3, RefreshCw, Sparkles } from "lucide-react";
 import { FeatureGate, Card, PageTitle, SectionHeading } from "@/components/shell";
 import { useMe } from "@/components/me";
 import { PLAN_OPTIONS, buildPlanDays } from "@/data/plans";
 import { getStudyPlan, listPlanCheckins, saveStudyPlan, setPlanCheckin, type PlanCheckin } from "@/lib/issb/api";
+import { replacePlanCheckin, restorePlanCheckin } from "@/lib/issb/plan-checkins";
 
 export const Route = createFileRoute("/plan")({ component: StudyPlanPageGated });
 
@@ -13,6 +14,8 @@ function StudyPlanPage() {
   const [code, setCode] = useState("14-day");
   const [activeCode, setActiveCode] = useState<string | null>(null);
   const [checkins, setCheckins] = useState<PlanCheckin[]>([]);
+  const pendingCheckinsRef = useRef(new Set<string>());
+  const [pendingCheckins, setPendingCheckins] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -54,11 +57,23 @@ function StudyPlanPage() {
   }
 
   async function toggle(dayNumber: number, taskKey: string, completed: boolean) {
+    const pendingKey = `${dayNumber}:${taskKey}`;
+    if (pendingCheckinsRef.current.has(pendingKey)) return;
+
+    pendingCheckinsRef.current.add(pendingKey);
+    setPendingCheckins(new Set(pendingCheckinsRef.current));
     setError("");
-    const previous = checkins;
-    setCheckins((current) => [...current.filter((x) => !(x.dayNumber === dayNumber && x.taskKey === taskKey)), { dayNumber, taskKey, completed }]);
-    try { await setPlanCheckin({ data: { dayNumber, taskKey, completed } }); }
-    catch (reason) { setCheckins(previous); setError(reason instanceof Error ? reason.message : "Progress could not save."); }
+    const previous = checkins.find((item) => item.dayNumber === dayNumber && item.taskKey === taskKey);
+    setCheckins((current) => replacePlanCheckin(current, { dayNumber, taskKey, completed }));
+    try {
+      await setPlanCheckin({ data: { dayNumber, taskKey, completed } });
+    } catch (reason) {
+      setCheckins((current) => restorePlanCheckin(current, dayNumber, taskKey, previous));
+      setError(reason instanceof Error ? reason.message : "Progress could not save.");
+    } finally {
+      pendingCheckinsRef.current.delete(pendingKey);
+      setPendingCheckins(new Set(pendingCheckinsRef.current));
+    }
   }
 
   if (authPending || (signedIn && loading)) return <div className="space-y-4"><div className="skeleton h-28 rounded-3xl" /><div className="skeleton h-44 rounded-3xl" /><p className="text-sm text-muted">Loading your saved study plan…</p></div>;
@@ -92,7 +107,7 @@ function StudyPlanPage() {
           <div className="mt-4 space-y-2">{day.tasks.map((task) => {
             const completed = checkins.some((row) => row.dayNumber === day.day && row.taskKey === task.key && row.completed);
             return <div key={task.key} className="flex items-center gap-3 rounded-xl border border-line bg-bg-soft p-3">
-              <button type="button" aria-label={completed ? "Mark task incomplete" : "Mark task complete"} onClick={() => toggle(day.day, task.key, !completed)} className="shrink-0 text-primary">{completed ? <CheckCircle2 className="size-5" /> : <Circle className="size-5" />}</button>
+              <button type="button" aria-label={completed ? "Mark task incomplete" : "Mark task complete"} aria-busy={pendingCheckins.has(`${day.day}:${task.key}`)} disabled={pendingCheckins.has(`${day.day}:${task.key}`)} onClick={() => toggle(day.day, task.key, !completed)} className="shrink-0 text-primary disabled:cursor-wait disabled:opacity-60">{completed ? <CheckCircle2 className="size-5" /> : <Circle className="size-5" />}</button>
               <div className="min-w-0 flex-1"><p className={`text-sm font-semibold ${completed ? "text-muted line-through" : ""}`}>{task.label}</p><p className="mt-1 text-xs text-muted">{task.minutes} min · {task.kind}</p></div>
               <a href={task.href} className="btn-secondary min-h-9 px-3 text-xs">Open <ArrowRight className="size-3.5" /></a>
             </div>;
