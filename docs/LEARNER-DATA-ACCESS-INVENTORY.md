@@ -61,7 +61,7 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 
 ## Safe migration sequence
 
-- [~] Add a CI source audit that enumerates every exported server function in the centralized ISSB API and requires explicit learner/global-read/admin/owner classification plus verified-session middleware; admin/owner guards must precede DB queries. This does not yet scan server functions outside this centralized file.
+- [x] Add a CI source audit that enumerates every exported server function in the centralized ISSB API and requires explicit learner/global-read/admin/owner classification plus verified-session middleware; admin/owner guards must precede DB queries. This does not yet scan server functions outside this centralized file.
 - [x] Migrate the centralized learner data domains (profile, attempts/activity, PIQ/plans, courses/progress, feedback, coach quota) to `withLearnerSql`; do not mix ordinary `getSql()` queries into a protected transaction.
 - [x] Add PGlite embedded tests for user-context reset after commit and concurrent synthetic-user identity isolation.
 - [ ] Add provider-backed PostgreSQL tests with synthetic users and pool size 1: user context reset, concurrent user isolation, rollback, release, and query-client affinity.
@@ -74,9 +74,9 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 ## Completion status
 
 - Static inventory: **complete for the centralized ISSB API file (20 learner handlers migrated to the transaction wrapper; public/admin/auth flows separately classified)**.
-- Centralized API server-function discovery/classification: **implemented; awaiting a green CI run**; repository-wide discovery outside `src/lib/issb/api.ts`: **not yet automated**.
+- Centralized API server-function discovery/classification: **implemented and CI-verified in run `52844077917`**; repository-wide discovery outside `src/lib/issb/api.ts`: **not yet automated**.
 - Learner transaction adoption: **first wave complete for 20 centralized learner handlers**; provider-backed PostgreSQL validation pending.
-- PGlite transaction reset, concurrent learner identity and case-insensitive username uniqueness tests: **implemented; latest CI `52841958446` PASS**.
+- PGlite transaction reset, concurrent learner identity and case-insensitive username uniqueness tests: **implemented; latest CI `52841958446` PASS; centralized API access-classification audit CI `52844077917` PASS**.
 - Provider-backed PostgreSQL cross-user isolation tests: **pending**.
 - RLS policy implementation: **blocked by design gates**.
 - Production changes: **none**.
