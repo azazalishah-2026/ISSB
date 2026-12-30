@@ -10,7 +10,7 @@
 - Added PGlite tests for identity reset after commit and concurrent synthetic learner contexts. Static invariant tests require the 20 migrated handlers to use auth middleware and transaction-bound SQL without falling back to `getSql()`.
 - CI run `52839959918` passed tests, TypeScript typecheck, production build and PGlite asset checks for the PGlite transaction implementation and concurrency/reset tests.
 - Earlier code migration CI runs `52839651424`, `52839723123` and static invariant correction run `52839771058` also passed.
-- Added 25 original English grammar/vocabulary MCQs, 25 quantitative aptitude MCQs and 15 verbal-reasoning MCQs. The MCQ bank baseline increases from 469 to **534 questions** (+65, approximately 13.9% bank growth); duplicate stable IDs were removed and bank structure/coverage tests were updated.
+- Added 25 original English grammar/vocabulary MCQs, 25 quantitative aptitude MCQs, 15 verbal-reasoning MCQs, 15 science MCQs and 15 ICT MCQs. The MCQ bank baseline increases from 469 to **564 questions** (+95, approximately 20.3% bank growth). All five expanded banks have unique stable IDs; the new science/ICT items carry reference links and curated answer-key tests.
 - Content expansion CI is running on latest commits; final pass/fail is not yet claimed in this document.
 - Vercel Preview remains blocked by account build/deployment rate limits. No new Preview or Production deployment was made.
 
@@ -29,7 +29,7 @@
 - The English/maths MCQ bank grew by approximately 13.9%; this narrower metric must not be confused with total project completion.
 
 ## Next priorities
-1. [x] Complete MCQ bank content tests, TypeScript typecheck, production build and PGlite asset verification on commit `28ac1cdc` (run `52840620731` PASS). Audit new answer keys/topic metadata beyond structural tests remains open.
+1. [x] Complete current 564-item bank tests, TypeScript typecheck, production build and PGlite asset verification on the latest content commits; check final CI for the 15 Science and 15 ICT additions. Full independent factual audit remains open.
 2. Automate repository-wide discovery of SQL/server-function access paths beyond the central ISSB API.
 3. Add provider-backed PostgreSQL tests using synthetic learners and a constrained pool, then migrate any remaining learner SQL paths.
 4. Design separate auth, learner, admin and owner database roles; only then write per-table RLS policies.
