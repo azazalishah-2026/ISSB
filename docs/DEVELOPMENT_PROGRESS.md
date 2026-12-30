@@ -6,6 +6,7 @@
 ## Verified work in this cycle
 - Migrated 20 centralized learner-facing server functions to `withLearnerSql(context.userId, ...)`: profile reads/updates, attempts, activity records, PIQ, study plans/check-ins, course enrolment/progress, feedback, feature-state reads and AI Coach quota reservation.
 - Added an automated CI source audit that enumerates all exported server functions in the centralized ISSB API, requires explicit learner/global-read/admin/owner classification and verified-session middleware, and verifies admin/owner guards precede SQL. CI run `52844077917` passed all tests, TypeScript typecheck, production build and PGlite asset verification.
+- Extended the repository-wide TypeScript/TSX source inventory to cover `withDatabaseTransaction` and enforce that Current Affairs sync can only be invoked from its cron-gated route. Latest full CI run `52856492848` passed tests, typecheck, production build and PGlite asset verification.
 - Added a repository-wide TypeScript/TSX source inventory for executable TanStack server-function declarations, direct `getSql`/`withUserTransaction` calls, PGlite access and node-postgres Pool construction. It explicitly classifies the separate boolean-only connector-readiness server function and confines direct SQL/pool construction to reviewed server modules. CI run `52854580273` passed tests, typecheck, production build and PGlite asset verification. This is a source-pattern audit, not a proof against every possible runtime/generated data-access mechanism.
 - Added optional server-only `BETTER_AUTH_DATABASE_URL` support. Better Auth prefers the dedicated URL and falls back to `DATABASE_URL`; a dedicated URL without `DATABASE_URL` fails closed to prevent auth and learner data splitting across databases. Unit tests cover precedence, whitespace and fallback.
 - Added identity-free atomic transaction support for PostgreSQL and PGlite, then moved six admin/owner mutations so each business update and its `admin_audit_log` insert share one transaction. PGlite and mocked-Pool tests verify rollback on failure; CI run `52855352955` passed tests, typecheck, production build and PGlite asset verification. This improves atomicity only; admin/owner least-privilege roles and RLS policies remain unimplemented.
@@ -19,7 +20,7 @@
 - Added 25 original English grammar/vocabulary MCQs, 25 quantitative aptitude MCQs, 15 verbal-reasoning MCQs, 15 science MCQs and 15 ICT MCQs. The MCQ bank baseline increases from 469 to **564 questions** (+95, approximately 20.3% bank growth). All five expanded banks have unique stable IDs; the new science/ICT items carry reference links and curated answer-key tests.
 - The 564-item bank passed CI: answer-key/source checks, duplicate-stem/ID checks, test suite, TypeScript typecheck, production build and PGlite asset check (latest full run `52841958446`).
 - Improved source specificity for Science/ICT items (NASA electromagnetic-wave reference for sound in vacuum; CISA phishing tip sheet; direct Microsoft formula, cell-reference and PowerPoint guidance) and added regression assertions. Representative authoritative source checks and the complete CI suite passed in run `52846327432`; full independent audit remains open.
-- Vercel Preview remains blocked by account build/deployment rate limits. No new Preview or Production deployment was made.
+- Latest READY branch Preview is commit `7fd1a2a` at `https://issb-master-academy-mmy0b0jao-azazalishah168-5300.vercel.app`; it predates the current database/security changes. A new Preview request returned Vercel 402 `api-deployments-free-per-day` with a 24-hour retry. No mapped Vercel CLI or local project checkout is available for the documented CLI fallback. No new Preview or Production deployment was made.
 
 ## Security status — remaining gates
 - The first-wave 20 learner functions now use transaction-scoped identity. This is **not the same as enabled RLS**.
@@ -33,9 +34,9 @@
 - Authenticated desktop/mobile QA remains unverified due Preview access constraints. No signed APK is available.
 
 ## Track progress (planning estimates, not test scores)
-- ISSB: approximately **32%** of the full requested Academy scope.
+- ISSB: approximately **33%** of the full requested Academy scope.
 - CSS: approximately **5%** (architecture and official-source-backed roadmap only); learner-facing CSS implementation remains locked until ISSB release gates pass.
-- The increase from 31% to 32% reflects verified first-wave transaction adoption and the tested practice-bank expansion. It is not a 10-point increase in overall Academy completion.
+- The increase from 32% to 33% reflects repository-wide source access auditing, atomic admin/owner audit writes, a dedicated Better Auth DB URL configuration seam, and a disposable provider-backed forced-RLS smoke test. It is a planning estimate, not a release-readiness score.
 - The MCQ bank grew by approximately 20.3%; this narrower metric must not be confused with total project completion.
 
 ## Next priorities
