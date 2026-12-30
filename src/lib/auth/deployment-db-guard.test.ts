@@ -78,6 +78,13 @@ test("Better Auth keeps backwards compatibility when no dedicated URL is configu
   assert.equal(resolveAuthDatabaseUrl("   ", " postgres://application "), "postgres://application");
 });
 
+test("a dedicated Better Auth URL cannot split auth from an embedded learner database", () => {
+  assert.throws(
+    () => resolveAuthDatabaseUrl("postgres://auth-role", undefined),
+    /BETTER_AUTH_DATABASE_URL requires DATABASE_URL/,
+  );
+});
+
 test("Better Auth uses PGlite when neither PostgreSQL URL is configured", () => {
   assert.equal(resolveAuthDatabaseUrl(undefined, undefined), undefined);
   assert.equal(resolveAuthDatabaseUrl("  ", "  "), undefined);
