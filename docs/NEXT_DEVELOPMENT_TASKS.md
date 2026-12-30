@@ -18,10 +18,12 @@
 - [ ] Exercise the recovery procedure on a non-production dataset without real learner data; no restore has been attempted.
 - [x] Record source-verified transaction-context architecture decision and staged acceptance gates in `docs/DB_TRANSACTION_CONTEXT_ADR.md` (design only; no Production changes).
 - [x] Static inventory of centralized learner/admin server functions and their data domains in `docs/LEARNER-DATA-ACCESS-INVENTORY.md`.
-- [x] Implement PostgreSQL transaction-bound SQL helper using one checked-out `PoolClient`; unit tests cover identity setup, same-client query execution, rollback and release.
+- [x] Implement PostgreSQL transaction-bound SQL helper using one checked-out `PoolClient` and PGlite transaction support; tests cover identity setup, same-client queries, rollback/release and PGlite identity reset/concurrency.
 - [ ] Automate repository-wide server-function discovery; current inventory covers centralized ISSB API, not every possible route/helper.
-- [ ] Prove transaction-local identity reset on connection reuse and concurrent-user isolation against provider-backed PostgreSQL before migrating learner call sites.
-- [ ] Migrate learner call sites by data domain; never mix `getSql()` and transaction-bound queries inside one protected operation.
+- [x] Add PGlite tests proving transaction-local identity resets after commit and concurrent synthetic learners retain separate contexts.
+- [ ] Prove transaction-local identity reset on connection reuse and concurrent-user isolation against provider-backed PostgreSQL.
+- [x] Migrate 19 centralized learner handlers across profile, practice, activity, PIQ, plans, course progress, feedback and coach quota to transaction-bound SQL; retain explicit ownership predicates.
+- [ ] Automate full repository-wide SQL/server-function discovery and review routes outside the centralized API.
 - [ ] Separate auth, learner, admin and owner database roles; test every role against a synthetic database.
 - [ ] Review RLS policies/grants omitted from the task DB clone; the rehearsal does not validate permission behavior.
 - [ ] Full blank-database 0001–0004 provider-backed chain rehearsal with custom `_migrations` ledger, if a suitable isolated target and runner are available.
@@ -35,6 +37,7 @@
 - [ ] Complete Practice Centre, course, PIQ, account and dashboard error/loading-state QA.
 - [ ] Audit every ISSB lesson/question answer and source claim.
 - [ ] Add topic-level performance, incorrect-question retry and visual item review.
+- [x] Expand original English and quantitative aptitude banks by 25 questions each (50 total); increase MCQ bank baseline from 469 to 519 and update structure/coverage tests.
 - [ ] Create a new Preview for route-security commit `1f4876d` after the Vercel deployment API quota resets; existing READY Preview commit `06b48d8` predates this change.
 - [ ] Complete authenticated desktop and Android viewport QA.
 
