@@ -1,0 +1,80 @@
+# Learner Data Access Inventory
+
+**Audit date:** 2026-12-31  
+**Branch:** `issb/dual-track-redesign`  
+**Scope:** Static source inspection of `src/lib/issb/api.ts`, auth middleware, database adapter and route entry points. This is not a live penetration test.
+
+## Executive finding
+
+The application has a verified-session middleware and most learner queries explicitly bind the authenticated `context.userId`. However, the exported `withUserTransaction()` helper is not yet used by the learner API. Queries still run through the shared pool's `pool.query()`, outside a transaction carrying `app.user_id`. Production currently has RLS disabled on all 20 public tables (see `SECURITY_AUDIT.md`). Therefore the transaction helper is groundwork, **not an active RLS security boundary**.
+
+Do not enable RLS or change Production grants until the migration and isolation gates below pass.
+
+## Server-function inventory
+
+All functions below are defined in `src/lib/issb/api.ts`. The authenticated functions use `authMiddleware` unless noted.
+
+| Function | Data touched | Access class | Transaction migration |
+|---|---|---|---|
+| `getMe` | Better Auth `user`, `profiles` | Own profile read | Auth identity lookup needs separate role/connection plan |
+| `checkUsernameAvailable` | `profiles` | Public availability read | Review enumeration/rate limits; not user-scoped |
+| `saveProfile` | `user`, `profiles` | Own profile write + global uniqueness check | Multi-query atomic transaction; uniqueness constraint should be authoritative |
+| `saveAttempt` | `attempts`, profile/feature gate | Own attempt write | User transaction |
+| `listAttempts` | `attempts` | Own attempt read | User transaction |
+| `savePhysical` | `physical_logs` | Own activity write | User transaction |
+| `listPhysical` | `physical_logs` | Own activity read | User transaction |
+| `savePiq` / `getPiq` | `piq` | Own PIQ write/read | User transaction |
+| `getStudyPlan` / `saveStudyPlan` | `user_study_plans` | Own plan read/write | User transaction |
+| `listPlanCheckins` / `setPlanCheckin` | `user_study_plans`, `study_plan_checkins` | Own plan/check-in read/write | User transaction; keep plan validation and upsert atomic |
+| `listCourses` | `courses`, `course_enrollments` | Published catalogue + own enrollment | User transaction for enrollment visibility |
+| `enrollCourse` | `courses`, `course_enrollments` | Own enrollment write | User transaction |
+| `listCourseProgress` / `setCourseLessonProgress` | `courses`, `course_enrollments`, `course_progress` | Own enrolled course progress | User transaction; access check and write/read in same transaction |
+| `submitFeedback` / `listMyFeedback` | `app_feedback` | Own feedback write/read | User transaction |
+| `getFeatureControls` | `feature_controls` | Authenticated global config read | Deliberately global; separate policy from learner-owned rows |
+| `adminOverview` | `profiles`, `attempts`, `courses`, `course_enrollments`, `app_feedback`, `feature_controls` | Admin cross-user read | Admin-only DB identity/policy; do not run as learner context |
+| `adminSetUserStatus` | `profiles`, `user`, `admin_audit_log` | Owner cross-user write | Owner role + atomic audit transaction |
+| `adminSetFeature` | `feature_controls`, `admin_audit_log` | Owner global config write | Owner role + atomic audit transaction |
+| `adminAssignCourse` | `profiles`, `courses`, `course_enrollments`, `admin_audit_log` | Owner cross-user write | Owner role + atomic assignment/audit transaction |
+| `adminSetEnrollmentStatus` | `profiles`, `user`, `courses`, `course_enrollments`, `admin_audit_log` | Owner cross-user write | Owner role + atomic status/audit transaction |
+| `adminRecentAudit` | `admin_audit_log` | Admin cross-user read | Admin role/policy |
+| `adminSetCourse` | `courses`, `admin_audit_log` | Owner catalogue write | Owner role + atomic audit transaction |
+| `adminUpdateFeedback` | `app_feedback`, `admin_audit_log` | Admin feedback moderation | Admin role + atomic audit transaction |
+| `adminApiStatus` | Environment metadata | Owner configuration read | No learner row access |
+| `reviewWithCoach` | `ai_usage` | Own daily usage reservation | User transaction for quota reservation; provider call stays outside DB transaction |
+
+## Other server surfaces
+
+- `src/routes/api/current-affairs.ts` is a cron/feature-gated public API route, not a learner-session route. It has separate timing-safe cron-secret checks and fail-closed feature flag checks.
+- `src/lib/auth/server.ts` creates a separate Better Auth database pool. It must not inherit learner RLS assumptions without a deliberate auth-role design.
+- `src/lib/app-data/client.server.ts` proxies approved connector tools and is not the learner SQL data path.
+- UI route files are primarily page shells; the SQL-backed server functions are centralized in `src/lib/issb/api.ts`.
+
+## Important risks and required corrections
+
+1. **Transaction context is currently unused.** Every learner data handler must be migrated before any RLS policy is enabled.
+2. **Admin and learner data paths must remain distinct.** A learner's `app.user_id` context must never be used to authorize cross-account admin operations. Admin/owner operations need a separate least-privilege database identity and explicit authorization checks.
+3. **Auth identity lookup uses Better Auth's separate pool.** Do not force RLS onto `user`, `session`, `account` or `verification` tables until auth access is separately designed and tested.
+4. **Profile username check has a race.** Keep/verify a database unique constraint on normalized username and handle unique-violation responses; an application pre-check alone is not sufficient.
+5. **Coach quota and external call are separate effects.** Reserve quota atomically, perform the provider request outside the DB transaction, and define safe refund/failed-call semantics without holding a DB transaction open over network I/O.
+6. **Feature controls are intentionally global.** They require an explicit read policy and must not be accidentally filtered as learner-owned rows.
+7. **RLS is not a substitute for query scoping.** Retain explicit `user_id = context.userId` predicates as defence in depth.
+
+## Safe migration sequence
+
+- [ ] Add an automated source audit that enumerates exported server functions and flags SQL handlers lacking auth/role classification.
+- [ ] Convert one low-risk learner read/write pair to `withUserTransaction(context.userId, ...)`; do not mix ordinary `getSql()` queries into that operation.
+- [ ] Add provider-backed tests with synthetic users and pool size 1: user context reset, concurrent user isolation, rollback, release, and query-client affinity.
+- [ ] Migrate the remaining learner functions by data domain (profile, attempts/activity, PIQ/plans, courses/progress, feedback, coach quota).
+- [ ] Design separate auth, learner, admin and owner DB roles; test every role against a synthetic database.
+- [ ] Add and test table-specific RLS policies only after all access paths are transaction-safe.
+- [ ] Rehearse the complete migration and rollback against a disposable provider database.
+- [ ] Obtain explicit owner approval before any Production schema, role, grant, RLS or migration change.
+
+## Completion status
+
+- Static inventory: **complete for the centralized ISSB API file**.
+- Full repository-wide server-function discovery: **not yet independently automated**.
+- Learner transaction adoption: **not started**.
+- Provider-backed cross-user isolation tests: **pending**.
+- RLS policy implementation: **blocked by design gates**.
+- Production changes: **none**.
