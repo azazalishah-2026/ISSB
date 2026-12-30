@@ -6,6 +6,7 @@
 - [x] GitHub Actions run `52793034785`: production build passed.
 - [x] GitHub Actions run `52793034785`: PGlite runtime assets passed.
 - [x] GitHub Actions run `52793106740`: stale-worker data-write integration tests, typecheck, build and PGlite asset check passed.
+- [x] GitHub Actions run `52846327432`: source-mapping regressions, provider-harness compilation, tests, typecheck, production build and PGlite asset check passed. Provider DB tests are opt-in and skipped without an isolated DB URL.
 - [x] CI run `52844077917` for centralized server access audit code: tests, TypeScript typecheck, production build and PGlite asset check all passed. Later documentation-only commits remain queued/pending their own run.
 
 ## Database
@@ -17,7 +18,7 @@
 - [ ] Exact Vercel Production `DATABASE_URL` to Prisma connection mapping proven without exposing credentials.
 - [x] PITR recovery procedure documented in `docs/DATABASE_RECOVERY_RUNBOOK.md`.
 - [ ] Recovery rehearsal on a non-production dataset without real learner data.
-- [x] Add optional provider-backed transaction/RLS isolation harness; CI run `52844619633` passes the suite, with provider execution explicitly skipped unless an isolated test URL is configured.
+- [x] Add optional provider-backed transaction/RLS isolation harness, including actual migration-runner invocation and idempotent rerun; CI run `52846327432` passes the suite, with provider execution explicitly skipped unless an isolated test URL is configured.
 - [ ] Execute provider-backed transaction/RLS isolation harness on disposable DB; RLS and grants differences reviewed; task DB rehearsal omitted these.
 - [x] Provider-backed blank-public-schema SQL rehearsal of 0001–0004 with custom ledger and one synthetic learner; verified preservation/email backfill, expected schema/indexes, disabled Current Affairs flag and 0004 idempotence; temporary DB deleted. The actual npm run db:migrate runner was not invoked against the provider.
 - [ ] Explicit approval and controlled production migration.
