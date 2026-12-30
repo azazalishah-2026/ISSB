@@ -14,6 +14,7 @@
 - [x] Review Production auth configuration metadata: auth secret and canonical URL present; no `VITE_AUTH_ENABLED` override; source defaults auth on.
 - [x] Review current Production deployment and recent runtime errors: READY main deployment; no runtime error groups in last 24 hours.
 - [x] Harden Current Affairs POST route to authenticate before revealing feature-disabled status; CI run `52822978706` PASS.
+- [x] Add static CI regression tests proving GET only starts cron sync with a matching bearer and POST authenticates before disclosing the feature flag; CI run `52845687185` PASS.
 - [ ] Confirm exact mapping between Vercel Production `DATABASE_URL` and Prisma connection without decrypting credentials.
 - [ ] Exercise the recovery procedure on a non-production dataset without real learner data; no restore has been attempted.
 - [x] Record source-verified transaction-context architecture decision and staged acceptance gates in `docs/DB_TRANSACTION_CONTEXT_ADR.md` (design only; no Production changes).
