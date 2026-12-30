@@ -4,12 +4,13 @@
 - [x] Audit migrations 0001–0004 without editing protected files.
 - [x] Add isolated PGlite test for 0004 safe default and idempotence.
 - [x] Add full ordered 0001–0004 PGlite chain test with sample learner data preservation.
-- [x] CI #612 / `52767276560` passed tests, typecheck, build and PGlite asset check.
-- [x] Latest branch commit `491ee8616a7357be9aa3f76c8b1f7557af8432ba` CI / `52778365833` passed the same verification steps; latest Vercel Preview reached READY.
-- [ ] Resolve Production `DATABASE_URL` scope/comment mismatch using read-only provider metadata; do not decrypt or modify it.
-- [ ] Obtain read-only evidence of Production database target and `_migrations` history.
+- [x] CI run `52778365833` passed tests, typecheck, build and PGlite asset check for feature commit `491ee86`.
+- [x] Identify likely Prisma production project/database and its production branch using read-only metadata.
+- [x] Verify a 12-hour PITR window exists on the candidate database; no automated backups were listed.
+- [ ] Confirm exact mapping between Vercel Production `DATABASE_URL` and the candidate Prisma production connection without decrypting or copying credentials.
+- [ ] Obtain approved read-only evidence of Production `_migrations` history.
+- [ ] Document and verify PITR recovery procedure.
 - [ ] Provider-backed disposable DB rehearsal, including sync retries/concurrency.
-- [ ] Backup and restore evidence.
 - [ ] Explicit owner approval before production execution.
 - [ ] Apply 0004 only after all preceding gates; keep Current Affairs disabled until owner activation.
 
