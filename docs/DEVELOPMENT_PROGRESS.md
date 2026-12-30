@@ -5,6 +5,7 @@
 
 ## Verified work in this cycle
 - Migrated 20 centralized learner-facing server functions to `withLearnerSql(context.userId, ...)`: profile reads/updates, attempts, activity records, PIQ, study plans/check-ins, course enrolment/progress, feedback, feature-state reads and AI Coach quota reservation.
+- Added an automated CI source audit that enumerates all exported server functions in the centralized ISSB API, requires explicit learner/global-read/admin/owner classification and verified-session middleware, and verifies admin/owner guards precede SQL. This does not yet cover server functions outside that centralized file.
 - Each migrated handler now keeps its account/feature check and protected SQL in one identity-bound transaction. Existing explicit `user_id = context.userId` predicates remain as defence in depth.
 - Added transaction support for both node-postgres (one checked-out `PoolClient`) and PGlite (one PGlite transaction object). The verified identity is transaction-local; there is no pool-level fallback inside protected handlers.
 - Added PGlite tests for identity reset after commit and concurrent synthetic learner contexts. Static invariant tests require the 20 migrated handlers to use auth middleware and transaction-bound SQL without falling back to `getSql()`.
