@@ -1,5 +1,5 @@
 import { pendingMigrations } from "../../scripts/migration-plan.mjs";
-import { runUserTransaction, type TransactionPool, type TransactionSql } from "./db-transaction";
+import { runEmbeddedUserTransaction, runUserTransaction, type EmbeddedTransactionHost, type TransactionPool, type TransactionSql } from "./db-transaction";
 
 /** Which database backend is active. */
 export type DbSource = "postgres" | "pglite";
@@ -200,10 +200,9 @@ export function getSql(): Promise<Sql> {
 /**
  * Execute learner-owned database work using a verified server-side identity.
  *
- * Pass only context.userId from authMiddleware. All callback queries use the
- * same checked-out PostgreSQL client and transaction as the transaction-local
- * app.user_id setting. PGLite intentionally rejects this API until equivalent
- * transaction semantics are implemented and tested there.
+ * Pass only context.userId from authMiddleware. PostgreSQL uses one checked-out
+ * PoolClient; PGLite uses its transaction callback. Both bind every callback
+ * query to the transaction that carries transaction-local app.user_id.
  */
 export async function withUserTransaction<Result>(
   verifiedUserId: string,
@@ -212,14 +211,20 @@ export async function withUserTransaction<Result>(
   if (typeof window !== "undefined") {
     throw new Error("withUserTransaction() is server-only.");
   }
-  if (dbSource !== "postgres") {
-    throw new Error("withUserTransaction() requires PostgreSQL; no pool-level fallback is allowed.");
+  if (dbSource === "postgres") {
+    await createPostgresSql();
+    const pool = globalRef.__pgPool__;
+    if (!pool) throw new Error("PostgreSQL pool failed to initialize.");
+    return runUserTransaction(
+      pool as unknown as TransactionPool,
+      verifiedUserId,
+      work as (sql: TransactionSql) => Promise<Result>,
+    );
   }
-  await createPostgresSql();
-  const pool = globalRef.__pgPool__;
-  if (!pool) throw new Error("PostgreSQL pool failed to initialize.");
-  return runUserTransaction(
-    pool as unknown as TransactionPool,
+
+  const embedded = await getPglite();
+  return runEmbeddedUserTransaction(
+    embedded as unknown as EmbeddedTransactionHost,
     verifiedUserId,
     work as (sql: TransactionSql) => Promise<Result>,
   );
