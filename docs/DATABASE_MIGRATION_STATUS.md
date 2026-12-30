@@ -9,7 +9,7 @@
 | 0001_auth.sql | Better Auth identity/session tables | Present; protected | Not independently queried in this audit |
 | 0002_issb.sql | Profiles, attempts, physical logs, PIQ and usage | Present; protected | Not independently queried in this audit |
 | 0003_academy_accounts_courses.sql | Account/course/admin/feature-control schema | Present; protected | Not independently queried in this audit |
-| 0004_current_affairs.sql | Current Affairs articles and sync ledger | Present; additive, default-disabled | **Not confirmed applied to Production; prior setup audit explicitly says not applied** |
+| 0004_current_affairs.sql | Current Affairs articles and sync ledger | Present; additive, default-disabled | **Not confirmed applied to Production** |
 
 Never edit or reorder 0001–0003. New schema work must be additive and sequenced after 0004.
 
@@ -21,22 +21,26 @@ Never edit or reorder 0001–0003. New schema work must be additive and sequence
 - This acknowledgement is not proof of target identity, backup readiness or approval.
 
 ## Latest verification
-CI run #607 / `52766608027` passed `npm test`, typecheck, build and PGlite runtime-asset checks. The migration integration test applies 0001–0004 to an isolated in-memory PGlite instance and verifies legacy learner rows remain and Current Affairs stays locked. This is not a provider-backed rehearsal and does not establish production migration history.
+- CI run ID `52778365833` for branch commit `491ee8616a7357be9aa3f76c8b1f7557af8432ba` passed dependency install, tests, typecheck, build and PGlite asset check.
+- The migration integration test applies 0001–0004 to an isolated in-memory PGlite instance and verifies legacy learner rows remain and Current Affairs stays locked.
+- This is not a provider-backed rehearsal and does not establish production migration history.
 
-## Read-only Vercel environment metadata review
-- Project environment inventory was queried with decryption disabled. A sensitive `DATABASE_URL` variable is scoped to **Production**; its Vercel comment describes it as a dedicated ISSB preview connection. This scope/comment mismatch is a critical target-identification blocker. The connection value was not read, so the database host, provider project and branch remain unknown.
-- `BETTER_AUTH_URL` is scoped to Production and points to the canonical production origin. `BETTER_AUTH_SECRET`, `ISSB_OWNER_USER_IDS` and `CRON_SECRET` entries are present as sensitive Production variables; values were not decrypted or exposed.
-- `CURRENT_AFFAIRS_SYNC_ENABLED` and `XAI_API_KEY` were not present in the visible project environment inventory; Current Affairs sync therefore remains off by default and AI Coach is not configured through this project inventory.
-- `VITE_AUTH_ENABLED` was not present in the visible inventory; source defaults Better Auth on unless explicitly set to false.
+## Read-only Vercel and Prisma metadata review
+- Vercel project `issb-master-academy` has a sensitive `DATABASE_URL` scoped to Production. Its latest comment now describes a direct connection to the ISSB Master Prisma Postgres production database. The earlier preview-only comment mismatch is no longer present. The value remains undecrypted; no host, database name or exact connection-string ID was exposed.
+- Read-only Prisma inventory found a project named **ISSB Master** (`proj_gcmntx41p6i5ro3krg7v4xpa`) with a ready database named **ISSB Master** (`db_jshs6to5mw0h22lvwx6puk0k`) in Singapore. It has a single `main` branch marked production. A connection-string label `vercel-issb-production-final` exists, but metadata does not prove that it is the exact value currently stored in Vercel `DATABASE_URL`. Treat this as a strong candidate, not a confirmed mapping.
+- The database has no listed automated backups. Its Prisma plan reports point-in-time recovery available with a 12-hour window. No restore was initiated or tested.
+- `_migrations` was not queried. No production schema or learner rows were read.
+- Sensitive Vercel variables were listed with decryption disabled. `BETTER_AUTH_SECRET`, `ISSB_OWNER_USER_IDS`, and `CRON_SECRET` exist as Production variables; values were not retrieved.
+- `CURRENT_AFFAIRS_SYNC_ENABLED`, `XAI_API_KEY`, and `VITE_AUTH_ENABLED` were not present in the visible project environment inventory. Current Affairs remains default-disabled; offline search is not generative AI.
 
 ## Required before production 0004
-1. Identify exact Vercel project and PostgreSQL provider/branch using read-only configuration inspection; do not reveal credentials.
-2. Query `_migrations` read-only and capture applied names.
-3. Take provider backup/snapshot and verify restore procedure.
-4. Rehearse full ordered chain and 0004 on a disposable provider-backed database.
+1. Confirm the exact mapping between Vercel `DATABASE_URL` and the Prisma production database without exposing or copying credentials.
+2. Obtain owner-approved, read-only evidence of `_migrations` history; confirm whether 0001–0003 are already applied.
+3. Verify the available PITR recovery window and document a restore plan. No automated backup was listed.
+4. Rehearse full ordered chain and 0004 on a disposable provider-backed database, not the live database.
 5. Exercise archive queries, URL upserts, disabled feature gating, retries and concurrent sync leases.
 6. Obtain explicit owner approval for target and change window.
 7. Apply only the next pending migration; verify schema/history and owner flag.
-8. Keep `CURRENT_AFFAIRS_SYNC_ENABLED` false until owner activation and smoke checks pass.
+8. Keep Current Affairs sync disabled until owner activation and smoke checks pass.
 
-**No production or learner database was modified during this audit.**
+**No production or learner database was modified or queried in this review.**
