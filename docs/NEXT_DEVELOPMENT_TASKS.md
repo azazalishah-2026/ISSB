@@ -7,6 +7,7 @@
 - [x] CI run `52778365833` passed all checks for feature commit `491ee86`.
 - [x] Read-only query of candidate Production `_migrations`: 0001–0003 applied; 0004 pending.
 - [x] Read-only PITR inventory: 12-hour recovery window available; no automated backups listed.
+- [x] Add sync lease concurrency/stale-worker fencing integration coverage; CI run `52781394137` PASS (tests, typecheck, build, PGlite asset check).
 - [ ] Confirm exact mapping between Vercel Production `DATABASE_URL` and Prisma production connection without decrypting credentials.
 - [ ] Document and verify PITR recovery procedure.
 - [ ] Provider-backed disposable DB rehearsal using a DDL-capable migration runner; include sync retries/concurrency. The temporary schema-only task DB was removed without applying DDL.
