@@ -2,21 +2,22 @@
 
 **Last reviewed:** 2026-12-31  
 **Branch:** `issb/dual-track-redesign`  
-**Latest verified code:** Current Affairs lease-fenced article and AI-summary writes, commit `06f3abd854898f458f5aa69d51f1365530291386`; stale-worker integration test commit `3053b1b717b9936e13b00fa05bcc83934b531424`.
+**Latest verified code:** Current Affairs sync retry-state integration test, commit `8c2062135e7b33760701e065e24084c797b04cc6`.
 
 ## Last verified
-- GitHub Actions run `52793034785` passed tests, TypeScript typecheck, production build and PGlite asset check for the lease-fenced source change.
-- GitHub Actions run `52793106740` passed the new stale-worker data-write integration tests, typecheck, production build and PGlite asset check.
-- GitHub Actions run `52793308968` passed the documentation update checks.
-- Current Affairs sync now locks and checks the active lease row before article upserts and AI-summary writes; a worker whose lease was replaced cannot persist those changes.
-- Integration coverage verifies only one concurrent daily lease claimant wins, stale lease takeover works, the previous worker cannot finish the new lease, and the expired worker cannot save feed articles or AI summaries.
+- GitHub Actions run `52793034785` passed tests, TypeScript typecheck, production build and PGlite asset check for lease-fenced article and AI-summary writes.
+- GitHub Actions run `52793106740` passed stale-worker article/summary write-fencing tests, typecheck, production build and PGlite asset check.
+- GitHub Actions run `52821809608` passed sync retry-state tests, typecheck, production build and PGlite asset check.
+- Documentation CI runs `52821580026`, `52821628903`, `52821636913`, and `52821654036` passed.
+- Current Affairs sync locks and checks the active lease row before article upserts and AI-summary writes; a worker whose lease was replaced cannot persist those changes.
+- Integration coverage verifies concurrent claim exclusivity, stale lease takeover, stale worker fencing, retry after failed/partial runs, blocking active duplicate runs and no automatic rerun after completion.
 - Study Plan rollback fix passed CI run `52780845412`; Preview reached READY: https://issb-master-academy-jujolafqs-azazalishah168-5300.vercel.app (Preview only; SSO remains enabled).
 - Candidate Production `public._migrations` ledger was read-only queried: 0001–0003 applied; 0004 pending. No learner data was selected.
-- A disposable Prisma Postgres task database cloned the candidate Production schema (78 schema statements, no application rows). Migration 0004 was applied twice successfully. Verification found 17 article columns, 8 sync-run columns, both feed indexes and the unique/primary-key indexes; Current Affairs feature control remained disabled with its awaiting-owner message.
-- The disposable rehearsal database was deleted and a subsequent database inventory confirmed no task database remains.
-- Rehearsal limitation: task database did not include the application's custom `_migrations` ledger, learner rows, RLS policies or grants. This validated migration 0004 against a provider-backed copy of the 0003 schema and its idempotence, not a full blank-database chain, data-preservation rehearsal or permissions test.
-- Prisma reports no automated backups listed and a 12-hour PITR window. Restore was not attempted or verified.
-- Vercel Production `DATABASE_URL` metadata comment names the ISSB Master Prisma Postgres database. Prisma connection-string names include production-labelled entries, but exact credential-to-connection mapping is not proven without exposing or safely validating the secret.
+- Provider-backed rehearsal: disposable schema-only Prisma Postgres clone, migration 0004 applied twice; 17 article columns, 8 sync columns, expected indexes and disabled feature flag verified. Temporary DB deleted and inventory confirms no task database remains.
+- Rehearsal did not include application rows, custom `_migrations` ledger, RLS policies or grants; it is not a full chain/data-preservation/permissions test.
+- Read-only Production role audit: effective role `prisma_application`, not superuser and not BYPASSRLS; member of `pg_read_all_data` and `pg_write_all_data`; SELECT/INSERT/UPDATE/DELETE privileges resolve true for all 20 public tables. RLS is disabled on all 20 tables; table owner is `prisma_migration`. No data rows were queried.
+- Recovery runbook created at `docs/DATABASE_RECOVERY_RUNBOOK.md`; no restore has been executed. No automated backups listed; PITR window is 12 hours.
+- Exact Vercel `DATABASE_URL` credential-to-Prisma connection mapping remains unproven. Secret values were not retrieved.
 - No Production schema, migration ledger, learner data, environment settings or feature flags were changed. Authenticated browser and Android QA are not claimed.
 
 ## Existing implementation
@@ -26,7 +27,8 @@
 - Current Affairs sync remains disabled by default until owner-controlled activation.
 
 ## In progress / blocked
-- Migration 0004 production activation: BLOCKED pending exact Vercel-to-Prisma connection mapping, PITR restore procedure, review of omitted RLS/grants, explicit owner approval and a controlled production change plan.
+- Migration 0004 production activation: BLOCKED pending exact Vercel-to-Prisma connection mapping, PITR recovery rehearsal, RLS/least-privilege design review, explicit owner approval and a controlled production change plan.
+- Database hardening: RLS is currently disabled; app isolation depends on server-side user-scoped queries. Do not enable RLS until transaction-scoped user identity context and policies are implemented and tested.
 - Phone number required at registration: NOT IMPLEMENTED.
 - Complete CMS for courses/media/PDFs/exam templates: NOT IMPLEMENTED.
 - Authenticated end-to-end browser and Android QA: NOT VERIFIED due preview SSO restriction.
@@ -39,9 +41,10 @@
 
 ## Next exact tasks
 1. [x] Finalise Study Plan rollback helper/UI CI and Preview verification.
-2. [x] Add and pass Current Affairs lease concurrency and stale-worker data-write fencing tests (runs `52781394137`, `52793106740` PASS).
+2. [x] Add and pass Current Affairs lease concurrency, stale-worker fencing and retry-state tests (runs `52781394137`, `52793106740`, `52821809608` PASS).
 3. [x] Rehearse migration 0004 twice on a disposable provider-backed clone of the 0003 schema; verify disabled flag and delete the rehearsal database.
-4. [ ] Resolve exact Vercel Production database connection mapping without decrypting or exposing credentials.
-5. [x] Document PITR restore procedure in `docs/DATABASE_RECOVERY_RUNBOOK.md`; [ ] exercise recovery on a non-production dataset and review production RLS/grants differences.
-6. [ ] Continue ISSB authenticated/mobile QA and question/source audit.
-7. [ ] Maintain CSS versioned syllabus roadmap without starting learner-facing CSS implementation before the ISSB gate.
+4. [x] Read-only inspect Production application role attributes, memberships, table privileges and RLS flags.
+5. [ ] Resolve exact Vercel Production database connection mapping without decrypting or exposing credentials.
+6. [ ] Exercise PITR recovery on a non-production dataset without real learner data; review RLS/least-privilege hardening architecture.
+7. [ ] Continue ISSB authenticated/mobile QA and question/source audit.
+8. [ ] Maintain CSS versioned syllabus roadmap without starting learner-facing CSS implementation before the ISSB gate.
