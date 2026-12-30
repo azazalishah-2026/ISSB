@@ -665,7 +665,7 @@ test("advanced quantitative aptitude set has checked calculations and topic cove
   for (const topic of ["Scale and proportion", "Mensuration", "Ratios and ages"]) {
     assert.ok(MATHS.some((question) => question.topic === topic), topic);
   }
-  assert.equal(MATHS.length, 105);
+  assert.equal(MATHS.length, 130);
 });
 
 test("latest quantitative aptitude batch has independently checked calculations", () => {
@@ -756,7 +756,7 @@ test("monthly data-interpretation set has checked totals, comparisons and percen
 
 test("English reading-comprehension passages and answer keys are complete", () => {
   const reading = ENGLISH.filter((question) => question.passage);
-  assert.equal(ENGLISH.length, 76);
+  assert.equal(ENGLISH.length, 101);
   assert.equal(reading.length, 11);
   assert.equal(new Set(reading.map((question) => question.passage)).size, 5);
   for (const question of reading) {
