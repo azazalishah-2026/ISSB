@@ -80,16 +80,17 @@ export type Me = {
 export const getMe = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async ({ context }): Promise<Me> => {
-    const sql = await getSql();
     const authUser = await identity(context.userId);
-    const rows = await sql<{
-      username: string; full_name: string; email: string | null; city: string; service: string;
-      status: string; suspension_reason: string;
-    }>`
-      select username, full_name, email, city, service, status, suspension_reason
-      from profiles where user_id = ${context.userId}
-    `;
-    const profile = rows[0];
+    const profile = await withLearnerSql(context.userId, undefined, async (sql) => {
+      const rows = await sql<{
+        username: string; full_name: string; email: string | null; city: string; service: string;
+        status: string; suspension_reason: string;
+      }>`
+        select username, full_name, email, city, service, status, suspension_reason
+        from profiles where user_id = ${context.userId}
+      `;
+      return rows[0] ?? null;
+    });
     const role: Me["role"] = isConfiguredOwner(context.userId)
       ? "owner"
       : isConfiguredAdmin(context.userId) ? "admin" : "cadet";
