@@ -16,10 +16,14 @@ function StudyPlanPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
-    if (!signedIn) return;
+    if (!signedIn) { setLoading(false); return; }
     let cancelled = false;
+    setLoading(true);
+    setError("");
     Promise.all([getStudyPlan(), listPlanCheckins()])
       .then(([plan, rows]) => {
         if (cancelled) return;
@@ -27,9 +31,10 @@ function StudyPlanPage() {
         setCode(plan?.code ?? "14-day");
         setCheckins(rows);
       })
-      .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Plan could not load."));
+      .catch((reason: unknown) => { if (!cancelled) setError(reason instanceof Error ? reason.message : "Plan could not load."); })
+      .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [signedIn]);
+  }, [signedIn, reloadKey]);
 
   const activePlan = PLAN_OPTIONS.find((item) => item.code === activeCode);
   const days = useMemo(() => activeCode ? buildPlanDays(activeCode) : [], [activeCode]);
@@ -56,12 +61,12 @@ function StudyPlanPage() {
     catch (reason) { setCheckins(previous); setError(reason instanceof Error ? reason.message : "Progress could not save."); }
   }
 
-  if (authPending) return <div className="skeleton h-56 rounded-3xl" />;
+  if (authPending || (signedIn && loading)) return <div className="space-y-4"><div className="skeleton h-28 rounded-3xl" /><div className="skeleton h-44 rounded-3xl" /><p className="text-sm text-muted">Loading your saved study plan…</p></div>;
   if (!signedIn) return <div><PageTitle kicker="YOUR ROUTINE" title="Build a study plan" lede="Sign in to save a personal 7, 14, 30 or 45-day schedule and its check-ins." /><Link to="/login" className="btn-primary">Sign in to save your plan <ArrowRight className="size-4" /></Link></div>;
 
   return <div className="space-y-7">
     <PageTitle kicker="PERSONAL LEARNING PATH" title="A plan you can actually follow" lede="Choose a time horizon, then complete short learning tasks at your own pace. This is a study planner, not an official ISSB timetable." />
-    {error ? <p role="alert" className="rounded-xl border border-bad/30 bg-bad/10 p-3 text-sm text-bad">{error}</p> : null}
+    {error ? <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-bad/30 bg-bad/10 p-3 text-sm text-bad"><span>{error}</span><button type="button" className="btn-secondary min-h-9 px-3" onClick={() => setReloadKey((value) => value + 1)}>Reload plan</button></div> : null}
     {message ? <p className="rounded-xl border border-good/30 bg-good/10 p-3 text-sm text-good">{message}</p> : null}
     <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {PLAN_OPTIONS.map((option) => <button key={option.code} type="button" onClick={() => setCode(option.code)} className={`action-card p-4 text-left ${code === option.code ? "border-primary/60 bg-primary/5" : ""}`}>
