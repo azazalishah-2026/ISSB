@@ -23,8 +23,9 @@ Never edit or reorder 0001–0003. New schema work must be additive and sequence
 - This acknowledgement is not proof of target identity, backup readiness or approval.
 
 ## Latest code verification
-- GitHub Actions run `52780801969` passed tests, typecheck, build and PGlite asset check for the isolated Study Plan rollback helper/tests.
-- Run `52780845412` is verifying the corresponding UI integration change; final status must be checked before marking that commit green.
+- GitHub Actions run `52781394137` completed successfully for commit `9980c2cb06d833b3df057bf58a4c379660a0d4ed`: tests, typecheck, production build and PGlite asset check all passed.
+- The added integration coverage verifies concurrent daily sync lease claiming, stale lease takeover, fencing of the previous worker, and successful completion by the replacement worker.
+- GitHub Actions run `52780801969` passed the Study Plan helper/test commit; run `52780845412` passed the corresponding UI integration change.
 - Earlier run `52778365833` passed all verification steps for feature commit `491ee86`.
 - PGlite integration applies 0001–0004 in order and checks legacy profile, attempt and PIQ preservation plus the disabled Current Affairs default. It is not a provider-backed rehearsal.
 
