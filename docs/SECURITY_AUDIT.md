@@ -11,17 +11,18 @@
 - Production requires a configured stable `BETTER_AUTH_SECRET`; preview/dev fallback is separate.
 - Migration 0004 inserts Current Affairs disabled by default and preserves an existing owner-controlled flag.
 - Current Affairs sync is server-gated, checks a secret bearer token using timing-safe comparison, and has feed allowlisting and response bounds.
-- Current Affairs sync lease ownership is now checked under a row lock before feed article upserts and AI-summary writes; stale workers cannot persist after lease takeover.
+- Current Affairs sync lease ownership is checked under a row lock before feed article upserts and AI-summary writes; stale workers cannot persist after lease takeover.
 - No administrator password or provider API key is intentionally embedded in frontend source.
 
 ## Findings / required work
 1. **Phone number absent from sign-up UI.** `profiles.phone` is nullable after migration 0003 and registration does not request or verify a phone number. Do not simply make it NOT NULL: design a safe staged profile-completion flow and verified uniqueness checks.
-2. **Database RLS not evidenced.** Migrations 0001–0004 do not declare Row Level Security policies. Current isolation relies on server-side middleware and user-scoped SQL. Assess provider role grants and add RLS only through a reviewed additive migration if compatible with the server role.
-3. **Public auth exception.** `checkUsernameAvailable` is intentionally public and returns only a constrained availability boolean. Keep it rate-limited and avoid returning account details.
-4. **PIQ privacy semantics.** PIQ worksheet text is saved to the server database, while content guidance describes sensitive reflection as local-only. Align copy, retention, delete/export controls and data minimisation before collecting any additional personal data.
-5. **No full production isolation test.** Add disposable-PostgreSQL cross-account tests, role-escalation tests, private storage tests and session revocation tests.
-6. **Guest/dev identity configuration.** `VITE_AUTH_ENABLED=false` selects the no-auth demo path. Confirm the effective Production setting read-only before release; never assume source defaults prove deployed settings.
-7. **AI provider governance.** Coach uses server-only `XAI_API_KEY`, model `grok-4.5`, and a three-review daily DB quota. No provider key is required for offline search. Add provider configuration/retention disclosure, abuse limits and timeout handling before general AI rollout.
+2. **RLS disabled in Production.** Read-only inspection found `relrowsecurity=false` and `relforcerowsecurity=false` for all 20 public tables. Effective application role `prisma_application` is not superuser and has no `BYPASSRLS`, but is a member of `pg_read_all_data` and `pg_write_all_data`; effective SELECT/INSERT/UPDATE/DELETE privileges are true for all 20 tables. Tables are owned by `prisma_migration`. Current tenant isolation therefore depends on server-side middleware and user-scoped SQL, not database row policies.
+3. **RLS rollout requires architectural work.** `src/lib/db.ts` uses a shared node-postgres `Pool` and issues independent queries. A session-wide user variable would be unsafe across pooled requests. Design a transaction-scoped SQL context (for example, transaction-local `set_config` with a verified user ID), least-privilege runtime role and per-table policies; add cross-account and role tests before enabling any policy. Do not enable RLS on Production in this task.
+4. **Public auth exception.** `checkUsernameAvailable` is intentionally public and returns only a constrained availability boolean. Keep it rate-limited and avoid returning account details.
+5. **PIQ privacy semantics.** PIQ worksheet text is saved to the server database, while content guidance describes sensitive reflection as local-only. Align copy, retention, delete/export controls and data minimisation before collecting any additional personal data.
+6. **No full production isolation test.** Add disposable-PostgreSQL cross-account tests, role-escalation tests, private storage tests and session revocation tests.
+7. **Guest/dev identity configuration.** `VITE_AUTH_ENABLED=false` selects the no-auth demo path. Confirm the effective Production setting read-only before release; never assume source defaults prove deployed settings.
+8. **AI provider governance.** Coach uses server-only `XAI_API_KEY`, model `grok-4.5`, and a three-review daily DB quota. No provider key is required for offline search. Add provider configuration/retention disclosure, abuse limits and timeout handling before general AI rollout.
 
 ## Read-only deployment and database metadata
 - Vercel Production `DATABASE_URL` comment describes a direct connection to the ISSB Master Prisma Postgres production database; its secret value remains undecrypted. Prisma has production-labelled connection-string entries, but exact credential mapping is not proven.
@@ -31,6 +32,7 @@
 - The rehearsal clone omitted the application's custom `_migrations` table, RLS policies and grants. It validates the additive schema and idempotence only; it is not a full permissions, data-preservation or recovery test.
 - Production variables `BETTER_AUTH_SECRET`, `ISSB_OWNER_USER_IDS`, and `CRON_SECRET` exist; values were not read.
 - No visible `CURRENT_AFFAIRS_SYNC_ENABLED`, `XAI_API_KEY`, or `VITE_AUTH_ENABLED` entry was returned. Source default is auth-on; verify again before release.
+- Recovery runbook: [DATABASE_RECOVERY_RUNBOOK.md](./DATABASE_RECOVERY_RUNBOOK.md). It has not been exercised.
 
 ## Current disposition
-No secrets were read or exposed. No Production environment settings, roles, schema, migration ledger, learner records, storage permissions or sessions were changed. Only migration metadata was read. Production security and RLS remain unverified.
+No secrets were read or exposed. No Production environment settings, roles, schema, migration ledger, learner records, storage permissions or sessions were changed. Only migration metadata and database role/schema metadata were read. Production security and RLS remain unverified.
