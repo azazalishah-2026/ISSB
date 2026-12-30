@@ -42,3 +42,24 @@ test("the public username availability exception remains non-sensitive", () => {
   assert.match(entry.body, /select user_id from profiles where lower\(username\) = lower\(\$\{username\}\) limit 1/i);
   assert.doesNotMatch(entry.body, /select\s+\*|email|full_name|city|service|role|status/i);
 });
+
+test("learner-owned records are explicitly scoped to the verified session user", () => {
+  const functions = new Map(serverFunctionBlocks(source).map(({ name, body }) => [name, body]));
+  const learnerDataFunctions = [
+    "saveAttempt", "listAttempts", "savePhysical", "listPhysical",
+    "savePiq", "getPiq", "getStudyPlan", "saveStudyPlan",
+    "listPlanCheckins", "setPlanCheckin", "listCourses", "enrollCourse",
+    "listCourseProgress", "setCourseLessonProgress", "submitFeedback",
+    "listMyFeedback",
+  ];
+
+  for (const name of learnerDataFunctions) {
+    const body = functions.get(name);
+    assert.ok(body, `expected learner data handler ${name}`);
+    assert.match(
+      body,
+      /\$\{context\.userId\}/,
+      `${name} must bind the verified session user ID in its database operation`,
+    );
+  }
+});
