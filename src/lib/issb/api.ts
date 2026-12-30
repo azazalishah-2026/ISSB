@@ -450,7 +450,7 @@ export const adminSetUserStatus = createServerFn({ method: "POST" })
     if (!username) throw new Error("Enter a valid username.");
     return withDatabaseTransaction(async (sql) => {
       const targetRows = await sql<{ user_id: string; email: string }>`
-        select p.user_id, u.email from profiles p join "user" u on u.id = p.user_id where lower(p.username) = lower(${username}) limit 1
+        select p.user_id, u.email from profiles p join "user" u on u.id = p.user_id where lower(p.username) = lower(${username}) limit 1 for update of p
       `;
       const target = targetRows[0];
       if (!target) throw new Error("User not found.");
@@ -488,7 +488,7 @@ export const adminAssignCourse = createServerFn({ method: "POST" })
     const username = validUsername(data.username || "");
     if (!username) throw new Error("Enter a valid username.");
     return withDatabaseTransaction(async (sql) => {
-      const users = await sql<{ user_id: string; status: string }>`select user_id, status from profiles where lower(username) = lower(${username}) limit 1`;
+      const users = await sql<{ user_id: string; status: string }>`select user_id, status from profiles where lower(username) = lower(${username}) limit 1 for update`;
       const courses = await sql<{ id: number }>`select id from courses where slug = ${data.slug} and is_published = true limit 1`;
       if (!users[0] || !courses[0]) throw new Error("User or published course was not found.");
       if (users[0].status === "suspended") throw new Error("Restore the learner account before assigning a course.");
@@ -511,14 +511,18 @@ export const adminSetEnrollmentStatus = createServerFn({ method: "POST" })
     return withDatabaseTransaction(async (sql) => {
       const users = await sql<{ user_id: string; email: string }>`
         select p.user_id, u.email from profiles p join "user" u on u.id = p.user_id
-        where lower(p.username) = lower(${username}) limit 1
+        where lower(p.username) = lower(${username}) limit 1 for update of p
       `;
       const courses = await sql<{ id: number }>`select id from courses where slug = ${slug} limit 1`;
       if (!users[0] || !courses[0]) throw new Error("User or course not found.");
       if (isConfiguredOwner(users[0].user_id)) throw new Error("Owner course access cannot be changed from this console.");
       const status = data.active ? "active" : "revoked";
-      await sql`update course_enrollments set status = ${status}, updated_at = now()
-        where user_id = ${users[0].user_id} and course_id = ${courses[0].id}`;
+      if (data.active && users[0].status === "suspended") {
+        throw new Error("Restore the learner account before restoring course access.");
+      }
+      const updated = await sql<{ id: number }>`update course_enrollments set status = ${status}, updated_at = now()
+        where user_id = ${users[0].user_id} and course_id = ${courses[0].id} returning id`;
+      if (!updated.length) throw new Error("Enrollment not found.");
       await sql`insert into admin_audit_log (actor_user_id, action, target_user_id, details)
         values (${context.userId}, ${data.active ? "restore-course" : "revoke-course"}, ${users[0].user_id}, ${slug})`;
       return { ok: true as const };
@@ -569,7 +573,8 @@ export const adminUpdateFeedback = createServerFn({ method: "POST" })
     const status = ["open", "reviewing", "done"].includes(data.status) ? data.status : "open";
     return withDatabaseTransaction(async (sql) => {
       const id = Math.max(0, Math.round(data.id));
-      await sql`update app_feedback set status = ${status}, updated_at = now() where id = ${id}`;
+      const updated = await sql<{ id: number }>`update app_feedback set status = ${status}, updated_at = now() where id = ${id} returning id`;
+      if (!updated.length) throw new Error("Feedback item not found.");
       await sql`insert into admin_audit_log (actor_user_id, action, details) values (${context.userId}, 'review-feedback', ${String(id) + ":" + status})`;
       return { ok: true as const };
     });
