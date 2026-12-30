@@ -509,8 +509,8 @@ export const adminSetEnrollmentStatus = createServerFn({ method: "POST" })
     const username = validUsername(data.username || "");
     const slug = (data.slug || "").trim().toLowerCase();
     return withDatabaseTransaction(async (sql) => {
-      const users = await sql<{ user_id: string; email: string }>`
-        select p.user_id, u.email from profiles p join "user" u on u.id = p.user_id
+      const users = await sql<{ user_id: string; email: string; status: string }>`
+        select p.user_id, u.email, p.status from profiles p join "user" u on u.id = p.user_id
         where lower(p.username) = lower(${username}) limit 1 for update of p
       `;
       const courses = await sql<{ id: number }>`select id from courses where slug = ${slug} limit 1`;
