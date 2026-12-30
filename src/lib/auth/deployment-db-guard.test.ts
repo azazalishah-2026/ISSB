@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { requiresConfiguredDatabase } from "./deployment-db-guard.ts";
+import { requiresConfiguredAuthSecret, requiresConfiguredDatabase } from "./deployment-db-guard.ts";
 
 test("Vercel Preview may use its isolated PGLite database", () => {
   assert.equal(
