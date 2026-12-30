@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { requiresConfiguredAuthSecret, requiresConfiguredDatabase } from "./deployment-db-guard.ts";
+import { resolveAuthDatabaseUrl } from "./database-url.ts";
 
 test("Vercel Preview may use its isolated PGLite database", () => {
   assert.equal(
@@ -63,4 +64,21 @@ test("development may use the local auth-secret fallback", () => {
     requiresConfiguredAuthSecret({ nodeEnv: "development", vercelEnv: undefined, authSecret: undefined }),
     false,
   );
+});
+
+test("dedicated Better Auth database URL takes precedence over the learner DB URL", () => {
+  assert.equal(
+    resolveAuthDatabaseUrl("postgres://auth-role", "postgres://learner-role"),
+    "postgres://auth-role",
+  );
+});
+
+test("Better Auth keeps backwards compatibility when no dedicated URL is configured", () => {
+  assert.equal(resolveAuthDatabaseUrl(undefined, "postgres://application"), "postgres://application");
+  assert.equal(resolveAuthDatabaseUrl("   ", " postgres://application "), "postgres://application");
+});
+
+test("Better Auth uses PGlite when neither PostgreSQL URL is configured", () => {
+  assert.equal(resolveAuthDatabaseUrl(undefined, undefined), undefined);
+  assert.equal(resolveAuthDatabaseUrl("  ", "  "), undefined);
 });
