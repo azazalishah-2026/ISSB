@@ -40,7 +40,8 @@ Never edit or reorder 0001–0003. New schema work must be additive and sequence
 - This is a provider-backed 0004 rehearsal against a schema clone of the candidate 0003 Production database, not a blank-database ordered 0001–0004 run, not a learner-data preservation test, and not an RLS/grant or restore test. The PGlite ordered-chain test covers the blank-database chain and sample legacy-data preservation separately.
 
 ## Recovery and production blockers
-- No automated backups were listed. Prisma reports a 12-hour PITR window; no restore was initiated or tested.
+- Recovery procedure documented in [DATABASE_RECOVERY_RUNBOOK.md](./DATABASE_RECOVERY_RUNBOOK.md). It describes restoring to a new database, validating without learner-content exposure, approval gates, cutover and rollback. The procedure is documented but has not been exercised; no restore was initiated.
+- No automated backups were listed. Prisma reports a 12-hour PITR window; no restore was initiated or tested. Re-read the live PITR window before any future recovery because its bounds move continuously.
 - Exact Vercel `DATABASE_URL` to Prisma connection mapping remains unverified. Connection names/comments are metadata, not proof of which credential is configured.
 - Review the differences caused by task DB cloning omitting RLS policies and grants before relying on it for production permission safety.
 - Do not run production DDL until target identity is proven, a PITR restore procedure is documented and reviewed, explicit owner approval is recorded, and the deployment/change window is controlled.
