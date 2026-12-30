@@ -16,10 +16,13 @@
 - [x] Harden Current Affairs POST route to authenticate before revealing feature-disabled status; CI run `52822978706` PASS.
 - [ ] Confirm exact mapping between Vercel Production `DATABASE_URL` and Prisma connection without decrypting credentials.
 - [ ] Exercise the recovery procedure on a non-production dataset without real learner data; no restore has been attempted.
-- [x] Record source-verified transaction-context architecture decision and staged acceptance gates in `docs/DB_TRANSACTION_CONTEXT_ADR.md` (design only; no code or Production changes).
-- [ ] Inventory every protected server function/query and map auth context, tables and ownership predicates before implementing the transaction API.
-- [x] Implement the PostgreSQL transaction-bound SQL helper using one checked-out `PoolClient`; unit tests cover identity setup, same-client query execution, rollback and release. See `src/lib/db-transaction.ts` and `src/lib/db-transaction.test.ts`.
-- [ ] Prove transaction-local identity reset on connection reuse and concurrent-user isolation against provider-backed PostgreSQL before migrating learner call sites. See `docs/DB_TRANSACTION_CONTEXT_ADR.md` and `docs/RLS_HARDENING_PLAN.md`.
+- [x] Record source-verified transaction-context architecture decision and staged acceptance gates in `docs/DB_TRANSACTION_CONTEXT_ADR.md` (design only; no Production changes).
+- [x] Static inventory of centralized learner/admin server functions and their data domains in `docs/LEARNER-DATA-ACCESS-INVENTORY.md`.
+- [x] Implement PostgreSQL transaction-bound SQL helper using one checked-out `PoolClient`; unit tests cover identity setup, same-client query execution, rollback and release.
+- [ ] Automate repository-wide server-function discovery; current inventory covers centralized ISSB API, not every possible route/helper.
+- [ ] Prove transaction-local identity reset on connection reuse and concurrent-user isolation against provider-backed PostgreSQL before migrating learner call sites.
+- [ ] Migrate learner call sites by data domain; never mix `getSql()` and transaction-bound queries inside one protected operation.
+- [ ] Separate auth, learner, admin and owner database roles; test every role against a synthetic database.
 - [ ] Review RLS policies/grants omitted from the task DB clone; the rehearsal does not validate permission behavior.
 - [ ] Full blank-database 0001–0004 provider-backed chain rehearsal with custom `_migrations` ledger, if a suitable isolated target and runner are available.
 - [ ] Explicit owner approval before production execution.
