@@ -154,7 +154,7 @@ test("science and ICT expansion has curated answers and primary references", () 
     [ICT, "symbol commonly begins a formula", "="],
     [ICT, "row normally represent", "A single record"],
     [ICT, "main purpose of SQL", "Query and manage structured data"],
-    [ICT, "What does encryption do", "Converts it into a protected form"],
+    [ICT, "What does encryption do", "Converts it into a protected form that requires the correct key to recover"],
     [ICT, "primary function of a network firewall", "Filter network traffic"],
     [ICT, "purpose of a web browser's cache", "Store temporary copies"],
     [ICT, "best matches cloud computing", "On-demand access"],
