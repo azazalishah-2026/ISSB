@@ -13,6 +13,7 @@
 - [x] Document PITR restore procedure in `docs/DATABASE_RECOVERY_RUNBOOK.md`.
 - [x] Review Production auth configuration metadata: auth secret and canonical URL present; no `VITE_AUTH_ENABLED` override; source defaults auth on.
 - [x] Review current Production deployment and recent runtime errors: READY main deployment; no runtime error groups in last 24 hours.
+- [x] Harden Current Affairs POST route to authenticate before revealing feature-disabled status; CI run `52822978706` PASS.
 - [ ] Confirm exact mapping between Vercel Production `DATABASE_URL` and Prisma connection without decrypting credentials.
 - [ ] Exercise the recovery procedure on a non-production dataset without real learner data; no restore has been attempted.
 - [ ] Design transaction-scoped user identity context and least-privilege DB role before introducing RLS; current `pg` client uses a shared pool and cannot safely rely on session-wide user variables. See `docs/RLS_HARDENING_PLAN.md`.
@@ -28,6 +29,7 @@
 - [ ] Complete Practice Centre, course, PIQ, account and dashboard error/loading-state QA.
 - [ ] Audit every ISSB lesson/question answer and source claim.
 - [ ] Add topic-level performance, incorrect-question retry and visual item review.
+- [ ] Create a new Preview for route-security commit `1f4876d` after the Vercel deployment API quota resets; existing READY Preview commit `06b48d8` predates this change.
 - [ ] Complete authenticated desktop and Android viewport QA.
 
 ## P2 — Identity/security
