@@ -39,7 +39,7 @@ Evolve the existing ISSB Master Academy into Pakistan Aspirants Academy without 
 12. **Phase 11 — Release:** functional, security, accessibility, mobile, performance and deployment verification.
 
 ## Track progress (scope estimates)
-- ISSB: approximately 31% of the complete requested Academy scope.
+- ISSB: approximately 33% of the complete requested Academy scope (planning estimate; database isolation and authenticated release gates remain open).
 - CSS: approximately 5% (architecture and official-source-backed roadmap only).
 - These are planning estimates, not test-pass rates or release-readiness scores. Keep track percentages separate.
 
