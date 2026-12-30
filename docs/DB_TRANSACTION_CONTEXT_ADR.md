@@ -40,7 +40,8 @@ A transaction callback must not silently fall back to the pool-level query runne
 - [x] Add a transaction-bound SQL interface with parameterised tagged-template and `.query()` methods.
 - [x] Add PostgreSQL helper unit tests for same-client identity/query ordering, rollback, identity-setting failure, missing identity, BEGIN failure and client release.
 - [x] Add PGlite integration tests for local identity reset after commit and concurrent synthetic learner contexts.
-- [ ] Add provider-backed PostgreSQL tests for actual transaction-local setting reset on PoolClient reuse, forced pool exhaustion and concurrent-user isolation.
+- [x] Implement optional provider-backed PostgreSQL harness for transaction-local setting reset on PoolClient reuse, RLS isolation, rollback and concurrent-user isolation (CI `52844619633`; provider execution skipped without an isolated DB URL).
+- [ ] Execute the provider harness against a disposable PostgreSQL database and record the actual result.
 - Add tests using a real PostgreSQL-compatible test database for commit, rollback, exception handling, client release, and transaction-local setting reset after connection reuse.
 - Run two concurrent synthetic users through a deliberately constrained pool (one or two connections); prove identities never cross.
 - Test missing identity, empty identity, nested transaction rejection, and failure while setting identity.
@@ -62,7 +63,7 @@ A transaction callback must not silently fall back to the pool-level query runne
 ## Release blockers
 
 - No verified exhaustive query-to-table ownership inventory.
-- A transaction-bound helper now supports both node-postgres PoolClient and PGlite transaction callbacks. Nineteen centralized learner handlers in `src/lib/issb/api.ts` use the wrapper. PostgreSQL unit tests and PGlite transaction-context tests exist; they do not replace provider-backed PostgreSQL connection-reuse/concurrency/RLS tests.
+- A transaction-bound helper now supports both node-postgres PoolClient and PGlite transaction callbacks. Twenty centralized learner handlers in `src/lib/issb/api.ts` use the wrapper. PostgreSQL unit tests and PGlite transaction-context tests exist; they do not replace provider-backed PostgreSQL connection-reuse/concurrency/RLS tests.
 - No cross-account integration tests against PostgreSQL RLS.
 - No separated Better Auth runtime role.
 - Production role has broad global read/write memberships.
