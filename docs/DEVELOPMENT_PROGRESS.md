@@ -20,7 +20,7 @@
 - The first-wave 20 learner functions now use transaction-scoped identity. This is **not the same as enabled RLS**.
 - Production RLS remains disabled on all 20 public tables. No RLS policies, grants, DB roles, schemas, migrations, Production flags or learner records were changed.
 - Added `src/lib/db-transaction.provider.test.ts`, an opt-in disposable-PostgreSQL harness for forced-RLS isolation, pool-size-one connection reuse and identity reset, rollback and concurrent synthetic users. CI run `52844619633` passed tests, typecheck, build and PGlite asset verification; the provider test was intentionally skipped because no isolated `ISSB_TEST_DATABASE_URL` was supplied.
-- Provider-backed PostgreSQL connection-reuse and pool-size-one cross-user isolation tests remain pending; PGlite tests now also exercise case-insensitive concurrent username uniqueness. PGlite tests provide local transaction coverage but do not replace provider-backed PostgreSQL validation.
+- Provider-backed PostgreSQL harness is implemented and CI-verified, but its live execution remains pending an isolated database URL; PGlite tests also exercise case-insensitive concurrent username uniqueness. Neither replaces an actual provider-backed run.
 - `getMe`, public username availability, Better Auth routes/pool, admin/owner cross-account operations and the separate Current Affairs cron route remain separately classified. Admin/owner DB roles and grants still need a dedicated design/test cycle.
 - Production migration 0004 remains pending; Current Affairs remains disabled by default.
 - Authenticated desktop/mobile QA remains unverified due Preview access constraints. No signed APK is available.
