@@ -8,7 +8,7 @@ Status labels describe implementation presence, not release certification.
 | React/TanStack app shell | Implemented | Responsive shell, routes and navigation exist; full visual QA remains open. |
 | ISSB knowledge centre | Partial | Original lessons/topics and official source registry; coverage and per-claim audit incomplete. |
 | Verbal/non-verbal practice | Partial | Subject banks, IDs, explanations, difficulty and timed drills; advanced illustrated bank and mastery UI incomplete. |
-| English/mathematics/GK/science/ICT | Partial | English and maths gained 25 original MCQs each (MCQ total 519); full curriculum and claim-by-claim factual audit incomplete. |
+| English/mathematics/GK/science/ICT | Partial | English and maths gained 25 original MCQs each (MCQ total 534 (English 101, Maths 130, Verbal 86)); full curriculum and claim-by-claim factual audit incomplete. |
 | Psychology preparation | Partial | WAT/TAT/SRT/SCT prompts and authentic reflection guidance; complete practice history/evaluation incomplete. |
 | Interview/communication | Partial | Interview guide, group discussion and lecturette material; interactive mock interview and voice not implemented. |
 | Study plan/revision | Partial | 7/14/30/45-day pathways, check-ins, spaced revision and mistake notebook; full mastery recommendations incomplete. |
