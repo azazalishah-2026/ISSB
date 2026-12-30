@@ -47,7 +47,7 @@ test("all TanStack server functions remain in the explicit server-function allow
 
 test("all direct application SQL pool access is confined to reviewed server modules", () => {
   assert.deepEqual(
-    pathsMatching(/\bgetSql\s*\(|\bwithUserTransaction\s*\(|\bwithDatabaseTransaction\s*\()/,
+    pathsMatching(/\bgetSql\s*\(|\bwithUserTransaction\s*\(|\bwithDatabaseTransaction\s*\(/),
     ["src/lib/current-affairs.server.ts", "src/lib/db.ts", "src/lib/issb/api.ts"],
   );
 });
