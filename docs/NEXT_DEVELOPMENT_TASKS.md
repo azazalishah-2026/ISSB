@@ -7,12 +7,14 @@
 - [x] CI run `52778365833` passed all checks for feature commit `491ee86`.
 - [x] Read-only query of candidate Production `_migrations`: 0001–0003 applied; 0004 pending.
 - [x] Read-only PITR inventory: 12-hour recovery window available; no automated backups listed.
-- [x] Add sync lease concurrency and stale-worker data-write fencing tests; CI runs `52781394137` and `52793106740` PASS.
+- [x] Add sync lease concurrency, stale-worker data-write fencing and retry-state tests; CI runs `52781394137`, `52793106740` and `52821809608` PASS.
 - [x] Provider-backed disposable rehearsal: cloned candidate Production schema without application rows, applied migration 0004 twice, verified expected tables/indexes and Current Affairs disabled flag, then deleted the task database.
-- [ ] Confirm exact mapping between Vercel Production `DATABASE_URL` and Prisma connection without decrypting credentials.
+- [x] Read-only Production role/RLS inventory: `prisma_application` is not superuser/BYPASSRLS, but is member of `pg_read_all_data` and `pg_write_all_data`; RLS disabled on all 20 public tables.
 - [x] Document PITR restore procedure in `docs/DATABASE_RECOVERY_RUNBOOK.md`.
+- [ ] Confirm exact mapping between Vercel Production `DATABASE_URL` and Prisma connection without decrypting credentials.
 - [ ] Exercise the recovery procedure on a non-production dataset without real learner data; no restore has been attempted.
-- [ ] Review RLS policies/grants omitted from the task database clone; the rehearsal does not validate permission behavior.
+- [ ] Design transaction-scoped user identity context and least-privilege DB role before introducing RLS; current `pg` client uses a shared pool and cannot safely rely on session-wide user variables.
+- [ ] Review RLS policies/grants omitted from the task DB clone; the rehearsal does not validate permission behavior.
 - [ ] Full blank-database 0001–0004 provider-backed chain rehearsal with custom `_migrations` ledger, if a suitable isolated target and runner are available.
 - [ ] Explicit owner approval before production execution.
 - [ ] Apply 0004 only after all preceding gates; keep Current Affairs disabled until owner activation.
@@ -30,7 +32,7 @@
 - [ ] Confirm Production auth mode read-only.
 - [ ] Design phone collection, normalisation, verification and uniqueness without breaking legacy nullable rows.
 - [ ] Add data deletion/export controls and PIQ retention/privacy alignment.
-- [ ] Evaluate RLS and provider database roles; implement only after integration tests.
+- [ ] Implement RLS only after request-scoped transaction context and cross-account tests prove compatibility.
 
 ## P3 — Product expansion after Phase 1
 - [x] Create official-source-backed CSS track roadmap and subject/version governance plan.
