@@ -84,7 +84,7 @@ test("interview curriculum includes varied, original and honest self-reflection 
 
 test("expanded academic and reasoning banks have broad coverage and no duplicate question stems", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 534);
+  assert.equal(all.length, 564);
   const normalized = all.map((question) => question.q.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim());
   assert.equal(new Set(normalized).size, normalized.length, "question stems should be unique across MCQ banks");
   for (const [name, questions] of multipleChoiceBanks) {
@@ -116,7 +116,7 @@ test("English reading comprehension covers stand-alone and multi-question passag
 test("new enriched questions include topic, difficulty and valid reference URLs where supplied", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
   const enriched = all.filter((question) => question.topic || question.difficulty || question.sources);
-  assert.equal(enriched.length, 534);
+  assert.equal(enriched.length, 564);
   for (const question of enriched) {
     assert.ok(question.topic && question.topic.length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -126,11 +126,56 @@ test("new enriched questions include topic, difficulty and valid reference URLs 
     }
   }
   const sourced = enriched.filter((question) => question.sources?.length);
-  assert.equal(sourced.length, 129);
+  assert.equal(sourced.length, 159);
 });
 
 
 
+
+test("science and ICT expansion has curated answers and primary references", () => {
+  const checks: [Mcq[], string, string][] = [
+    [SCIENCE, "SI unit of electric charge", "Coulomb"],
+    [SCIENCE, "largest proportion of Earth's dry atmosphere", "Nitrogen"],
+    [SCIENCE, "pure water freeze", "0°C"],
+    [SCIENCE, "force usually opposes the sliding motion", "Friction"],
+    [SCIENCE, "changes a gas into a liquid", "Condensation"],
+    [SCIENCE, "filters blood and helps produce urine", "Kidneys"],
+    [SCIENCE, "plant structures allow most gas exchange", "Stomata"],
+    [SCIENCE, "primary source of energy that drives most weather", "The Sun"],
+    [SCIENCE, "molten rock cools and solidifies", "Igneous"],
+    [SCIENCE, "measure the relative humidity", "Hygrometer"],
+    [SCIENCE, "controls the size of the pupil", "Iris"],
+    [SCIENCE, "primary role of red blood cells", "Carry oxygen using haemoglobin"],
+    [SCIENCE, "wave can travel through a vacuum", "Electromagnetic wave"],
+    [SCIENCE, "arrows normally indicate", "The direction of energy transfer"],
+    [SCIENCE, "particle in an atom has a positive", "Proton"],
+    [ICT, "smallest basic unit of digital information", "Bit"],
+    [ICT, "bits are in one byte", "8"],
+    [ICT, "symbol commonly begins a formula", "="],
+    [ICT, "row normally represent", "A single record"],
+    [ICT, "main purpose of SQL", "Query and manage structured data"],
+    [ICT, "What does encryption do", "Converts it into a protected form"],
+    [ICT, "primary function of a network firewall", "Filter network traffic"],
+    [ICT, "purpose of a web browser's cache", "Store temporary copies"],
+    [ICT, "best matches cloud computing", "On-demand access"],
+    [ICT, "version-control system help a software team do", "Track changes"],
+    [ICT, "purpose of alternative text", "Describe the image's relevant information"],
+    [ICT, "spreadsheet cell reference A1", "A refers to the column"],
+    [ICT, "benefit of using a unique password", "A breach of one service"],
+    [ICT, "digital document easier for more people to read", "Use clear headings"],
+    [ICT, "usual role of a presentation slide deck", "Organise key ideas"],
+  ];
+
+  for (const [bank, stem, expected] of checks) {
+    const question = bank.find((item) => item.q.toLowerCase().includes(stem.toLowerCase()));
+    assert.ok(question, `missing curated item: ${stem}`);
+    assert.equal(question.options[question.answer], expected, stem);
+    assert.ok(question.sources?.length, `missing source: ${stem}`);
+    assert.ok(question.sources.every((source) => source.url.startsWith("https://")), stem);
+  }
+  assert.equal(SCIENCE.length, 51);
+  assert.equal(ICT.length, 28);
+});
 
 test("every General Knowledge question has a traceable reference source", () => {
   assert.equal(GK.length, 107);
@@ -380,7 +425,7 @@ test("later Pakistan Movement and early state-formation questions have curated a
 
 test("every legacy and newly added MCQ now has topic and difficulty metadata", () => {
   const all = multipleChoiceBanks.flatMap(([, questions]) => questions);
-  assert.equal(all.length, 534);
+  assert.equal(all.length, 564);
   for (const question of all) {
     assert.ok(question.topic && question.topic.trim().length > 2, question.q);
     assert.ok(["foundation", "intermediate", "advanced"].includes(question.difficulty ?? ""), question.q);
@@ -944,7 +989,7 @@ test("ICT bank answer keys, explanations, metadata and source references are com
     assert.ok(question.why.length > 20, stem);
     assert.ok(question.topic && question.difficulty, stem);
   }
-  assert.equal(ICT.length, 13);
+  assert.equal(ICT.length, 28);
   assert.ok(ICT.filter((question) => question.sources?.length).length >= 7);
 });
 
