@@ -1,0 +1,26 @@
+# Security Audit — Source-Level Baseline
+
+**Date:** 2026-12-30  
+**Scope:** Static review of repository code and migrations. This is not a penetration test or production security certification.
+
+## Positive controls found
+- Better Auth owns the app session; private server functions in `src/lib/issb/api.ts` use `authMiddleware`.
+- Middleware verifies the session user and applies same-site request checks.
+- Learner queries reviewed in attempts, PIQ, plans, check-ins, courses, enrolments, progress and feedback bind the verified `context.userId`.
+- Admin and owner privileges are derived from server-only user-ID allowlists, not a phone number or client-supplied role.
+- Production requires a configured stable `BETTER_AUTH_SECRET`; preview/dev fallback is separate.
+- Migration 0004 inserts Current Affairs disabled by default and preserves an existing owner-controlled flag.
+- Current Affairs sync is server-gated, checks a secret bearer token using timing-safe comparison, and has feed allowlisting and response bounds.
+- No administrator password or provider API key is intentionally embedded in frontend source.
+
+## Findings / required work
+1. **Phone number absent from sign-up UI.** `profiles.phone` is nullable after migration 0003 and registration does not request or verify a phone number. Do not simply make it NOT NULL: design a safe staged profile-completion flow and verified uniqueness checks.
+2. **Database RLS not evidenced.** Migrations 0001–0004 do not declare Row Level Security policies. Current isolation relies on server-side middleware and user-scoped SQL. Assess provider role grants and add RLS only through a reviewed additive migration if compatible with the server role.
+3. **Public auth exception.** `checkUsernameAvailable` is intentionally public and returns only a constrained availability boolean. Keep it rate-limited and avoid returning account details.
+4. **PIQ privacy semantics.** PIQ worksheet text is saved to the server database, while content guidance describes sensitive reflection as local-only. Align copy, retention, delete/export controls and data minimisation before collecting any additional personal data.
+5. **No full production isolation test.** Add disposable-PostgreSQL cross-account tests, role-escalation tests, private storage tests and session revocation tests.
+6. **Guest/dev identity configuration.** `VITE_AUTH_ENABLED=false` selects the no-auth demo path. Confirm the effective Production setting read-only before release; never assume source defaults prove deployed settings.
+7. **AI provider governance.** Coach uses server-only `XAI_API_KEY`, model `grok-4.5`, and a three-review daily DB quota. No provider key is required for offline search. Add provider configuration/retention disclosure, abuse limits and timeout handling before general AI rollout.
+
+## Current disposition
+No secrets were read or exposed. No production environment settings, roles, database rows, storage permissions or sessions were changed. Production security and RLS remain unverified.

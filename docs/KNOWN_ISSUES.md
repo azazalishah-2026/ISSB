@@ -1,0 +1,18 @@
+# Known Issues and Verification Gaps
+
+**Last updated:** 2026-12-30
+
+1. Migration 0004 has not been cleared for Production. Provider-backed rehearsal, backup/restore and read-only migration history are outstanding.
+2. Latest migration-chain CI is green, but it runs in-memory PGlite, not a real provider database.
+3. Latest Vercel preview is SSO-protected. Authenticated browser and Android QA have not been completed.
+4. Phone number is not collected at registration; profile phone is nullable.
+5. Migrations do not currently evidence database RLS policies; application isolation relies on server middleware and scoped SQL.
+6. PIQ reflection is persisted server-side; privacy copy and data lifecycle controls need alignment.
+7. Current Affairs code exists but must remain disabled until migration/owner activation.
+8. AI Coach requires a configured server-only xAI key, supports only limited writing feedback, and is capped at three reviews per day. Offline assistant is deterministic retrieval, not generative AI.
+9. Course/admin screens are not a complete no-code CMS; no full media/PDF library or time-limited entitlement engine exists.
+10. No full examination application tracker, verified deadline notification system or push/email preferences.
+11. CSS is deliberately locked; no complete CSS course or essay studio is released.
+12. No signed Android APK has been verified.
+13. Some static GK source mappings exist, but the complete question-by-question claim/source audit remains open.
+14. Previous visual non-verbal lesson work had intermediate Vercel build failures; the corrected branch head CI #606 passed and preview #? requires separate confirmation.

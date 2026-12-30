@@ -1,0 +1,32 @@
+# Feature Completion Matrix
+
+**Baseline:** 2026-12-30, branch `issb/dual-track-redesign`.  
+Status labels describe implementation presence, not release certification.
+
+| Area | Current status | Evidence / gap |
+|---|---|---|
+| React/TanStack app shell | Implemented | Responsive shell, routes and navigation exist; full visual QA remains open. |
+| ISSB knowledge centre | Partial | Original lessons/topics and official source registry; coverage and per-claim audit incomplete. |
+| Verbal/non-verbal practice | Partial | Subject banks, IDs, explanations, difficulty and timed drills; advanced illustrated bank and mastery UI incomplete. |
+| English/mathematics/GK/science/ICT | Partial | Multiple banks and tests; complete curriculum and claim-by-claim factual audit incomplete. |
+| Psychology preparation | Partial | WAT/TAT/SRT/SCT prompts and authentic reflection guidance; complete practice history/evaluation incomplete. |
+| Interview/communication | Partial | Interview guide, group discussion and lecturette material; interactive mock interview and voice not implemented. |
+| Study plan/revision | Partial | 7/14/30/45-day pathways, check-ins, spaced revision and mistake notebook; full mastery recommendations incomplete. |
+| Biodata/PIQ | Partial | Private preparation worksheet and saved PIQ notes; not an official form, local-only/cloud-storage wording needs review, deletion/export workflow incomplete. |
+| Courses/enrolments | Partial | Course catalogue, lessons, self-enrolment and lesson progress; full admin CMS and access expiry not implemented. |
+| Student analytics | Partial | Attempts, progress and revision summaries; richer learning analytics incomplete. |
+| Admin | Partial | Owner/admin allowlists, accounts, courses, section flags, feedback and audit log; full Super Admin/CMS/settings incomplete. |
+| Current Affairs | Partial / locked | Source-linked archive and feed pipeline; migration 0004 not production-applied, feature disabled pending owner activation. |
+| Authentication | Partial | Better Auth email/password and server middleware; phone registration, account recovery UX and logout-all-devices incomplete. |
+| Offline learning | Partial | PWA and deterministic local retrieval; not generative AI and not all resources offline. |
+| CSS | Locked / research baseline | Separate track metadata and FPSC source map; no released CSS learner workspace or complete courses. |
+| PMS/Police/FIA/ASF/FPSC/PPSC/KPPSC | Not started | No complete examination-specific catalogue or learner flows. |
+| Media Hub and PDF centre | Not started | No complete CMS, private PDF reader, page progress or offline document cache. |
+| Alerts and application tracker | Not started | No verified deadline data model, notifications or full application journey. |
+| AI tutor/RAG/mock interview | Partial | Optional xAI writing coach with three reviews/day; no general RAG tutor or interview simulation. |
+| Full release QA | Not complete | CI is green; authenticated browser, Android, provider-backed DB and production verification remain open. |
+
+## Provisional completion estimate
+- **ISSB functional implementation: approximately 30% of the full requested Academy scope.**
+- **CSS: approximately 5% (architecture and official-source research only; learner track locked).**
+- These are planning estimates, not test pass rates or official readiness scores. Many existing modules are partial and cannot be counted as complete. Recalculate when each row has explicit acceptance tests and verified user journeys.

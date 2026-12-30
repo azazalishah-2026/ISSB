@@ -1,0 +1,45 @@
+# Release Checklist
+
+## Build and CI
+- [x] GitHub Actions #607: tests passed.
+- [x] GitHub Actions #607: TypeScript typecheck passed.
+- [x] GitHub Actions #607: production build passed.
+- [x] GitHub Actions #607: PGlite runtime assets passed.
+- [ ] Confirm CI against any subsequent code/documentation commit.
+
+## Database
+- [x] Protected migration files 0001–0003 left unchanged in this work.
+- [x] Migration 0004 isolated PGlite test passed.
+- [x] Full ordered 0001–0004 in-memory chain test passed.
+- [ ] Production `_migrations` history read-only verification.
+- [ ] Provider-backed non-production rehearsal.
+- [ ] Backup and restore verified.
+- [ ] Explicit approval and controlled production migration.
+- [ ] Owner feature activation and archive/sync smoke test.
+
+## Security and identity
+- [x] Source-level private server-function middleware guard in CI.
+- [x] Main learner-data functions reviewed for verified-user scoping.
+- [ ] Production auth mode and database role verified.
+- [ ] RLS/database grants review and cross-account isolation tests.
+- [ ] Phone verification and account lifecycle work.
+- [ ] PIQ retention, export and deletion workflow.
+
+## Learner experience
+- [ ] Authenticated desktop browser walkthrough.
+- [ ] Android viewport and touch interaction QA.
+- [ ] Registration, login, logout, recovery and session expiry.
+- [ ] Course join, lesson progress, attempts, revision and plan save/retry.
+- [ ] Practice, PIQ, interview/communication and current-affairs user journeys.
+- [ ] Accessibility, reduced motion, keyboard and low-bandwidth checks.
+
+## Deployment
+- [ ] Preview deployment for final release candidate is READY.
+- [ ] SSO protection remains enabled for previews.
+- [ ] Production deployment reviewed and explicitly approved.
+- [ ] Rollback and post-deploy monitoring documented.
+- [ ] No production release claim until every applicable gate above is evidenced.
+
+## Distribution
+- [ ] PWA install experience verified on Android.
+- [ ] Signed APK generated and verified only if separately authorised and configured.
