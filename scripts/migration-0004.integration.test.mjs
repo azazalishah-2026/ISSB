@@ -251,3 +251,107 @@ test("Current Affairs sync lease admits one claimant and fences off an expired w
   );
   assert.equal(ledger.rows[0]?.status, "completed");
 });
+
+
+test("an expired sync worker cannot persist feed items or AI summaries after lease takeover", async (t) => {
+  const db = new PGlite();
+  t.after(async () => db.close());
+
+  await db.exec(`
+    create table feature_controls (
+      feature_key text primary key,
+      enabled boolean not null default true,
+      lock_message text not null default '',
+      updated_by text not null default '',
+      updated_at timestamptz not null default now()
+    );
+  `);
+  await db.exec(migration);
+
+  const date = "2026-12-30";
+  const claim = () => db.query(
+    `insert into current_affairs_sync_runs (sync_date, status, started_at, error_message)
+     values ($1::date, 'running', now(), '')
+     on conflict (sync_date) do update
+       set status = 'running', started_at = now(), finished_at = null,
+           items_found = 0, items_saved = 0, ai_status = 'not_configured', error_message = ''
+       where current_affairs_sync_runs.status in ('failed', 'partial')
+          or (current_affairs_sync_runs.status = 'running'
+              and current_affairs_sync_runs.started_at < now() - interval '10 minutes')
+     returning sync_date::text as sync_date, started_at::text as started_at`,
+    [date],
+  );
+
+  const original = await claim();
+  assert.equal(original.rows.length, 1);
+  const originalStartedAt = original.rows[0].started_at;
+  await db.query(
+    "update current_affairs_sync_runs set started_at = now() - interval '11 minutes' where sync_date = $1::date",
+    [date],
+  );
+  const replacement = await claim();
+  assert.equal(replacement.rows.length, 1);
+  const replacementStartedAt = replacement.rows[0].started_at;
+
+  const article = {
+    source_key: "test",
+    source_name: "Test source",
+    title: "Lease-fenced article",
+    canonical_url: "https://example.test/lease-fenced",
+    source_guid: "lease-fenced-1",
+    published_at: null,
+    excerpt: "Test excerpt",
+    category: "Pakistan",
+    tags: ["test"],
+  };
+  const insertForLease = `
+    with owned_lease as materialized (
+      select sync_date from current_affairs_sync_runs
+       where sync_date = $2::date and started_at = $3::timestamptz and status = 'running'
+       for update
+    )
+    insert into current_affairs_articles
+      (source_key, source_name, title, canonical_url, source_guid, published_at, excerpt, category, tags, last_seen_at, updated_at)
+    select incoming.source_key, incoming.source_name, incoming.title, incoming.canonical_url,
+           incoming.source_guid, incoming.published_at, incoming.excerpt, incoming.category, incoming.tags, now(), now()
+      from jsonb_to_recordset($1::jsonb) as incoming(
+        source_key text, source_name text, title text, canonical_url text, source_guid text,
+        published_at timestamptz, excerpt text, category text, tags text[]
+      )
+      cross join owned_lease
+    on conflict (canonical_url) do update set title = excluded.title
+    returning id
+  `;
+  const staleInsert = await db.query(insertForLease, [JSON.stringify([article]), date, originalStartedAt]);
+  assert.equal(staleInsert.rows.length, 0, "the replaced worker must not insert or upsert feed items");
+
+  const currentInsert = await db.query(insertForLease, [JSON.stringify([article]), date, replacementStartedAt]);
+  assert.equal(currentInsert.rows.length, 1, "the current lease owner can persist feed items");
+  const articleId = currentInsert.rows[0].id;
+
+  const updateSummaryForLease = `
+    with owned_lease as materialized (
+      select sync_date from current_affairs_sync_runs
+       where sync_date = $2::date and started_at = $3::timestamptz and status = 'running'
+       for update
+    )
+    update current_affairs_articles as article
+       set ai_summary = update_row.ai_summary,
+           key_points = update_row.key_points,
+           updated_at = now()
+      from jsonb_to_recordset($1::jsonb) as update_row(
+        id bigint, ai_summary text, key_points jsonb
+      )
+      cross join owned_lease
+     where article.id = update_row.id
+    returning article.id
+  `;
+  const summary = [{ id: articleId, ai_summary: "Grounded test summary", key_points: ["Test point"] }];
+  const staleSummary = await db.query(updateSummaryForLease, [JSON.stringify(summary), date, originalStartedAt]);
+  assert.equal(staleSummary.rows.length, 0, "the replaced worker must not write AI summaries");
+
+  const currentSummary = await db.query(updateSummaryForLease, [JSON.stringify(summary), date, replacementStartedAt]);
+  assert.equal(currentSummary.rows.length, 1, "the current lease owner can write AI summaries");
+  const saved = await db.query("select ai_summary from current_affairs_articles where id = $1", [articleId]);
+  assert.equal(saved.rows[0].ai_summary, "Grounded test summary");
+});
