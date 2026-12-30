@@ -37,7 +37,7 @@
 - [ ] Complete Practice Centre, course, PIQ, account and dashboard error/loading-state QA.
 - [ ] Audit every ISSB lesson/question answer and source claim.
 - [ ] Add topic-level performance, incorrect-question retry and visual item review.
-- [x] Expand original English and quantitative aptitude banks by 25 English, 25 Maths and 15 verbal questions (65 total); increase MCQ bank baseline from 469 to 534 and update structure/coverage tests.
+- [x] Expand original English and quantitative aptitude banks by 25 English, 25 Maths, 15 verbal, 15 science and 15 ICT questions (95 total); increase MCQ bank baseline from 469 to 564 and update structure/coverage tests.
 - [ ] Create a new Preview for route-security commit `1f4876d` after the Vercel deployment API quota resets; existing READY Preview commit `06b48d8` predates this change.
 - [ ] Complete authenticated desktop and Android viewport QA.
 
