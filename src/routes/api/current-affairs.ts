@@ -13,6 +13,23 @@ export const Route = createFileRoute("/api/current-affairs")({
   server: {
     handlers: {
       GET: async ({ request }) => {
+        // Vercel Cron sends an authenticated GET request. Keep ordinary archive
+        // reads public while requiring the server-only bearer secret for sync.
+        const secret = process.env.CRON_SECRET?.trim();
+        if (secret && matchesCronSecret(request.headers.get("authorization"), secret)) {
+          if (process.env.CURRENT_AFFAIRS_SYNC_ENABLED !== "true") {
+            return Response.json({ status: "disabled", message: "Current Affairs sync is waiting for database setup." });
+          }
+          try {
+            return Response.json(await syncCurrentAffairs());
+          } catch (error) {
+            if (error instanceof CurrentAffairsDisabledError) {
+              return Response.json({ error: "feature_disabled", message: error.message }, { status: 503 });
+            }
+            return Response.json({ error: "current_affairs_sync_failed" }, { status: 500 });
+          }
+        }
+
         const url = new URL(request.url);
         const category = url.searchParams.get("category");
         const cursor = url.searchParams.get("cursor");
@@ -40,8 +57,7 @@ export const Route = createFileRoute("/api/current-affairs")({
         }
       },
       POST: async ({ request }) => {
-        // The schedule is deliberately held inactive until migration 0004 is
-        // backed up, reviewed and applied to the intended production database.
+        // Keep the same authenticated trigger available for controlled manual calls.
         if (process.env.CURRENT_AFFAIRS_SYNC_ENABLED !== "true") {
           return Response.json({ status: "disabled", message: "Current Affairs sync is waiting for database setup." });
         }
