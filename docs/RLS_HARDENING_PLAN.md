@@ -61,6 +61,12 @@
 8. Obtain explicit owner approval before any Production role, grant or RLS change.
 9. Roll out with a controlled window, read-only verification, monitoring and a pre-written rollback plan.
 
+## Manual provider-backed smoke test — 2026-12-31
+- On a disposable schema-only clone, confirmed `prisma_application` was not superuser and did not have `BYPASSRLS`.
+- Forced RLS on `profiles` with `app.user_id` policy and two synthetic profiles. Each identity saw only its own row; own update worked; cross-account insert was rejected; cross-account update/delete returned no rows; transaction-local identity cleared after commit.
+- Deleted the disposable database and verified it was absent from inventory.
+- This is a manual SQL smoke test only. The application provider harness, pooled connection reuse/concurrency, Better Auth role split, admin/owner role matrix and production grant/policy rollout remain pending.
+
 ## Exit criteria
 - No user-controlled value can set database identity or admin context.
 - Every protected query is inside a transaction with a verified local identity.
