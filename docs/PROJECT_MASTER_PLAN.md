@@ -2,9 +2,9 @@
 
 **Repository:** `azazalishah-2026/ISSB`  
 **Active branch:** `issb/dual-track-redesign`  
-**Latest verified branch commit:** `491ee8616a7357be9aa3f76c8b1f7557af8432ba`  
-**Last verified CI:** run ID `52778365833` — PASS  
-**Latest branch Preview:** READY (Preview only; not Production)
+**Latest completed feature change:** Study Plan concurrent rollback fix, commit `2a4ae1811c17ae93534b7a5c34f4117cb106f7e9`  
+**CI for feature commit:** run `52780845412` — PASS  
+**Preview status:** latest feature deployment was BUILDING at last check; do not call it READY until rechecked.
 
 ## Product direction
 Evolve the existing ISSB Master Academy into Pakistan Aspirants Academy without replacing its React/TanStack/TypeScript architecture or discarding learner data. Tagline: **Prepare Better. Perform Better. Achieve More.**
@@ -18,7 +18,7 @@ Evolve the existing ISSB Master Academy into Pakistan Aspirants Academy without 
 
 ## Non-negotiable safeguards
 - Never edit or reorder applied migrations 0001–0003.
-- Never apply 0004 to production without verified target, backup/restore, non-production rehearsal and explicit approval.
+- Never apply 0004 to Production without exact target confirmation, documented recovery, disposable provider-backed rehearsal and explicit owner approval.
 - Never expose secrets, weaken preview SSO, bypass quotas, or make unapproved paid-service changes.
 - Preserve learner progress and keep all private data scoped to the authenticated user.
 - Use original/licensed content and cite official sources for volatile rules and dates.
@@ -30,7 +30,7 @@ Evolve the existing ISSB Master Academy into Pakistan Aspirants Academy without 
 3. **Phase 2 — Brand/design system:** identity, responsive UI, accessible interaction and themes.
 4. **Phase 3 — Identity/security:** phone registration, protected guest boundaries, account lifecycle and admin controls.
 5. **Phase 4 — ISSB:** finish content, practice, psychology, communication, interview, biodata, study progress and admin workflows.
-6. **Phase 5 — CSS:** independent year-versioned syllabus and writing/test environment, after ISSB gates.
+6. **Phase 5 — CSS:** independent year-versioned syllabus and writing/test environment, after ISSB gates. See `docs/CSS_TRACK_ROADMAP.md`.
 7. **Phase 6 — National exams:** reusable but examination-specific templates.
 8. **Phase 7 — Knowledge library:** Pakistan/world knowledge, Islamic studies, science and sourced current affairs.
 9. **Phase 8 — Media/PDF:** rights-cleared media CMS, private document access and honest offline support.
@@ -40,8 +40,8 @@ Evolve the existing ISSB Master Academy into Pakistan Aspirants Academy without 
 
 ## Track progress (scope estimates)
 - ISSB: approximately 30% of the complete requested Academy scope.
-- CSS: approximately 5% (architecture and roadmap only).
+- CSS: approximately 5% (architecture and official-source-backed roadmap only).
 - These are planning estimates, not test-pass rates or release-readiness scores. Keep track percentages separate.
 
 ## Current release stance
-Latest branch CI is green and its Preview is READY. Preview builds are not production releases. Production database state for migration 0004 is unverified and must remain unchanged until the Production-scoped `DATABASE_URL` target mismatch is resolved, provider-backed rehearsal and backup/restore are evidenced, and explicit owner approval is recorded. See the migration, security, progress and release documents in this folder.
+Read-only query of the likely Production database's `public._migrations` ledger found 0001–0003 applied and 0004 pending. Exact mapping to Vercel's encrypted `DATABASE_URL` remains unproven. No automated backups were listed; a 12-hour PITR window is available, but restore was not tested. Provider-backed DDL rehearsal remains outstanding; no Production schema or learner data was changed. See `docs/DATABASE_MIGRATION_STATUS.md`, `docs/SECURITY_AUDIT.md`, `docs/DEVELOPMENT_PROGRESS.md` and `docs/RELEASE_CHECKLIST.md`.
