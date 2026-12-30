@@ -11,7 +11,7 @@ Evolve the existing ISSB Master Academy into Pakistan Aspirants Academy without 
 
 ## Architecture to preserve
 - React 19, TanStack Start/Router, TypeScript, Tailwind, Vite/Nitro.
-- Better Auth, server-side TanStack functions, PostgreSQL with isolated PGlite preview/development fallback.
+- Better Auth, server-side TanStack functions, PostgreSQL with isolated PGlite preview/development fallback. A PostgreSQL-only transaction-scoped identity helper now exists; learner call sites and provider-backed RLS verification remain pending.
 - Existing migrations 0001–0004, practice banks, course data, study plans, revision queue, current affairs, offline search and admin controls.
 - Shared account; ISSB and CSS are separate tracks. ISSB is active; CSS learner-facing implementation remains locked until ISSB release gates pass.
 - Vercel deployment and GitHub Actions CI.
@@ -39,7 +39,7 @@ Evolve the existing ISSB Master Academy into Pakistan Aspirants Academy without 
 12. **Phase 11 — Release:** functional, security, accessibility, mobile, performance and deployment verification.
 
 ## Track progress (scope estimates)
-- ISSB: approximately 30% of the complete requested Academy scope.
+- ISSB: approximately 31% of the complete requested Academy scope.
 - CSS: approximately 5% (architecture and official-source-backed roadmap only).
 - These are planning estimates, not test-pass rates or release-readiness scores. Keep track percentages separate.
 
