@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  runDatabaseTransaction,
+  runEmbeddedDatabaseTransaction,
   runEmbeddedUserTransaction,
   runUserTransaction,
   type EmbeddedTransactionHost,
@@ -29,6 +31,39 @@ function createPool(options: { failOn?: string } = {}) {
   };
   return { pool, calls, get releases() { return releases; } };
 }
+
+test("runs a non-identity transaction on one checked-out client and commits", async () => {
+  const mock = createPool();
+  const result = await runDatabaseTransaction(mock.pool, async (sql) => {
+    return sql.query<{ value: string }>("select $1::text as value", ["atomic"]);
+  });
+  assert.deepEqual(result, [{ value: "ok" }]);
+  assert.deepEqual(mock.calls.map((call) => call.sql), [
+    "CONNECT",
+    "BEGIN",
+    "select $1::text as value",
+    "COMMIT",
+  ]);
+  assert.equal(mock.releases, 1);
+});
+
+test("rolls back a non-identity transaction when audit work fails", async () => {
+  const mock = createPool();
+  await assert.rejects(
+    runDatabaseTransaction(mock.pool, async (sql) => {
+      await sql.query("update protected_rows set value = $1", ["changed"]);
+      throw new Error("audit insert failed");
+    }),
+    /audit insert failed/,
+  );
+  assert.deepEqual(mock.calls.map((call) => call.sql), [
+    "CONNECT",
+    "BEGIN",
+    "update protected_rows set value = $1",
+    "ROLLBACK",
+  ]);
+  assert.equal(mock.releases, 1);
+});
 
 test("uses one checked-out client for identity, tagged queries, parameterized queries and commit", async () => {
   const mock = createPool();
@@ -97,6 +132,25 @@ test("releases the client when BEGIN fails without attempting rollback", async (
   assert.equal(mock.releases, 1);
 });
 
+
+test("PGlite rolls back all writes in a non-identity transaction", async () => {
+  const { PGlite } = await import("@electric-sql/pglite");
+  const database = new PGlite();
+  try {
+    await database.exec("create table audit_atomicity (id integer primary key, value text not null)");
+    await assert.rejects(
+      runEmbeddedDatabaseTransaction(database as unknown as EmbeddedTransactionHost, async (sql) => {
+        await sql.query("insert into audit_atomicity (id, value) values ($1, $2)", [1, "change"]);
+        await sql.query("insert into audit_atomicity (id, value) values ($1, $2)", [1, "duplicate audit"]);
+      }),
+      /duplicate key value violates unique constraint/i,
+    );
+    const rows = await database.query("select id, value from audit_atomicity");
+    assert.deepEqual(rows.rows, []);
+  } finally {
+    await database.close();
+  }
+});
 
 test("PGlite binds app.user_id inside the embedded transaction and clears it after commit", async () => {
   const { PGlite } = await import("@electric-sql/pglite");
