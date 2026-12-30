@@ -73,3 +73,36 @@ test("username availability is authenticated and uniqueness races return a safe 
   assert.match(api, /if \(isProfileUsernameConflict\(error\)\)/);
   assert.match(migration0003, /create unique index if not exists profiles_username_lower_uidx on profiles \(lower\(username\)\)/);
 });
+
+
+const globalReadHandlers = ["checkUsernameAvailable"];
+const adminReadHandlers = ["adminOverview", "adminRecentAudit", "adminUpdateFeedback"];
+const ownerHandlers = ["adminSetUserStatus", "adminSetFeature", "adminAssignCourse", "adminSetEnrollmentStatus", "adminSetCourse", "adminApiStatus"];
+const classifiedHandlers = new Set([...learnerHandlers, ...globalReadHandlers, ...adminReadHandlers, ...ownerHandlers]);
+
+test("every exported centralized server function has an explicit access classification", () => {
+  const exportedHandlers = [...api.matchAll(/^export const (\\w+) = createServerFn/gm)].map((match) => match[1]);
+  assert.deepEqual(
+    [...exportedHandlers].sort(),
+    [...classifiedHandlers].sort(),
+    "update this classification whenever a centralized server function is added, removed or renamed",
+  );
+
+  for (const name of exportedHandlers) {
+    const block = exportedBlock(api, name);
+    assert.match(block, /\\.middleware\\(\\[authMiddleware\\]\\)/, `${name} must require verified authentication`);
+    if (learnerHandlers.includes(name)) {
+      assert.match(block, /withLearnerSql\\(context\\.userId,/, `${name} must use learner transaction context`);
+    } else if (globalReadHandlers.includes(name)) {
+      assert.match(block, /getSql\\(\\)/, `${name} must use the deliberately global uniqueness lookup`);
+    } else if (adminReadHandlers.includes(name)) {
+      const guard = block.search(/requireAdmin\\(context\\.userId\\)/);
+      const query = block.search(/getSql\\(\\)/);
+      assert.ok(guard !== -1 && (query === -1 || guard < query), `${name} must authorize admin access before database queries`);
+    } else if (ownerHandlers.includes(name)) {
+      const guard = block.search(/requireOwner\\(context\\.userId\\)/);
+      const query = block.search(/getSql\\(\\)/);
+      assert.ok(guard !== -1 && (query === -1 || guard < query), `${name} must authorize owner access before database queries`);
+    }
+  }
+});
