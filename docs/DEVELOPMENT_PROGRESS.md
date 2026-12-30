@@ -2,9 +2,12 @@
 
 **Last reviewed:** 2026-12-31  
 **Branch:** `issb/dual-track-redesign`  
-**Latest verified code:** Current Affairs sync retry-state integration test, commit `8c2062135e7b33760701e065e24084c797b04cc6`.
+**Latest verified code:** PostgreSQL transaction-scoped learner identity helper, commit `32636c20a840079978d014abd6fd1467b6a84021` (CI run `52828505323` PASS).
 
 ## Last verified
+- New PostgreSQL-only `withUserTransaction(verifiedUserId, work)` API uses one checked-out PoolClient, transaction-local `set_config('app.user_id', $1, true)`, and the same client for all callback queries. PGLite path fails closed; no learner call sites have been migrated yet.
+- New unit tests cover same-client execution, parameterized tagged/query forms, rollback, identity-setting failure, missing/blank identity, BEGIN failure and client release. CI run `52828505323` passed `npm test`, TypeScript typecheck, production build and PGlite asset check.
+- Vercel Preview status checks for code commit `32636c2` failed due account build-rate-limit (`upgradeToPro=build-rate-limit`); no new Preview was deployed and no Production deployment was attempted.
 - GitHub Actions run `52793034785` passed tests, TypeScript typecheck, production build and PGlite asset check for lease-fenced article and AI-summary writes.
 - GitHub Actions run `52793106740` passed stale-worker article/summary write-fencing tests, typecheck, production build and PGlite asset check.
 - GitHub Actions run `52821809608` passed sync retry-state tests, typecheck, production build and PGlite asset check.
@@ -32,16 +35,16 @@
 
 ## In progress / blocked
 - Migration 0004 production activation: BLOCKED pending exact Vercel-to-Prisma connection mapping, PITR recovery rehearsal, RLS/least-privilege design review, explicit owner approval and a controlled production change plan.
-- Database hardening: RLS is currently disabled; app isolation depends on server-side user-scoped queries. Do not enable RLS until transaction-scoped user identity context and per-table policies are implemented and tested. Plan: `docs/RLS_HARDENING_PLAN.md`.
+- Database hardening: RLS is currently disabled; app isolation depends on server-side user-scoped queries. The transaction-context foundation is implemented and unit-tested, but no learner call sites are migrated, no provider-backed connection-reuse/concurrency tests exist, and no per-table RLS policies are implemented. Do not enable RLS. Plan: `docs/RLS_HARDENING_PLAN.md` and `docs/DB_TRANSACTION_CONTEXT_ADR.md`.
 - Authenticated end-to-end browser and Android QA: NOT VERIFIED due preview SSO restriction.
 - Phone number required at registration: NOT IMPLEMENTED.
 - Complete CMS for courses/media/PDFs/exam templates: NOT IMPLEMENTED.
 - Production migration, feature-branch deployment and live learner-flow verification: NOT PERFORMED.
 
 ## Track progress (scope estimates)
-- ISSB: approximately 30% of the full requested Academy scope.
+- ISSB: approximately 31% of the full requested Academy scope.
 - CSS: approximately 5% (architecture and official-source-backed roadmap only); learner-facing CSS implementation remains locked until ISSB release gates pass.
-- These are planning estimates, not test-pass or release-readiness scores. Keep track percentages separate.
+- The 1-point increase reflects the new transaction-context foundation and passing CI; it is not a test-pass or release-readiness score. Keep track percentages separate.
 
 ## Next exact tasks
 1. [x] Finalise Study Plan rollback helper/UI CI and Preview verification.
