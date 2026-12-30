@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+const api = await readFile(new URL("../src/lib/issb/api.ts", import.meta.url), "utf8");
+const db = await readFile(new URL("../src/lib/db.ts", import.meta.url), "utf8");
+const transaction = await readFile(new URL("../src/lib/db-transaction.ts", import.meta.url), "utf8");
+
+const learnerHandlers = [
+  "saveProfile",
+  "saveAttempt",
+  "listAttempts",
+  "savePhysical",
+  "listPhysical",
+  "savePiq",
+  "getPiq",
+  "getStudyPlan",
+  "saveStudyPlan",
+  "listPlanCheckins",
+  "setPlanCheckin",
+  "listCourses",
+  "enrollCourse",
+  "listCourseProgress",
+  "setCourseLessonProgress",
+  "submitFeedback",
+  "listMyFeedback",
+  "getFeatureControls",
+  "reviewWithCoach",
+];
+
+function exportedBlock(source, name) {
+  const marker = `export const ${name} =`;
+  const start = source.indexOf(marker);
+  assert.notEqual(start, -1, `missing exported handler ${name}`);
+  const nextConst = source.indexOf("\nexport const ", start + marker.length);
+  const nextType = source.indexOf("\nexport type ", start + marker.length);
+  const candidates = [nextConst, nextType].filter((index) => index !== -1);
+  const end = candidates.length ? Math.min(...candidates) : source.length;
+  return source.slice(start, end);
+}
+
+test("learner-owned ISSB handlers use verified auth and transaction-bound SQL", () => {
+  for (const name of learnerHandlers) {
+    const block = exportedBlock(api, name);
+    assert.match(block, /\.middleware\(\[authMiddleware\]\)/, `${name} must require verified session middleware`);
+    assert.match(block, /withLearnerSql\(context\.userId,/, `${name} must use the verified user id transaction`);
+    assert.doesNotMatch(block, /\bgetSql\(\)/, `${name} must not escape to the shared pool`);
+    assert.doesNotMatch(block, /await assertActive\(context\.userId/, `${name} must run account/feature checks inside its transaction`);
+  }
+});
+
+test("learner SQL wrapper binds the verified identity and passes one transaction client", () => {
+  assert.match(db, /function withLearnerSql[\s\S]*?withUserTransaction\(verifiedUserId, async \(sql\)/);
+  assert.match(db.replace(/\s+/g, " "), /await assertActive\(verifiedUserId, featureKey, sql\)/);
+  assert.match(db, /export async function withUserTransaction/);
+});
+
+test("transaction helper uses transaction-local identity and its checked-out client", () => {
+  assert.match(transaction, /client\.query\("BEGIN"\)/);
+  assert.match(transaction, /set_config\('app\.user_id', \$1, true\)/);
+  assert.match(transaction, /createTransactionSql\(client\)/);
+  assert.match(transaction, /client\.query\("COMMIT"\)/);
+  assert.match(transaction, /client\.query\("ROLLBACK"\)/);
+  assert.match(transaction, /client\.release\(\)/);
+});
