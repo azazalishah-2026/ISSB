@@ -1,9 +1,9 @@
 {
   "installCommand": "npm ci --no-audit --no-fund",
-  "schedules": {
-    "current-affairs-daily": {
+  "crons": [
+    {
       "path": "/api/current-affairs",
       "schedule": "0 1 * * *"
     }
-  }
+  ]
 }
