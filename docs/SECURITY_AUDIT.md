@@ -22,5 +22,10 @@
 6. **Guest/dev identity configuration.** `VITE_AUTH_ENABLED=false` selects the no-auth demo path. Confirm the effective Production setting read-only before release; never assume source defaults prove deployed settings.
 7. **AI provider governance.** Coach uses server-only `XAI_API_KEY`, model `grok-4.5`, and a three-review daily DB quota. No provider key is required for offline search. Add provider configuration/retention disclosure, abuse limits and timeout handling before general AI rollout.
 
+## Read-only deployment configuration findings
+- Vercel Production environment inventory (decryption disabled) contains a sensitive `DATABASE_URL` scoped to Production, but its comment says it is a preview-only database connection. Do not infer the actual target from that comment; resolve the mismatch before any DB command.
+- Production-scoped entries exist for `BETTER_AUTH_SECRET`, `ISSB_OWNER_USER_IDS`, and `CRON_SECRET`; values were not retrieved.
+- No visible `CURRENT_AFFAIRS_SYNC_ENABLED`, `XAI_API_KEY`, or `VITE_AUTH_ENABLED` entry was returned. Source default is auth-on; verify again before release.
+
 ## Current disposition
 No secrets were read or exposed. No production environment settings, roles, database rows, storage permissions or sessions were changed. Production security and RLS remain unverified.
