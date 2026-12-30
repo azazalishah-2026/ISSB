@@ -104,3 +104,79 @@ test("migration 0004 creates its schema, preserves an owner lock and is re-runna
   assert.ok(syncColumns.rows.some((row) => row.column_name === "sync_date"));
   assert.ok(syncColumns.rows.some((row) => row.column_name === "started_at"));
 });
+
+
+test("full ordered migration chain preserves legacy learner records and leaves Current Affairs locked", async (t) => {
+  const db = new PGlite();
+  t.after(async () => db.close());
+
+  const migrationNames = [
+    "0001_auth.sql",
+    "0002_issb.sql",
+    "0003_academy_accounts_courses.sql",
+    "0004_current_affairs.sql",
+  ];
+  const sqlByName = new Map();
+  for (const name of migrationNames) {
+    sqlByName.set(name, await readFile(join(root, "migrations", name), "utf8"));
+  }
+
+  // Apply only to a fresh, isolated in-memory PostgreSQL engine. This does not
+  // connect to or mutate any configured provider database.
+  await db.exec(sqlByName.get("0001_auth.sql"));
+  await db.exec(sqlByName.get("0002_issb.sql"));
+
+  await db.exec(`
+    insert into "user" (id, name, email, "emailVerified")
+    values ('legacy-user-1', 'Legacy Learner', 'legacy@example.test', false);
+    insert into profiles (user_id, phone, username, full_name, city, service, role, recovery_hash)
+    values ('legacy-user-1', '03000000001', 'legacy_learner', 'Legacy Learner', 'Peshawar', 'Army', 'cadet', 'legacy-hash');
+    insert into attempts (user_id, kind, score, total, detail)
+    values ('legacy-user-1', 'verbal', 7, 10, 'pre-migration attempt');
+    insert into piq (user_id, payload)
+    values ('legacy-user-1', '{\"motivation\":\"serve with integrity\"}');
+  `);
+
+  await db.exec(sqlByName.get("0003_academy_accounts_courses.sql"));
+
+  // Simulate an owner-reviewed pre-existing lock: 0004 must not overwrite it.
+  await db.exec(`
+    insert into feature_controls (feature_key, enabled, lock_message, updated_by)
+    values ('current-affairs', false, 'Owner review still pending', 'owner-user');
+  `);
+  await db.exec(sqlByName.get("0004_current_affairs.sql"));
+
+  const profile = await db.query(
+    "select user_id, email, status from profiles where user_id = 'legacy-user-1'",
+  );
+  assert.deepEqual(profile.rows, [
+    { user_id: "legacy-user-1", email: "legacy@example.test", status: "active" },
+  ]);
+
+  const attempt = await db.query(
+    "select kind, score, total, detail from attempts where user_id = 'legacy-user-1'",
+  );
+  assert.deepEqual(attempt.rows, [
+    { kind: "verbal", score: 7, total: 10, detail: "pre-migration attempt" },
+  ]);
+
+  const piq = await db.query(
+    "select payload from piq where user_id = 'legacy-user-1'",
+  );
+  assert.equal(piq.rows[0]?.payload, '{"motivation":"serve with integrity"}');
+
+  const currentAffairsFlag = await db.query(
+    "select enabled, lock_message, updated_by from feature_controls where feature_key = 'current-affairs'",
+  );
+  assert.deepEqual(currentAffairsFlag.rows, [
+    { enabled: false, lock_message: "Owner review still pending", updated_by: "owner-user" },
+  ]);
+
+  const createdTables = await db.query(
+    "select table_name from information_schema.tables where table_schema = 'public' and table_name in ('current_affairs_articles', 'current_affairs_sync_runs') order by table_name",
+  );
+  assert.deepEqual(createdTables.rows.map((row) => row.table_name), [
+    "current_affairs_articles",
+    "current_affairs_sync_runs",
+  ]);
+});
