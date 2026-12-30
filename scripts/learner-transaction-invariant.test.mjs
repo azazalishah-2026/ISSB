@@ -101,7 +101,7 @@ test("every exported centralized server function has an explicit access classifi
       assert.ok(guard !== -1 && (query === -1 || guard < query), `${name} must authorize admin access before database queries`);
     } else if (ownerHandlers.includes(name)) {
       const guard = block.search(/requireOwner\(context\.userId\)/);
-      const query = block.search(/getSql\(\)/);
+      const query = block.search(/(?:getSql|withDatabaseTransaction)\s*\(/);
       assert.ok(guard !== -1 && (query === -1 || guard < query), `${name} must authorize owner access before database queries`);
     }
   }
