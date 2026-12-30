@@ -56,6 +56,38 @@ function createTransactionSql(client: TransactionClient): TransactionSql {
 }
 
 /**
+ * Run a multi-query database operation atomically without assigning a learner
+ * identity. Use for admin/owner mutations until their dedicated DB roles and
+ * policies are provisioned; this transaction is atomicity, not authorization.
+ */
+export async function runDatabaseTransaction<Result>(
+  pool: TransactionPool,
+  work: (sql: TransactionSql) => Promise<Result>,
+): Promise<Result> {
+  const client = await pool.connect();
+  let transactionStarted = false;
+  try {
+    await client.query("BEGIN");
+    transactionStarted = true;
+    const result = await work(createTransactionSql(client));
+    await client.query("COMMIT");
+    transactionStarted = false;
+    return result;
+  } catch (error) {
+    if (transactionStarted) {
+      try {
+        await client.query("ROLLBACK");
+      } catch {
+        // Preserve the original failure; release still runs in finally.
+      }
+    }
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+/**
  * Run learner-scoped work under a verified identity.
  * userId must come from server-side auth middleware, never request input.
  */
@@ -110,6 +142,16 @@ function assertVerifiedIdentity(userId: string): void {
   if (typeof userId !== "string" || userId.length === 0 || userId.trim().length === 0) {
     throw new Error("A verified user identity is required for this database transaction.");
   }
+}
+
+/**
+ * PGlite counterpart for atomic multi-query operations without learner identity.
+ */
+export async function runEmbeddedDatabaseTransaction<Result>(
+  database: EmbeddedTransactionHost,
+  work: (sql: TransactionSql) => Promise<Result>,
+): Promise<Result> {
+  return database.transaction((transaction) => work(createTransactionSql(transaction)));
 }
 
 export async function runEmbeddedUserTransaction<Result>(
