@@ -1,7 +1,7 @@
 # Security Audit — Source-Level Baseline
 
-**Date:** 2026-12-30  
-**Scope:** Static review of repository code and read-only deployment/database metadata. This is not a penetration test or production security certification.
+**Date:** 2026-12-31  
+**Scope:** Static review of repository code and read-only deployment/database metadata, plus a disposable provider-backed schema rehearsal. This is not a penetration test or production security certification.
 
 ## Positive controls found
 - Better Auth owns the app session; private server functions in `src/lib/issb/api.ts` use `authMiddleware`.
@@ -11,6 +11,7 @@
 - Production requires a configured stable `BETTER_AUTH_SECRET`; preview/dev fallback is separate.
 - Migration 0004 inserts Current Affairs disabled by default and preserves an existing owner-controlled flag.
 - Current Affairs sync is server-gated, checks a secret bearer token using timing-safe comparison, and has feed allowlisting and response bounds.
+- Current Affairs sync lease ownership is now checked under a row lock before feed article upserts and AI-summary writes; stale workers cannot persist after lease takeover.
 - No administrator password or provider API key is intentionally embedded in frontend source.
 
 ## Findings / required work
@@ -23,12 +24,13 @@
 7. **AI provider governance.** Coach uses server-only `XAI_API_KEY`, model `grok-4.5`, and a three-review daily DB quota. No provider key is required for offline search. Add provider configuration/retention disclosure, abuse limits and timeout handling before general AI rollout.
 
 ## Read-only deployment and database metadata
-- Vercel Production `DATABASE_URL` comment describes a direct connection to the ISSB Master Prisma Postgres production database; its secret value remains undecrypted. A matching-named Prisma project/database and production branch were found, but exact connection mapping is not proven from non-secret metadata.
+- Vercel Production `DATABASE_URL` comment describes a direct connection to the ISSB Master Prisma Postgres production database; its secret value remains undecrypted. Prisma has production-labelled connection-string entries, but exact credential mapping is not proven.
 - A read-only query against the likely Production database's `public._migrations` ledger found 0001, 0002 and 0003 applied, with 0004 absent/pending. Only migration filenames and timestamps were selected; no learner tables or learner rows were queried.
 - Prisma reports no automated backups for the candidate database, but a 12-hour PITR window is available. Restore was not attempted.
+- A disposable Prisma Postgres task database copied the candidate Production schema (no application rows); migration 0004 was applied twice and verified. The database was deleted after the rehearsal.
+- The rehearsal clone omitted the application's custom `_migrations` table, RLS policies and grants. It validates the additive schema and idempotence only; it is not a full permissions, data-preservation or recovery test.
 - Production variables `BETTER_AUTH_SECRET`, `ISSB_OWNER_USER_IDS`, and `CRON_SECRET` exist; values were not read.
 - No visible `CURRENT_AFFAIRS_SYNC_ENABLED`, `XAI_API_KEY`, or `VITE_AUTH_ENABLED` entry was returned. Source default is auth-on; verify again before release.
-- A temporary schema-only rehearsal database was created and removed without running DDL. The available SQL query action cannot apply schema migrations; provider-backed rehearsal remains outstanding.
 
 ## Current disposition
 No secrets were read or exposed. No Production environment settings, roles, schema, migration ledger, learner records, storage permissions or sessions were changed. Only migration metadata was read. Production security and RLS remain unverified.
