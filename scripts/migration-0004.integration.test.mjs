@@ -355,3 +355,60 @@ test("an expired sync worker cannot persist feed items or AI summaries after lea
   const saved = await db.query("select ai_summary from current_affairs_articles where id = $1", [articleId]);
   assert.equal(saved.rows[0].ai_summary, "Grounded test summary");
 });
+
+
+test("daily sync lease permits failed and partial retries but not active or completed reruns", async (t) => {
+  const db = new PGlite();
+  t.after(async () => db.close());
+
+  await db.exec(`
+    create table feature_controls (
+      feature_key text primary key,
+      enabled boolean not null default true,
+      lock_message text not null default '',
+      updated_by text not null default '',
+      updated_at timestamptz not null default now()
+    );
+  `);
+  await db.exec(migration);
+
+  const date = "2026-12-31";
+  const claim = () => db.query(
+    `insert into current_affairs_sync_runs (sync_date, status, started_at, error_message)
+     values ($1::date, 'running', now(), '')
+     on conflict (sync_date) do update
+       set status = 'running', started_at = now(), finished_at = null,
+           items_found = 0, items_saved = 0, ai_status = 'not_configured', error_message = ''
+       where current_affairs_sync_runs.status in ('failed', 'partial')
+          or (current_affairs_sync_runs.status = 'running'
+              and current_affairs_sync_runs.started_at < now() - interval '10 minutes')
+     returning sync_date::text as sync_date, started_at::text as started_at`,
+    [date],
+  );
+
+  const first = await claim();
+  assert.equal(first.rows.length, 1, "first daily sync should acquire the lease");
+  const activeDuplicate = await claim();
+  assert.equal(activeDuplicate.rows.length, 0, "an active running lease must block duplicate work");
+
+  await db.query(
+    "update current_affairs_sync_runs set status = 'failed', finished_at = now() where sync_date = $1::date",
+    [date],
+  );
+  const failedRetry = await claim();
+  assert.equal(failedRetry.rows.length, 1, "a failed daily sync must be retryable");
+
+  await db.query(
+    "update current_affairs_sync_runs set status = 'partial', finished_at = now() where sync_date = $1::date",
+    [date],
+  );
+  const partialRetry = await claim();
+  assert.equal(partialRetry.rows.length, 1, "a partial daily sync must be retryable");
+
+  await db.query(
+    "update current_affairs_sync_runs set status = 'completed', finished_at = now() where sync_date = $1::date",
+    [date],
+  );
+  const completedDuplicate = await claim();
+  assert.equal(completedDuplicate.rows.length, 0, "a completed daily sync must not be rerun automatically");
+});
