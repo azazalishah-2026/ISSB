@@ -141,7 +141,7 @@ test("science and ICT expansion has curated answers and primary references", () 
     [SCIENCE, "changes a gas into a liquid", "Condensation"],
     [SCIENCE, "filters blood and helps produce urine", "Kidneys"],
     [SCIENCE, "plant structures allow most gas exchange", "Stomata"],
-    [SCIENCE, "primary source of energy that drives most weather", "The Sun"],
+    [SCIENCE, "main source of energy that drives most weather", "The Sun"],
     [SCIENCE, "molten rock cools and solidifies", "Igneous"],
     [SCIENCE, "measure the relative humidity", "Hygrometer"],
     [SCIENCE, "controls the size of the pupil", "Iris"],
