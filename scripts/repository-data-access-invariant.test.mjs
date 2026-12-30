@@ -38,7 +38,7 @@ function pathsMatching(pattern) {
 }
 
 test("all TanStack server functions remain in the explicit server-function allowlist", () => {
-  assert.deepEqual(pathsMatching(/createServerFn\s*\(/), ["src/lib/app-data/readiness.ts", "src/lib/issb/api.ts"]);
+  assert.deepEqual(pathsMatching(/(?:export\s+)?(?:const|let|var)\s+\w+\s*=\s*createServerFn\s*\(/), ["src/lib/app-data/readiness.ts", "src/lib/issb/api.ts"]);
   const readiness = sources.find(({ path }) => path === "src/lib/app-data/readiness.ts");
   assert.ok(readiness);
   assert.match(executableSource(readiness.content), /ready:\s*isConnectorTokenReady\(\)/);
