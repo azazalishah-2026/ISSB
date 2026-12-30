@@ -51,7 +51,7 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 
 ## Important risks and required corrections
 
-1. **Transaction context is currently unused.** Every learner data handler must be migrated before any RLS policy is enabled.
+1. **First-wave transaction adoption is complete for 19 centralized learner handlers.** They now use `withLearnerSql(context.userId, ...)`, which binds identity and all queries to one PostgreSQL or PGlite transaction. This does not enable RLS; provider-backed PostgreSQL isolation tests and the remaining auth/admin paths are still gates.
 2. **Admin and learner data paths must remain distinct.** A learner's `app.user_id` context must never be used to authorize cross-account admin operations. Admin/owner operations need a separate least-privilege database identity and explicit authorization checks.
 3. **Auth identity lookup uses Better Auth's separate pool.** Do not force RLS onto `user`, `session`, `account` or `verification` tables until auth access is separately designed and tested.
 4. **Profile username check has a race.** Keep/verify a database unique constraint on normalized username and handle unique-violation responses; an application pre-check alone is not sufficient.
@@ -62,9 +62,10 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 ## Safe migration sequence
 
 - [ ] Add an automated source audit that enumerates exported server functions and flags SQL handlers lacking auth/role classification.
-- [ ] Convert one low-risk learner read/write pair to `withUserTransaction(context.userId, ...)`; do not mix ordinary `getSql()` queries into that operation.
-- [ ] Add provider-backed tests with synthetic users and pool size 1: user context reset, concurrent user isolation, rollback, release, and query-client affinity.
-- [ ] Migrate the remaining learner functions by data domain (profile, attempts/activity, PIQ/plans, courses/progress, feedback, coach quota).
+- [x] Migrate the centralized learner data domains (profile, attempts/activity, PIQ/plans, courses/progress, feedback, coach quota) to `withLearnerSql`; do not mix ordinary `getSql()` queries into a protected transaction.
+- [x] Add PGlite embedded tests for user-context reset after commit and concurrent synthetic-user identity isolation.
+- [ ] Add provider-backed PostgreSQL tests with synthetic users and pool size 1: user context reset, concurrent user isolation, rollback, release, and query-client affinity.
+- [ ] Review and migrate any other repository-level learner SQL routes discovered by the automated audit; `getMe`, public username lookup, admin/owner and Better Auth flows remain separately classified.
 - [ ] Design separate auth, learner, admin and owner DB roles; test every role against a synthetic database.
 - [ ] Add and test table-specific RLS policies only after all access paths are transaction-safe.
 - [ ] Rehearse the complete migration and rollback against a disposable provider database.
@@ -74,7 +75,8 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 
 - Static inventory: **complete for the centralized ISSB API file**.
 - Full repository-wide server-function discovery: **not yet independently automated**.
-- Learner transaction adoption: **not started**.
-- Provider-backed cross-user isolation tests: **pending**.
+- Learner transaction adoption: **first wave complete for 19 centralized learner handlers**; provider-backed PostgreSQL validation pending.
+- PGlite transaction reset/concurrency tests: **implemented; CI pending**.
+- Provider-backed PostgreSQL cross-user isolation tests: **pending**.
 - RLS policy implementation: **blocked by design gates**.
 - Production changes: **none**.
