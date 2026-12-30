@@ -575,7 +575,6 @@ export const reviewWithCoach = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator((input: { kind: string; text: string }) => input)
   .handler(async ({ context, data }) => {
-    await assertActive(context.userId, "coach");
     const text = (data.text || "").trim().slice(0, 3000);
     const kind = ["wat", "tat", "srt", "sct", "interview", "lecturette"].includes(data.kind) ? data.kind : "general";
     if (text.length < 12) return { ok: false as const, error: "Write a little more so the coach can review it." };
