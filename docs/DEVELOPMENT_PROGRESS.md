@@ -8,7 +8,7 @@
 - GitHub Actions run `52793034785` passed tests, TypeScript typecheck, production build and PGlite asset check for lease-fenced article and AI-summary writes.
 - GitHub Actions run `52793106740` passed stale-worker article/summary write-fencing tests, typecheck, production build and PGlite asset check.
 - GitHub Actions run `52821809608` passed sync retry-state tests, typecheck, production build and PGlite asset check.
-- Documentation CI runs `52821580026`, `52821628903`, `52821636913`, and `52821654036` passed.
+- Documentation CI runs `52821580026`, `52821628903`, `52821636913`, `52821654036`, `52822271113`, `52822277981`, `52822284585` and `52822291685` passed.
 - Current Affairs sync locks and checks the active lease row before article upserts and AI-summary writes; a worker whose lease was replaced cannot persist those changes.
 - Integration coverage verifies concurrent claim exclusivity, stale lease takeover, stale worker fencing, retry after failed/partial runs, blocking active duplicate runs and no automatic rerun after completion.
 - Study Plan rollback fix passed CI run `52780845412`; Preview reached READY: https://issb-master-academy-jujolafqs-azazalishah168-5300.vercel.app (Preview only; SSO remains enabled).
@@ -16,6 +16,8 @@
 - Provider-backed rehearsal: disposable schema-only Prisma Postgres clone, migration 0004 applied twice; 17 article columns, 8 sync columns, expected indexes and disabled feature flag verified. Temporary DB deleted and inventory confirms no task database remains.
 - Rehearsal did not include application rows, custom `_migrations` ledger, RLS policies or grants; it is not a full chain/data-preservation/permissions test.
 - Read-only Production role audit: effective role `prisma_application`, not superuser and not BYPASSRLS; member of `pg_read_all_data` and `pg_write_all_data`; SELECT/INSERT/UPDATE/DELETE privileges resolve true for all 20 public tables. RLS is disabled on all 20 tables; table owner is `prisma_migration`. No data rows were queried.
+- Production auth configuration metadata: `DATABASE_URL`, `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` are present; `VITE_AUTH_ENABLED` is absent from the complete visible Production env inventory. Source defaults auth on. This is configuration evidence, not an authenticated live sign-in test.
+- Latest Production deployment is READY on `main`, commit `dc196b56` (deployment `dpl_5SiRXNkyCjrdNiQ83eguzugKg9Ar`). Last 24 hours had no Vercel runtime error groups. Errors from older deployments were last seen on 2026-12-29.
 - Recovery runbook created at `docs/DATABASE_RECOVERY_RUNBOOK.md`; no restore has been executed. No automated backups listed; PITR window is 12 hours.
 - Exact Vercel `DATABASE_URL` credential-to-Prisma connection mapping remains unproven. Secret values were not retrieved.
 - No Production schema, migration ledger, learner data, environment settings or feature flags were changed. Authenticated browser and Android QA are not claimed.
@@ -28,11 +30,11 @@
 
 ## In progress / blocked
 - Migration 0004 production activation: BLOCKED pending exact Vercel-to-Prisma connection mapping, PITR recovery rehearsal, RLS/least-privilege design review, explicit owner approval and a controlled production change plan.
-- Database hardening: RLS is currently disabled; app isolation depends on server-side user-scoped queries. Do not enable RLS until transaction-scoped user identity context and policies are implemented and tested.
+- Database hardening: RLS is currently disabled; app isolation depends on server-side user-scoped queries. Do not enable RLS until transaction-scoped user identity context and per-table policies are implemented and tested. Plan: `docs/RLS_HARDENING_PLAN.md`.
+- Authenticated end-to-end browser and Android QA: NOT VERIFIED due preview SSO restriction.
 - Phone number required at registration: NOT IMPLEMENTED.
 - Complete CMS for courses/media/PDFs/exam templates: NOT IMPLEMENTED.
-- Authenticated end-to-end browser and Android QA: NOT VERIFIED due preview SSO restriction.
-- Production migration, Production deployment and live learner-flow verification: NOT PERFORMED.
+- Production migration, feature-branch deployment and live learner-flow verification: NOT PERFORMED.
 
 ## Track progress (scope estimates)
 - ISSB: approximately 30% of the full requested Academy scope.
@@ -44,7 +46,8 @@
 2. [x] Add and pass Current Affairs lease concurrency, stale-worker fencing and retry-state tests (runs `52781394137`, `52793106740`, `52821809608` PASS).
 3. [x] Rehearse migration 0004 twice on a disposable provider-backed clone of the 0003 schema; verify disabled flag and delete the rehearsal database.
 4. [x] Read-only inspect Production application role attributes, memberships, table privileges and RLS flags.
-5. [ ] Resolve exact Vercel Production database connection mapping without decrypting or exposing credentials.
-6. [ ] Exercise PITR recovery on a non-production dataset without real learner data; review RLS/least-privilege hardening architecture.
-7. [ ] Continue ISSB authenticated/mobile QA and question/source audit.
-8. [ ] Maintain CSS versioned syllabus roadmap without starting learner-facing CSS implementation before the ISSB gate.
+5. [x] Review Production auth configuration metadata and recent runtime error groups.
+6. [ ] Resolve exact Vercel Production database connection mapping without decrypting or exposing credentials.
+7. [ ] Exercise PITR recovery on a non-production dataset without real learner data; implement and test RLS/least-privilege architecture.
+8. [ ] Continue ISSB authenticated/mobile QA and question/source audit.
+9. [ ] Maintain CSS versioned syllabus roadmap without starting learner-facing CSS implementation before the ISSB gate.
