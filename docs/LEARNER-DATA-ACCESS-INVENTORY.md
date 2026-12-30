@@ -65,7 +65,7 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 - [x] Migrate the centralized learner data domains (profile, attempts/activity, PIQ/plans, courses/progress, feedback, coach quota) to `withLearnerSql`; do not mix ordinary `getSql()` queries into a protected transaction.
 - [x] Add PGlite embedded tests for user-context reset after commit and concurrent synthetic-user identity isolation.
 - [ ] Add provider-backed PostgreSQL tests with synthetic users and pool size 1: user context reset, concurrent user isolation, rollback, release, and query-client affinity.
-- [ ] Review and migrate any other repository-level learner SQL routes discovered by the automated audit; `getMe`, public username lookup, admin/owner and Better Auth flows remain separately classified.
+- [ ] Review and migrate any other repository-level learner SQL routes discovered by the automated audit; `getMe`'s Better Auth identity lookup, admin/owner and Better Auth flows remain separately classified; username availability is now session-authenticated.
 - [ ] Design separate auth, learner, admin and owner DB roles; test every role against a synthetic database.
 - [ ] Add and test table-specific RLS policies only after all access paths are transaction-safe.
 - [ ] Rehearse the complete migration and rollback against a disposable provider database.
@@ -76,7 +76,7 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 - Static inventory: **complete for the centralized ISSB API file (20 learner handlers migrated to the transaction wrapper; public/admin/auth flows separately classified)**.
 - Full repository-wide server-function discovery: **not yet independently automated**.
 - Learner transaction adoption: **first wave complete for 20 centralized learner handlers**; provider-backed PostgreSQL validation pending.
-- PGlite transaction reset/concurrency tests: **implemented; CI pending**.
+- PGlite transaction reset, concurrent learner identity and case-insensitive username uniqueness tests: **implemented; latest CI `52841958446` PASS**.
 - Provider-backed PostgreSQL cross-user isolation tests: **pending**.
 - RLS policy implementation: **blocked by design gates**.
 - Production changes: **none**.
