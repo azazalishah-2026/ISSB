@@ -47,7 +47,7 @@ test("all TanStack server functions remain in the explicit server-function allow
 
 test("all direct application SQL pool access is confined to reviewed server modules", () => {
   assert.deepEqual(
-    pathsMatching(/\bgetSql\s*\(|\bwithUserTransaction\s*\(/),
+    pathsMatching(/\bgetSql\s*\(|\bwithUserTransaction\s*\(|\bwithDatabaseTransaction\s*\()/,
     ["src/lib/current-affairs.server.ts", "src/lib/db.ts", "src/lib/issb/api.ts"],
   );
 });
@@ -60,6 +60,13 @@ test("all direct node-postgres Pool construction is confined to the DB adapter a
   assert.deepEqual(
     pathsMatching(/new\s+Pool\s*\(/),
     ["src/lib/auth/server.ts", "src/lib/db.ts"],
+  );
+});
+
+test("Current Affairs sync can only be invoked by its cron-gated route", () => {
+  assert.deepEqual(
+    pathsMatching(/\\bsyncCurrentAffairs\\s*\\(/),
+    ["src/lib/current-affairs.server.ts", "src/routes/api/current-affairs.ts"],
   );
 });
 
