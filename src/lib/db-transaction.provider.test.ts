@@ -57,13 +57,13 @@ test("provider PostgreSQL enforces transaction-local learner isolation, reuse, c
 
     const readOwnedRows = (pool: TransactionPool, userId: string) =>
       runUserTransaction(pool, userId, async (sql) => {
-        const identity = await sql.query<{ user_id: string }>(
-          "select current_setting('app.user_id', true) as user_id",
+        const identity = await sql.query<{ user_id: string; backend_pid: number }>(
+          "select current_setting('app.user_id', true) as user_id, pg_backend_pid() as backend_pid",
         );
         const rows = await sql<{ user_id: string; note: string }>`
           select user_id, note from learner_records order by user_id
         `;
-        return { identity: identity[0]?.user_id, rows };
+        return { identity: identity[0]?.user_id, backendPid: identity[0]?.backend_pid, rows };
       });
 
     const first = await readOwnedRows(one, "learner-a");
@@ -74,9 +74,10 @@ test("provider PostgreSQL enforces transaction-local learner isolation, reuse, c
     assert.equal(second.identity, "learner-b");
     assert.deepEqual(second.rows.map((row) => row.user_id), ["learner-b"]);
 
-    const outsideTransaction = await singleConnectionPool.query<{ user_id: string | null }>(
-      "select current_setting('app.user_id', true) as user_id",
+    const outsideTransaction = await singleConnectionPool.query<{ user_id: string | null; backend_pid: number }>(
+      "select current_setting('app.user_id', true) as user_id, pg_backend_pid() as backend_pid",
     );
+    assert.equal(outsideTransaction.rows[0]?.backend_pid, second.backendPid, "pool size 1 must reuse the same backend connection");
     assert.ok(
       outsideTransaction.rows[0]?.user_id == null || outsideTransaction.rows[0]?.user_id === "",
       "transaction-local identity must be cleared before the pooled connection is reused",
