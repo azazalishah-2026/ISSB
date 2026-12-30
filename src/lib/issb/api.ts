@@ -3,6 +3,7 @@ import { getSql, dbSource, withUserTransaction, type Sql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
 import { isConfiguredAdmin, isConfiguredOwner } from "@/lib/issb/admin";
 import { validPassword, validUsername } from "@/lib/issb/validation";
+import { isProfileUsernameConflict } from "./username-constraint";
 import { logicalPlanDayNumber, storedPlanDayNumber } from "@/data/plans";
 
 function asText(value: unknown): string {
@@ -109,6 +110,7 @@ export const getMe = createServerFn({ method: "GET" })
   });
 
 export const checkUsernameAvailable = createServerFn({ method: "GET" })
+  .middleware([authMiddleware])
   .validator((input: { username: string }) => input)
   .handler(async ({ data }) => {
     const username = validUsername(data.username || "");
@@ -132,27 +134,34 @@ export const saveProfile = createServerFn({ method: "POST" })
     const current = await identity(context.userId);
     if (!current?.email) throw new Error("Your sign-in email could not be loaded. Please sign in again.");
     const role = isConfiguredOwner(context.userId) ? "owner" : isConfiguredAdmin(context.userId) ? "admin" : "cadet";
-    return withLearnerSql(context.userId, undefined, async (sql) => {
-      const existing = await sql<{ user_id: string }>`select user_id from profiles where user_id = ${context.userId}`;
-      const clash = await sql<{ user_id: string }>`
-        select user_id from profiles where lower(username) = lower(${username}) and user_id <> ${context.userId} limit 1
-      `;
-      if (clash.length) throw new Error("This username is already in use. Choose another one.");
-      if (!existing.length) {
-        await sql`
-          insert into profiles (user_id, email, username, full_name, city, service, role, status)
-          values (${context.userId}, ${current.email.toLowerCase()}, ${username}, ${fullName}, ${city}, ${service}, ${role}, 'active')
+    try {
+      return await withLearnerSql(context.userId, undefined, async (sql) => {
+        const existing = await sql<{ user_id: string }>`select user_id from profiles where user_id = ${context.userId}`;
+        const clash = await sql<{ user_id: string }>`
+          select user_id from profiles where lower(username) = lower(${username}) and user_id <> ${context.userId} limit 1
         `;
-      } else {
-        await sql`
-          update profiles
-          set email = ${current.email.toLowerCase()}, username = ${username}, full_name = ${fullName},
-              city = ${city}, service = ${service}, role = ${role}, updated_at = now()
-          where user_id = ${context.userId}
-        `;
+        if (clash.length) throw new Error("This username is already in use. Choose another one.");
+        if (!existing.length) {
+          await sql`
+            insert into profiles (user_id, email, username, full_name, city, service, role, status)
+            values (${context.userId}, ${current.email.toLowerCase()}, ${username}, ${fullName}, ${city}, ${service}, ${role}, 'active')
+          `;
+        } else {
+          await sql`
+            update profiles
+            set email = ${current.email.toLowerCase()}, username = ${username}, full_name = ${fullName},
+                city = ${city}, service = ${service}, role = ${role}, updated_at = now()
+            where user_id = ${context.userId}
+          `;
+        }
+        return { ok: true as const, role };
+      });
+    } catch (error) {
+      if (isProfileUsernameConflict(error)) {
+        throw new Error("This username is already in use. Choose another one.");
       }
-      return { ok: true as const, role };
-    });
+      throw error;
+    }
   });
 
 const KIND_OK = new Set(["verbal", "nonverbal", "gk", "english", "maths", "science", "ict", "wat", "tat", "srt", "sct", "interview", "lecturette", "gpe", "mock"]);
