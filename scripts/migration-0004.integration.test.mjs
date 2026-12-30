@@ -180,3 +180,75 @@ test("full ordered migration chain preserves legacy learner records and leaves C
     "current_affairs_sync_runs",
   ]);
 });
+
+
+test("Current Affairs sync lease admits one claimant and fences off an expired worker", async (t) => {
+  const db = new PGlite();
+  t.after(async () => db.close());
+
+  await db.exec(`
+    create table feature_controls (
+      feature_key text primary key,
+      enabled boolean not null default true,
+      lock_message text not null default '',
+      updated_by text not null default '',
+      updated_at timestamptz not null default now()
+    );
+  `);
+  await db.exec(migration);
+
+  const claimSql = `
+    insert into current_affairs_sync_runs (sync_date, status, started_at, error_message)
+    values ('2026-12-30'::date, 'running', now(), '')
+    on conflict (sync_date) do update
+      set status = 'running', started_at = now(), finished_at = null,
+          items_found = 0, items_saved = 0, ai_status = 'not_configured', error_message = ''
+      where current_affairs_sync_runs.status in ('failed', 'partial')
+         or (current_affairs_sync_runs.status = 'running'
+             and current_affairs_sync_runs.started_at < now() - interval '10 minutes')
+    returning sync_date::text as sync_date, started_at::text as started_at
+  `;
+
+  const concurrentClaims = await Promise.all([
+    db.query(claimSql),
+    db.query(claimSql),
+  ]);
+  assert.equal(
+    concurrentClaims.filter((result) => result.rows.length === 1).length,
+    1,
+    "only one concurrent request should acquire the daily lease",
+  );
+  const originalClaim = concurrentClaims.find((result) => result.rows.length === 1)!.rows[0] as {
+    sync_date: string;
+    started_at: string;
+  };
+
+  await db.query(
+    "update current_affairs_sync_runs set started_at = now() - interval '11 minutes' where sync_date = '2026-12-30'::date",
+  );
+  const takeover = await db.query(claimSql);
+  assert.equal(takeover.rows.length, 1, "a stale lease should be recoverable");
+  const replacementClaim = takeover.rows[0] as { sync_date: string; started_at: string };
+
+  const staleFinish = await db.query(
+    `update current_affairs_sync_runs
+        set status = 'completed', finished_at = now()
+      where sync_date = $1::date and started_at = $2::timestamptz and status = 'running'
+      returning sync_date`,
+    [originalClaim.sync_date, originalClaim.started_at],
+  );
+  assert.equal(staleFinish.rows.length, 0, "an expired worker must not finish a replacement lease");
+
+  const currentFinish = await db.query(
+    `update current_affairs_sync_runs
+        set status = 'completed', finished_at = now()
+      where sync_date = $1::date and started_at = $2::timestamptz and status = 'running'
+      returning sync_date`,
+    [replacementClaim.sync_date, replacementClaim.started_at],
+  );
+  assert.equal(currentFinish.rows.length, 1);
+  const ledger = await db.query(
+    "select status from current_affairs_sync_runs where sync_date = '2026-12-30'::date",
+  );
+  assert.equal(ledger.rows[0]?.status, "completed");
+});
