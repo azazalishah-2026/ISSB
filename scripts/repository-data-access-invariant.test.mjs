@@ -37,7 +37,7 @@ function pathsMatching(pattern) {
     .sort();
 }
 
-test("all TanStack server functions remain in the centrally classified ISSB API", () => {
+test("all TanStack server functions remain in the explicit server-function allowlist", () => {
   assert.deepEqual(pathsMatching(/createServerFn\s*\(/), ["src/lib/app-data/readiness.ts", "src/lib/issb/api.ts"]);
   const readiness = sources.find(({ path }) => path === "src/lib/app-data/readiness.ts");
   assert.ok(readiness);
@@ -50,6 +50,10 @@ test("all direct application SQL pool access is confined to reviewed server modu
     pathsMatching(/\bgetSql\s*\(|\bwithUserTransaction\s*\(/),
     ["src/lib/current-affairs.server.ts", "src/lib/db.ts", "src/lib/issb/api.ts"],
   );
+});
+
+test("all embedded PostgreSQL access remains confined to the DB adapter and Better Auth", () => {
+  assert.deepEqual(pathsMatching(/\\bgetPglite\\s*\\(/), ["src/lib/auth/server.ts", "src/lib/db.ts"]);
 });
 
 test("all direct node-postgres Pool construction is confined to the DB adapter and Better Auth", () => {
