@@ -27,6 +27,8 @@
 
 ## Security and identity
 - [x] Source-level private server-function middleware guard in CI.
+- [x] Six admin/owner business mutations and their audit rows now share an atomic transaction; mocked-Pool and PGlite rollback tests passed in CI run `52855352955`.
+- [x] Dedicated Better Auth DB URL precedence/fallback and fail-closed split-database configuration tests passed in CI run `52855352955`.
 - [x] Main learner-data functions reviewed for verified-user scoping.
 - [x] Current Affairs stale-worker article and AI-summary write fencing covered by integration tests.
 - [x] Current Affairs cron GET/POST authorization-order static regression tests; CI run `52845687185` PASS.
