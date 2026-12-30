@@ -7,6 +7,7 @@ const db = await readFile(new URL("../src/lib/db.ts", import.meta.url), "utf8");
 const transaction = await readFile(new URL("../src/lib/db-transaction.ts", import.meta.url), "utf8");
 
 const learnerHandlers = [
+  "getMe",
   "saveProfile",
   "saveAttempt",
   "listAttempts",
