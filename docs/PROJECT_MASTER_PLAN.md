@@ -4,7 +4,7 @@
 **Active branch:** `issb/dual-track-redesign`  
 **Latest completed feature change:** Study Plan concurrent rollback fix, commit `2a4ae1811c17ae93534b7a5c34f4117cb106f7e9`  
 **CI for feature commit:** run `52780845412` — PASS  
-**Preview status:** latest feature deployment was BUILDING at last check; do not call it READY until rechecked.
+**Preview status:** Study Plan feature deployment for commit `2a4ae18` reached READY: https://issb-master-academy-jujolafqs-azazalishah168-5300.vercel.app (Preview only; not Production).
 
 ## Product direction
 Evolve the existing ISSB Master Academy into Pakistan Aspirants Academy without replacing its React/TanStack/TypeScript architecture or discarding learner data. Tagline: **Prepare Better. Perform Better. Achieve More.**
