@@ -22,7 +22,8 @@
 - [x] Implement PostgreSQL transaction-bound SQL helper using one checked-out `PoolClient` and PGlite transaction support; tests cover identity setup, same-client queries, rollback/release and PGlite identity reset/concurrency.
 - [ ] Automate repository-wide server-function discovery; current inventory covers centralized ISSB API, not every possible route/helper.
 - [x] Add PGlite tests proving transaction-local identity resets after commit and concurrent synthetic learners retain separate contexts; CI run `52839959918` PASS.
-- [ ] Prove transaction-local identity reset on connection reuse and concurrent-user isolation against provider-backed PostgreSQL.
+- [x] Implement opt-in provider PostgreSQL test harness for pool-size-one connection reuse/reset, rollback, RLS filtering and concurrent synthetic users; CI run `52844619633` passes, with the provider test explicitly skipped when no isolated DB URL is configured.
+- [ ] Execute that harness against a disposable provider PostgreSQL database using a non-superuser, non-`BYPASSRLS` role; no test URL is currently available and Production must not be used.
 - [x] Migrate 20 centralized learner handlers across profile, practice, activity, PIQ, plans, course progress, feedback and coach quota to transaction-bound SQL; retain explicit ownership predicates.
 - [ ] Automate full repository-wide SQL/server-function discovery and review routes outside the centralized API.
 - [ ] Separate auth, learner, admin and owner database roles; test every role against a synthetic database.
