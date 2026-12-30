@@ -92,3 +92,34 @@ export async function runUserTransaction<Result>(
     client.release();
   }
 }
+
+/**
+ * Embedded PostgreSQL transaction host (PGlite).
+ *
+ * PGlite owns BEGIN/COMMIT/ROLLBACK; this adapter still binds identity and
+ * every callback query to the same transaction object. It is intentionally
+ * separate from the node-postgres PoolClient path.
+ */
+export interface EmbeddedTransactionHost {
+  transaction<Result>(
+    work: (transaction: TransactionClient) => Promise<Result>,
+  ): Promise<Result>;
+}
+
+function assertVerifiedIdentity(userId: string): void {
+  if (typeof userId !== "string" || userId.length === 0 || userId.trim().length === 0) {
+    throw new Error("A verified user identity is required for this database transaction.");
+  }
+}
+
+export async function runEmbeddedUserTransaction<Result>(
+  database: EmbeddedTransactionHost,
+  userId: string,
+  work: (sql: TransactionSql) => Promise<Result>,
+): Promise<Result> {
+  assertVerifiedIdentity(userId);
+  return database.transaction(async (transaction) => {
+    await transaction.query("SELECT set_config('app.user_id', $1, true)", [userId]);
+    return work(createTransactionSql(transaction));
+  });
+}
