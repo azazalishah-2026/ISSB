@@ -1,5 +1,5 @@
 import { pendingMigrations } from "../../scripts/migration-plan.mjs";
-import { runEmbeddedUserTransaction, runUserTransaction, type EmbeddedTransactionHost, type TransactionPool, type TransactionSql } from "./db-transaction";
+import { runEmbeddedDatabaseTransaction, runEmbeddedUserTransaction, runDatabaseTransaction, runUserTransaction, type EmbeddedTransactionHost, type TransactionPool, type TransactionSql } from "./db-transaction";
 
 /** Which database backend is active. */
 export type DbSource = "postgres" | "pglite";
@@ -226,6 +226,34 @@ export async function withUserTransaction<Result>(
   return runEmbeddedUserTransaction(
     embedded as unknown as EmbeddedTransactionHost,
     verifiedUserId,
+    work as (sql: TransactionSql) => Promise<Result>,
+  );
+}
+
+/**
+ * Execute an atomic multi-query operation without assigning learner identity.
+ * Authorization must be completed by the caller before entering this helper.
+ * This provides atomicity, not cross-account authorization or an RLS boundary.
+ */
+export async function withDatabaseTransaction<Result>(
+  work: (sql: Sql) => Promise<Result>,
+): Promise<Result> {
+  if (typeof window !== "undefined") {
+    throw new Error("withDatabaseTransaction() is server-only.");
+  }
+  if (dbSource === "postgres") {
+    await createPostgresSql();
+    const pool = globalRef.__pgPool__;
+    if (!pool) throw new Error("PostgreSQL pool failed to initialize.");
+    return runDatabaseTransaction(
+      pool as unknown as TransactionPool,
+      work as (sql: TransactionSql) => Promise<Result>,
+    );
+  }
+
+  const embedded = await getPglite();
+  return runEmbeddedDatabaseTransaction(
+    embedded as unknown as EmbeddedTransactionHost,
     work as (sql: TransactionSql) => Promise<Result>,
   );
 }
