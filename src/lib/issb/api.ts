@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getSql, dbSource, withUserTransaction, type Sql } from "@/lib/db";
+import { getSql, dbSource, withDatabaseTransaction, withUserTransaction, type Sql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
 import { isConfiguredAdmin, isConfiguredOwner } from "@/lib/issb/admin";
 import { validPassword, validUsername } from "@/lib/issb/validation";
@@ -448,17 +448,18 @@ export const adminSetUserStatus = createServerFn({ method: "POST" })
     await requireOwner(context.userId);
     const username = validUsername(data.username || "");
     if (!username) throw new Error("Enter a valid username.");
-    const sql = await getSql();
-    const targetRows = await sql<{ user_id: string; email: string }>`
-      select p.user_id, u.email from profiles p join "user" u on u.id = p.user_id where lower(p.username) = lower(${username}) limit 1
-    `;
-    const target = targetRows[0];
-    if (!target) throw new Error("User not found.");
-    if (target.user_id === context.userId || isConfiguredOwner(target.user_id)) throw new Error("The owner account cannot be suspended from this console.");
-    const reason = (data.reason || "").trim().slice(0, 240);
-    await sql`update profiles set status = ${data.suspended ? "suspended" : "active"}, suspended_at = ${data.suspended ? new Date().toISOString() : null}, suspension_reason = ${reason}, updated_at = now() where user_id = ${target.user_id}`;
-    await sql`insert into admin_audit_log (actor_user_id, action, target_user_id, details) values (${context.userId}, ${data.suspended ? "suspend-user" : "restore-user"}, ${target.user_id}, ${reason})`;
-    return { ok: true as const };
+    return withDatabaseTransaction(async (sql) => {
+      const targetRows = await sql<{ user_id: string; email: string }>`
+        select p.user_id, u.email from profiles p join "user" u on u.id = p.user_id where lower(p.username) = lower(${username}) limit 1
+      `;
+      const target = targetRows[0];
+      if (!target) throw new Error("User not found.");
+      if (target.user_id === context.userId || isConfiguredOwner(target.user_id)) throw new Error("The owner account cannot be suspended from this console.");
+      const reason = (data.reason || "").trim().slice(0, 240);
+      await sql`update profiles set status = ${data.suspended ? "suspended" : "active"}, suspended_at = ${data.suspended ? new Date().toISOString() : null}, suspension_reason = ${reason}, updated_at = now() where user_id = ${target.user_id}`;
+      await sql`insert into admin_audit_log (actor_user_id, action, target_user_id, details) values (${context.userId}, ${data.suspended ? "suspend-user" : "restore-user"}, ${target.user_id}, ${reason})`;
+      return { ok: true as const };
+    });
   });
 
 export const adminSetFeature = createServerFn({ method: "POST" })
@@ -470,12 +471,13 @@ export const adminSetFeature = createServerFn({ method: "POST" })
     const allowedKeys = new Set(["practice", "courses", "learn", "plans", "coach", "progress", "piq", "activity-log", "api-center", "feedback"]);
     if (!allowedKeys.has(key)) throw new Error("Choose a supported section.");
     const message = (data.message || "").trim().slice(0, 200);
-    const sql = await getSql();
-    await sql`insert into feature_controls (feature_key, enabled, lock_message, updated_by, updated_at)
-      values (${key}, ${data.enabled}, ${message}, ${context.userId}, now())
-      on conflict (feature_key) do update set enabled = ${data.enabled}, lock_message = ${message}, updated_by = ${context.userId}, updated_at = now()`;
-    await sql`insert into admin_audit_log (actor_user_id, action, details) values (${context.userId}, 'feature-control', ${key + ":" + String(data.enabled)})`;
-    return { ok: true as const };
+    return withDatabaseTransaction(async (sql) => {
+      await sql`insert into feature_controls (feature_key, enabled, lock_message, updated_by, updated_at)
+        values (${key}, ${data.enabled}, ${message}, ${context.userId}, now())
+        on conflict (feature_key) do update set enabled = ${data.enabled}, lock_message = ${message}, updated_by = ${context.userId}, updated_at = now()`;
+      await sql`insert into admin_audit_log (actor_user_id, action, details) values (${context.userId}, 'feature-control', ${key + ":" + String(data.enabled)})`;
+      return { ok: true as const };
+    });
   });
 
 export const adminAssignCourse = createServerFn({ method: "POST" })
@@ -485,17 +487,18 @@ export const adminAssignCourse = createServerFn({ method: "POST" })
     await requireOwner(context.userId);
     const username = validUsername(data.username || "");
     if (!username) throw new Error("Enter a valid username.");
-    const sql = await getSql();
-    const users = await sql<{ user_id: string; status: string }>`select user_id, status from profiles where lower(username) = lower(${username}) limit 1`;
-    const courses = await sql<{ id: number }>`select id from courses where slug = ${data.slug} and is_published = true limit 1`;
-    if (!users[0] || !courses[0]) throw new Error("User or published course was not found.");
-    if (users[0].status === "suspended") throw new Error("Restore the learner account before assigning a course.");
-    const note = (data.note || "").trim().slice(0, 200);
-    await sql`insert into course_enrollments (course_id, user_id, status, assigned_by, note)
-      values (${courses[0].id}, ${users[0].user_id}, 'active', ${context.userId}, ${note})
-      on conflict (course_id, user_id) do update set status = 'active', assigned_by = ${context.userId}, note = ${note}, updated_at = now()`;
-    await sql`insert into admin_audit_log (actor_user_id, action, target_user_id, details) values (${context.userId}, 'assign-course', ${users[0].user_id}, ${data.slug})`;
-    return { ok: true as const };
+    return withDatabaseTransaction(async (sql) => {
+      const users = await sql<{ user_id: string; status: string }>`select user_id, status from profiles where lower(username) = lower(${username}) limit 1`;
+      const courses = await sql<{ id: number }>`select id from courses where slug = ${data.slug} and is_published = true limit 1`;
+      if (!users[0] || !courses[0]) throw new Error("User or published course was not found.");
+      if (users[0].status === "suspended") throw new Error("Restore the learner account before assigning a course.");
+      const note = (data.note || "").trim().slice(0, 200);
+      await sql`insert into course_enrollments (course_id, user_id, status, assigned_by, note)
+        values (${courses[0].id}, ${users[0].user_id}, 'active', ${context.userId}, ${note})
+        on conflict (course_id, user_id) do update set status = 'active', assigned_by = ${context.userId}, note = ${note}, updated_at = now()`;
+      await sql`insert into admin_audit_log (actor_user_id, action, target_user_id, details) values (${context.userId}, 'assign-course', ${users[0].user_id}, ${data.slug})`;
+      return { ok: true as const };
+    });
   });
 
 export const adminSetEnrollmentStatus = createServerFn({ method: "POST" })
@@ -505,20 +508,21 @@ export const adminSetEnrollmentStatus = createServerFn({ method: "POST" })
     await requireOwner(context.userId);
     const username = validUsername(data.username || "");
     const slug = (data.slug || "").trim().toLowerCase();
-    const sql = await getSql();
-    const users = await sql<{ user_id: string; email: string }>`
-      select p.user_id, u.email from profiles p join "user" u on u.id = p.user_id
-      where lower(p.username) = lower(${username}) limit 1
-    `;
-    const courses = await sql<{ id: number }>`select id from courses where slug = ${slug} limit 1`;
-    if (!users[0] || !courses[0]) throw new Error("User or course not found.");
-    if (isConfiguredOwner(users[0].user_id)) throw new Error("Owner course access cannot be changed from this console.");
-    const status = data.active ? "active" : "revoked";
-    await sql`update course_enrollments set status = ${status}, updated_at = now()
-      where user_id = ${users[0].user_id} and course_id = ${courses[0].id}`;
-    await sql`insert into admin_audit_log (actor_user_id, action, target_user_id, details)
-      values (${context.userId}, ${data.active ? "restore-course" : "revoke-course"}, ${users[0].user_id}, ${slug})`;
-    return { ok: true as const };
+    return withDatabaseTransaction(async (sql) => {
+      const users = await sql<{ user_id: string; email: string }>`
+        select p.user_id, u.email from profiles p join "user" u on u.id = p.user_id
+        where lower(p.username) = lower(${username}) limit 1
+      `;
+      const courses = await sql<{ id: number }>`select id from courses where slug = ${slug} limit 1`;
+      if (!users[0] || !courses[0]) throw new Error("User or course not found.");
+      if (isConfiguredOwner(users[0].user_id)) throw new Error("Owner course access cannot be changed from this console.");
+      const status = data.active ? "active" : "revoked";
+      await sql`update course_enrollments set status = ${status}, updated_at = now()
+        where user_id = ${users[0].user_id} and course_id = ${courses[0].id}`;
+      await sql`insert into admin_audit_log (actor_user_id, action, target_user_id, details)
+        values (${context.userId}, ${data.active ? "restore-course" : "revoke-course"}, ${users[0].user_id}, ${slug})`;
+      return { ok: true as const };
+    });
   });
 
 export const adminRecentAudit = createServerFn({ method: "GET" })
@@ -548,12 +552,13 @@ export const adminSetCourse = createServerFn({ method: "POST" })
       throw new Error("Choose one of the prepared academy courses and enter a valid title.");
     }
     const level = (data.level || "Foundation").trim().slice(0, 40);
-    const sql = await getSql();
-    await sql`insert into courses (slug, title, description, level, is_published, self_enroll, updated_at)
-      values (${slug}, ${title}, ${description}, ${level}, ${data.published}, ${data.selfEnroll}, now())
-      on conflict (slug) do update set title = ${title}, description = ${description}, level = ${level}, is_published = ${data.published}, self_enroll = ${data.selfEnroll}, updated_at = now()`;
-    await sql`insert into admin_audit_log (actor_user_id, action, details) values (${context.userId}, 'save-course', ${slug})`;
-    return { ok: true as const };
+    return withDatabaseTransaction(async (sql) => {
+      await sql`insert into courses (slug, title, description, level, is_published, self_enroll, updated_at)
+        values (${slug}, ${title}, ${description}, ${level}, ${data.published}, ${data.selfEnroll}, now())
+        on conflict (slug) do update set title = ${title}, description = ${description}, level = ${level}, is_published = ${data.published}, self_enroll = ${data.selfEnroll}, updated_at = now()`;
+      await sql`insert into admin_audit_log (actor_user_id, action, details) values (${context.userId}, 'save-course', ${slug})`;
+      return { ok: true as const };
+    });
   });
 
 export const adminUpdateFeedback = createServerFn({ method: "POST" })
@@ -562,11 +567,12 @@ export const adminUpdateFeedback = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await requireAdmin(context.userId);
     const status = ["open", "reviewing", "done"].includes(data.status) ? data.status : "open";
-    const sql = await getSql();
-    const id = Math.max(0, Math.round(data.id));
-    await sql`update app_feedback set status = ${status}, updated_at = now() where id = ${id}`;
-    await sql`insert into admin_audit_log (actor_user_id, action, details) values (${context.userId}, 'review-feedback', ${String(id) + ":" + status})`;
-    return { ok: true as const };
+    return withDatabaseTransaction(async (sql) => {
+      const id = Math.max(0, Math.round(data.id));
+      await sql`update app_feedback set status = ${status}, updated_at = now() where id = ${id}`;
+      await sql`insert into admin_audit_log (actor_user_id, action, details) values (${context.userId}, 'review-feedback', ${String(id) + ":" + status})`;
+      return { ok: true as const };
+    });
   });
 
 export const adminApiStatus = createServerFn({ method: "GET" })
