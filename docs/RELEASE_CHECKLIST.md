@@ -10,6 +10,7 @@
 - [x] CI run `52844077917` for centralized server access audit code: tests, TypeScript typecheck, production build and PGlite asset check all passed.
 - [x] CI run `52854580273` for repository-wide server-function/database entry-point inventory: tests, TypeScript typecheck, production build and PGlite asset check all passed.
 - [x] CI run `52856492848` for generic transaction and cron sync source-audit extensions: tests, TypeScript typecheck, production build and PGlite asset check all passed.
+- [x] CI run `52856953418` for admin target locking, audit-on-success checks and authenticated username-availability invariant: tests, typecheck, build and PGlite asset check all passed.
 
 ## Database
 - [x] Protected migration files 0001–0003 left unchanged.
