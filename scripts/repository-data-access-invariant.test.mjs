@@ -63,6 +63,16 @@ test("all direct node-postgres Pool construction is confined to the DB adapter a
   );
 });
 
+test("Better Auth can use a separate server-only database URL without changing learner SQL", () => {
+  const auth = sources.find(({ path }) => path === "src/lib/auth/server.ts");
+  const db = sources.find(({ path }) => path === "src/lib/db.ts");
+  assert.ok(auth);
+  assert.ok(db);
+  assert.match(auth.content, /resolveAuthDatabaseUrl\(env\("BETTER_AUTH_DATABASE_URL"\), databaseUrl\)/);
+  assert.match(auth.content, /new Pool\(\{ connectionString: authDatabaseUrl \}\)/);
+  assert.match(db.content, /new Pool\(\{ connectionString: databaseUrl \}\)/);
+});
+
 test("the public Current Affairs route delegates archive reads and guards sync separately", () => {
   const route = sources.find(({ path }) => path === "src/routes/api/current-affairs.ts");
   const archive = sources.find(({ path }) => path === "src/lib/current-affairs.server.ts");
