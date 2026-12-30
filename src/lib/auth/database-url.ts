@@ -11,7 +11,9 @@ export function resolveAuthDatabaseUrl(
   applicationDatabaseUrl: string | undefined,
 ): string | undefined {
   const dedicated = authDatabaseUrl?.trim();
-  if (dedicated) return dedicated;
   const application = applicationDatabaseUrl?.trim();
-  return application || undefined;
+  if (dedicated && !application) {
+    throw new Error("BETTER_AUTH_DATABASE_URL requires DATABASE_URL so auth and learner data share one database.");
+  }
+  return dedicated || application || undefined;
 }
