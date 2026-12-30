@@ -2251,3 +2251,13 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Run CI for dashboard resilience commit `928748895251984b85b4fa61892459515746a3b5`; do not mark the change verified until all CI steps pass.
 - [ ] Continue dashboard and route-by-route responsive QA, including authenticated, signed-out, loading, empty and failure states.
 - [ ] Production migration 0004 rehearsal, backup/restore, owner feature activation, live database/authentication flow and Android viewport checks remain release gates. No production deployment or database mutation was performed.
+
+
+## 2026-12-30 — Study-plan loading resilience
+
+- [x] Dashboard resilience commit `928748895251984b85b4fa61892459515746a3b5`: CI #598 passed (tests, typecheck, production build and PGlite asset check).
+- [x] Preview for dashboard commit reached Vercel READY: `dpl_D2Kn3HRzNDLZ5rEqTLJpNMADHnqA`. Runtime log query returned no records in the checked 30-minute window; this is not proof of a successful authenticated learner session.
+- [x] Study-plan page now shows an explicit loading state, guards async completion after unmount, and offers reload when initial plan/check-in loading fails instead of silently presenting an empty plan.
+- [ ] Run CI and inspect preview for study-plan resilience commit `6e0ca1745f024a423cef15c8ea58f6faa5753950`.
+- [ ] Verify save/restart and per-task check-in error recovery through an authenticated browser session; protected preview prevents independent visual QA until an authorized session is available.
+- [ ] Production migration 0004 rehearsal, backup/restore, owner feature activation, live DB/auth flow and Android viewport QA remain release gates. No production deployment or database mutation was performed.
