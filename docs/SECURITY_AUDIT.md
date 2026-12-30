@@ -35,5 +35,9 @@
 - No visible `CURRENT_AFFAIRS_SYNC_ENABLED`, `XAI_API_KEY`, or `VITE_AUTH_ENABLED` entry was returned. Source default is auth-on; verify again before release.
 - Recovery runbook: [DATABASE_RECOVERY_RUNBOOK.md](./DATABASE_RECOVERY_RUNBOOK.md). It has not been exercised.
 
+## Production auth configuration and monitoring
+- Vercel Production environment metadata shows `DATABASE_URL`, `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`; the complete visible Production inventory has no `VITE_AUTH_ENABLED` override. Source code disables auth only when that value is explicitly `false`, so configuration indicates auth is enabled. This does not replace live authenticated sign-in/session QA.
+- Latest Production deployment is READY on `main`, commit `dc196b56`. Vercel reported no runtime error groups in the last 24 hours. In the prior 7-day view, older deployment errors were last seen 2026-12-29; do not assume they are current errors.
+
 ## Current disposition
 No secrets were read or exposed. No Production environment settings, roles, schema, migration ledger, learner records, storage permissions or sessions were changed. Only migration metadata and database role/schema metadata were read. Production security and RLS remain unverified.
