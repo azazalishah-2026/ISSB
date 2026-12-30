@@ -8,7 +8,7 @@
 - GitHub Actions CI run #607 / ID `52766608027`: PASS.
 - Steps passed: dependency install, `npm test`, `npm run typecheck`, `npm run build`, `npm run check:pglite-assets`.
 - New in-memory PGlite test applies migrations 0001–0004 in order and checks that legacy profile, attempt and PIQ data remain present and that Current Affairs remains owner-locked.
-- Existing preview deployment for commit `25ab0abe` reached READY. The newer migration-test commit requires its own preview state check.
+- Vercel Preview for commit `06c3f84` reached READY; docs commit `b98c31a` also reached READY. Preview SSO remains enabled.
 - Preview SSO remains enabled. No authenticated browser or Android test is claimed.
 
 ## Existing implementation
@@ -17,7 +17,7 @@
 - Better Auth email/password, per-user server-function middleware, owner/admin allowlists, course enrolments, section controls, feedback and audit log.
 
 ## In progress / blocked
-- Migration 0004 production activation: BLOCKED pending provider-backed non-production rehearsal, target verification, backup/restore evidence and explicit owner approval.
+- Migration 0004 production activation: BLOCKED pending provider-backed non-production rehearsal, target verification, backup/restore evidence and explicit owner approval. Read-only Vercel metadata shows Production-scoped `DATABASE_URL` with a preview-only comment; target identity must be resolved first.
 - Phone number required at registration: NOT IMPLEMENTED.
 - Complete CMS for courses/media/PDFs/exam templates: NOT IMPLEMENTED.
 - Authenticated end-to-end browser and Android QA: NOT VERIFIED due preview SSO restriction.
