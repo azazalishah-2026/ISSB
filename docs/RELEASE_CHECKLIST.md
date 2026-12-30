@@ -40,7 +40,7 @@
 - [ ] Accessibility, reduced motion, keyboard and low-bandwidth checks.
 
 ## Deployment
-- [ ] Preview deployment for final release candidate is READY.
+- [ ] Preview deployment for final release candidate is READY. Existing branch Preview is READY at commit `06b48d8` but does not include latest route-security commit `1f4876d`; new Preview deployment is blocked by Vercel's 100/day API deployment quota until it resets.
 - [x] SSO protection remains enabled for previews.
 - [ ] Production deployment reviewed and explicitly approved.
 - [ ] Rollback and post-deploy monitoring documented.
