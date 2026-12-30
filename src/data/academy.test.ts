@@ -744,3 +744,19 @@ test("English and mathematics Atlas topic expands with non-duplicated foundation
     assert.equal(question.options[question.answer], answer, stem);
   }
 });
+
+
+test("reasoning lab teaches non-verbal question types with original visual walkthroughs", () => {
+  const course = COURSE_CURRICULA.find((item) => item.slug === "reasoning-lab");
+  assert.ok(course);
+  const visualLessons = course.lessons.filter((lesson) => lesson.visual);
+  assert.ok(visualLessons.length >= 7, "non-verbal lessons should include multiple guided visuals");
+  const keys = new Set(course.lessons.map((lesson) => lesson.key));
+  for (const key of ["visual-scan", "shape-series", "figure-matrices", "rotation-reflection", "mirror-images", "paper-folding", "odd-figure", "spatial-cubes"]) {
+    assert.ok(keys.has(key), `missing non-verbal lesson: ${key}`);
+  }
+  for (const lesson of visualLessons) {
+    assert.equal(lesson.practiceKind, "nonverbal", lesson.key);
+    assert.ok(lesson.points.length >= 4, lesson.key);
+  }
+});
