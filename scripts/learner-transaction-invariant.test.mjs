@@ -5,6 +5,7 @@ import test from "node:test";
 const api = await readFile(new URL("../src/lib/issb/api.ts", import.meta.url), "utf8");
 const db = await readFile(new URL("../src/lib/db.ts", import.meta.url), "utf8");
 const transaction = await readFile(new URL("../src/lib/db-transaction.ts", import.meta.url), "utf8");
+const migration0003 = await readFile(new URL("../migrations/0003_academy_accounts_courses.sql", import.meta.url), "utf8");
 
 const learnerHandlers = [
   "getMe",
@@ -63,4 +64,12 @@ test("transaction helper uses transaction-local identity and its checked-out cli
   assert.match(transaction, /client\.query\("COMMIT"\)/);
   assert.match(transaction, /client\.query\("ROLLBACK"\)/);
   assert.match(transaction, /client\.release\(\)/);
+});
+
+
+test("username availability is authenticated and uniqueness races return a safe message", () => {
+  const handler = exportedBlock(api, "checkUsernameAvailable");
+  assert.match(handler, /\.middleware\(\[authMiddleware\]\)/);
+  assert.match(api, /if \(isProfileUsernameConflict\(error\)\)/);
+  assert.match(migration0003, /create unique index if not exists profiles_username_lower_uidx on profiles \(lower\(username\)\)/);
 });
