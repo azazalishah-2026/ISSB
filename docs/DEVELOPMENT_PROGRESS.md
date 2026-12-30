@@ -6,8 +6,8 @@
 
 ## Last verified
 - GitHub Actions run `52780801969` completed successfully for helper/test commit `cd85f41`: tests, typecheck, build and PGlite asset check all passed.
-- Run `52780845412` for the UI integration commit `2a4ae18` was still in progress at last check; do not mark the UI change green until its final conclusion is success.
-- Earlier feature commit `491ee86` had full CI PASS and a READY Vercel Preview: https://issb-master-academy-eqml5kshs-azazalishah168-5300.vercel.app
+- GitHub Actions run `52780845412` for UI integration commit `2a4ae18` completed successfully: tests, typecheck, build and PGlite asset check all passed.
+- Vercel Preview for the Study Plan UI fix commit `2a4ae18` reached `READY`: https://issb-master-academy-jujolafqs-azazalishah168-5300.vercel.app (Preview only; SSO remains enabled).
 - The Study Plan change now rolls back only the failed task, preserves concurrent optimistic changes to other tasks, and prevents duplicate saves to the same task while pending.
 - Candidate Production database migration ledger was read-only queried: 0001–0003 applied; 0004 pending. No learner data was selected.
 - Candidate database has no listed automated backups; 12-hour PITR is available. No restore was attempted.
@@ -33,7 +33,7 @@
 - These are planning estimates, not test-pass or release-readiness scores. Keep track percentages separate.
 
 ## Next exact tasks
-1. Finalise CI and Preview verification for the Study Plan rollback fix.
+1. [x] Finalise CI and Preview verification for the Study Plan rollback fix (run `52780845412` PASS; Preview READY).
 2. Resolve exact Vercel Production database connection mapping without decrypting secrets.
 3. Prepare a provider-backed rehearsal path with a DDL-capable runner and PITR restore procedure.
 4. Continue ISSB authenticated/mobile QA and question/source audit.
