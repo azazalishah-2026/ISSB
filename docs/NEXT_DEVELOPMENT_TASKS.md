@@ -42,6 +42,7 @@
 - [ ] Complete authenticated desktop and Android viewport QA.
 
 ## P2 — Identity/security
+- [x] Protect username-availability checks with verified session middleware; map the case-insensitive unique-index race to a safe validation message and cover it with PGlite tests.
 - [ ] Complete authenticated live sign-in, logout, session refresh and recovery QA.
 - [ ] Design phone collection, normalisation, verification and uniqueness without breaking legacy nullable rows.
 - [ ] Add data deletion/export controls and PIQ retention/privacy alignment.
