@@ -25,7 +25,8 @@ Never edit or reorder 0001–0003. New schema work must be additive and sequence
 ## Latest code verification
 - GitHub Actions run `52793034785` passed tests, typecheck, production build and PGlite asset check for lease-fenced article and AI-summary writes.
 - GitHub Actions run `52793106740` passed tests, typecheck, production build and PGlite asset check for stale-worker article/summary write-fencing tests.
-- GitHub Actions run `52793308968` passed the documentation update checks.
+- GitHub Actions run `52821809608` passed sync retry-state tests, typecheck, production build and PGlite asset check.
+- Documentation runs `52821580026`, `52821628903`, `52821636913`, `52821654036` passed.
 - Run `52781394137` passed concurrent daily sync lease claiming and stale-worker completion fencing.
 - Run `52780845412` passed the Study Plan UI rollback integration change; Preview reached READY.
 - Earlier run `52778365833` passed all verification steps for feature commit `491ee86`.
@@ -39,9 +40,17 @@ Never edit or reorder 0001–0003. New schema work must be additive and sequence
 - The task database was permanently deleted after verification. A fresh database inventory confirmed no remaining task database.
 - This is a provider-backed 0004 rehearsal against a schema clone of the candidate 0003 Production database, not a blank-database ordered 0001–0004 run, not a learner-data preservation test, and not an RLS/grant or restore test. The PGlite ordered-chain test covers the blank-database chain and sample legacy-data preservation separately.
 
+## Read-only Production role and RLS inventory
+- Effective role returned by the candidate Production connection: `prisma_application`; it is not a superuser and does not have `BYPASSRLS`.
+- The role is a member of PostgreSQL predefined roles `pg_read_all_data` and `pg_write_all_data`.
+- Effective SELECT, INSERT, UPDATE and DELETE table privileges resolved true for all 20 public tables queried.
+- All 20 public tables reported `relrowsecurity=false` and `relforcerowsecurity=false`.
+- All 20 tables are owned by `prisma_migration`; their `relacl` values were null in the inventory. No learner rows were selected.
+- This confirms current database isolation is application-enforced, not RLS-enforced. Do not enable RLS as a standalone switch: the app uses a shared `pg` Pool, so a request-scoped transaction and user identity context must be designed and tested first.
+
 ## Recovery and production blockers
 - Recovery procedure documented in [DATABASE_RECOVERY_RUNBOOK.md](./DATABASE_RECOVERY_RUNBOOK.md). It describes restoring to a new database, validating without learner-content exposure, approval gates, cutover and rollback. The procedure is documented but has not been exercised; no restore was initiated.
-- No automated backups were listed. Prisma reports a 12-hour PITR window; no restore was initiated or tested. Re-read the live PITR window before any future recovery because its bounds move continuously.
+- No automated backups were listed. Prisma reports a 12-hour PITR window; no restore was initiated or tested. Re-read the live window before any recovery.
 - Exact Vercel `DATABASE_URL` to Prisma connection mapping remains unverified. Connection names/comments are metadata, not proof of which credential is configured.
 - Review the differences caused by task DB cloning omitting RLS policies and grants before relying on it for production permission safety.
 - Do not run production DDL until target identity is proven, a PITR restore procedure is documented and reviewed, explicit owner approval is recorded, and the deployment/change window is controlled.
