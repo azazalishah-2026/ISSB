@@ -18,11 +18,11 @@ Do not enable RLS or change Production grants until all protected application qu
 
 The future database API should expose a server-only transaction callback that:
 
-1. Checks out one `PoolClient` from the application pool.
-2. Starts a transaction on that client.
+1. On PostgreSQL, checks out one `PoolClient` from the application pool; on PGlite, uses its transaction callback.
+2. Starts a transaction on that same transaction client.
 3. Sets identity using parameterised `SELECT set_config('app.user_id', $1, true)` on that same client. The third argument makes the setting transaction-local.
 4. Executes every protected query through a transaction-bound SQL object backed by that same client; it must not call `pool.query()` internally.
-5. Commits on success; rolls back on every thrown error; always releases the client.
+5. Commits on success; rolls back on every thrown error; always releases the PostgreSQL client. PGlite owns commit/rollback inside its transaction callback.
 6. Rejects missing/empty verified identity for learner-scoped operations.
 7. Does not accept identity, role, owner, or admin claims from request payloads.
 
@@ -38,8 +38,9 @@ A transaction callback must not silently fall back to the pool-level query runne
 
 ### Stage 2 — Transaction implementation and tests
 - [x] Add a transaction-bound SQL interface with parameterised tagged-template and `.query()` methods.
-- [x] Add unit tests for same-client identity/query ordering, rollback, identity-setting failure, missing identity, BEGIN failure and client release.
-- [ ] Add provider-backed tests for actual transaction-local setting reset on connection reuse, forced pool exhaustion and concurrent-user isolation.
+- [x] Add PostgreSQL helper unit tests for same-client identity/query ordering, rollback, identity-setting failure, missing identity, BEGIN failure and client release.
+- [x] Add PGlite integration tests for local identity reset after commit and concurrent synthetic learner contexts.
+- [ ] Add provider-backed PostgreSQL tests for actual transaction-local setting reset on PoolClient reuse, forced pool exhaustion and concurrent-user isolation.
 - Add tests using a real PostgreSQL-compatible test database for commit, rollback, exception handling, client release, and transaction-local setting reset after connection reuse.
 - Run two concurrent synthetic users through a deliberately constrained pool (one or two connections); prove identities never cross.
 - Test missing identity, empty identity, nested transaction rejection, and failure while setting identity.
@@ -61,7 +62,7 @@ A transaction callback must not silently fall back to the pool-level query runne
 ## Release blockers
 
 - No verified exhaustive query-to-table ownership inventory.
-- A transaction-bound PostgreSQL API and unit tests now exist in `src/lib/db-transaction.ts`, `src/lib/db-transaction.test.ts`, and `withUserTransaction()` in `src/lib/db.ts`. The API is PostgreSQL-only and deliberately fails closed on PGLite. Unit tests do not replace provider-backed transaction/concurrency/RLS tests.
+- A transaction-bound helper now supports both node-postgres PoolClient and PGlite transaction callbacks. Nineteen centralized learner handlers in `src/lib/issb/api.ts` use the wrapper. PostgreSQL unit tests and PGlite transaction-context tests exist; they do not replace provider-backed PostgreSQL connection-reuse/concurrency/RLS tests.
 - No cross-account integration tests against PostgreSQL RLS.
 - No separated Better Auth runtime role.
 - Production role has broad global read/write memberships.
