@@ -1,16 +1,18 @@
 # Next Development Tasks — Strict Priority
 
 ## P0 — Migration 0004 and release safety
-  [x] Audit migrations 0001–0004 without editing protected files.
-  [x] Add isolated PGlite test for 0004 safe default and idempotence.
+- [x] Audit migrations 0001–0004 without editing protected files.
+- [x] Add isolated PGlite test for 0004 safe default and idempotence.
 - [x] Add full ordered 0001–0004 PGlite chain test with sample learner data preservation.
 - [x] CI run `52778365833` passed all checks for feature commit `491ee86`.
 - [x] Read-only query of candidate Production `_migrations`: 0001–0003 applied; 0004 pending.
 - [x] Read-only PITR inventory: 12-hour recovery window available; no automated backups listed.
-- [x] Add sync lease concurrency/stale-worker fencing integration coverage; CI run `52781394137` PASS (tests, typecheck, build, PGlite asset check).
-- [ ] Confirm exact mapping between Vercel Production `DATABASE_URL` and Prisma production connection without decrypting credentials.
-- [ ] Document and verify PITR recovery procedure.
-- [ ] Provider-backed disposable DB rehearsal using a DDL-capable migration runner; include sync retries/concurrency. The temporary schema-only task DB was removed without applying DDL.
+- [x] Add sync lease concurrency and stale-worker data-write fencing tests; CI runs `52781394137` and `52793106740` PASS.
+- [x] Provider-backed disposable rehearsal: cloned candidate Production schema without application rows, applied migration 0004 twice, verified expected tables/indexes and Current Affairs disabled flag, then deleted the task database.
+- [ ] Confirm exact mapping between Vercel Production `DATABASE_URL` and Prisma connection without decrypting credentials.
+- [ ] Document PITR restore procedure; no restore has been attempted.
+- [ ] Review RLS policies/grants omitted from the task database clone; the rehearsal does not validate permission behavior.
+- [ ] Full blank-database 0001–0004 provider-backed chain rehearsal with custom `_migrations` ledger, if a suitable isolated target and runner are available.
 - [ ] Explicit owner approval before production execution.
 - [ ] Apply 0004 only after all preceding gates; keep Current Affairs disabled until owner activation.
 
