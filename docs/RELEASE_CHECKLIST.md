@@ -9,6 +9,7 @@
 - [x] GitHub Actions run `52846327432`: source-mapping regressions, provider-harness compilation, tests, typecheck, production build and PGlite asset check passed. Provider DB tests are opt-in and skipped without an isolated DB URL.
 - [x] CI run `52844077917` for centralized server access audit code: tests, TypeScript typecheck, production build and PGlite asset check all passed.
 - [x] CI run `52854580273` for repository-wide server-function/database entry-point inventory: tests, TypeScript typecheck, production build and PGlite asset check all passed.
+- [x] CI run `52856492848` for generic transaction and cron sync source-audit extensions: tests, TypeScript typecheck, production build and PGlite asset check all passed.
 
 ## Database
 - [x] Protected migration files 0001–0003 left unchanged.
@@ -47,7 +48,7 @@
 - [ ] Accessibility, reduced motion, keyboard and low-bandwidth checks.
 
 ## Deployment
-- [ ] Preview deployment for final release candidate is READY. Existing branch Preview is READY at commit `06b48d8` but does not include latest route-security commit `1f4876d`; new Preview deployment is blocked by Vercel's 100/day API deployment quota until it resets.
+- [ ] Preview deployment for final release candidate is READY. Latest branch Preview is READY at commit `7fd1a2a` (`https://issb-master-academy-mmy0b0jao-azazalishah168-5300.vercel.app`) but predates current DB/security commits. A new deployment request returned Vercel 402 `api-deployments-free-per-day` with `retryAfter=86400`; CLI fallback could not be used because no local project checkout or Vercel CLI is available.
 - [x] SSO protection remains enabled for previews.
 - [ ] Production deployment reviewed and explicitly approved.
 - [ ] Rollback and post-deploy monitoring documented.
