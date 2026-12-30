@@ -22,6 +22,7 @@
 - [x] Add CI source audit that enumerates every exported centralized API server function and requires explicit access classification, verified-session middleware, and admin/owner authorization before SQL; CI run `52844077917` PASS. Repository-wide discovery outside this API remains open.
 - [x] Implement PostgreSQL transaction-bound SQL helper using one checked-out `PoolClient` and PGlite transaction support; tests cover identity setup, same-client queries, rollback/release and PGlite identity reset/concurrency.
 - [x] Add repository-wide source CI inventory for executable TanStack server-function declarations, direct `getSql`/`withUserTransaction` calls, PGlite access and `pg.Pool` construction; verifies the only additional server function is the boolean-only connector-readiness endpoint and SQL access remains confined to reviewed modules. CI run `52854580273` PASS (tests, typecheck, build and PGlite assets).
+- [x] Extend the source audit to generic transaction callsites and enforce that Current Affairs sync is only invoked from its cron-gated route; CI run `52856492848` PASS.
 - [ ] Extend the repository-wide inventory to additional data access mechanisms and generated/runtime code not covered by the current source-pattern audit.
 - [x] Add PGlite tests proving transaction-local identity resets after commit and concurrent synthetic learners retain separate contexts; CI run `52839959918` PASS.
 - [x] Implement opt-in provider PostgreSQL test harness for pool-size-one connection reuse/reset, rollback, RLS filtering, concurrent synthetic users, and actual `scripts/migrate.mjs` ordered application/idempotent rerun in a second isolated schema; CI run `52846327432` passes, with provider execution explicitly skipped when no isolated DB URL is configured.
@@ -47,7 +48,7 @@
 - [~] Independently verify Science/ICT references and improve source specificity: NASA sound-in-vacuum, CISA phishing, and Microsoft Excel/PowerPoint references now point to directly relevant official material; targeted source-mapping tests pass in CI `52846327432`. Full item-by-item audit of every ISSB lesson/question remains open.
 - [ ] Add topic-level performance, incorrect-question retry and visual item review.
 - [x] Expand original English and quantitative aptitude banks by 25 English, 25 Maths, 15 verbal, 15 science and 15 ICT questions (95 total); increase MCQ bank baseline from 469 to 564 and update structure/coverage tests.
-- [ ] Create a new Preview for route-security commit `1f4876d` after the Vercel deployment API quota resets; existing READY Preview commit `06b48d8` predates this change.
+- [ ] Create a new Preview for the latest database/security commits. Latest READY branch Preview is `7fd1a2a`; new deployment API request returned 402 `api-deployments-free-per-day` with a 24-hour retry, and no local Vercel CLI/project checkout is available for fallback.
 - [ ] Complete authenticated desktop and Android viewport QA.
 
 ## P2 — Identity/security
