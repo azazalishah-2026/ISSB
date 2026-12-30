@@ -28,7 +28,7 @@ import { getCookie } from "@tanstack/react-start/server";
 import { randomBytes } from "node:crypto";
 import { Pool } from "pg";
 import { ensureDbReady, getPglite } from "../db";
-import { requiresConfiguredDatabase } from "./deployment-db-guard.ts";
+import { requiresConfiguredAuthSecret, requiresConfiguredDatabase } from "./deployment-db-guard.ts";
 import { emailAndPasswordEnabled } from "./email-password";
 import { GATE_PROVIDER_ID, gateIdentitySessions } from "./gate-session.server";
 import { GROK_PROVIDERS } from "./providers";
@@ -112,6 +112,17 @@ const trustedOrigins: string[] = explicitBaseURL
     ];
 
 const databaseUrl = env("DATABASE_URL");
+const authSecret = env("BETTER_AUTH_SECRET");
+if (
+  authConfigured &&
+  requiresConfiguredAuthSecret({
+    nodeEnv: process.env.NODE_ENV,
+    vercelEnv: env("VERCEL_ENV"),
+    authSecret,
+  })
+) {
+  throw new Error("BETTER_AUTH_SECRET is required in production. Configure a stable server-only signing secret before starting ISSB Master.");
+}
 if (
   requiresConfiguredDatabase({
     nodeEnv: process.env.NODE_ENV,
@@ -171,7 +182,7 @@ export const auth = betterAuth({
   baseURL,
   // Deployed apps inject BETTER_AUTH_SECRET. Preview: process-stable secret on
   // globalThis so HMR doesn't invalidate PGLite-backed sessions (see above).
-  secret: env("BETTER_AUTH_SECRET") ?? previewAuthSecret(),
+  secret: authSecret ?? previewAuthSecret(),
   database,
 
   // CSRF / origin check for credentialed auth POSTs (email sign-up/sign-in, …).
