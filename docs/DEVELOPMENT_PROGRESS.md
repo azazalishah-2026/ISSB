@@ -4,7 +4,7 @@
 **Last updated:** 2026-12-31
 
 ## Verified work in this cycle
-- Migrated 19 centralized learner-facing server functions to `withLearnerSql(context.userId, ...)`: profile updates, attempts, activity records, PIQ, study plans/check-ins, course enrolment/progress, feedback, feature-state reads and AI Coach quota reservation.
+- Migrated 20 centralized learner-facing server functions to `withLearnerSql(context.userId, ...)`: profile reads/updates, attempts, activity records, PIQ, study plans/check-ins, course enrolment/progress, feedback, feature-state reads and AI Coach quota reservation.
 - Each migrated handler now keeps its account/feature check and protected SQL in one identity-bound transaction. Existing explicit `user_id = context.userId` predicates remain as defence in depth.
 - Added transaction support for both node-postgres (one checked-out `PoolClient`) and PGlite (one PGlite transaction object). The verified identity is transaction-local; there is no pool-level fallback inside protected handlers.
 - Added PGlite tests for identity reset after commit and concurrent synthetic learner contexts. Static invariant tests require the 19 migrated handlers to use auth middleware and transaction-bound SQL without falling back to `getSql()`.
@@ -15,7 +15,7 @@
 - Vercel Preview remains blocked by account build/deployment rate limits. No new Preview or Production deployment was made.
 
 ## Security status — remaining gates
-- The first-wave 19 learner functions now use transaction-scoped identity. This is **not the same as enabled RLS**.
+- The first-wave 20 learner functions now use transaction-scoped identity. This is **not the same as enabled RLS**.
 - Production RLS remains disabled on all 20 public tables. No RLS policies, grants, DB roles, schemas, migrations, Production flags or learner records were changed.
 - Provider-backed PostgreSQL connection-reuse and pool-size-one cross-user isolation tests remain pending. PGlite tests provide local transaction coverage but do not replace provider-backed PostgreSQL validation.
 - `getMe`, public username availability, Better Auth routes/pool, admin/owner cross-account operations and the separate Current Affairs cron route remain separately classified. Admin/owner DB roles and grants still need a dedicated design/test cycle.
