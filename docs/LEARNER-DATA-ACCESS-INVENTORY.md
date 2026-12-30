@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-12-31  
 **Branch:** `issb/dual-track-redesign`  
-**Scope:** Static source inspection of `src/lib/issb/api.ts`, auth middleware, database adapter and route entry points. This is not a live penetration test.
+**Scope:** Static source inspection of all repository TypeScript/TSX files for TanStack server-function declarations, direct SQL adapter calls, PGlite access and node-postgres Pool construction, plus detailed review of `src/lib/issb/api.ts`, auth middleware, database adapter and route entry points. CI source audit: run `52854580273`. This is not a live penetration test.
 
 ## Executive finding
 
@@ -47,6 +47,7 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 - `src/routes/api/current-affairs.ts` is a cron/feature-gated public API route, not a learner-session route. It has separate timing-safe cron-secret checks and fail-closed feature flag checks.
 - `src/lib/auth/server.ts` creates a separate Better Auth database pool. It must not inherit learner RLS assumptions without a deliberate auth-role design.
 - `src/lib/app-data/client.server.ts` proxies approved connector tools and is not the learner SQL data path.
+- `src/lib/app-data/readiness.ts` exposes a separate boolean-only connector-readiness server function. It does not query the database or return provider credentials; it is explicitly enumerated by the repository-wide source audit.
 - UI route files are primarily page shells; the SQL-backed server functions are centralized in `src/lib/issb/api.ts`.
 
 ## Important risks and required corrections
@@ -75,7 +76,7 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 ## Completion status
 
 - Static inventory: **complete for the centralized ISSB API file (20 learner handlers migrated to the transaction wrapper; public/admin/auth flows separately classified)**.
-- Centralized API server-function discovery/classification: **implemented and CI-verified in run `52844077917`**; repository-wide discovery outside `src/lib/issb/api.ts`: **not yet automated**.
+- Centralized API server-function discovery/classification: **implemented and CI-verified in run `52844077917`**; repository-wide source-pattern discovery for server functions and known SQL/Pool/PGlite entry points: **automated and CI-verified in run `52854580273`**; discovery of additional mechanisms and generated/runtime code remains open.
 - Learner transaction adoption: **first wave complete for 20 centralized learner handlers**; provider-backed PostgreSQL validation pending.
 - PGlite transaction reset, concurrent learner identity and case-insensitive username uniqueness tests: **implemented; latest CI `52841958446` PASS; centralized API access-classification audit CI `52844077917` PASS**.
 - Provider-backed PostgreSQL harness: **implemented and CI-verified; runtime execution pending an isolated database URL**.
