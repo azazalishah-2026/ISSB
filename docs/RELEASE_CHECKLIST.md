@@ -20,7 +20,8 @@
 - [x] PITR recovery procedure documented in `docs/DATABASE_RECOVERY_RUNBOOK.md`.
 - [ ] Recovery rehearsal on a non-production dataset without real learner data.
 - [x] Add optional provider-backed transaction/RLS isolation harness, including actual migration-runner invocation and idempotent rerun; CI run `52846327432` passes the suite, with provider execution explicitly skipped unless an isolated test URL is configured.
-- [ ] Execute provider-backed transaction/RLS isolation harness on disposable DB; RLS and grants differences reviewed; task DB rehearsal omitted these.
+- [x] Manual provider-backed forced-RLS smoke test on disposable schema-only clone using non-superuser/non-BYPASSRLS role and two synthetic learners; verified own-row access, cross-account denial/filtering and identity reset. Temporary database deleted.
+- [ ] Execute the application provider harness on disposable DB to validate pool-size-one reuse, concurrent requests and migration-runner path; manual SQL smoke test does not replace it.
 - [x] Provider-backed blank-public-schema SQL rehearsal of 0001–0004 with custom ledger and one synthetic learner; verified preservation/email backfill, expected schema/indexes, disabled Current Affairs flag and 0004 idempotence; temporary DB deleted. The actual npm run db:migrate runner was not invoked against the provider.
 - [ ] Explicit approval and controlled production migration.
 - [ ] Owner feature activation and archive/sync smoke test.
