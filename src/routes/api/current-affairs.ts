@@ -1,13 +1,6 @@
-import { timingSafeEqual } from "node:crypto";
 import { createFileRoute } from "@tanstack/react-router";
 import { CurrentAffairsDisabledError, InvalidCurrentAffairsCursorError, listCurrentAffairs, syncCurrentAffairs } from "@/lib/current-affairs.server";
-
-function matchesCronSecret(header: string | null, secret: string): boolean {
-  if (!header) return false;
-  const received = Buffer.from(header);
-  const expected = Buffer.from(`Bearer ${secret}`);
-  return received.length === expected.length && timingSafeEqual(received, expected);
-}
+import { currentAffairsSyncEnvEnabled, matchesCronSecret } from "@/lib/current-affairs-route-security";
 
 export const Route = createFileRoute("/api/current-affairs")({
   server: {
@@ -17,7 +10,7 @@ export const Route = createFileRoute("/api/current-affairs")({
         // reads public while requiring the server-only bearer secret for sync.
         const secret = process.env.CRON_SECRET?.trim();
         if (secret && matchesCronSecret(request.headers.get("authorization"), secret)) {
-          if (process.env.CURRENT_AFFAIRS_SYNC_ENABLED !== "true") {
+          if (!currentAffairsSyncEnvEnabled(process.env.CURRENT_AFFAIRS_SYNC_ENABLED)) {
             return Response.json({ status: "disabled", message: "Current Affairs sync is waiting for database setup." });
           }
           try {
@@ -57,16 +50,16 @@ export const Route = createFileRoute("/api/current-affairs")({
         }
       },
       POST: async ({ request }) => {
-        // Keep the same authenticated trigger available for controlled manual calls.
-        if (process.env.CURRENT_AFFAIRS_SYNC_ENABLED !== "true") {
-          return Response.json({ status: "disabled", message: "Current Affairs sync is waiting for database setup." });
-        }
+        // Authenticate before revealing whether the sync feature is enabled.
         const secret = process.env.CRON_SECRET?.trim();
         if (!secret) {
           return Response.json({ error: "cron_secret_not_configured" }, { status: 503 });
         }
         if (!matchesCronSecret(request.headers.get("authorization"), secret)) {
           return Response.json({ error: "unauthorized" }, { status: 401 });
+        }
+        if (!currentAffairsSyncEnvEnabled(process.env.CURRENT_AFFAIRS_SYNC_ENABLED)) {
+          return Response.json({ status: "disabled", message: "Current Affairs sync is waiting for database setup." });
         }
         try {
           return Response.json(await syncCurrentAffairs());
