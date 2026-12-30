@@ -7,11 +7,6 @@ import test from "node:test";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const source = await readFile(join(root, "src/lib/issb/api.ts"), "utf8");
 
-// This is the only intentionally public server function: it exposes a
-// username-availability boolean for the registration/profile flow, not profile
-// contents or learner records. Keep the exception explicit and reviewable.
-const publicServerFunctions = new Set(["checkUsernameAvailable"]);
-
 function serverFunctionBlocks(text) {
   const matches = [...text.matchAll(/^export const (\w+) = createServerFn\(/gm)];
   return matches.map((match, index) => {
@@ -26,7 +21,7 @@ test("every private ISSB server function requires verified authentication middle
   assert.ok(functions.length > 0, "expected to find exported createServerFn handlers");
 
   const missing = functions
-    .filter(({ name, body }) => !publicServerFunctions.has(name) && !/\.middleware\(\[authMiddleware\]\)/.test(body))
+    .filter(({ body }) => !/\.middleware\(\[authMiddleware\]\)/.test(body))
     .map(({ name }) => name);
 
   assert.deepEqual(
@@ -36,9 +31,10 @@ test("every private ISSB server function requires verified authentication middle
   );
 });
 
-test("the public username availability exception remains non-sensitive", () => {
+test("username availability requires authentication and returns only a constrained boolean", () => {
   const entry = serverFunctionBlocks(source).find(({ name }) => name === "checkUsernameAvailable");
-  assert.ok(entry, "public username availability handler must exist");
+  assert.ok(entry, "username availability handler must exist");
+  assert.match(entry.body, /\.middleware\(\[authMiddleware\]\)/, "username availability must require a verified session");
   assert.match(entry.body, /select user_id from profiles where lower\(username\) = lower\(\$\{username\}\) limit 1/i);
   assert.doesNotMatch(entry.body, /select\s+\*/i);
   assert.match(entry.body, /available: rows.length === 0/);
