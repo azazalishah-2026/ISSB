@@ -50,8 +50,8 @@ test("learner-owned ISSB handlers use verified auth and transaction-bound SQL", 
 });
 
 test("learner SQL wrapper binds the verified identity and passes one transaction client", () => {
-  assert.match(db, /function withLearnerSql[\s\S]*?withUserTransaction\(verifiedUserId, async \(sql\)/);
-  assert.match(db.replace(/\s+/g, " "), /await assertActive\(verifiedUserId, featureKey, sql\)/);
+  assert.match(api, /function withLearnerSql[\s\S]*?withUserTransaction\(verifiedUserId, async \(sql\)/);
+  assert.match(api.replace(/\s+/g, " "), /await assertActive\(verifiedUserId, featureKey, sql\)/);
   assert.match(db, /export async function withUserTransaction/);
 });
 
