@@ -16,7 +16,7 @@
 ## P1 — Existing ISSB quality and release gates
 - [x] Fix Study Plan rollback so a failed task update cannot overwrite another concurrent task's optimistic state.
 - [x] Add unit tests for independent rollback, new-item rollback and same-task replacement.
-- [ ] Confirm final CI and Preview status for UI commit `2a4ae18`.
+- [x] Confirm final CI and Preview status for UI commit `2a4ae18`: run `52780845412` PASS; Vercel Preview READY.
 - [ ] Complete Practice Centre, course, PIQ, account and dashboard error/loading-state QA.
 - [ ] Audit every ISSB lesson/question answer and source claim.
 - [ ] Add topic-level performance, incorrect-question retry and visual item review.
