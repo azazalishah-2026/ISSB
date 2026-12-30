@@ -18,7 +18,7 @@
 - [ ] Exercise the recovery procedure on a non-production dataset without real learner data; no restore has been attempted.
 - [x] Record source-verified transaction-context architecture decision and staged acceptance gates in `docs/DB_TRANSACTION_CONTEXT_ADR.md` (design only; no Production changes).
 - [x] Static inventory of centralized learner/admin server functions and their data domains in `docs/LEARNER-DATA-ACCESS-INVENTORY.md`.
-- [~] Add CI source audit that enumerates every exported centralized API server function and requires explicit access classification, verified-session middleware, and admin/owner authorization before SQL; repository-wide discovery outside this API remains open.
+- [x] Add CI source audit that enumerates every exported centralized API server function and requires explicit access classification, verified-session middleware, and admin/owner authorization before SQL; CI run `52844077917` PASS. Repository-wide discovery outside this API remains open.
 - [x] Implement PostgreSQL transaction-bound SQL helper using one checked-out `PoolClient` and PGlite transaction support; tests cover identity setup, same-client queries, rollback/release and PGlite identity reset/concurrency.
 - [ ] Automate repository-wide server-function discovery; current inventory covers centralized ISSB API, not every possible route/helper.
 - [x] Add PGlite tests proving transaction-local identity resets after commit and concurrent synthetic learners retain separate contexts; CI run `52839959918` PASS.
