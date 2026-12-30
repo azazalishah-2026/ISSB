@@ -16,7 +16,7 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 
 | Function | Data touched | Access class | Transaction migration |
 |---|---|---|---|
-| `getMe` | Better Auth `user`, `profiles` | Own profile read | Auth identity lookup needs separate role/connection plan |
+| `getMe` | Better Auth `user`, `profiles` | Own profile read | Profile row uses identity-bound transaction; auth identity lookup remains separate and needs dedicated role/connection plan |
 | `checkUsernameAvailable` | `profiles` | Public availability read | Review enumeration/rate limits; not user-scoped |
 | `saveProfile` | `user`, `profiles` | Own profile write + global uniqueness check | Multi-query atomic transaction; uniqueness constraint should be authoritative |
 | `saveAttempt` | `attempts`, profile/feature gate | Own attempt write | User transaction |
@@ -51,7 +51,7 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 
 ## Important risks and required corrections
 
-1. **First-wave transaction adoption is complete for 19 centralized learner handlers.** They now use `withLearnerSql(context.userId, ...)`, which binds identity and all queries to one PostgreSQL or PGlite transaction. This does not enable RLS; provider-backed PostgreSQL isolation tests and the remaining auth/admin paths are still gates.
+1. **First-wave transaction adoption is complete for 20 centralized learner handlers.** They now use `withLearnerSql(context.userId, ...)`, which binds identity and all queries to one PostgreSQL or PGlite transaction. This does not enable RLS; provider-backed PostgreSQL isolation tests and the remaining auth/admin paths are still gates.
 2. **Admin and learner data paths must remain distinct.** A learner's `app.user_id` context must never be used to authorize cross-account admin operations. Admin/owner operations need a separate least-privilege database identity and explicit authorization checks.
 3. **Auth identity lookup uses Better Auth's separate pool.** Do not force RLS onto `user`, `session`, `account` or `verification` tables until auth access is separately designed and tested.
 4. **Profile username check has a race.** Keep/verify a database unique constraint on normalized username and handle unique-violation responses; an application pre-check alone is not sufficient.
@@ -73,9 +73,9 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 
 ## Completion status
 
-- Static inventory: **complete for the centralized ISSB API file**.
+- Static inventory: **complete for the centralized ISSB API file (20 learner handlers migrated to the transaction wrapper; public/admin/auth flows separately classified)**.
 - Full repository-wide server-function discovery: **not yet independently automated**.
-- Learner transaction adoption: **first wave complete for 19 centralized learner handlers**; provider-backed PostgreSQL validation pending.
+- Learner transaction adoption: **first wave complete for 20 centralized learner handlers**; provider-backed PostgreSQL validation pending.
 - PGlite transaction reset/concurrency tests: **implemented; CI pending**.
 - Provider-backed PostgreSQL cross-user isolation tests: **pending**.
 - RLS policy implementation: **blocked by design gates**.
