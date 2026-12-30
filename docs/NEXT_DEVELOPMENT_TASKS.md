@@ -11,10 +11,11 @@
 - [x] Provider-backed disposable rehearsal: cloned candidate Production schema without application rows, applied migration 0004 twice, verified expected tables/indexes and Current Affairs disabled flag, then deleted the task database.
 - [x] Read-only Production role/RLS inventory: `prisma_application` is not superuser/BYPASSRLS, but is member of `pg_read_all_data` and `pg_write_all_data`; RLS disabled on all 20 public tables.
 - [x] Document PITR restore procedure in `docs/DATABASE_RECOVERY_RUNBOOK.md`.
+- [x] Review Production auth configuration metadata: auth secret and canonical URL present; no `VITE_AUTH_ENABLED` override; source defaults auth on.
+- [x] Review current Production deployment and recent runtime errors: READY main deployment; no runtime error groups in last 24 hours.
 - [ ] Confirm exact mapping between Vercel Production `DATABASE_URL` and Prisma connection without decrypting credentials.
 - [ ] Exercise the recovery procedure on a non-production dataset without real learner data; no restore has been attempted.
-- [ ] Design transaction-scoped user identity context and least-privilege DB role before introducing RLS; current `pg` client uses a shared pool and cannot safely rely on session-wide user variables.
-- [x] Document the phased role/RLS architecture in `docs/RLS_HARDENING_PLAN.md`.
+- [ ] Design transaction-scoped user identity context and least-privilege DB role before introducing RLS; current `pg` client uses a shared pool and cannot safely rely on session-wide user variables. See `docs/RLS_HARDENING_PLAN.md`.
 - [ ] Review RLS policies/grants omitted from the task DB clone; the rehearsal does not validate permission behavior.
 - [ ] Full blank-database 0001–0004 provider-backed chain rehearsal with custom `_migrations` ledger, if a suitable isolated target and runner are available.
 - [ ] Explicit owner approval before production execution.
@@ -30,7 +31,7 @@
 - [ ] Complete authenticated desktop and Android viewport QA.
 
 ## P2 — Identity/security
-- [ ] Confirm Production auth mode read-only.
+- [ ] Complete authenticated live sign-in, logout, session refresh and recovery QA.
 - [ ] Design phone collection, normalisation, verification and uniqueness without breaking legacy nullable rows.
 - [ ] Add data deletion/export controls and PIQ retention/privacy alignment.
 - [ ] Implement RLS only after request-scoped transaction context and cross-account tests prove compatibility.
