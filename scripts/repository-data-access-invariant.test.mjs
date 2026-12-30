@@ -53,7 +53,7 @@ test("all direct application SQL pool access is confined to reviewed server modu
 });
 
 test("all embedded PostgreSQL access remains confined to the DB adapter and Better Auth", () => {
-  assert.deepEqual(pathsMatching(/\\bgetPglite\\s*\\(/), ["src/lib/auth/server.ts", "src/lib/db.ts"]);
+  assert.deepEqual(pathsMatching(/\bgetPglite\s*\(/), ["src/lib/auth/server.ts", "src/lib/db.ts"]);
 });
 
 test("all direct node-postgres Pool construction is confined to the DB adapter and Better Auth", () => {
