@@ -42,6 +42,6 @@
 2. [x] Add and pass Current Affairs lease concurrency and stale-worker data-write fencing tests (runs `52781394137`, `52793106740` PASS).
 3. [x] Rehearse migration 0004 twice on a disposable provider-backed clone of the 0003 schema; verify disabled flag and delete the rehearsal database.
 4. [ ] Resolve exact Vercel Production database connection mapping without decrypting or exposing credentials.
-5. [ ] Document PITR restore procedure and review production RLS/grants differences.
+5. [x] Document PITR restore procedure in `docs/DATABASE_RECOVERY_RUNBOOK.md`; [ ] exercise recovery on a non-production dataset and review production RLS/grants differences.
 6. [ ] Continue ISSB authenticated/mobile QA and question/source audit.
 7. [ ] Maintain CSS versioned syllabus roadmap without starting learner-facing CSS implementation before the ISSB gate.
