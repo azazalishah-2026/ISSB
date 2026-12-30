@@ -2241,3 +2241,13 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Production promotion remains separate from preview deployment. Current Affairs migration 0004, production DB rehearsal/backup, live learner-flow checks and feature-flag owner activation remain release gates.
 
 **Frontend status:** The existing app already has a dark responsive academy shell, desktop sidebar, mobile bottom navigation, home dashboard, practice catalogue, course/knowledge/plan/progress/account screens. This follow-up fixes mobile menu behaviour and accessibility; a broader page-by-page visual QA and polish pass is still open.
+
+
+## 2026-12-30 — Dashboard resilience follow-up
+
+- [x] Confirmed the active branch head and the latest navigation-accessibility CI run. CI #597 passed all steps: dependency install, tests, TypeScript typecheck, production build and PGlite runtime-asset verification.
+- [x] Confirmed the latest Vercel Preview for commit `fabb91b900ee7d58cd943083eff271c28146a1b5` reached READY. Preview SSO remains enabled; authenticated browser and Android checks are still outstanding.
+- [x] Improved the dashboard's account-summary loading failure state. A failed attempts/courses/study-plan request now produces a clear, non-destructive error message and a retry action instead of silently showing empty/zero metrics.
+- [ ] Run CI for dashboard resilience commit `928748895251984b85b4fa61892459515746a3b5`; do not mark the change verified until all CI steps pass.
+- [ ] Continue dashboard and route-by-route responsive QA, including authenticated, signed-out, loading, empty and failure states.
+- [ ] Production migration 0004 rehearsal, backup/restore, owner feature activation, live database/authentication flow and Android viewport checks remain release gates. No production deployment or database mutation was performed.
