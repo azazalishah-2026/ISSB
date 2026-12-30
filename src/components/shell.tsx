@@ -32,7 +32,7 @@ const MOBILE_NAV = [
 function NavLink({ item, active }: { item: (typeof NAV)[number]; active: boolean }) {
   const Icon = item.icon;
   return (
-    <Link to={item.to} className={`nav-item ${active ? "active" : ""}`}>
+    <Link to={item.to} aria-current={active ? "page" : undefined} className={`nav-item ${active ? "active" : ""}`}>
       <Icon className="size-[18px] shrink-0" strokeWidth={1.8} />
       <span>{item.label}</span>
       {active ? <ChevronRight className="ml-auto size-4" /> : null}
@@ -94,7 +94,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <nav className="mobile-nav fixed inset-x-0 bottom-0 z-30 flex justify-around px-1 pb-[env(safe-area-inset-bottom)] md:hidden">
           {MOBILE_NAV.map((item) => {
             const Icon = item.icon; const isActive = active(item.to);
-            return <Link key={item.to} to={item.to} className={`flex min-h-[62px] flex-1 flex-col items-center justify-center gap-1 text-[10px] font-bold ${isActive ? "text-primary" : "text-muted"}`}>
+            return <Link key={item.to} to={item.to} aria-current={isActive ? "page" : undefined} className={`flex min-h-[62px] flex-1 flex-col items-center justify-center gap-1 text-[10px] font-bold ${isActive ? "text-primary" : "text-muted"}`}>
               <Icon className="size-[19px]" strokeWidth={isActive ? 2.4 : 1.7} />{item.label}
             </Link>;
           })}
