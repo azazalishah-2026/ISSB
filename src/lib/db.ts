@@ -1,4 +1,5 @@
 import { pendingMigrations } from "../../scripts/migration-plan.mjs";
+import { runUserTransaction, type TransactionPool, type TransactionSql } from "./db-transaction";
 
 /** Which database backend is active. */
 export type DbSource = "postgres" | "pglite";
@@ -46,6 +47,7 @@ export interface Sql {
  */
 const globalRef = globalThis as typeof globalThis & {
   __pgSqlPromise__?: Promise<Sql>;
+  __pgPool__?: import("pg").Pool;
   __pgliteInstance__?: Promise<import("@electric-sql/pglite").PGlite>;
   __pgliteMigrateChain__?: Promise<void>;
 };
@@ -94,6 +96,7 @@ function createPostgresSql(): Promise<Sql> {
     types.setTypeParser(OID_DATE, identity);
     types.setTypeParser(OID_INTERVAL, identity);
     const pool = new Pool({ connectionString: databaseUrl });
+    globalRef.__pgPool__ = pool;
     return toSql(async <T>(text: string, params: unknown[]) => {
       const res = await pool.query(text, params);
       return res.rows as T[];
@@ -192,6 +195,34 @@ export function getSql(): Promise<Sql> {
     throw err;
   });
   return sqlPromise;
+}
+
+/**
+ * Execute learner-owned database work using a verified server-side identity.
+ *
+ * Pass only context.userId from authMiddleware. All callback queries use the
+ * same checked-out PostgreSQL client and transaction as the transaction-local
+ * app.user_id setting. PGLite intentionally rejects this API until equivalent
+ * transaction semantics are implemented and tested there.
+ */
+export async function withUserTransaction<Result>(
+  verifiedUserId: string,
+  work: (sql: Sql) => Promise<Result>,
+): Promise<Result> {
+  if (typeof window !== "undefined") {
+    throw new Error("withUserTransaction() is server-only.");
+  }
+  if (dbSource !== "postgres") {
+    throw new Error("withUserTransaction() requires PostgreSQL; no pool-level fallback is allowed.");
+  }
+  await createPostgresSql();
+  const pool = globalRef.__pgPool__;
+  if (!pool) throw new Error("PostgreSQL pool failed to initialize.");
+  return runUserTransaction(
+    pool as unknown as TransactionPool,
+    verifiedUserId,
+    work as (sql: TransactionSql) => Promise<Result>,
+  );
 }
 
 /**
