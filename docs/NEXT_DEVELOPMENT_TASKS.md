@@ -23,14 +23,15 @@
 - [x] Implement PostgreSQL transaction-bound SQL helper using one checked-out `PoolClient` and PGlite transaction support; tests cover identity setup, same-client queries, rollback/release and PGlite identity reset/concurrency.
 - [ ] Automate repository-wide server-function discovery; current inventory covers centralized ISSB API, not every possible route/helper.
 - [x] Add PGlite tests proving transaction-local identity resets after commit and concurrent synthetic learners retain separate contexts; CI run `52839959918` PASS.
-- [x] Implement opt-in provider PostgreSQL test harness for pool-size-one connection reuse/reset, rollback, RLS filtering and concurrent synthetic users; CI run `52844619633` passes, with the provider test explicitly skipped when no isolated DB URL is configured.
+- [x] Implement opt-in provider PostgreSQL test harness for pool-size-one connection reuse/reset, rollback, RLS filtering, concurrent synthetic users, and actual `scripts/migrate.mjs` ordered application/idempotent rerun in a second isolated schema; CI run `52846327432` passes, with provider execution explicitly skipped when no isolated DB URL is configured.
 - [ ] Execute that harness against a disposable provider PostgreSQL database using a non-superuser, non-`BYPASSRLS` role; no test URL is currently available and Production must not be used.
 - [x] Migrate 20 centralized learner handlers across profile, practice, activity, PIQ, plans, course progress, feedback and coach quota to transaction-bound SQL; retain explicit ownership predicates.
 - [ ] Automate full repository-wide SQL/server-function discovery and review routes outside the centralized API.
 - [ ] Separate auth, learner, admin and owner database roles; test every role against a synthetic database.
 - [ ] Review RLS policies/grants omitted from the task DB clone; the rehearsal does not validate permission behavior.
 - [x] Provider-backed blank-public-schema SQL rehearsal of migrations 0001–0004 with a custom _migrations ledger and one synthetic legacy profile; verified four ledger rows, profile preservation/email backfill, 21 application tables, eight seeded courses, expected indexes and Current Affairs disabled. Reapplied 0004 successfully and deleted the temporary task database. See DATABASE_MIGRATION_STATUS.md.
-- [ ] Execute the actual npm run db:migrate runner end-to-end against a disposable provider database; the rehearsal applied exact migration SQL and inserted ledger entries manually.
+- [x] Include actual scripts/migrate.mjs execution plus an idempotent second run in the opt-in provider harness; CI run `52846327432` passes.
+- [ ] Execute the expanded provider harness against a disposable PostgreSQL URL; no isolated test URL is currently configured, and Production must not be used.
 - [ ] Explicit owner approval before production execution.
 - [ ] Apply 0004 only after all preceding gates; keep Current Affairs disabled until owner activation.
 
@@ -39,7 +40,7 @@
 - [x] Add unit tests for independent rollback, new-item rollback and same-task replacement.
 - [x] Confirm final CI and Preview status for UI commit `2a4ae18`: run `52780845412` PASS; Vercel Preview READY.
 - [ ] Complete Practice Centre, course, PIQ, account and dashboard error/loading-state QA.
-- [ ] Audit every ISSB lesson/question answer and source claim.
+- [~] Independently verify Science/ICT references and improve source specificity: NASA sound-in-vacuum, CISA phishing, and Microsoft Excel/PowerPoint references now point to directly relevant official material; targeted source-mapping tests pass in CI `52846327432`. Full item-by-item audit of every ISSB lesson/question remains open.
 - [ ] Add topic-level performance, incorrect-question retry and visual item review.
 - [x] Expand original English and quantitative aptitude banks by 25 English, 25 Maths, 15 verbal, 15 science and 15 ICT questions (95 total); increase MCQ bank baseline from 469 to 564 and update structure/coverage tests.
 - [ ] Create a new Preview for route-security commit `1f4876d` after the Vercel deployment API quota resets; existing READY Preview commit `06b48d8` predates this change.
