@@ -16,7 +16,9 @@
 - [x] Harden Current Affairs POST route to authenticate before revealing feature-disabled status; CI run `52822978706` PASS.
 - [ ] Confirm exact mapping between Vercel Production `DATABASE_URL` and Prisma connection without decrypting credentials.
 - [ ] Exercise the recovery procedure on a non-production dataset without real learner data; no restore has been attempted.
-- [ ] Design transaction-scoped user identity context and least-privilege DB role before introducing RLS; current `pg` client uses a shared pool and cannot safely rely on session-wide user variables. See `docs/RLS_HARDENING_PLAN.md`.
+- [x] Record source-verified transaction-context architecture decision and staged acceptance gates in `docs/DB_TRANSACTION_CONTEXT_ADR.md` (design only; no code or Production changes).
+- [ ] Inventory every protected server function/query and map auth context, tables and ownership predicates before implementing the transaction API.
+- [ ] Implement transaction-bound SQL using one checked-out `PoolClient`; prove transaction-local identity reset, rollback, release and concurrent-user isolation before migrating call sites. See `docs/DB_TRANSACTION_CONTEXT_ADR.md` and `docs/RLS_HARDENING_PLAN.md`.
 - [ ] Review RLS policies/grants omitted from the task DB clone; the rehearsal does not validate permission behavior.
 - [ ] Full blank-database 0001–0004 provider-backed chain rehearsal with custom `_migrations` ledger, if a suitable isolated target and runner are available.
 - [ ] Explicit owner approval before production execution.
