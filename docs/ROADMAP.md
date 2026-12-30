@@ -2261,3 +2261,14 @@ A topic-label review of the active practice banks shows that both subjects alrea
 - [ ] Run CI and inspect preview for study-plan resilience commit `6e0ca1745f024a423cef15c8ea58f6faa5753950`.
 - [ ] Verify save/restart and per-task check-in error recovery through an authenticated browser session; protected preview prevents independent visual QA until an authorized session is available.
 - [ ] Production migration 0004 rehearsal, backup/restore, owner feature activation, live DB/auth flow and Android viewport QA remain release gates. No production deployment or database mutation was performed.
+
+
+## 2026-12-30 — Visual non-verbal reasoning course expansion
+
+- [x] Reviewed the 11+ Non-verbal Reasoning Lite learning flow as a product reference: topic-by-topic learning, visual examples, explanations, focused retries and mixed mock practice. Its proprietary questions, screenshots and artwork are not reused.
+- [x] Expanded the existing ISSB Reasoning Lab course with original lessons for visual scanning, shape sequences, figure matrices, rotation, reflection, mirror images, paper folding, odd-figure classification and spatial/cube reasoning.
+- [x] Added original responsive SVG walkthroughs directly inside course lessons, followed by a direct link to the matching non-verbal practice set. This turns the course into a learn → inspect example → practise → review loop instead of theory-only notes.
+- [x] Added a regression test requiring the key non-verbal lesson coverage and visual examples.
+- [ ] CI, preview deployment and authenticated mobile/browser QA are pending; do not mark the new learner flow as verified until those checks pass.
+- [ ] Next: add guided worked-example steps and a dedicated topic mastery/retry view using the existing question IDs and saved attempt data, then expand the original non-verbal question pool with independently checked visual assets and answer explanations.
+- [ ] Production release gates remain unchanged: migration 0004 rehearsal, backup/restore, owner activation, production learner-flow checks and Android viewport QA. No production database or learner data was changed.
