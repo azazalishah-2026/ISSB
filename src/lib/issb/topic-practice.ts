@@ -32,3 +32,10 @@ export function getTopicFilteredQuestions(kind: Kind, topic?: string): Mcq[] | u
   const questions = BANKS[kind] ?? [];
   return questions.filter((question) => question.topic === topic);
 }
+
+
+/** Returns the number of available MCQs for a subject, optionally narrowed to one topic. */
+export function getPracticeQuestionCount(kind: Kind, topic?: string): number {
+  const questions = BANKS[kind] ?? [];
+  return topic ? questions.filter((question) => question.topic === topic).length : questions.length;
+}
