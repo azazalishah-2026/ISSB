@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, CheckCircle2, Circle, LockKeyhole } from "lucide-react";
 import { courseBySlug } from "@/data/academy";
@@ -60,7 +60,10 @@ function NonverbalLessonVisual({ kind }: { kind: VisualKind }) {
 
 function CourseDetail() {
   const { slug } = Route.useParams();
-  const { signedIn, authPending } = useMe();
+  const { signedIn, authPending, userId } = useMe();
+  const activeUserId = useRef(userId);
+  activeUserId.current = userId;
+  const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
   const curriculum = courseBySlug(slug);
   const [enrolled, setEnrolled] = useState(false);
   const [courseTitle, setCourseTitle] = useState("");
@@ -71,9 +74,12 @@ function CourseDetail() {
   const completedKeys = useMemo(() => new Set(progress.filter((item) => item.completed).map((item) => item.lessonKey)), [progress]);
 
   useEffect(() => {
-    if (!signedIn || !curriculum) return;
+    if (!signedIn || !userId || !curriculum) {
+      setLoading(false); setLoadedUserId(null); setEnrolled(false); setCourseTitle(""); setProgress([]); setBusy("");
+      return;
+    }
     let cancelled = false;
-    setLoading(true);
+    setLoading(true); setLoadedUserId(null); setEnrolled(false); setCourseTitle(""); setProgress([]); setError(""); setBusy("");
     Promise.all([listCourses(), listCourseProgress({ data: { slug } })])
       .then(([courses, rows]) => {
         if (cancelled) return;
@@ -81,14 +87,16 @@ function CourseDetail() {
         setEnrolled(Boolean(course?.enrolled));
         setCourseTitle(course?.title ?? curriculum.slug.replaceAll("-", " "));
         setProgress(rows);
+        setLoadedUserId(userId);
       })
-      .catch((issue) => { if (!cancelled) setError(issue instanceof Error ? issue.message : "Course data could not be loaded."); })
+      .catch((issue) => { if (!cancelled) { setError(issue instanceof Error ? issue.message : "Course data could not be loaded."); setLoadedUserId(userId); } })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [signedIn, slug, curriculum]);
+  }, [signedIn, userId, slug, curriculum]);
 
   async function toggleLesson(lessonKey: string, completed: boolean) {
-    if (busy) return;
+    const requestUserId = userId;
+    if (!requestUserId || loadedUserId !== requestUserId || activeUserId.current !== requestUserId || busy) return;
     const previous = progress;
     const updatedAt = new Date().toISOString();
     setBusy(lessonKey);
@@ -101,16 +109,19 @@ function CourseDetail() {
     try {
       await setCourseLessonProgress({ data: { slug, lessonKey, completed } });
     } catch (issue) {
-      setProgress(previous);
-      setError(issue instanceof Error ? issue.message : "Progress could not be saved. Your previous progress has been restored.");
+      if (activeUserId.current === requestUserId) {
+        setProgress(previous);
+        setError(issue instanceof Error ? issue.message : "Progress could not be saved. Your previous progress has been restored.");
+      }
     } finally {
-      setBusy("");
+      if (activeUserId.current === requestUserId) setBusy("");
     }
   }
 
-  if (authPending || loading) return <div className="skeleton h-48 rounded-2xl" />;
+  if (authPending || (signedIn && (!userId || loadedUserId !== userId || loading))) return <div className="skeleton h-48 rounded-2xl" />;
   if (!signedIn) return <div><PageTitle kicker="COURSE" title="Sign in to open this course" /><Link to="/login" className="btn-primary">Sign in</Link></div>;
   if (!curriculum) return <div><PageTitle kicker="COURSE" title="Course not found" /><Link to="/courses" className="text-primary">Back to courses</Link></div>;
+  if (error && !enrolled) return <div><PageTitle kicker="COURSE" title="Course data could not be loaded" lede={error} /><Link to="/courses" className="btn-secondary"><ArrowLeft className="size-4" /> Course catalog</Link></div>;
   if (!enrolled) return <div><PageTitle kicker="COURSE ACCESS" title="This course is not assigned to your account" lede="Join from the course catalog if self-enrollment is available, or ask the academy owner to assign access." /><Link to="/courses" className="btn-secondary"><ArrowLeft className="size-4" /> Course catalog</Link></div>;
 
   const doneCount = curriculum.lessons.filter((lesson) => completedKeys.has(lesson.key)).length;
@@ -132,7 +143,7 @@ function CourseDetail() {
           <ul className="mt-4 space-y-2 border-l border-line pl-4 text-sm leading-relaxed text-muted">{lesson.points.map((point) => <li key={point}>{point}</li>)}</ul>
           {lesson.visual ? <NonverbalLessonVisual kind={lesson.visual} /> : null}
           {lesson.practiceKind && (KINDS as readonly string[]).includes(lesson.practiceKind) ? <Link to="/drill" search={{ kind: lesson.practiceKind as Kind, topic: undefined, level: "intermediate" }} className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-primary/25 bg-primary/5 px-3 text-sm font-bold text-primary">Practice this topic <span className="ml-2" aria-hidden="true">→</span></Link> : null}
-          <button type="button" disabled={busy !== ""} onClick={() => void toggleLesson(lesson.key, !complete)} className={`mt-4 min-h-10 rounded-xl px-3 text-sm font-bold ${complete ? "btn-secondary" : "btn-primary"}`}>{busy === lesson.key ? "Saving…" : complete ? "Mark as not complete" : "Mark lesson complete"}</button>
+          <button type="button" disabled={loadedUserId !== userId || busy !== ""} onClick={() => void toggleLesson(lesson.key, !complete)} className={`mt-4 min-h-10 rounded-xl px-3 text-sm font-bold ${complete ? "btn-secondary" : "btn-primary"}`}>{busy === lesson.key ? "Saving…" : complete ? "Mark as not complete" : "Mark lesson complete"}</button>
         </Card>;
       })}
     </div>
