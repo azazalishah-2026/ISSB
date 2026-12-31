@@ -44,7 +44,7 @@
 - [ ] 26. Complete course entitlement and suspended-account behavior review.
 - [ ] 27. Complete feedback and learner support submission flow.
 - [ ] 28. Complete offline/local-search capability messaging so it is never presented as generative AI.
-- [ ] 29. Complete content provenance, privacy and learner-data handling documentation.
+- [~] 29. Privacy and learner-data handling documentation now covers export scope, API limits, local records and deletion gates; full content-provenance audit remains open.
 - [ ] 30. Freeze release-candidate scope, run full CI, review changed files, update release notes and prepare one consolidated Preview deployment.
 
 ## Day 4 — Functional regression testing (work packages 31–35)
@@ -59,7 +59,7 @@
 - [ ] 37. Run disposable-provider transaction/RLS harness with synthetic users when an isolated test URL and provider permissions are available.
 - [ ] 38. Verify auth/learner/admin/cron/migration role separation; keep blocked if provider-admin role provisioning is unavailable.
 - [ ] 39. Verify migration 0001–0004 ordered application, repeatability and learner-data preservation on disposable data.
-- [ ] 40. Review privacy, PIQ retention, export/deletion requirements, audit logs and ownership checks.
+- [~] 40. PIQ clear, learner JSON export and account-switch isolation are implemented and CI-verified; account-wide deletion remains blocked by FK/auth cascade and retention inventory. Audit-log and ownership review remains open.
 
 ## Day 6 — Device, performance and operational testing (work packages 41–45)
 - [ ] 41. Complete authenticated Android viewport QA on real app routes.
@@ -71,7 +71,7 @@
 ## Day 7 — Final release gate (work packages 46–50)
 - [ ] 46. Resolve all P0/P1 defects and rerun focused regression suites.
 - [ ] 47. Run final tests, typecheck, production build, PGlite asset check and inspect every CI job.
-- [ ] 48. Confirm Preview access for safe authenticated QA without weakening SSO; record any external blocker.
+- [~] 48. Safe authenticated QA access is still blocked: Preview SSO remains enabled and current Vercel Preview builds are rate-limited. Do not weaken SSO; obtain a supported QA access path.
 - [ ] 49. Review migration, role, RLS, cron, environment and rollback evidence with the owner; Production changes remain approval-gated.
 - [ ] 50. Publish a release-readiness report: completed scope, known limitations, test evidence, Preview/Production URLs and explicit go/no-go decision.
 
