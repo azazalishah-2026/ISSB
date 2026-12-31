@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, CheckCircle2, LockKeyhole } from "lucide-react";
 import { useMe } from "@/components/me";
 import { FeatureGate, Btn, Card, IconBadge, PageTitle } from "@/components/shell";
 import { enrollCourse, listCourses, type Course } from "@/lib/issb/api";
-import { loadCourseCatalog } from "@/lib/issb/course-catalog";
+import { getCourseEnrollmentError, loadCourseCatalog } from "@/lib/issb/course-catalog";
 
 export const Route = createFileRoute("/courses")({ component: CoursesGated });
 
@@ -43,7 +43,7 @@ function Courses() {
     try {
       await enrollCourse({ data: { slug } });
     } catch (issue) {
-      setEnrollmentError(issue instanceof Error ? issue.message : "Course enrollment could not be completed.");
+      setEnrollmentError(getCourseEnrollmentError(issue));
       setBusySlug("");
       return;
     }
