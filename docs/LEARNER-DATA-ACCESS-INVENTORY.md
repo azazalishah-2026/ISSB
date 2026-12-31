@@ -42,6 +42,35 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 | `adminApiStatus` | Environment metadata | Owner configuration read | No learner row access |
 | `reviewWithCoach` | `ai_usage` | Own daily usage reservation | User transaction for quota reservation; provider call stays outside DB transaction |
 
+## Query-to-table inventory for privilege review
+
+The repository CI audit now extracts table identifiers from the reviewed SQL-bearing modules and asserts an exact set. The guard is intentionally narrow: it detects additions/removals in these modules but is not a SQL parser and does not prove that generated code or dynamic SQL is absent.
+
+| Table | Current access path | Intended responsibility / RLS treatment |
+|---|---|---|
+| `profiles` | Learner profile CRUD; global username availability; admin/owner suspension and overview | Learner-owned rows plus explicitly authorised admin/owner access; username lookup is a deliberate global uniqueness exception |
+| `attempts` | Learner practice history; admin overview | Learner-owned rows; admin aggregate/read path needs explicit admin capability |
+| `physical_logs` | Learner activity history | Learner-owned rows |
+| `piq` | Learner PIQ save/read | Learner-owned rows |
+| `user_study_plans` | Learner study plan | Learner-owned rows |
+| `study_plan_checkins` | Learner plan check-ins | Learner-owned rows |
+| `course_enrollments` | Learner enrollment/progress checks; admin assignment/status | Learner-owned rows plus explicit admin/owner operations |
+| `course_progress` | Learner course progress | Learner-owned rows |
+| `app_feedback` | Learner submit/list; admin moderation/overview | Learner-owned rows plus explicit admin moderation |
+| `ai_usage` | Learner coach quota reservation | Learner-owned rows |
+| `courses` | Published course catalogue; admin/owner course management | Shared catalogue read; admin/owner write |
+| `feature_controls` | Authenticated global feature reads; learner feature gates; owner updates | Shared configuration read; owner-only write |
+| `user` | Better Auth identity lookup; admin status operation | Auth-owned identity data; limited application lookup/admin operation requires a deliberate shared-role grant or a safer identity boundary |
+| `admin_audit_log` | Admin/owner audit writes and reads | Admin/owner only; never learner runtime |
+| `current_affairs_articles` | Public archive read; cron sync insert/update | Public read subject to feature gate; cron-only writes |
+| `current_affairs_sync_runs` | Archive status read; cron lease/status updates | Public status read subject to feature gate; cron-only writes |
+
+Better Auth's adapter also operates on `user`, `session`, `account` and `verification`. The auth adapter's query-builder operations are not captured by the SQL table-extraction test; those four tables must be audited against Better Auth sign-up, sign-in, session, account-link, verification and recovery flows before auth-role grants are finalised.
+
+Migration-defined tables not found in the two reviewed SQL modules include `pin_attempts`, `reset_requests` and `opinions`. They are not marked safe or unused merely because this source-pattern inventory did not find references; verify legacy/runtime callers and retention requirements before revoking access. The migration ledger `_migrations` is controlled by the migration runner and must not be granted to web runtime roles.
+
+**Evidence:** `scripts/repository-data-access-invariant.test.mjs` now asserts the exact 16-table set referenced by `src/lib/issb/api.ts` and `src/lib/current-affairs.server.ts`. The assertion is a regression guard for the reviewed modules, not a substitute for the opt-in provider PostgreSQL harness or generated/runtime-code review.
+
 ## Other server surfaces
 
 - `src/routes/api/current-affairs.ts` is a cron/feature-gated public API route, not a learner-session route. It has separate timing-safe cron-secret checks and fail-closed feature flag checks.
