@@ -17,7 +17,7 @@ export type LearnerDataExportInput = {
   courses: Course[];
   courseProgress: Record<string, CourseLessonProgress[]>;
   feedback: Array<{ id: number; category: string; message: string; status: string; created_at: string }>;
-  localLearning: { mistakeNotebook: unknown | null; spacedRevision: unknown | null };
+  localLearning: { mistakeNotebook: unknown | null; spacedRevision: unknown | null; biodataPractice: unknown | null };
   unavailableSections: string[];
 };
 
