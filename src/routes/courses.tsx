@@ -62,7 +62,7 @@ function Courses() {
   return <div>
     <PageTitle kicker="ACADEMY COURSES" title="Structured learning paths" lede="Choose a course, join free and continue directly into its lessons. Every course includes original study notes and progress tracking." />
     {enrollmentError ? <div role="alert" className="mb-3 rounded-xl border border-bad/30 bg-bad/10 p-3 text-sm text-bad">{enrollmentError}</div> : null}
-    {catalogError ? <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-bad/30 bg-bad/10 p-3 text-sm text-bad"><span>{catalogError}</span><Btn type="button" tone="secondary" onClick={() => setReloadKey((value) => value + 1)}>Retry catalog</Btn></div> : null}
+    {catalogError ? <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-bad/30 bg-bad/10 p-3 text-sm text-bad"><span>{catalogError}</span><Btn type="button" tone="ghost" onClick={() => setReloadKey((value) => value + 1)}>Retry catalog</Btn></div> : null}
     {loading ? <div role="status" className="skeleton h-36 rounded-2xl" /> : catalogError ? null : <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {items.map((course) => <Card key={course.slug} className="flex h-full flex-col">
         <div className="flex items-start justify-between gap-3"><IconBadge><BookOpen className="size-5" /></IconBadge><span className="pill">{course.level}</span></div>
