@@ -130,3 +130,41 @@ test("the public Current Affairs route delegates archive reads and guards sync s
   assert.match(archive.content, /export async function listCurrentAffairs/);
   assert.match(archive.content, /export async function syncCurrentAffairs/);
 });
+
+test("reviewed SQL modules expose an exact query-to-table inventory for privilege review", () => {
+  const reviewed = [
+    "src/lib/issb/api.ts",
+    "src/lib/current-affairs.server.ts",
+  ];
+  const tablePattern = /\b(?:from|join|into|update|references)\s+["']?([a-z_][a-z0-9_]*)/gi;
+  const actual = new Set();
+  for (const path of reviewed) {
+    const source = sources.find((item) => item.path === path);
+    assert.ok(source, \`reviewed SQL module missing: \${path}\`);
+    for (const match of executableSource(source.content).matchAll(tablePattern)) {
+      const table = match[1];
+      if (!["of", "set", "this", "updating", "jsonb_to_recordset", "owned_lease"].includes(table)) {
+        actual.add(table);
+      }
+    }
+  }
+  assert.deepEqual([...actual].sort(), [
+    "admin_audit_log",
+    "ai_usage",
+    "app_feedback",
+    "attempts",
+    "course_enrollments",
+    "course_progress",
+    "courses",
+    "current_affairs_articles",
+    "current_affairs_sync_runs",
+    "feature_controls",
+    "physical_logs",
+    "piq",
+    "profiles",
+    "study_plan_checkins",
+    "user",
+    "user_study_plans",
+  ]);
+});
+
