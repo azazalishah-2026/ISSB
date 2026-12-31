@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Brain, Calculator, Compass, FileText, MessageCircle, Monitor, Search, Sparkles, Target, Users } from "lucide-react";
 import type { Kind } from "@/data/bank";
 import { Card, FeatureGate, PageTitle } from "@/components/shell";
+import { getPracticeQuestionCount, getPracticeTopics } from "@/lib/issb/topic-practice";
 
 export const Route = createFileRoute("/practice")({ component: PracticeGated });
 
@@ -52,12 +53,23 @@ function Practice() {
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {visible.map((item) => {
         const Icon = item.icon;
-        return <Link key={item.kind} to="/drill" search={{ kind: item.kind, topic: "", level: "intermediate" }} className="action-card p-4">
-          <div className="flex items-start justify-between gap-3"><span className="flex size-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Icon className="size-5" /></span><span className="pill">{item.minutes}</span></div>
-          <p className="mt-5 font-display text-lg font-extrabold">{item.title}</p>
-          <p className="mt-2 min-h-12 text-sm leading-relaxed text-muted">{item.description}</p>
-          <div className="mt-4 flex items-center justify-between border-t border-line pt-3"><span className="text-xs font-bold uppercase tracking-wider text-muted">{item.category}</span><span className="text-sm font-bold text-primary">Start <span aria-hidden="true">→</span></span></div>
-        </Link>;
+        const topics = getPracticeTopics(item.kind);
+        const questionCount = getPracticeQuestionCount(item.kind);
+        return <article key={item.kind} className="action-card p-4">
+          <Link to="/drill" search={{ kind: item.kind, topic: "", level: "intermediate" }} className="block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <div className="flex items-start justify-between gap-3"><span className="flex size-11 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Icon className="size-5" /></span><span className="pill">{item.minutes}</span></div>
+            <p className="mt-5 font-display text-lg font-extrabold">{item.title}</p>
+            <p className="mt-2 min-h-12 text-sm leading-relaxed text-muted">{item.description}</p>
+            <div className="mt-4 flex items-center justify-between border-t border-line pt-3"><span className="text-xs font-bold uppercase tracking-wider text-muted">{item.category}{questionCount ? ` · ${questionCount} questions` : ""}</span><span className="text-sm font-bold text-primary">Start <span aria-hidden="true">→</span></span></div>
+          </Link>
+          {topics.length ? <div className="mt-3 border-t border-line pt-3">
+            <p className="mb-2 text-xs font-semibold text-muted">Choose a focused topic</p>
+            <div className="flex flex-wrap gap-1.5">
+              {topics.slice(0, 3).map((topic) => <Link key={topic} to="/drill" search={{ kind: item.kind, topic, level: "intermediate" }} className="pill transition-colors hover:border-primary/40 hover:text-primary">{topic}</Link>)}
+              {topics.length > 3 ? <Link to="/drill" search={{ kind: item.kind, topic: "", level: "intermediate" }} className="pill text-primary">+{topics.length - 3} more</Link> : null}
+            </div>
+          </div> : null}
+        </article>;
       })}
     </div>
     {!visible.length ? <Card className="mt-4 text-center"><p className="font-semibold">No matching practice found</p><p className="mt-1 text-sm text-muted">Try another keyword or choose All categories.</p></Card> : null}
