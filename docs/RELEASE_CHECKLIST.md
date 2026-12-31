@@ -39,7 +39,7 @@
 - [ ] Production auth mode and database role verified.
 - [ ] RLS/database grants review and cross-account isolation tests.
 - [ ] Phone verification and account lifecycle work.
-- [ ] PIQ retention, export and deletion workflow.
+- [~] PIQ Clear saved notes and versioned learner JSON export implemented and CI-verified. Account-wide deletion remains blocked pending complete foreign-key/auth cascade, retention and disposable-provider rehearsal.
 
 ## Learner experience
 - [ ] Authenticated desktop browser walkthrough.
