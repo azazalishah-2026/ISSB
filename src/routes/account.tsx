@@ -12,7 +12,7 @@ import { Mail, ShieldCheck, UserRound } from "lucide-react";
 export const Route = createFileRoute("/account")({ component: Account });
 
 function Account() {
-  const { authPending, signedIn, me, refresh } = useMe();
+  const { authPending, signedIn, userId, me, refresh } = useMe();
   const [fullName, setFullName] = useState("");
   const [username, setUsername] = useState("");
   const [city, setCity] = useState("");
@@ -21,13 +21,21 @@ function Account() {
   const [ok, setOk] = useState("");
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
-  const [ready, setReady] = useState(false);
+  const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
+  const profileReady = Boolean(userId && loadedUserId === userId && me?.userId === userId);
 
   useEffect(() => {
-    if (!me || ready) return;
+    setLoadedUserId(null);
+    setFullName(""); setUsername(""); setCity(""); setService("Army");
+    setErr(""); setOk("");
+  }, [userId]);
+
+  useEffect(() => {
+    if (!userId || !me || me.userId !== userId) return;
     setFullName(me.fullName ?? ""); setUsername(me.username ?? "");
-    setCity(me.city ?? ""); setService(me.service ?? "Army"); setReady(true);
-  }, [me, ready]);
+    setCity(me.city ?? ""); setService(me.service ?? "Army");
+    setLoadedUserId(userId);
+  }, [me, userId]);
 
   if (authPending) return <div className="skeleton h-40 rounded-2xl" />;
   if (!signedIn) return <div><PageTitle kicker="ACCOUNT" title="Sign in to manage your account" /><Link to="/login" className="text-primary">Open sign in</Link></div>;
@@ -50,16 +58,16 @@ function Account() {
     {err ? <p role="alert" className="mb-3 rounded-xl bg-bad/10 p-3 text-sm text-bad">{err}</p> : null}
     {ok ? <p className="mb-3 rounded-xl bg-good/10 p-3 text-sm text-good">{ok}</p> : null}
     <PreparationTrackSelector />
-    <IssbBiodataPractice userId={me?.userId ?? "unavailable"} />
+    {profileReady ? <IssbBiodataPractice userId={userId} /> : <Card><p role="status" className="text-sm text-muted">Loading this account’s private preparation workspace…</p></Card>}
     <Card>
       <div className="mb-5 flex items-center gap-3"><span className="flex size-11 items-center justify-center rounded-2xl bg-primary/10 text-primary"><UserRound /></span><div><h2 className="font-display text-lg font-extrabold">Learner profile</h2><p className="text-xs text-muted">Account details and study preferences</p></div></div>
       <div className="mb-4 rounded-xl border border-line bg-bg-soft p-3"><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Sign-in email</p><p className="mt-1 flex items-center gap-2 text-sm font-semibold"><Mail className="size-4 text-primary" />{me?.email ?? "—"}</p></div>
       <div className="mb-4 rounded-xl border border-line bg-bg-soft p-3"><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Account reference</p><p className="mt-1 break-all font-mono text-xs text-muted">{me?.userId ?? "—"}</p><p className="mt-2 text-xs text-muted">This is your account ID, not a password. The owner uses it only when configuring private owner access on the server.</p></div>
-      <form onSubmit={onSave}>
-        <Field label="Real name"><input className={inputCls} value={fullName} onChange={(e) => setFullName(e.target.value)} required minLength={3} /></Field>
-        <Field label="Unique username"><input className={inputCls} value={username} onChange={(e) => setUsername(e.target.value)} required minLength={3} /></Field>
-        <div className="grid gap-3 sm:grid-cols-2"><Field label="City (optional)"><input className={inputCls} value={city} onChange={(e) => setCity(e.target.value)} /></Field><Field label="Preferred service"><select className={inputCls} value={service} onChange={(e) => setService(e.target.value)}><option>Army</option><option>Navy</option><option>PAF</option><option>Not decided</option></select></Field></div>
-        <Btn type="submit">Save profile</Btn>
+      <form onSubmit={onSave} aria-busy={!profileReady}>
+        <Field label="Real name"><input disabled={!profileReady} className={inputCls} value={fullName} onChange={(e) => setFullName(e.target.value)} required minLength={3} /></Field>
+        <Field label="Unique username"><input disabled={!profileReady} className={inputCls} value={username} onChange={(e) => setUsername(e.target.value)} required minLength={3} /></Field>
+        <div className="grid gap-3 sm:grid-cols-2"><Field label="City (optional)"><input disabled={!profileReady} className={inputCls} value={city} onChange={(e) => setCity(e.target.value)} /></Field><Field label="Preferred service"><select disabled={!profileReady} className={inputCls} value={service} onChange={(e) => setService(e.target.value)}><option>Army</option><option>Navy</option><option>PAF</option><option>Not decided</option></select></Field></div>
+        <Btn type="submit" disabled={!profileReady}>Save profile</Btn>
       </form>
     </Card>
     <Card className="mt-4">
