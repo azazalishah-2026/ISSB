@@ -140,4 +140,6 @@
 - Progress now keys its snapshot load to the resolved user ID, clears prior-account metrics immediately, and cancels stale requests.
 - The shared MeProvider now clears its previous profile object when the authenticated user changes, preventing consumers from treating the old profile as the new identity while getMe is pending.
 - Code commits: `2105cee777021d53caea9b2f7559559afd9000e3`, `fc93e47049a27a3d9779b8caa36229af85d8cdc2`, `e126a28a8664b714c71a41dd56b5fac24232dae6`.
-- CI for the latest head is pending; this work is not yet marked verified. No Production changes.
+- Exposed the authenticated session user ID directly from MeProvider so PIQ, Progress and browser-local learning tools key their reload/remount to the actual auth identity rather than a delayed profile lookup.
+- Latest CI run `53001996867` passed `npm test` (216 passed, 1 skipped), TypeScript typecheck, production build and PGlite asset verification. An earlier intermediate run exposed a stale `me` reference in Progress; it was corrected and the final head passed all four checks.
+- No Production changes.
