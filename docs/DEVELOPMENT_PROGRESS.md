@@ -149,6 +149,6 @@
 - [x] Verified the current PIQ route, shared MeProvider identity handling, and existing PIQ payload parser/tests on the active branch.
 - [x] Added an explicit loaded-account identity gate to PIQ rendering. Until the saved payload for the current authenticated user has loaded, fields render empty and remain disabled; the previous account's notes are not rendered during the transition.
 - [x] Bound save/clear completion messages and busy-state updates to the account that initiated the operation; stale async completions cannot overwrite the newly selected account's UI state. Account changes reset the action state.
-- [x] `npm test` passed in run `53037797979` (216 passed, 1 skipped). TypeScript then caught a nullable `userId` passed to the account biodata component; corrected with an explicit non-null render guard in commit `ad5469572e7ebd6aeb88e53f5c8d5cbee92d8e9e`. Fresh CI for the correction is pending; build and PGlite checks are not yet verified.
+- [x] Initial run `53037797979` passed tests (216 passed, 1 skipped) and exposed a nullable `userId` passed to the account biodata component. Added an explicit non-null render guard in commit `ad5469572e7ebd6aeb88e53f5c8d5cbee92d8e9e`. Corrected-head CI run `53037918740` passed tests, TypeScript, production build and PGlite asset verification.
 - Vercel checks for this commit are pending; no READY Preview is claimed. No Production changes.
 - Overall ISSB Master Prompt estimate remains **33%** pending verified release milestone.
