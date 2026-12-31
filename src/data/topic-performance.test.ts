@@ -9,8 +9,8 @@ const attempt = (id: number, score: number, detail: string, kind = "verbal"): At
 
 test("builds topic averages and retains only latest outcomes per question", () => {
   const rows = [
-    attempt(3, 50, "topic:Analogies\nquestion_results:verbal:abc:incorrect,verbal:def:correct"),
     attempt(2, 60, "topic:Analogies\nquestion_results:verbal:abc:correct"),
+    attempt(3, 50, "topic:Analogies\nquestion_results:verbal:abc:incorrect,verbal:def:correct"),
     attempt(1, 80, "topic:Directions\nquestion_results:verbal:xyz:timeout"),
   ];
   const result = buildTopicPerformance(rows);
@@ -24,8 +24,8 @@ test("builds topic averages and retains only latest outcomes per question", () =
 
 test("retry queue excludes questions answered correctly most recently", () => {
   const rows = [
-    attempt(3, 90, "topic:Analogies\nquestion_results:verbal:abc:correct"),
     attempt(2, 50, "topic:Analogies\nquestion_results:verbal:abc:incorrect,verbal:def:timeout"),
+    attempt(3, 90, "topic:Analogies\nquestion_results:verbal:abc:correct"),
   ];
   assert.deepEqual(getIncorrectQuestionIds(rows, "verbal", "Analogies"), ["verbal:def"]);
 });
