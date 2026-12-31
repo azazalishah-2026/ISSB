@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-12-31  
 **Branch:** `issb/dual-track-redesign`  
-**Scope:** Static source inspection of all repository TypeScript/TSX files for TanStack server-function declarations, direct SQL adapter calls, PGlite access and node-postgres Pool construction, plus detailed review of `src/lib/issb/api.ts`, auth middleware, database adapter and route entry points. CI source audit: run `52854580273`. This is not a live penetration test.
+**Scope:** Static source inspection of all repository TypeScript/TSX runtime files for TanStack server-function declarations, SQL adapter calls, PGlite access, node-postgres Pool construction, database-driver/query-builder imports (`pg`, Kysely, PGlite, Prisma, Drizzle, PostgreSQL and SQLite adapters), direct database-client constructors and raw PostgreSQL client query calls, plus detailed review of `src/lib/issb/api.ts`, auth middleware, database adapters and route entry points. Latest CI source audit: run `52940400262`. Test files are excluded from the runtime source inventory and are exercised by their own test suites. This is not a live penetration test or an exhaustive generated/runtime-code audit.
 
 ## Executive finding
 
@@ -67,7 +67,7 @@ All functions below are defined in `src/lib/issb/api.ts`. The authenticated func
 - [x] Add PGlite embedded tests for user-context reset after commit and concurrent synthetic-user identity isolation.
 - [x] Implement opt-in provider PostgreSQL test harness with a disposable schema, forced RLS policy, pool-size-one connection reuse/reset, rollback and concurrent synthetic learners; CI run `52844619633` passes with this provider test skipped when no isolated DB URL is supplied.
 - [ ] Execute the provider harness against an isolated PostgreSQL database using a non-superuser, non-`BYPASSRLS` role; do not use Production.
-- [ ] Review and migrate any other repository-level learner SQL routes discovered by the automated audit; `getMe`'s Better Auth identity lookup, admin/owner and Better Auth flows remain separately classified; username availability is session-authenticated but globally scoped; it is not a public/anonymous endpoint.
+- [ ] Review generated/runtime code and all indirect data-access mechanisms not visible in the TypeScript/TSX source scan; `getMe`'s Better Auth identity lookup, admin/owner and Better Auth flows remain separately classified; username availability is session-authenticated but globally scoped; it is not a public/anonymous endpoint.
 - [ ] Design separate auth, learner, admin and owner DB roles; test every role against a synthetic database.
 - [ ] Add and test table-specific RLS policies only after all access paths are transaction-safe.
 - [ ] Rehearse the complete migration and rollback against a disposable provider database.
