@@ -1,4 +1,4 @@
-import { getSql } from "@/lib/db";
+import { getSql, getCronSql, type Sql } from "@/lib/db";
 import { currentAffairsFeatureEnabled } from "@/lib/current-affairs-feature";
 import { decodeCurrentAffairsCursor, encodeCurrentAffairsCursor } from "@/lib/current-affairs-cursor";
 import {
@@ -93,8 +93,7 @@ export class CurrentAffairsDisabledError extends Error {
   }
 }
 
-async function assertCurrentAffairsEnabled(): Promise<void> {
-  const sql = await getSql();
+async function assertCurrentAffairsEnabled(sql: Sql): Promise<void> {
   const rows = await sql<{ enabled: boolean }>`select enabled from feature_controls where feature_key = 'current-affairs' limit 1`;
   if (!currentAffairsFeatureEnabled(rows[0])) throw new CurrentAffairsDisabledError();
 }
@@ -105,7 +104,8 @@ export async function listCurrentAffairs(options: {
   limit?: number;
   search?: string | null;
 } = {}): Promise<CurrentAffairsPage> {
-  await assertCurrentAffairsEnabled();
+  const sql = await getSql();
+  await assertCurrentAffairsEnabled(sql);
   const categories = new Set(["Pakistan", "World", "Economy", "Health & Science"]);
   const category = options.category && categories.has(options.category) ? options.category : null;
   const cursorValue = options.cursor ?? null;
@@ -114,7 +114,6 @@ export async function listCurrentAffairs(options: {
   const search = normalizeCurrentAffairsSearch(options.search);
   const requestedLimit = Number.isFinite(options.limit) ? Number(options.limit) : 20;
   const limit = Math.max(1, Math.min(50, Math.round(requestedLimit)));
-  const sql = await getSql();
   const rows = await sql.query<DbArticle>(
     `select id, source_key, source_name, title, canonical_url,
             published_at::text as published_at, event_date::text as event_date,
@@ -223,8 +222,8 @@ export async function syncCurrentAffairs(): Promise<{
   aiStatus: string;
   feedErrors: string[];
 }> {
-  await assertCurrentAffairsEnabled();
-  const sql = await getSql();
+  const sql = await getCronSql();
+  await assertCurrentAffairsEnabled(sql);
   const syncDate = new Date().toISOString().slice(0, 10);
   const started = await sql.query<{ sync_date: string; started_at: string }>(
     `insert into current_affairs_sync_runs (sync_date, status, started_at, error_message)
