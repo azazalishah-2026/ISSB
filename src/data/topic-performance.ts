@@ -10,13 +10,13 @@ export type TopicPerformance = {
 };
 
 function readTopic(detail: string): string | null {
-  const match = /^topic:([^\\n]{1,120})/m.exec(detail);
+  const match = /^topic:([^\n]{1,120})/m.exec(detail);
   const topic = match?.[1]?.trim();
   return topic || null;
 }
 
 function readQuestionResults(detail: string): Array<{ id: string; outcome: "correct" | "incorrect" | "timeout" }> {
-  const match = /(?:^|\\n)question_results:([^\\n]*)/.exec(detail);
+  const match = /(?:^|\n)question_results:([^\n]*)/.exec(detail);
   if (!match) return [];
   return match[1]!.split(",").flatMap((entry) => {
     const separator = entry.lastIndexOf(":");
