@@ -42,7 +42,7 @@ export function buildTopicPerformance(attempts: Attempt[]): TopicPerformance[] {
   for (const attempt of attempts) {
     const topic = readTopic(attempt.detail ?? "");
     if (!topic || !Number.isFinite(attempt.score) || attempt.score < 0 || attempt.score > 100) continue;
-    const key = \`${attempt.kind}::${topic}\`;
+    const key = attempt.kind + "::" + topic;
     const group = groups.get(key) ?? {
       kind: attempt.kind, topic, scores: [], latestScore: attempt.score, latestId: -Infinity, questionOutcomes: new Map(),
     };
