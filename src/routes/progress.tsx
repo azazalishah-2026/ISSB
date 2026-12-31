@@ -127,12 +127,13 @@ function Progress() {
 
       const mistakes = readLocalRecord(`issb-mistake-notebook:v1:${exportUserId}`);
       const revision = readLocalRecord(`issb-spaced-revision:v1:${exportUserId}`);
-      if (!mistakes.available || !revision.available) unavailableSections.push("browser-local learning records");
+      const biodata = readLocalRecord(`issb-biodata-practice:v1:${exportUserId}`);
+      if (!mistakes.available || !revision.available || !biodata.available) unavailableSections.push("browser-local learning records");
       const data = buildLearnerDataExport({
         generatedAt: new Date().toISOString(),
         profile: { email: me.email, username: me.username, fullName: me.fullName, city: me.city, service: me.service },
         attempts, activity, piq, plan, planCheckins, courses, courseProgress, feedback,
-        localLearning: { mistakeNotebook: mistakes.value, spacedRevision: revision.value },
+        localLearning: { mistakeNotebook: mistakes.value, spacedRevision: revision.value, biodataPractice: biodata.value },
         unavailableSections,
       });
       if (activeUserId.current !== exportUserId) return;
