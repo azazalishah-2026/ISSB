@@ -331,7 +331,7 @@ test("advanced practice exists across core academic and reasoning banks", () => 
 
 test("original non-verbal visual diagrams are mapped to supported accessible renderers", () => {
   const expected: [string, NonNullable<Mcq["visual"]>][] = [
-    ["Study the figures from left to right", "shape-sequence"],
+    ["The figures show a triangle", "shape-sequence"],
     ["The arrow turns one quarter-turn clockwise", "arrow-cycle"],
     ["Each cell contains one more dot", "dot-matrix"],
     ["A vertical mirror is placed between the two panels", "mirror-arrow"],
@@ -351,6 +351,15 @@ test("original non-verbal visual diagrams are mapped to supported accessible ren
     assert.ok(question.why.trim().length > 20, stem);
     assert.equal(new Set(question.options).size, 4, stem);
   }
+});
+
+test("visual sequence prompt does not reveal the missing figure", () => {
+  const question = NONVERBAL.find((item) => item.visual === "shape-sequence");
+  assert.ok(question, "shape-sequence question must exist");
+  assert.match(question.q, /triangle, a square and a pentagon/i);
+  assert.match(question.q, /missing shape/i);
+  assert.doesNotMatch(question.q, /hexagon/i);
+  assert.equal(question.options[question.answer], "Hexagon");
 });
 
 test("new verbal intelligence expansion has validated keys and distinct options", () => {
