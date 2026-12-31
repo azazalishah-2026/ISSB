@@ -163,7 +163,7 @@
 - [x] Extended account-switch isolation to Progress, Courses/catalog, course lesson progress, Study Plan/check-ins, Feedback history and Account profile/password forms. Async UI completions are scoped to the initiating account; course/plan/feedback state is cleared and reloaded on identity changes.
 - [x] Study Plan pending-checkin keys now include account ID so a stale completion from a previous account cannot clear a new account's same-task pending marker.
 - [x] Added retry for Feedback history loading and disabled submission until the history is available.
-- [ ] Latest full CI run `53039634349` is running for this batch; do not mark the batch release-verified until tests, typecheck, production build and PGlite asset checks all pass.
+- [x] Push CI run `53039634349` completed successfully: `npm test`, TypeScript, production build and PGlite asset verification all passed for code commit `f23bae1bfb4a3acfede908cfabc36732188c7607`. Documentation-only progress/roadmap updates followed; no application code changed after the verified commit.
 - [ ] Authenticated browser/device account-switch QA remains open. Vercel Preview remains blocked by the configured daily build-rate limit; no READY Preview is claimed.
 - Account-wide hard deletion is intentionally not implemented. Current FK/cascade and auth identity retention inventory is incomplete; Production deletion is not safe to expose yet.
 - No Production changes; PR #8 remains draft and unmerged. Overall Master Prompt completion remains **33%** until a release milestone is independently verified.
