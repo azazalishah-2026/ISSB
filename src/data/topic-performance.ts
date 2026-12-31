@@ -30,21 +30,24 @@ function readQuestionResults(detail: string): Array<{ id: string; outcome: "corr
 }
 
 /** Summarise only explicit topic-tagged attempts; legacy attempts remain untouched. */
+type TopicGroup = {
+  kind: string;
+  topic: string;
+  scores: number[];
+  latestScore: number;
+  latestId: number;
+  questionOutcomes: Map<string, { attemptId: number; outcome: "correct" | "incorrect" | "timeout" }>;
+};
+
 export function buildTopicPerformance(attempts: Attempt[]): TopicPerformance[] {
-  const groups = new Map<string, {
-    kind: string;
-    topic: string;
-    scores: number[];
-    latestScore: number;
-    latestId: number;
-    questionOutcomes: Map<string, { attemptId: number; outcome: "correct" | "incorrect" | "timeout" }>;
-  }>();
+  const groups = new Map<string, TopicGroup>();
   for (const attempt of attempts) {
     const topic = readTopic(attempt.detail ?? "");
     if (!topic || !Number.isFinite(attempt.score) || attempt.score < 0 || attempt.score > 100) continue;
     const key = attempt.kind + "::" + topic;
-    const group = groups.get(key) ?? {
-      kind: attempt.kind, topic, scores: [], latestScore: attempt.score, latestId: -Infinity, questionOutcomes: new Map(),
+    const group: TopicGroup = groups.get(key) ?? {
+      kind: attempt.kind, topic, scores: [], latestScore: attempt.score, latestId: -Infinity,
+      questionOutcomes: new Map<string, { attemptId: number; outcome: "correct" | "incorrect" | "timeout" }>(),
     };
     group.scores.push(attempt.score);
     if (attempt.id >= group.latestId) {
