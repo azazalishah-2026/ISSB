@@ -14,17 +14,17 @@ export const Route = createFileRoute("/drill")({
     const topic = typeof search.topic === "string" && getPracticeTopics(kind).includes(search.topic) ? search.topic : undefined;
     const rawLevel = typeof search.level === "string" ? search.level : "intermediate";
     const level = rawLevel === "foundation" || rawLevel === "advanced" ? rawLevel : "intermediate";
-    return { kind, topic, level: level as MockLevel };
+    const questionIds = typeof search.questionIds === "string"\n      ? [...new Set(search.questionIds.split(",").filter((id) => /^[a-z]+:[a-z0-9]+$/.test(id)))].slice(0, 20)\n      : [];\n    return { kind, topic, level: level as MockLevel, questionIds };
   },
   component: DrillPageGated,
 });
 
 function DrillPage() {
-  const { kind, topic, level } = Route.useSearch();
+  const { kind, topic, level, questionIds } = Route.useSearch();
   return (
     <div>
       <PageTitle kicker="DRILL" title={kind.toUpperCase()} lede="Read each prompt carefully. Choose an answer you can explain and review the feedback before continuing." />
-      <DrillRunner key={kind + ":" + (topic ?? "all") + ":" + level} kind={kind} initialTopic={topic} initialMockLevel={level} />
+      <DrillRunner key={kind + ":" + (topic ?? "all") + ":" + level + ":" + questionIds.join(",")} kind={kind} initialTopic={topic} initialMockLevel={level} initialQuestionIds={questionIds} />
     </div>
   );
 }
