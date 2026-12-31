@@ -3,7 +3,7 @@
 ## Latest implementation batch — 2026-12-31
 - Added focused-topic shortcuts to the Practice Centre. Learners can now see the available MCQ count for each academic/reasoning bank and open the first three topic drills directly; additional topics remain reachable from the subject's full drill.
 - Added and tested getPracticeQuestionCount for subject-wide and topic-filtered totals, including unknown-topic and non-MCQ safety cases.
-- Current branch head: 99840e7fd628173fa73a0906f38d312391a6dddb.
+- Latest code commit: 99840e7fd628173fa73a0906f38d312391a6dddb (the subsequent branch commits only update progress/PR documentation).
 - CI push run 52973522640 and PR run 52973529332 both completed successfully. Both verify jobs passed npm test, TypeScript typecheck, production build and PGlite asset verification.
 - No Vercel deployment exists for this code commit in either Academy or Free project at the time of verification. The account's free daily deployment limit was already exceeded; the previous Academy Preview remains READY but contains the prior docs-only commit, not this new Practice Centre change.
 - This is a focused-topic navigation improvement, not yet topic-level performance analytics or incorrect-question retry. Those remain open.
