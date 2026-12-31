@@ -75,6 +75,9 @@ Migration-defined tables not found in the two reviewed SQL modules include `pin_
 
 - `src/routes/api/current-affairs.ts` is a cron/feature-gated public API route, not a learner-session route. It has separate timing-safe cron-secret checks and fail-closed feature flag checks.
 - `src/lib/auth/server.ts` creates a separate Better Auth database pool. It must not inherit learner RLS assumptions without a deliberate auth-role design.
+- `src/lib/issb/api.ts` routes six admin/owner mutations through `withAdminTransaction` and admin overview/audit reads through `getAdminSql`. These use `ISSB_ADMIN_DATABASE_URL` only when configured; otherwise they fall back to the shared application pool.
+- `src/lib/current-affairs.server.ts` routes sync reads/writes through `getCronSql` (`ISSB_CRON_DATABASE_URL` when configured) while public archive reads use the application pool. The sync route remains bearer-secret/feature gated.
+- Both scoped URL resolvers reject a dedicated URL that points to a different PostgreSQL host, port or database. No dedicated admin/cron URL is configured in Production; these are optional routing seams, not proof of least-privilege roles.
 - `src/lib/app-data/client.server.ts` proxies approved connector tools and is not the learner SQL data path.
 - `src/lib/app-data/readiness.ts` exposes a separate boolean-only connector-readiness server function. It does not query the database or return provider credentials; it is explicitly enumerated by the repository-wide source audit.
 - UI route files are primarily page shells; the SQL-backed server functions are centralized in `src/lib/issb/api.ts`.
