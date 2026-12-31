@@ -7,7 +7,7 @@
 3. Latest branch Preview checks are blocked by the Vercel daily build-rate limit; the last READY Preview predates current account/privacy and DB/security changes. Preview SSO remains enabled. Authenticated desktop and Android QA are not complete.
 4. Phone number is not collected at registration; profile phone is nullable.
 5. Migrations do not currently evidence database RLS policies; application isolation relies on server middleware and scoped SQL.
-6. PIQ reflection is persisted server-side; privacy copy and data lifecycle controls need alignment.
+6. PIQ reflection is persisted server-side. Scoped Clear saved notes and a versioned learner JSON export are implemented and CI-verified. Account-wide deletion is not exposed until FK/auth cascade and retention requirements are fully inventoried and rehearsed.
 7. Current Affairs code exists but must remain disabled until migration/owner activation.
 8. AI Coach requires a configured server-only xAI key, supports only limited writing feedback, and is capped at three reviews per day. Offline assistant is deterministic retrieval, not generative AI.
 9. Course/admin screens are not a complete no-code CMS; no full media/PDF library or time-limited entitlement engine exists.
