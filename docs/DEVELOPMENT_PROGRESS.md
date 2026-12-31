@@ -143,3 +143,12 @@
 - Exposed the authenticated session user ID directly from MeProvider so PIQ, Progress and browser-local learning tools key their reload/remount to the actual auth identity rather than a delayed profile lookup.
 - Latest CI run `53001996867` passed `npm test` (216 passed, 1 skipped), TypeScript typecheck, production build and PGlite asset verification. An earlier intermediate run exposed a stale `me` reference in Progress; it was corrected and the final head passed all four checks.
 - No Production changes.
+
+
+## PIQ account-switch render isolation — 2027-01-01
+- [x] Verified the current PIQ route, shared MeProvider identity handling, and existing PIQ payload parser/tests on the active branch.
+- [x] Added an explicit loaded-account identity gate to PIQ rendering. Until the saved payload for the current authenticated user has loaded, fields render empty and remain disabled; the previous account's notes are not rendered during the transition.
+- [x] Bound save/clear completion messages and busy-state updates to the account that initiated the operation; stale async completions cannot overwrite the newly selected account's UI state. Account changes reset the action state.
+- [ ] CI verification pending on GitHub Actions run 53037797979 (tests currently running; typecheck, build and PGlite asset check not yet started).
+- Vercel checks for this commit are pending; no READY Preview is claimed. No Production changes.
+- Overall ISSB Master Prompt estimate remains **33%** pending verified release milestone.
