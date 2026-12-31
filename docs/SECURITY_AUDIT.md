@@ -23,7 +23,7 @@
 - Role/grant provisioning remains blocked in the connected provider workflow: a disposable-database `GRANT` attempt returned `restricted superuser cannot grant or revoke privileges`, and no role-management action is available through the connected database tools. No grant or role was changed. The project owner must provision least-privilege auth/learner/admin/owner roles through an approved provider/admin path before the separate URL can be configured.
 
 4. **Authenticated global uniqueness lookup.** `checkUsernameAvailable` requires a verified session (now enforced by the same CI middleware invariant as every other ISSB server function) but reads the global username namespace, not only the caller's own profile. It returns only a constrained availability boolean and no account details. This path needs a deliberately scoped database role or equivalent global-read policy before RLS is enabled.
-5. **PIQ privacy semantics.** PIQ worksheet text is saved to the server database, while content guidance describes sensitive reflection as local-only. Align copy, retention, delete/export controls and data minimisation before collecting any additional personal data.
+5. **PIQ retention and account deletion.** PIQ copy now accurately states that reflection notes are saved server-side; the separate biodata worksheet, Mistake Notebook and Spaced Revision tools are browser-local. Account-scoped PIQ clear and a versioned learner JSON export are implemented and CI-verified, with API caps and missing sections disclosed. Account-wide hard deletion remains intentionally unavailable until all learner-linked foreign keys, Better Auth identity/session dependencies, audit retention and provider-backed cascade behavior are inventoried and rehearsed. No additional sensitive personal data should be collected.
 6. **No full production isolation test.** Add disposable-PostgreSQL cross-account tests, role-escalation tests, private storage tests and session revocation tests.
 7. **Guest/dev identity configuration.** `VITE_AUTH_ENABLED=false` selects the no-auth demo path. Confirm the effective Production setting read-only before release; never assume source defaults prove deployed settings.
 8. **AI provider governance.** Coach uses server-only `XAI_API_KEY`, model `grok-4.5`, and a three-review daily DB quota. No provider key is required for offline search. Add provider configuration/retention disclosure, abuse limits and timeout handling before general AI rollout.
@@ -45,3 +45,10 @@
 
 ## Current disposition
 No secrets were read or exposed. No Production environment settings, roles, schema, migration ledger, learner records, storage permissions or sessions were changed. Only migration metadata and database role/schema metadata were read. Production security and RLS remain unverified.
+
+
+## Learner account isolation update — 2027-01-01
+- Account-switch UI state is now gated by the exact active user ID on Account, PIQ, Progress, Courses/catalog, course lesson progress, Study Plan/check-ins and Feedback history.
+- Async completion handlers are fenced to the account that initiated the operation; Study Plan pending markers are namespaced by account ID.
+- Push CI `53039634349` and PR CI `53039640057` passed tests, typecheck, production build and PGlite asset verification for the code batch.
+- Current-branch Free Preview is READY, but Preview SSO prevents anonymous browser walkthrough; Academy Preview has no deployment for the latest commit. Authenticated desktop/Android QA remains open.
