@@ -57,7 +57,8 @@ function Progress() {
   const subjects = new Map<string, number[]>();
   rows.forEach((row) => subjects.set(row.kind, [...(subjects.get(row.kind) ?? []), row.score]));
   const coverage = [rows.length > 0, activityCount > 0, piqSaved, planTitle !== "No active plan", courseCount > 0].filter(Boolean).length;
-  const recommendations = buildAdaptiveRecommendations(rows);\n  const topicPerformance = buildTopicPerformance(rows);
+  const recommendations = buildAdaptiveRecommendations(rows);
+  const topicPerformance = buildTopicPerformance(rows);
   return <div className="space-y-7">
     <PageTitle kicker="YOUR LEARNING RECORD" title="Progress, not pressure" lede="Review what you have practised and choose the next topic. These figures are personal learning records, not official assessment scores or selection predictions." />
     {error ? <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-bad/30 bg-bad/10 p-3 text-sm text-bad"><span>{error}</span><button type="button" className="btn-secondary min-h-9 px-3" onClick={() => setReloadKey((value) => value + 1)}>Retry loading</button></div> : null}
