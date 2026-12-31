@@ -1,6 +1,16 @@
 # Development Progress — ISSB Master Academy
 
 ## Latest implementation batch — 2026-12-31
+- Protected PIQ reflection notes against accidental overwrite: if the saved record cannot load, editing and saving remain disabled until a successful retry. The page now shows a clear load error and retry action.
+- Added a safe parser that accepts only plain objects with string-valued fields; malformed JSON, arrays, primitives and non-string values are handled without throwing.
+- Added three PIQ payload tests for valid data, malformed/incorrect shapes and filtering unexpected values.
+- Code commit: 61262135349c38f4111efe374ce064cb7860520f.
+- Push CI 52977886346 and PR CI 52977894550 both completed successfully. Both passed npm test, TypeScript typecheck, production build and PGlite asset verification.
+- Vercel reported the daily build-rate limit for both Academy and Free deployments on this newer commit. The earlier Academy Preview for the Progress Dashboard commit is READY; it does not include this PIQ change. No authenticated Preview QA is claimed.
+- Master Prompt completion remains 33%; the wider PIQ/account/course QA is still open.
+- Production schema, migration ledger, roles, grants, RLS, environment variables, secrets and learner data were not changed.
+
+## Latest implementation batch — 2026-12-31
 - Improved the Progress Dashboard data loader: practice attempts, activity log, PIQ, study plan and courses now load independently. One failed section no longer discards successful sections; the page identifies unavailable sections and offers retry.
 - Added three tests for full success, one failed source with retained successful data, and multiple independent failures.
 - Code commit: 5678794cea77ab671ca18027ea657c02b516c5f4.

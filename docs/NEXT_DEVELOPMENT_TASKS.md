@@ -54,7 +54,7 @@
 - [x] Add unit tests for independent rollback, new-item rollback and same-task replacement.
 - [x] Confirm final CI and Preview status for UI commit `2a4ae18`: run `52780845412` PASS; Vercel Preview READY.
 - [ ] Complete Practice Centre, course, PIQ, account and dashboard error/loading-state QA.
-- [x] Protect PIQ edits from silently overwriting saved notes when initial load fails; add retry, disable editing/saving until load succeeds, and safely parse string-only saved fields. Regression tests added; CI pending.
+- [x] Protect PIQ edits from silently overwriting saved notes when initial load fails; add retry, disable editing/saving until load succeeds, and safely parse string-only saved fields. Regression tests and push CI 52977886346 / PR CI 52977894550 passed all four verification steps.
 - [x] Make the Progress Dashboard resilient to partial data-source failures: independently load practice, activity, PIQ, study plan and course sections; retain successful sections, show a retry action, and cover all-success/partial-failure/multiple-failure cases. Push CI `52977428012` and PR CI `52977433507` passed all four verification steps.
 - [~] Independently verify Science/ICT references and improve source specificity: NASA sound-in-vacuum, CISA phishing, and Microsoft Excel/PowerPoint references now point to directly relevant official material; targeted source-mapping tests pass in CI `52846327432`. Full item-by-item audit of every ISSB lesson/question remains open.
 - [x] Add subject question counts and direct focused-topic shortcuts to Practice Centre; regression tests and CI runs `52973522640` / `52973529332` passed. This is topic navigation, not performance analytics.
