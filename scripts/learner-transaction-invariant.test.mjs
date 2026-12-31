@@ -97,11 +97,11 @@ test("every exported centralized server function has an explicit access classifi
       assert.match(block, /getSql\(\)/, `${name} must use the deliberately global uniqueness lookup`);
     } else if (adminReadHandlers.includes(name)) {
       const guard = block.search(/requireAdmin\(context\.userId\)/);
-      const query = block.search(/(?:getSql|withDatabaseTransaction)\s*\(/);
+      const query = block.search(/(?:getSql|withAdminTransaction)\s*\(/);
       assert.ok(guard !== -1 && (query === -1 || guard < query), `${name} must authorize admin access before database queries`);
     } else if (ownerHandlers.includes(name)) {
       const guard = block.search(/requireOwner\(context\.userId\)/);
-      const query = block.search(/(?:getSql|withDatabaseTransaction)\s*\(/);
+      const query = block.search(/(?:getSql|withAdminTransaction)\s*\(/);
       assert.ok(guard !== -1 && (query === -1 || guard < query), `${name} must authorize owner access before database queries`);
     }
   }
@@ -119,8 +119,8 @@ const auditedMutations = [
 test("admin and owner mutations commit their business change and audit record together", () => {
   for (const [name, changePattern, auditPattern] of auditedMutations) {
     const block = exportedBlock(api, name);
-    assert.match(block, /withDatabaseTransaction\(async \(sql\) =>/ , `${name} must use an atomic transaction`);
-    const transactionStart = block.indexOf("withDatabaseTransaction(");
+    assert.match(block, /withAdminTransaction\(async \(sql\) =>/ , `${name} must use an atomic transaction`);
+    const transactionStart = block.indexOf("withAdminTransaction(");
     const transactionBody = block.slice(transactionStart);
     assert.match(transactionBody, changePattern, `${name} must include its business change inside the transaction`);
     assert.match(transactionBody, auditPattern, `${name} must include its audit record inside the transaction`);
