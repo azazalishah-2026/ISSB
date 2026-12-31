@@ -1,5 +1,13 @@
 # Development Progress — ISSB Master Academy
 
+## Latest checkpoint — 2026-12-31
+- Rechecked branch head 253d9fca1f31540e0ea4e3ec3e2cd5a45e27f466. GitHub Actions push run 52971631695 completed successfully; its verify job passed npm test, npm run typecheck, npm run build and npm run check:pglite-assets.
+- Rechecked Vercel deployment dpl_Cw3cZHyGQ5LMzMZTfTQ7SQ9eib1L: Academy Preview is READY for the current documentation commit. This does not remove Preview SSO or establish authenticated learner QA.
+- PR #8 remains open, draft and unmerged. Vercel bot reported the free daily deployment cap (more than 100 deployments in 24 hours) for both project Preview deployments; deployments must be batched rather than repeatedly triggered for documentation-only changes.
+- Reorganized the delivery roadmap into 30 grouped build work packages for Days 1–3 and 20 test/release work packages for Days 4–7 in docs/ISSB_7_DAY_DELIVERY_PLAN.md. This is a target schedule, not a guarantee against external provider/approval/quota blockers.
+- Master Prompt progress remains 33% until measurable product scope and release gates move; this documentation change does not increase product completion.
+- Production database, migration ledger, roles, grants, RLS, secrets, learner data, PR merge state and Production deployment were not changed.
+
 **Branch:** `issb/dual-track-redesign`  
 **Last updated:** 2026-12-31
 
