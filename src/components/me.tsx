@@ -5,6 +5,7 @@ import { getMe, type Me } from "@/lib/issb/api";
 type MeCtx = {
   authPending: boolean;
   signedIn: boolean;
+  userId: string | null;
   me: Me | null;
   mePending: boolean;
   refresh: () => void;
@@ -13,6 +14,7 @@ type MeCtx = {
 const Ctx = createContext<MeCtx>({
   authPending: true,
   signedIn: false,
+  userId: null,
   me: null,
   mePending: false,
   refresh: () => {},
@@ -55,6 +57,7 @@ export function MeProvider({ children }: { children: React.ReactNode }) {
       value={{
         authPending: isPending,
         signedIn: Boolean(user) && !isPending,
+        userId: user?.id ?? null,
         me,
         mePending,
         refresh,
