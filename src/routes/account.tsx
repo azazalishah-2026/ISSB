@@ -30,7 +30,7 @@ function Account() {
   useEffect(() => {
     setLoadedUserId(null);
     setFullName(""); setUsername(""); setCity(""); setService("Army");
-    setErr(""); setOk("");
+    setErr(""); setOk(""); setCurrent(""); setNext("");
   }, [userId]);
 
   useEffect(() => {
@@ -85,8 +85,8 @@ function Account() {
     <Card className="mt-4">
       <div className="mb-4 flex items-center gap-3"><span className="flex size-11 items-center justify-center rounded-2xl bg-primary/10 text-primary"><ShieldCheck /></span><div><h2 className="font-display text-lg font-extrabold">Password & sessions</h2><p className="text-xs text-muted">Change your password securely</p></div></div>
       <form onSubmit={onPass}>
-        <Field label="Current password"><input disabled={!profileReady} className={inputCls} type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} required /></Field>
-        <Field label="New password"><input disabled={!profileReady} className={inputCls} type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} required minLength={8} /></Field>
+        <Field label="Current password"><input disabled={!profileReady} className={inputCls} type="password" autoComplete="current-password" value={profileReady ? current : ""} onChange={(e) => setCurrent(e.target.value)} required /></Field>
+        <Field label="New password"><input disabled={!profileReady} className={inputCls} type="password" autoComplete="new-password" value={profileReady ? next : ""} onChange={(e) => setNext(e.target.value)} required minLength={8} /></Field>
         <Btn type="submit" tone="ghost" disabled={!profileReady}>Update password</Btn>
       </form>
       <div className="mt-6 border-t border-line pt-4"><UserButton /></div>
