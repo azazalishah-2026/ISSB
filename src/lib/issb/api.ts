@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getSql, dbSource, withDatabaseTransaction, withUserTransaction, type Sql } from "@/lib/db";
+import { getSql, getAdminSql, dbSource, withAdminTransaction, withUserTransaction, type Sql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
 import { isConfiguredAdmin, isConfiguredOwner } from "@/lib/issb/admin";
 import { validPassword, validUsername } from "@/lib/issb/validation";
@@ -416,7 +416,7 @@ export const adminOverview = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async ({ context }) => {
     await requireAdmin(context.userId);
-    const sql = await getSql();
+    const sql = await getAdminSql();
     const users = await sql<{ user_id: string; email: string; username: string; full_name: string; city: string; service: string; role: string; status: string; created_at: string; tests: number; avg_score: string | number | null }>`
       select p.user_id, p.email, p.username, p.full_name, p.city, p.service, p.role, p.status, p.created_at::text as created_at,
         (select count(*) from attempts a where a.user_id = p.user_id) as tests,
@@ -448,7 +448,7 @@ export const adminSetUserStatus = createServerFn({ method: "POST" })
     await requireOwner(context.userId);
     const username = validUsername(data.username || "");
     if (!username) throw new Error("Enter a valid username.");
-    return withDatabaseTransaction(async (sql) => {
+    return withAdminTransaction(async (sql) => {
       const targetRows = await sql<{ user_id: string; email: string }>`
         select p.user_id, u.email from profiles p join "user" u on u.id = p.user_id where lower(p.username) = lower(${username}) limit 1 for update of p
       `;
@@ -471,7 +471,7 @@ export const adminSetFeature = createServerFn({ method: "POST" })
     const allowedKeys = new Set(["practice", "courses", "learn", "plans", "coach", "progress", "piq", "activity-log", "api-center", "feedback"]);
     if (!allowedKeys.has(key)) throw new Error("Choose a supported section.");
     const message = (data.message || "").trim().slice(0, 200);
-    return withDatabaseTransaction(async (sql) => {
+    return withAdminTransaction(async (sql) => {
       await sql`insert into feature_controls (feature_key, enabled, lock_message, updated_by, updated_at)
         values (${key}, ${data.enabled}, ${message}, ${context.userId}, now())
         on conflict (feature_key) do update set enabled = ${data.enabled}, lock_message = ${message}, updated_by = ${context.userId}, updated_at = now()`;
@@ -487,7 +487,7 @@ export const adminAssignCourse = createServerFn({ method: "POST" })
     await requireOwner(context.userId);
     const username = validUsername(data.username || "");
     if (!username) throw new Error("Enter a valid username.");
-    return withDatabaseTransaction(async (sql) => {
+    return withAdminTransaction(async (sql) => {
       const users = await sql<{ user_id: string; status: string }>`select user_id, status from profiles where lower(username) = lower(${username}) limit 1 for update`;
       const courses = await sql<{ id: number }>`select id from courses where slug = ${data.slug} and is_published = true limit 1`;
       if (!users[0] || !courses[0]) throw new Error("User or published course was not found.");
@@ -508,7 +508,7 @@ export const adminSetEnrollmentStatus = createServerFn({ method: "POST" })
     await requireOwner(context.userId);
     const username = validUsername(data.username || "");
     const slug = (data.slug || "").trim().toLowerCase();
-    return withDatabaseTransaction(async (sql) => {
+    return withAdminTransaction(async (sql) => {
       const users = await sql<{ user_id: string; email: string; status: string }>`
         select p.user_id, u.email, p.status from profiles p join "user" u on u.id = p.user_id
         where lower(p.username) = lower(${username}) limit 1 for update of p
@@ -533,7 +533,7 @@ export const adminRecentAudit = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async ({ context }) => {
     await requireAdmin(context.userId);
-    const sql = await getSql();
+    const sql = await getAdminSql();
     return sql<{ id: number; action: string; target_user_id: string; details: string; created_at: string }>`
       select id, action, target_user_id, details, created_at::text as created_at
       from admin_audit_log order by id desc limit 50
@@ -556,7 +556,7 @@ export const adminSetCourse = createServerFn({ method: "POST" })
       throw new Error("Choose one of the prepared academy courses and enter a valid title.");
     }
     const level = (data.level || "Foundation").trim().slice(0, 40);
-    return withDatabaseTransaction(async (sql) => {
+    return withAdminTransaction(async (sql) => {
       await sql`insert into courses (slug, title, description, level, is_published, self_enroll, updated_at)
         values (${slug}, ${title}, ${description}, ${level}, ${data.published}, ${data.selfEnroll}, now())
         on conflict (slug) do update set title = ${title}, description = ${description}, level = ${level}, is_published = ${data.published}, self_enroll = ${data.selfEnroll}, updated_at = now()`;
@@ -571,7 +571,7 @@ export const adminUpdateFeedback = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await requireAdmin(context.userId);
     const status = ["open", "reviewing", "done"].includes(data.status) ? data.status : "open";
-    return withDatabaseTransaction(async (sql) => {
+    return withAdminTransaction(async (sql) => {
       const id = Math.max(0, Math.round(data.id));
       const updated = await sql<{ id: number }>`update app_feedback set status = ${status}, updated_at = now() where id = ${id} returning id`;
       if (!updated.length) throw new Error("Feedback item not found.");
