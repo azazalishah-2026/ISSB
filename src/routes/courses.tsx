@@ -9,7 +9,10 @@ import { getCourseEnrollmentError, loadCourseCatalog } from "@/lib/issb/course-c
 export const Route = createFileRoute("/courses")({ component: CoursesGated });
 
 function Courses() {
-  const { signedIn, authPending } = useMe();
+  const { signedIn, authPending, userId } = useMe();
+  const activeUserId = useRef(userId);
+  activeUserId.current = userId;
+  const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
   const navigate = useNavigate();
   const [items, setItems] = useState<Course[]>([]);
   const [loading, setLoading] = useState(false);
@@ -19,44 +22,52 @@ function Courses() {
   const [busySlug, setBusySlug] = useState("");
 
   useEffect(() => {
-    if (!signedIn) {
-      setItems([]);
-      setLoading(false);
+    if (!signedIn || !userId) {
+      setItems([]); setLoadedUserId(null); setLoading(false); setBusySlug("");
       return;
     }
     let cancelled = false;
     setLoading(true);
+    setLoadedUserId(null);
+    setItems([]);
+    setBusySlug("");
+    setEnrollmentError("");
     setCatalogError("");
     void loadCourseCatalog(listCourses).then((result) => {
       if (cancelled) return;
       setItems(result.courses);
       setCatalogError(result.error);
+      setLoadedUserId(userId);
     }).finally(() => {
       if (!cancelled) setLoading(false);
     });
     return () => { cancelled = true; };
-  }, [signedIn, reloadKey]);
+  }, [signedIn, userId, reloadKey]);
 
   async function enroll(slug: string) {
+    const requestUserId = userId;
+    if (!requestUserId || loadedUserId !== requestUserId || activeUserId.current !== requestUserId) return;
     setBusySlug(slug);
     setEnrollmentError("");
     try {
       await enrollCourse({ data: { slug } });
     } catch (issue) {
-      setEnrollmentError(getCourseEnrollmentError(issue));
-      setBusySlug("");
+      if (activeUserId.current === requestUserId) { setEnrollmentError(getCourseEnrollmentError(issue)); setBusySlug(""); }
       return;
     }
+    if (activeUserId.current !== requestUserId) return;
     setBusySlug("");
     try {
       await navigate({ to: "/courses/$slug", params: { slug } });
     } catch {
-      setEnrollmentError("Enrollment succeeded, but the course page could not open. Select Open course or retry navigation.");
-      setReloadKey((value) => value + 1);
+      if (activeUserId.current === requestUserId) {
+        setEnrollmentError("Enrollment succeeded, but the course page could not open. Select Open course or retry navigation.");
+        setReloadKey((value) => value + 1);
+      }
     }
   }
 
-  if (authPending) return <div className="skeleton h-40 rounded-2xl" />;
+  if (authPending || (signedIn && (!userId || loadedUserId !== userId || loading))) return <div className="skeleton h-40 rounded-2xl" />;
   if (!signedIn) return <div><PageTitle kicker="COURSES" title="Create an account to save your courses" lede="Your enrollments and lesson progress are private to your account." /><Link to="/login" className="btn-primary">Sign in / create account</Link></div>;
 
   return <div>
