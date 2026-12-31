@@ -168,3 +168,19 @@ test("reviewed SQL modules expose an exact query-to-table inventory for privileg
   ]);
 });
 
+test("admin and cron SQL use separate server-only role pool entry points", () => {
+  const api = sources.find(({ path }) => path === "src/lib/issb/api.ts");
+  const db = sources.find(({ path }) => path === "src/lib/db.ts");
+  const currentAffairs = sources.find(({ path }) => path === "src/lib/current-affairs.server.ts");
+  assert.ok(api);
+  assert.ok(db);
+  assert.ok(currentAffairs);
+  assert.equal((executableSource(api.content).match(/\bwithAdminTransaction\s*\(/g) ?? []).length, 6);
+  assert.match(executableSource(api.content), /getAdminSql\s*\(/);
+  assert.match(executableSource(db.content), /ISSB_ADMIN_DATABASE_URL/);
+  assert.match(executableSource(db.content), /ISSB_CRON_DATABASE_URL/);
+  assert.match(executableSource(currentAffairs.content), /const sql = await getCronSql\(\)/);
+  assert.match(executableSource(currentAffairs.content), /await assertCurrentAffairsEnabled\(sql\)/);
+});
+
+
