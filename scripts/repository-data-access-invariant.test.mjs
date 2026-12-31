@@ -70,7 +70,34 @@ test("Current Affairs sync can only be invoked by its cron-gated route", () => {
   );
 });
 
-test("Better Auth can use a separate server-only database URL without changing learner SQL", () => {
+
+test("database driver and query-builder imports remain in reviewed server adapters", () => {
+  const databaseImports = /from\\s+["'](?:pg|kysely|@electric-sql\\/pglite|@prisma\\/client|drizzle-orm|postgres|better-sqlite3|sqlite3|node:sqlite)(?:\\/[^"']*)?["']/;
+  assert.deepEqual(
+    pathsMatching(databaseImports),
+    [
+      "src/lib/auth/pglite-dialect.ts",
+      "src/lib/auth/server.ts",
+      "src/lib/db.ts",
+    ],
+  );
+});
+
+test("unreviewed database client constructors cannot be introduced elsewhere", () => {
+  assert.deepEqual(
+    pathsMatching(/\\bnew\\s+(?:Pool|Client|PrismaClient|Kysely)\\s*\\(|\\b(?:drizzle|postgres)\\s*\\(/),
+    ["src/lib/auth/server.ts", "src/lib/db.ts"],
+  );
+});
+
+test("Better Auth PGlite query-builder adapter is the only direct Kysely/PGlite dialect bridge", () => {
+  const dialect = sources.find(({ path }) => path === "src/lib/auth/pglite-dialect.ts");
+  assert.ok(dialect);
+  assert.match(dialect.content, /import type \\{ PGlite \\} from ["']@electric-sql\\/pglite["']/);
+  assert.match(dialect.content, /from ["']kysely["']/);
+  assert.match(dialect.content, /this\\.client\\.query\\(compiledQuery\\.sql/);
+});
+\ntest("Better Auth can use a separate server-only database URL without changing learner SQL", () => {
   const auth = sources.find(({ path }) => path === "src/lib/auth/server.ts");
   const db = sources.find(({ path }) => path === "src/lib/db.ts");
   assert.ok(auth);
