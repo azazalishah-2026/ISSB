@@ -1,5 +1,8 @@
 # Next Development Tasks — Strict Priority
 
+> **Execution schedule:** follow [ISSB_7_DAY_DELIVERY_PLAN.md](./ISSB_7_DAY_DELIVERY_PLAN.md): 30 grouped build work packages over Days 1–3, then 20 functional/security/device/release verification packages over Days 4–7. Batch related work; do not repeat completed items. Production and provider-dependent gates remain approval- and access-controlled.
+
+
 ## P0 — Migration 0004 and release safety
 - [x] Audit migrations 0001–0004 without editing protected files.
 - [x] Add isolated PGlite test for 0004 safe default and idempotence.
