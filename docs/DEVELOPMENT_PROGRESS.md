@@ -1,5 +1,12 @@
 # Development Progress — ISSB Master Academy
 
+## Account-switch isolation for local learning tools — 2026-12-31
+- Reviewed the local Mistake Notebook and Spaced Revision components on the Progress page. Both store user-specific records in browser localStorage, but their React component instances were not keyed by account ID.
+- Added the authenticated `userId` as each component's React key. On account switch, React now remounts both tools with fresh state before loading that account's browser-local records, preventing stale notes or revision items from the prior account being briefly rendered.
+- This is a UI-state isolation fix; it does not upload local notes, change storage formats, or modify server-side learner data.
+- Code commit: `aa3587bd18b09050beb1ec40897a585861adb94a`. PR CI run `52983101118` passed tests, TypeScript typecheck, production build and PGlite asset verification.
+- No Production changes. Overall Master Prompt completion remains 33%.
+
 ## Non-verbal visual item audit — 2026-12-31
 - Reviewed all 11 visual-question renderer mappings in the non-verbal bank against the corresponding prompt, displayed diagram and answer key.
 - Found one inconsistency: the shape-sequence prompt already named the hexagon even though the diagram asked the learner to identify the missing shape. Reworded the prompt to show triangle, square and pentagon followed by a missing figure; the keyed answer remains Hexagon.
