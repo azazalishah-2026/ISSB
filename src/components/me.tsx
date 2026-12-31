@@ -33,6 +33,7 @@ export function MeProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     let cancel = false;
+    setMe(null);
     setMePending(true);
     getMe()
       .then((m) => {
