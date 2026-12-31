@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-12-31  
 **Branch:** `issb/dual-track-redesign`  
-**Scope:** Static source inspection of all repository TypeScript/TSX runtime files for TanStack server-function declarations, SQL adapter calls, PGlite access, node-postgres Pool construction, database-driver/query-builder imports (`pg`, Kysely, PGlite, Prisma, Drizzle, PostgreSQL and SQLite adapters), direct database-client constructors and raw PostgreSQL client query calls, plus detailed review of `src/lib/issb/api.ts`, auth middleware, database adapters and route entry points. Latest CI source audit: run `52940400262`. Test files are excluded from the runtime source inventory and are exercised by their own test suites. This is not a live penetration test or an exhaustive generated/runtime-code audit.
+**Scope:** Static source inspection of all repository TypeScript/TSX runtime files for TanStack server-function declarations, SQL adapter calls, PGlite access, node-postgres Pool construction, database-driver/query-builder imports (`pg`, Kysely, PGlite, Prisma, Drizzle, PostgreSQL and SQLite adapters), direct database-client constructors and raw PostgreSQL client query calls, plus detailed review of `src/lib/issb/api.ts`, auth middleware, database adapters and route entry points. Optional admin/owner and cron pool routing plus exact 16-table SQL inventory are covered by CI run `52942767036` (PASS). Test files are excluded from the runtime source inventory and are exercised by their own test suites. This is not a live penetration test or an exhaustive generated/runtime-code audit.
 
 ## Executive finding
 
