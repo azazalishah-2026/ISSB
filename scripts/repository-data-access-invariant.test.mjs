@@ -85,8 +85,19 @@ test("database driver and query-builder imports remain in reviewed server adapte
 
 test("unreviewed database client constructors cannot be introduced elsewhere", () => {
   assert.deepEqual(
-    pathsMatching(/\bnew\s+(?:Pool|Client|PrismaClient|Kysely)\s*\(|\b(?:drizzle|postgres)\s*\(/),
+    pathsMatching(/\bnew\s+(?:Pool|Client|PGlite|PrismaClient|Kysely)\s*\(|\b(?:drizzle|postgres)\s*\(/),
     ["src/lib/auth/server.ts", "src/lib/db.ts"],
+  );
+});
+
+test("raw PostgreSQL client query calls remain inside reviewed transaction and DB adapters", () => {
+  assert.deepEqual(
+    pathsMatching(/\b(?:this\.)?(?:client|pool|pg|tx|transaction)\.query\s*\(/),
+    [
+      "src/lib/auth/pglite-dialect.ts",
+      "src/lib/db-transaction.ts",
+      "src/lib/db.ts",
+    ],
   );
 });
 
