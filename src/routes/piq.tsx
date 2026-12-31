@@ -20,7 +20,8 @@ const FIELDS: { key: string; label: string; prompt: string; long?: boolean }[] =
 ];
 
 function PiqPage() {
-  const { authPending, signedIn } = useMe();
+  const { authPending, signedIn, me } = useMe();
+  const userId = me?.userId ?? "";
   const [form, setForm] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -29,16 +30,19 @@ function PiqPage() {
   const [loadError, setLoadError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
   useEffect(() => {
-    if (!signedIn) { setLoading(false); return; }
+    if (!signedIn || !userId) { setLoading(false); setForm({}); return; }
     let cancelled = false;
     setLoading(true);
+    setForm({});
+    setMessage("");
+    setError("");
     setLoadError("");
     getPiq()
       .then((result) => { if (!cancelled) setForm(parsePiqPayload(result.payload)); })
       .catch(() => { if (!cancelled) setLoadError("Saved notes could not be loaded. Your existing notes are protected. Retry before editing."); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [signedIn, reloadKey]);
+  }, [signedIn, userId, reloadKey]);
   if (authPending) return <div className="skeleton h-52 rounded-3xl" />;
   if (!signedIn) return <div><PageTitle kicker="PERSONAL REFLECTION" title="Your preparation notes" lede="Sign in to save private reflection notes for your own revision." /><Link to="/login" className="text-primary">Sign in</Link></div>;
   async function save(e: React.FormEvent) { e.preventDefault(); setBusy(true); setError(""); setMessage(""); try { await savePiq({ data: { payload: JSON.stringify(form) } }); setMessage("Your preparation notes are saved."); } catch (reason) { setError(reason instanceof Error ? reason.message : "Notes could not be saved."); } finally { setBusy(false); } }
