@@ -31,7 +31,7 @@ function readQuestionResults(detail: string): Array<{ id: string; outcome: "corr
 
 /** Summarise only explicit topic-tagged attempts; legacy attempts remain untouched. */
 export function buildTopicPerformance(attempts: Attempt[]): TopicPerformance[] {
-  const groups = new Map<string, { kind: string; topic: string; scores: number[]; latestScore: number; latestId: number; questionOutcomes: Map<string, "correct" | "incorrect" | "timeout"> }>();
+  const groups = new Map<string, { kind: string; topic: string; scores: number[]; latestScore: number; latestId: number; questionOutcomes: Map<string, { attemptId: number; outcome: "correct" | "incorrect" | "timeout" }> }>();
   for (const attempt of attempts) {
     const topic = readTopic(attempt.detail ?? "");
     if (!topic || !Number.isFinite(attempt.score) || attempt.score < 0 || attempt.score > 100) continue;
@@ -56,7 +56,7 @@ export function buildTopicPerformance(attempts: Attempt[]): TopicPerformance[] {
     averageScore: Math.round(group.scores.reduce((sum, score) => sum + score, 0) / group.scores.length),
     latestScore: group.latestScore,
     incorrectQuestionIds: [...group.questionOutcomes.entries()]
-      .filter(([, outcome]) => outcome !== "correct")
+      .filter(([, result]) => result.outcome !== "correct")
       .map(([id]) => id)
       .slice(0, 20),
   })).sort((a, b) => a.averageScore - b.averageScore || a.topic.localeCompare(b.topic));
