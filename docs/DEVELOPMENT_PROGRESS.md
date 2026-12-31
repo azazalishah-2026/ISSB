@@ -1,6 +1,15 @@
 # Development Progress — ISSB Master Academy
 
 ## Latest implementation batch — 2026-12-31
+- Improved the Progress Dashboard data loader: practice attempts, activity log, PIQ, study plan and courses now load independently. One failed section no longer discards successful sections; the page identifies unavailable sections and offers retry.
+- Added three tests for full success, one failed source with retained successful data, and multiple independent failures.
+- Code commit: 5678794cea77ab671ca18027ea657c02b516c5f4.
+- Push CI 52977428012 and PR CI 52977433507 both completed successfully. Both passed npm test, TypeScript typecheck, production build and PGlite asset verification.
+- Academy Preview deployment dpl_9b4GgFnBdQS3rqevub4Vg8tdrpFN is READY for this exact code commit. Free project deployment failed because the daily build-rate limit was exceeded. Preview SSO still blocks unauthenticated browser QA; READY does not equal authenticated learner QA.
+- Master Prompt completion remains 33%; this is one verified reliability improvement, not completion of the full dashboard/course/PIQ QA scope.
+- Production database, migrations, roles, grants, RLS, secrets and learner data were not changed.
+
+## Latest implementation batch — 2026-12-31
 - Added focused-topic shortcuts to the Practice Centre. Learners can now see the available MCQ count for each academic/reasoning bank and open the first three topic drills directly; additional topics remain reachable from the subject's full drill.
 - Added and tested getPracticeQuestionCount for subject-wide and topic-filtered totals, including unknown-topic and non-MCQ safety cases.
 - Latest code commit: 99840e7fd628173fa73a0906f38d312391a6dddb (the subsequent branch commits only update progress/PR documentation).
