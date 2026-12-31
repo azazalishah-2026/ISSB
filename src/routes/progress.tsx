@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, ArrowRight, BookOpen, ChartNoAxesCombined, CheckCircle2, Target } from "lucide-react";
 import { FeatureGate, Card, IconBadge, PageTitle, SectionHeading } from "@/components/shell";
 import { useMe } from "@/components/me";
-import { getPiq, getStudyPlan, listAttempts, listPhysical, listCourses, type Attempt } from "@/lib/issb/api";
+import { getPiq, getStudyPlan, listAttempts, listPhysical, listCourses, listPlanCheckins, listCourseProgress, listMyFeedback, type Attempt } from "@/lib/issb/api";
+import { buildLearnerDataExport } from "@/lib/issb/data-export";
 import { buildAdaptiveRecommendations } from "@/data/adaptive-learning";
 import { loadProgressSnapshot } from "@/lib/issb/progress-snapshot";
 import { MistakeNotebook } from "@/components/mistake-notebook";
@@ -13,7 +14,13 @@ import type { Kind } from "@/data/bank";
 
 export const Route = createFileRoute("/progress")({ component: ProgressGated });
 function Progress() {
-  const { authPending, signedIn, userId } = useMe();
+  const { authPending, signedIn, userId, me, mePending } = useMe();
+  const activeUserId = useRef(userId);
+  activeUserId.current = userId;
+  const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
+  const [exportBusy, setExportBusy] = useState(false);
+  const [exportMessage, setExportMessage] = useState("");
+  const [exportError, setExportError] = useState("");
   const [rows, setRows] = useState<Attempt[]>([]);
   const [activityCount, setActivityCount] = useState(0);
   const [piqSaved, setPiqSaved] = useState(false);
@@ -23,9 +30,13 @@ function Progress() {
   const [loading, setLoading] = useState(true);
   const [reloadKey, setReloadKey] = useState(0);
   useEffect(() => {
-    if (!signedIn || !userId) { setLoading(false); setRows([]); setActivityCount(0); setPiqSaved(false); setPlanTitle("No active plan"); setCourseCount(0); return; }
+    if (!signedIn || !userId) { setLoading(false); setLoadedUserId(null); setRows([]); setActivityCount(0); setPiqSaved(false); setPlanTitle("No active plan"); setCourseCount(0); setExportBusy(false); setExportMessage(""); setExportError(""); return; }
     let cancelled = false;
     setLoading(true);
+    setLoadedUserId(null);
+    setExportBusy(false);
+    setExportMessage("");
+    setExportError("");
     setRows([]);
     setActivityCount(0);
     setPiqSaved(false);
@@ -45,6 +56,7 @@ function Progress() {
       setPiqSaved(Boolean(snapshot.piq.payload));
       setPlanTitle(snapshot.plan?.title ?? "No active plan");
       setCourseCount(snapshot.courses.filter((course) => course.enrolled).length);
+      setLoadedUserId(userId);
       setError(snapshot.errors.length
         ? `Some sections could not load: ${snapshot.errors.join(", ")}. Retry to refresh them.`
         : "");
@@ -55,7 +67,7 @@ function Progress() {
     });
     return () => { cancelled = true; };
   }, [signedIn, userId, reloadKey]);
-  if (authPending || (signedIn && loading)) return <div className="space-y-3"><div className="skeleton h-52 rounded-3xl" /><p role="status" className="text-sm text-muted">Loading your saved learning record…</p></div>;
+  if (authPending || (signedIn && (!userId || loadedUserId !== userId || loading))) return <div className="space-y-3"><div className="skeleton h-52 rounded-3xl" /><p role="status" className="text-sm text-muted">Loading your saved learning record…</p></div>;
   if (!signedIn) return <div><PageTitle kicker="LEARNING RECORD" title="Sign in to view your progress" lede="Your practice history, plan, course enrolments and activity notes are private to your account." /><Link to="/login" className="btn-primary">Sign in</Link></div>;
 
   const average = rows.length ? Math.round(rows.reduce((sum, row) => sum + row.score, 0) / rows.length) : 0;
@@ -64,8 +76,95 @@ function Progress() {
   const coverage = [rows.length > 0, activityCount > 0, piqSaved, planTitle !== "No active plan", courseCount > 0].filter(Boolean).length;
   const recommendations = buildAdaptiveRecommendations(rows);
   const topicPerformance = buildTopicPerformance(rows);
+
+  function readLocalRecord(key: string): { available: boolean; value: unknown | null } {
+    try {
+      const raw = window.localStorage.getItem(key);
+      return { available: true, value: raw ? JSON.parse(raw) as unknown : null };
+    } catch {
+      return { available: false, value: null };
+    }
+  }
+
+  async function downloadDataCopy() {
+    const exportUserId = userId;
+    if (!exportUserId || loadedUserId !== exportUserId || exportBusy) return;
+    if (!me || me.userId !== exportUserId || mePending) {
+      setExportError("Your account profile is still loading. Retry after the profile is ready.");
+      return;
+    }
+    setExportBusy(true);
+    setExportError("");
+    setExportMessage("");
+    try {
+      const results = await Promise.allSettled([
+        listAttempts(), listPhysical(), getPiq(), getStudyPlan(), listPlanCheckins(), listCourses(), listMyFeedback(),
+      ]);
+      if (activeUserId.current !== exportUserId) return;
+      const unavailableSections: string[] = [];
+      function value<T,>(result: PromiseSettledResult<T>, fallback: T, label: string): T {
+        if (result.status === "fulfilled") return result.value;
+        unavailableSections.push(label);
+        return fallback;
+      }
+      const attempts = value(results[0], [] as Attempt[], "practice attempts");
+      const activity = value(results[1], [] as Awaited<ReturnType<typeof listPhysical>>, "activity log");
+      const piq = value(results[2], { payload: "" }, "personal reflection notes");
+      const plan = value(results[3], null, "study plan");
+      const planCheckins = value(results[4], [] as Awaited<ReturnType<typeof listPlanCheckins>>, "study plan check-ins");
+      const courses = value(results[5], [] as Awaited<ReturnType<typeof listCourses>>, "course catalog and enrolments");
+      const feedback = value(results[6], [] as Awaited<ReturnType<typeof listMyFeedback>>, "submitted feedback");
+
+      const enrolledCourses = courses.filter((course) => course.enrolled);
+      const progressResults = await Promise.allSettled(enrolledCourses.map((course) => listCourseProgress({ data: { slug: course.slug } })));
+      if (activeUserId.current !== exportUserId) return;
+      const courseProgress: Record<string, Awaited<ReturnType<typeof listCourseProgress>>> = {};
+      progressResults.forEach((result, index) => {
+        const slug = enrolledCourses[index]?.slug ?? "unknown-course";
+        if (result.status === "fulfilled") courseProgress[slug] = result.value;
+        else unavailableSections.push("course lesson progress: " + slug);
+      });
+
+      const mistakes = readLocalRecord(`issb-mistake-notebook:v1:${exportUserId}`);
+      const revision = readLocalRecord(`issb-spaced-revision:v1:${exportUserId}`);
+      if (!mistakes.available || !revision.available) unavailableSections.push("browser-local learning records");
+      const data = buildLearnerDataExport({
+        generatedAt: new Date().toISOString(),
+        profile: { email: me.email, username: me.username, fullName: me.fullName, city: me.city, service: me.service },
+        attempts, activity, piq, plan, planCheckins, courses, courseProgress, feedback,
+        localLearning: { mistakeNotebook: mistakes.value, spacedRevision: revision.value },
+        unavailableSections,
+      });
+      if (activeUserId.current !== exportUserId) return;
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+      const objectUrl = window.URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = objectUrl;
+      anchor.download = `issb-learning-data-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => window.URL.revokeObjectURL(objectUrl), 1000);
+      setExportMessage(unavailableSections.length
+        ? `Downloaded a partial copy. Some sections could not be retrieved: ${unavailableSections.join(", ")}. Review the limitations inside the JSON file.`
+        : "Your learning-data copy has been prepared. Review its limitations before treating it as a complete archive.");
+    } catch {
+      if (activeUserId.current === exportUserId) setExportError("Your data copy could not be prepared. Please retry.");
+    } finally {
+      if (activeUserId.current === exportUserId) setExportBusy(false);
+    }
+  }
+
   return <div className="space-y-7">
     <PageTitle kicker="YOUR LEARNING RECORD" title="Progress, not pressure" lede="Review what you have practised and choose the next topic. These figures are personal learning records, not official assessment scores or selection predictions." />
+    <Card>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-2xl"><h2 className="font-semibold">Download a copy of your learning data</h2><p className="mt-1 text-sm text-muted">Includes your profile, available practice/activity history, reflection notes, study plan, course progress, submitted feedback and this browser’s local revision tools. The JSON file lists limits and any sections that could not be retrieved.</p></div>
+        <button type="button" className="btn-secondary" onClick={() => void downloadDataCopy()} disabled={exportBusy || loadedUserId !== userId || !userId}><span>{exportBusy ? "Preparing copy…" : "Download JSON copy"}</span></button>
+      </div>
+      {exportError ? <p role="alert" className="mt-3 text-sm text-bad">{exportError}</p> : null}
+      {exportMessage ? <p role="status" className="mt-3 text-sm text-muted">{exportMessage}</p> : null}
+    </Card>
     {error ? <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-bad/30 bg-bad/10 p-3 text-sm text-bad"><span>{error}</span><button type="button" className="btn-secondary min-h-9 px-3" onClick={() => setReloadKey((value) => value + 1)}>Retry loading</button></div> : null}
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{[
       [String(rows.length), "Practice attempts", Target], [`${average}%`, "Average practice score", ChartNoAxesCombined], [String(courseCount), "Courses enrolled", BookOpen], [String(coverage), "Workspace areas used", CheckCircle2],
