@@ -1,5 +1,5 @@
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
+import { join, resolve } from "node:path";
 import type { Plugin } from "vite";
 import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -47,6 +47,45 @@ function pgliteBootstrapPlugin(): Plugin {
         console.error("[app-builder] DB bootstrap failed:", err);
         throw err;
       }
+    },
+  };
+}
+
+/**
+ * Nitro versions before native URL-asset emission can bundle PGlite's JS
+ * while omitting its adjacent WASM/data payloads. Vercel runs the bundled
+ * module from `_libs`, so copy every PGlite runtime asset beside that bundle.
+ */
+function pgliteRuntimeAssetsPlugin(): Plugin {
+  return {
+    name: "app-builder:pglite-runtime-assets",
+    apply: "build",
+    closeBundle: {
+      order: "post",
+      handler() {
+        const packageDir = resolve(
+          process.cwd(),
+          "node_modules/@electric-sql/pglite/dist",
+        );
+        if (!existsSync(packageDir)) {
+          throw new Error("[pglite-assets] PGlite package directory is missing");
+        }
+        const assets = readdirSync(packageDir).filter((file) =>
+          /\.(data|wasm)$/.test(file),
+        );
+        if (!assets.includes("pglite.data")) {
+          throw new Error("[pglite-assets] pglite.data was not found in package dist");
+        }
+        const outputDir = resolve(
+          process.cwd(),
+          ".vercel/output/functions/__server.func/_libs",
+        );
+        mkdirSync(outputDir, { recursive: true });
+        for (const asset of assets) {
+          copyFileSync(join(packageDir, asset), join(outputDir, asset));
+        }
+        console.info(`[pglite-assets] copied ${assets.length} runtime assets to Vercel function`);
+      },
     },
   };
 }
@@ -176,7 +215,8 @@ export default defineConfig(({ command, isPreview }) => ({
             // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
           }),
-        ]
+
+          pgliteRuntimeAssetsPlugin(),        ]
       : []),
     viteReact(),
   ],

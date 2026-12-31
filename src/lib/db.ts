@@ -1,4 +1,6 @@
 import { pendingMigrations } from "../../scripts/migration-plan.mjs";
+import { resolveRoleDatabaseUrl } from "./db-role-url";
+import { runEmbeddedDatabaseTransaction, runEmbeddedUserTransaction, runDatabaseTransaction, runUserTransaction, type EmbeddedTransactionHost, type TransactionPool, type TransactionSql } from "./db-transaction";
 
 /** Which database backend is active. */
 export type DbSource = "postgres" | "pglite";
@@ -17,6 +19,20 @@ const databaseUrl =
  * included. Use any compatible PostgreSQL provider by setting `DATABASE_URL`.
  */
 export const dbSource: DbSource = databaseUrl ? "postgres" : "pglite";
+
+// Optional, server-only least-privilege runtime URLs. They are constrained to
+// the same PostgreSQL endpoint/database as DATABASE_URL and remain inactive
+// until a provider administrator provisions the corresponding database roles.
+const adminDatabaseUrl = resolveRoleDatabaseUrl(
+  typeof process !== "undefined" ? process.env.ISSB_ADMIN_DATABASE_URL : undefined,
+  databaseUrl,
+  "ISSB_ADMIN_DATABASE_URL",
+);
+const cronDatabaseUrl = resolveRoleDatabaseUrl(
+  typeof process !== "undefined" ? process.env.ISSB_CRON_DATABASE_URL : undefined,
+  databaseUrl,
+  "ISSB_CRON_DATABASE_URL",
+);
 
 /**
  * Minimal shared SQL surface, satisfied by PostgreSQL and PGLite. Both the
@@ -46,8 +62,13 @@ export interface Sql {
  */
 const globalRef = globalThis as typeof globalThis & {
   __pgSqlPromise__?: Promise<Sql>;
+  __pgPool__?: import("pg").Pool;
   __pgliteInstance__?: Promise<import("@electric-sql/pglite").PGlite>;
   __pgliteMigrateChain__?: Promise<void>;
+  __adminSqlPromise__?: Promise<Sql>;
+  __adminPool__?: import("pg").Pool;
+  __cronSqlPromise__?: Promise<Sql>;
+  __cronPool__?: import("pg").Pool;
 };
 
 /**
@@ -94,6 +115,7 @@ function createPostgresSql(): Promise<Sql> {
     types.setTypeParser(OID_DATE, identity);
     types.setTypeParser(OID_INTERVAL, identity);
     const pool = new Pool({ connectionString: databaseUrl });
+    globalRef.__pgPool__ = pool;
     return toSql(async <T>(text: string, params: unknown[]) => {
       const res = await pool.query(text, params);
       return res.rows as T[];
@@ -103,6 +125,54 @@ function createPostgresSql(): Promise<Sql> {
     throw err;
   });
   return globalRef.__pgSqlPromise__;
+}
+
+
+/** Create a separate server-only pool for a narrowly scoped runtime role. */
+async function createScopedPostgresSql(role: "admin" | "cron", url: string): Promise<Sql> {
+  const existing = role === "admin" ? globalRef.__adminSqlPromise__ : globalRef.__cronSqlPromise__;
+  if (existing) return existing;
+
+  const promise = (async () => {
+    const { Pool, types } = await import("pg");
+    types.setTypeParser(OID_INT8, Number);
+    types.setTypeParser(OID_DATE, identity);
+    types.setTypeParser(OID_INTERVAL, identity);
+    const pool = new Pool({ connectionString: url });
+    if (role === "admin") globalRef.__adminPool__ = pool;
+    else globalRef.__cronPool__ = pool;
+    return toSql(async <T>(text: string, params: unknown[]) => {
+      const result = await pool.query(text, params);
+      return result.rows as T[];
+    });
+  })().catch((error) => {
+    if (role === "admin") {
+      globalRef.__adminSqlPromise__ = undefined;
+      globalRef.__adminPool__ = undefined;
+    } else {
+      globalRef.__cronSqlPromise__ = undefined;
+      globalRef.__cronPool__ = undefined;
+    }
+    throw error;
+  });
+
+  if (role === "admin") globalRef.__adminSqlPromise__ = promise;
+  else globalRef.__cronSqlPromise__ = promise;
+  return promise;
+}
+
+/** Admin/owner data access. Falls back to the existing app pool until a dedicated role URL is configured. */
+export function getAdminSql(): Promise<Sql> {
+  if (typeof window !== "undefined") throw new Error("getAdminSql() is server-only.");
+  if (dbSource !== "postgres" || !adminDatabaseUrl || adminDatabaseUrl === databaseUrl?.trim()) return getSql();
+  return createScopedPostgresSql("admin", adminDatabaseUrl);
+}
+
+/** Cron-only Current Affairs writes. Falls back to the existing app pool until a dedicated role URL is configured. */
+export function getCronSql(): Promise<Sql> {
+  if (typeof window !== "undefined") throw new Error("getCronSql() is server-only.");
+  if (dbSource !== "postgres" || !cronDatabaseUrl || cronDatabaseUrl === databaseUrl?.trim()) return getSql();
+  return createScopedPostgresSql("cron", cronDatabaseUrl);
 }
 
 async function createPgliteSql(): Promise<Sql> {
@@ -192,6 +262,85 @@ export function getSql(): Promise<Sql> {
     throw err;
   });
   return sqlPromise;
+}
+
+/**
+ * Execute learner-owned database work using a verified server-side identity.
+ *
+ * Pass only context.userId from authMiddleware. PostgreSQL uses one checked-out
+ * PoolClient; PGLite uses its transaction callback. Both bind every callback
+ * query to the transaction that carries transaction-local app.user_id.
+ */
+export async function withUserTransaction<Result>(
+  verifiedUserId: string,
+  work: (sql: Sql) => Promise<Result>,
+): Promise<Result> {
+  if (typeof window !== "undefined") {
+    throw new Error("withUserTransaction() is server-only.");
+  }
+  if (dbSource === "postgres") {
+    await createPostgresSql();
+    const pool = globalRef.__pgPool__;
+    if (!pool) throw new Error("PostgreSQL pool failed to initialize.");
+    return runUserTransaction(
+      pool as unknown as TransactionPool,
+      verifiedUserId,
+      work as (sql: TransactionSql) => Promise<Result>,
+    );
+  }
+
+  const embedded = await getPglite();
+  return runEmbeddedUserTransaction(
+    embedded as unknown as EmbeddedTransactionHost,
+    verifiedUserId,
+    work as (sql: TransactionSql) => Promise<Result>,
+  );
+}
+
+
+/** Execute authorised admin/owner work on its dedicated pool when configured. */
+export async function withAdminTransaction<Result>(
+  work: (sql: Sql) => Promise<Result>,
+): Promise<Result> {
+  if (typeof window !== "undefined") throw new Error("withAdminTransaction() is server-only.");
+  if (dbSource !== "postgres" || !adminDatabaseUrl || adminDatabaseUrl === databaseUrl?.trim()) {
+    return withDatabaseTransaction(work);
+  }
+  await createScopedPostgresSql("admin", adminDatabaseUrl);
+  const pool = globalRef.__adminPool__;
+  if (!pool) throw new Error("Admin PostgreSQL pool failed to initialize.");
+  return runDatabaseTransaction(
+    pool as unknown as TransactionPool,
+    work as (sql: TransactionSql) => Promise<Result>,
+  );
+}
+
+/**
+ * Execute an atomic multi-query operation without assigning learner identity.
+ * Authorization must be completed by the caller before entering this helper.
+ * This provides atomicity, not cross-account authorization or an RLS boundary.
+ */
+export async function withDatabaseTransaction<Result>(
+  work: (sql: Sql) => Promise<Result>,
+): Promise<Result> {
+  if (typeof window !== "undefined") {
+    throw new Error("withDatabaseTransaction() is server-only.");
+  }
+  if (dbSource === "postgres") {
+    await createPostgresSql();
+    const pool = globalRef.__pgPool__;
+    if (!pool) throw new Error("PostgreSQL pool failed to initialize.");
+    return runDatabaseTransaction(
+      pool as unknown as TransactionPool,
+      work as (sql: TransactionSql) => Promise<Result>,
+    );
+  }
+
+  const embedded = await getPglite();
+  return runEmbeddedDatabaseTransaction(
+    embedded as unknown as EmbeddedTransactionHost,
+    work as (sql: TransactionSql) => Promise<Result>,
+  );
 }
 
 /**

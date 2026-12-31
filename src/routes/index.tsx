@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight, BookOpen, CalendarDays, ChartNoAxesCombined, CheckCircle2,
-  Clock3, Compass, GraduationCap, Layers3, Target,
+  Clock3, Compass, GraduationCap, Layers3, RefreshCw, Target,
 } from "lucide-react";
 import { Card, IconBadge, PageTitle, SectionHeading } from "@/components/shell";
 import { useMe } from "@/components/me";
@@ -24,11 +24,14 @@ function Home() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [plan, setPlan] = useState<StudyPlan | null>(null);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     if (!signedIn) return;
     let cancelled = false;
     setLoading(true);
+    setLoadError(false);
     Promise.all([listAttempts(), listCourses(), getStudyPlan()])
       .then(([attemptRows, courseRows, activePlan]) => {
         if (cancelled) return;
@@ -36,10 +39,10 @@ function Home() {
         setCourses(courseRows);
         setPlan(activePlan);
       })
-      .catch(() => undefined)
+      .catch(() => { if (!cancelled) setLoadError(true); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [signedIn]);
+  }, [signedIn, reloadKey]);
 
   const average = attempts.length ? Math.round(attempts.reduce((sum, item) => sum + item.score, 0) / attempts.length) : 0;
   const firstName = me?.fullName?.trim().split(/\s+/)[0] ?? "Candidate";
@@ -76,6 +79,8 @@ function Home() {
       </section>
 
       {signedIn ? (
+        <>
+        {loadError ? <Card className="flex flex-wrap items-center justify-between gap-3 border-warn/40"><div><p className="font-bold">Learning summary could not be loaded</p><p className="mt-1 text-sm text-muted">Your saved records have not been changed. Check your connection and try again.</p></div><button type="button" className="btn-secondary" onClick={() => setReloadKey((value) => value + 1)} disabled={loading}><RefreshCw className="size-4" /> Try again</button></Card> : null}
         <section className="grid gap-3 sm:grid-cols-3">
           {[
             { label: "Practice sets", value: String(attempts.length), note: "Saved to your account", icon: Target },
@@ -89,6 +94,7 @@ function Home() {
             </Card>;
           })}
         </section>
+        </>
       ) : (
         <Card className="flex flex-wrap items-center justify-between gap-4">
           <div><p className="font-display text-xl font-extrabold">Create your private learning account</p><p className="mt-1 text-sm text-muted">Use email and password to save your plan, courses and results across sessions.</p></div>

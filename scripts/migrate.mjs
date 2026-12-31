@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Deploy-time database migrator (node-postgres, `pg`).
+ * Explicit database migrator (node-postgres, `pg`).
  *
- * Runs during `npm run build` — on every Vercel deploy — applying pending files
- * in ../migrations to DATABASE_URL. Each file is applied in one transaction and
- * recorded in a `_migrations` table, so it runs once and is safe to re-run.
+ * Run manually with `MIGRATIONS_APPROVED=true npm run db:migrate` only after
+ * confirming the database target, backup/restore path and migration review.
+ * It is NOT part of `npm run build` or the normal Vercel deployment flow.
+ * Each file is applied in one transaction and recorded in `_migrations`.
  *
  * The read is non-recursive, so the opt-in auth schema under migrations/auth/
  * is not applied to an app that never asked for sign-in.
@@ -16,14 +17,21 @@ import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import pg from "pg";
-import { pendingMigrations } from "./migration-plan.mjs";
+import { databaseMigrationApproved, pendingMigrations } from "./migration-plan.mjs";
 
-const databaseUrl = process.env.DATABASE_URL;
+const databaseUrl = process.env.DATABASE_URL?.trim();
 if (!databaseUrl) {
   console.log(
     "[migrate] DATABASE_URL not set — skipping (the PGLite fallback migrates itself).",
   );
   process.exit(0);
+}
+
+if (!databaseMigrationApproved(databaseUrl, process.env.MIGRATIONS_APPROVED)) {
+  console.error(
+    "[migrate] refused: DATABASE_URL is configured, but MIGRATIONS_APPROVED=true was not supplied for this command.",
+  );
+  process.exit(1);
 }
 
 const migrationsDir = join(dirname(fileURLToPath(import.meta.url)), "..", "migrations");

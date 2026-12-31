@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - issb/full-stack-academy
+      - issb/dual-track-redesign
   pull_request:
     branches:
       - main
@@ -25,3 +26,4 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run build
+      - run: npm run check:pglite-assets

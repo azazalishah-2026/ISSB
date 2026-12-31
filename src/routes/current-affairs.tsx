@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDownToLine, CalendarDays, Clock3, ExternalLink, Newspaper, RefreshCw, Search } from "lucide-react";
-import { CURRENT_AFFAIRS_FEEDS } from "@/lib/current-affairs";
+import { CURRENT_AFFAIRS_FEEDS, getPublicationFreshness } from "@/lib/current-affairs";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { Card, PageTitle } from "@/components/shell";
 
@@ -38,10 +38,11 @@ function dateLabel(value: string | null): string {
     : new Intl.DateTimeFormat("en-PK", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi" }).format(date);
 }
 
-async function readPage(category: string, cursor?: string | null): Promise<PageResponse> {
+async function readPage(category: string, cursor?: string | null, search = ""): Promise<PageResponse> {
   const params = new URLSearchParams({ limit: "20" });
   if (category !== "All") params.set("category", category);
   if (cursor) params.set("cursor", cursor);
+  if (search.trim()) params.set("q", search.trim());
   const response = await fetch(`/api/current-affairs?${params.toString()}`, {
     headers: { Accept: "application/json" },
     cache: "no-store",
@@ -61,15 +62,18 @@ function CurrentAffairs() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState("");
   const [moreError, setMoreError] = useState("");
-  const debouncedSearch = useDebouncedValue(search, 180);
+  const debouncedSearch = useDebouncedValue(search, 250);
+  const queryVersion = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
+    ++queryVersion.current;
     setLoading(true);
+    setLoadingMore(false);
     setError("");
     setArticles([]);
     setNextCursor(null);
-    readPage(category)
+    readPage(category, null, debouncedSearch)
       .then((result) => {
         if (cancelled) return;
         setArticles(result.articles);
@@ -81,38 +85,36 @@ function CurrentAffairs() {
       })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [category]);
+  }, [category, debouncedSearch]);
 
-  const filtered = useMemo(() => {
-    const needle = debouncedSearch.trim().toLowerCase();
-    if (!needle) return articles;
-    return articles.filter((article) => [
-      article.title, article.sourceName, article.category, article.aiSummary, article.excerpt, ...article.tags, ...article.keyPoints,
-    ].join(" ").toLowerCase().includes(needle));
-  }, [articles, debouncedSearch]);
+  const filtered = articles;
 
   async function refresh() {
+    const version = ++queryVersion.current;
     setLoading(true);
     setError("");
     setMoreError("");
     try {
-      const result = await readPage(category);
+      const result = await readPage(category, null, debouncedSearch);
+      if (version !== queryVersion.current) return;
       setArticles(result.articles);
       setNextCursor(result.nextCursor);
       setLastSync(result.lastSync);
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Current affairs could not be refreshed.");
+      if (version === queryVersion.current) setError(reason instanceof Error ? reason.message : "Current affairs could not be refreshed.");
     } finally {
-      setLoading(false);
+      if (version === queryVersion.current) setLoading(false);
     }
   }
 
   async function loadMore() {
     if (!nextCursor || loadingMore) return;
+    const version = queryVersion.current;
     setLoadingMore(true);
     setMoreError("");
     try {
-      const result = await readPage(category, nextCursor);
+      const result = await readPage(category, nextCursor, debouncedSearch);
+      if (version !== queryVersion.current) return;
       setArticles((current) => {
         const ids = new Set(current.map((article) => article.id));
         return [...current, ...result.articles.filter((article) => !ids.has(article.id))];
@@ -120,9 +122,9 @@ function CurrentAffairs() {
       setNextCursor(result.nextCursor);
       setLastSync(result.lastSync);
     } catch (reason) {
-      setMoreError(reason instanceof Error ? reason.message : "More articles could not be loaded.");
+      if (version === queryVersion.current) setMoreError(reason instanceof Error ? reason.message : "More articles could not be loaded.");
     } finally {
-      setLoadingMore(false);
+      if (version === queryVersion.current) setLoadingMore(false);
     }
   }
 
@@ -169,7 +171,7 @@ function CurrentAffairs() {
 
       <label className="relative block">
         <Search className="pointer-events-none absolute left-3 top-3.5 size-4 text-muted" />
-        <input className="form-control pl-10" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search headlines, topics or sources…" />
+        <input className="form-control pl-10" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search the full archive: headlines, topics or sources…" />
       </label>
 
       {error ? <div role="alert" className="rounded-xl border border-warn/30 bg-warn/10 p-4 text-sm text-warn">
@@ -183,7 +185,7 @@ function CurrentAffairs() {
       {!loading && !error && filtered.length ? (
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-sm font-semibold">{filtered.length} {filtered.length === 1 ? "article" : "articles"}</p>
+            <p className="text-sm font-semibold">{filtered.length} {filtered.length === 1 ? "article" : "articles"}{debouncedSearch ? " matching across the archive" : " on this page"}</p>
             {lastSync ? <span className="text-xs text-muted">Sync status: {lastSync.status} · AI: {lastSync.aiStatus}</span> : null}
           </div>
           <div className="grid gap-3 lg:grid-cols-2">
@@ -195,7 +197,7 @@ function CurrentAffairs() {
                 </div>
                 <h2 className="mt-3 font-display text-lg font-extrabold leading-snug">{article.title}</h2>
                 <div className="mt-3 grid gap-2 text-xs text-muted sm:grid-cols-2">
-                  <p className="flex items-start gap-2"><Clock3 className="mt-0.5 size-3.5 shrink-0" /><span><strong className="text-fg">Published:</strong> {dateLabel(article.publishedAt)}</span></p>
+                  <p className="flex items-start gap-2"><Clock3 className="mt-0.5 size-3.5 shrink-0" /><span><strong className="text-fg">Published:</strong> {dateLabel(article.publishedAt)}<span className="mt-1 block text-[11px] font-semibold text-primary">{({ within_24_hours: "Within 24 hours", within_7_days: "Within 7 days", older_archive: "Older archive", future_timestamp: "Future timestamp — verify source", date_unavailable: "Publication date unavailable" })[getPublicationFreshness(article.publishedAt)]}</span></span></p>
                   <p className="flex items-start gap-2"><CalendarDays className="mt-0.5 size-3.5 shrink-0" /><span><strong className="text-fg">Event date:</strong> {article.eventDate ? dateLabel(article.eventDate) : "Not separately verified"}</span></p>
                 </div>
                 <div className="mt-4 flex-1">

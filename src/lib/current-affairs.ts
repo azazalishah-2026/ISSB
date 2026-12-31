@@ -114,9 +114,10 @@ function normalizeArticleUrl(raw: string, feedUrl: string): string | null {
   try {
     const url = new URL(decodeEntities(raw.trim()));
     if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    if (url.username || url.password || url.port) return null;
     const feedHost = new URL(feedUrl).hostname.replace(/^www\./i, "").toLowerCase();
     const articleHost = url.hostname.replace(/^www\./i, "").toLowerCase();
-    if (articleHost !== feedHost && !articleHost.endsWith(`.${feedHost}`)) return null;
+    if (articleHost !== feedHost) return null;
     url.hash = "";
     for (const key of [...url.searchParams.keys()]) {
       if (/^(utm_|fbclid$|gclid$|mc_cid$|mc_eid$)/i.test(key)) url.searchParams.delete(key);
@@ -179,6 +180,33 @@ export function parseRssFeed(
 }
 
 
+/** Read an untrusted feed response with a hard byte limit, even when Content-Length is absent or false. */
+export async function readBoundedFeedResponse(response: Response, maxBytes = 1_000_000): Promise<string> {
+  const declaredLength = Number(response.headers.get("content-length") ?? 0);
+  if (declaredLength > maxBytes) throw new Error("Feed exceeded the 1 MB import limit.");
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let bytesRead = 0;
+  let output = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      bytesRead += value.byteLength;
+      if (bytesRead > maxBytes) {
+        await reader.cancel("Feed exceeded the 1 MB import limit.");
+        throw new Error("Feed exceeded the 1 MB import limit.");
+      }
+      output += decoder.decode(value, { stream: true });
+    }
+    output += decoder.decode();
+    return output;
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 /** Classify economy-related headlines without attempting to infer missing facts. */
 export function classifyCurrentAffairsCategory(item: ParsedCurrentAffairsItem): string {
   const content = (item.title + " " + item.excerpt).toLowerCase();
@@ -188,4 +216,29 @@ export function classifyCurrentAffairsCategory(item: ParsedCurrentAffairsItem): 
     "central bank", "state bank", "finance ministry",
   ];
   return economyTerms.some((term) => content.includes(term)) ? "Economy" : item.category;
+}
+
+
+export type PublicationFreshness = "within_24_hours" | "within_7_days" | "older_archive" | "future_timestamp" | "date_unavailable";
+
+/** Classify publication age without treating an import timestamp as a publication date. */
+export function getPublicationFreshness(
+  publishedAt: string | null,
+  nowMs = Date.now(),
+): PublicationFreshness {
+  if (!publishedAt) return "date_unavailable";
+  const publishedMs = Date.parse(publishedAt);
+  if (!Number.isFinite(publishedMs)) return "date_unavailable";
+  const ageMs = nowMs - publishedMs;
+  if (ageMs < -5 * 60 * 1000) return "future_timestamp";
+  if (ageMs <= 24 * 60 * 60 * 1000) return "within_24_hours";
+  if (ageMs <= 7 * 24 * 60 * 60 * 1000) return "within_7_days";
+  return "older_archive";
+}
+
+
+/** Normalize and bound a search term before using it as a literal SQL substring. */
+export function normalizeCurrentAffairsSearch(value: string | null | undefined): string | null {
+  const normalized = value?.trim().replace(/\s+/g, " ").toLowerCase() ?? "";
+  return normalized ? normalized.slice(0, 100) : null;
 }

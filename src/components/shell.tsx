@@ -32,7 +32,7 @@ const MOBILE_NAV = [
 function NavLink({ item, active }: { item: (typeof NAV)[number]; active: boolean }) {
   const Icon = item.icon;
   return (
-    <Link to={item.to} className={`nav-item ${active ? "active" : ""}`}>
+    <Link to={item.to} aria-current={active ? "page" : undefined} className={`nav-item ${active ? "active" : ""}`}>
       <Icon className="size-[18px] shrink-0" strokeWidth={1.8} />
       <span>{item.label}</span>
       {active ? <ChevronRight className="ml-auto size-4" /> : null}
@@ -46,6 +46,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const { me, signedIn, authPending } = useMe();
   const [mobileMenu, setMobileMenu] = useState(false);
+  useEffect(() => { setMobileMenu(false); }, [path]);
   const active = (to: string) => to === "/" ? path === "/" : path.startsWith(to);
   const displayName = me?.fullName?.split(" ")[0] ?? "Candidate";
 
@@ -77,7 +78,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-20 border-b border-line/80 bg-bg/90 backdrop-blur-xl">
           <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-4 px-4 md:px-8">
             <div className="flex items-center gap-3">
-              <button type="button" aria-label="Open navigation" className="btn-secondary min-h-10 px-3 md:hidden" onClick={() => setMobileMenu((v) => !v)}>{mobileMenu ? <X className="size-4" /> : <Menu className="size-4" />}</button>
+              <button type="button" aria-label={mobileMenu ? "Close navigation" : "Open navigation"} aria-expanded={mobileMenu} aria-controls="mobile-primary-navigation" className="btn-secondary min-h-10 px-3 md:hidden" onClick={() => setMobileMenu((v) => !v)}>{mobileMenu ? <X className="size-4" /> : <Menu className="size-4" />}</button>
               <Link to="/" className="font-display text-[17px] font-extrabold tracking-tight md:hidden">ISSB <span className="text-primary">Master</span></Link>
               <div className="hidden md:block"><p className="text-xs font-semibold text-muted">FIELD ACADEMY <span className="mx-1 text-line">/</span> <span className="capitalize text-fg">{path.split("/").filter(Boolean).at(-1)?.replaceAll("-", " ") || "Dashboard"}</span></p></div>
             </div>
@@ -86,14 +87,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <Link to={signedIn ? "/account" : "/login"} className="flex size-10 items-center justify-center rounded-full border border-line bg-surface text-primary"><UserRound className="size-[18px]" /></Link>
             </div>
           </div>
-          {mobileMenu ? <div className="border-t border-line bg-surface px-4 py-3 md:hidden"><div className="grid grid-cols-2 gap-2">{NAV.map((item) => <NavLink key={item.to} item={item} active={active(item.to)} />)}<Link to="/plan" className="nav-item"><CalendarDays className="size-[18px]" /> Study plan</Link><Link to="/feedback" className="nav-item"><MessageSquareText className="size-[18px]" /> Feedback</Link></div></div> : null}
+          {mobileMenu ? <div id="mobile-primary-navigation" role="region" aria-label="Mobile primary navigation" className="border-t border-line bg-surface px-4 py-3 md:hidden"><div className="grid grid-cols-2 gap-2">{NAV.map((item) => <NavLink key={item.to} item={item} active={active(item.to)} />)}<Link to="/plan" className="nav-item"><CalendarDays className="size-[18px]" /> Study plan</Link><Link to="/feedback" className="nav-item"><MessageSquareText className="size-[18px]" /> Feedback</Link></div></div> : null}
         </header>
         {me?.status === "suspended" ? <div className="mx-4 mt-4 rounded-xl border border-bad/40 bg-bad/10 p-3 text-sm text-bad md:mx-8">Your account is temporarily suspended. Learning records remain private; contact support for review.</div> : null}
         <main className="app-content page-enter">{children}</main>
         <nav className="mobile-nav fixed inset-x-0 bottom-0 z-30 flex justify-around px-1 pb-[env(safe-area-inset-bottom)] md:hidden">
           {MOBILE_NAV.map((item) => {
             const Icon = item.icon; const isActive = active(item.to);
-            return <Link key={item.to} to={item.to} className={`flex min-h-[62px] flex-1 flex-col items-center justify-center gap-1 text-[10px] font-bold ${isActive ? "text-primary" : "text-muted"}`}>
+            return <Link key={item.to} to={item.to} aria-current={isActive ? "page" : undefined} className={`flex min-h-[62px] flex-1 flex-col items-center justify-center gap-1 text-[10px] font-bold ${isActive ? "text-primary" : "text-muted"}`}>
               <Icon className="size-[19px]" strokeWidth={isActive ? 2.4 : 1.7} />{item.label}
             </Link>;
           })}
