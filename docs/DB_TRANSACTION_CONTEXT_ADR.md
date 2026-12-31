@@ -6,17 +6,17 @@
 
 ## Context verified from source
 
-- `src/lib/db.ts` creates one process-wide node-postgres `Pool` and exposes a `Sql` wrapper whose queries call `pool.query()`. The current abstraction does not expose a checked-out `PoolClient` or transaction callback.
+- `src/lib/db.ts` creates one process-wide node-postgres `Pool` and retains the pool-level `Sql` wrapper for legacy/public paths. It now also exposes `withUserTransaction` and `withDatabaseTransaction`, which execute callback queries through a transaction-bound SQL object backed by one checked-out `PoolClient` on PostgreSQL, or a PGlite transaction callback on the embedded backend.
 - `src/lib/auth/middleware.ts` calls `requireUserId(context.bearerToken)` and places the verified ID in server-function context as `context.userId`.
-- `src/lib/auth/server.ts` creates a separate Better Auth `Pool` using the same `DATABASE_URL` when PostgreSQL is configured.
-- Existing application queries are documented to scope per-user records with `context.userId`; this source review has not yet enumerated every server function or proven every query is scoped.
+- `src/lib/auth/server.ts` creates a separate Better Auth `Pool`; it can use optional `BETTER_AUTH_DATABASE_URL` and otherwise falls back to `DATABASE_URL`. No separate auth role or Production URL has been provisioned.
+- Twenty centralized learner handlers now execute inside `withUserTransaction(context.userId, ...)`; a repository-wide source-pattern audit covers known server-function declarations and database entry points, but generated/runtime mechanisms and an exhaustive query-to-table privilege inventory remain open.
 - The Production role audit found broad `pg_read_all_data` / `pg_write_all_data` memberships and RLS disabled on all 20 public tables. No role or policy changes are authorised by this ADR.
 
 ## Decision
 
 Do not enable RLS or change Production grants until all protected application queries can run through a transaction-scoped identity boundary and Better Auth has a separately tested database access design.
 
-The future database API should expose a server-only transaction callback that:
+The implemented server-only transaction callback must:
 
 1. On PostgreSQL, checks out one `PoolClient` from the application pool; on PGlite, uses its transaction callback.
 2. Starts a transaction on that same transaction client.
@@ -41,14 +41,14 @@ A transaction callback must not silently fall back to the pool-level query runne
 - [x] Add PostgreSQL helper unit tests for same-client identity/query ordering, rollback, identity-setting failure, missing identity, BEGIN failure and client release.
 - [x] Add PGlite integration tests for local identity reset after commit and concurrent synthetic learner contexts.
 - [x] Implement optional provider-backed PostgreSQL harness for transaction-local setting reset on PoolClient reuse, RLS isolation, rollback and concurrent-user isolation (CI `52844619633`; provider execution skipped without an isolated DB URL).
-- [ ] Execute the provider harness against a disposable PostgreSQL database and record the actual result.
+- [ ] Execute the provider harness against a disposable PostgreSQL database and record the actual result. Ordinary CI compiles the opt-in harness but skips provider execution without `ISSB_TEST_DATABASE_URL`.
 - Add tests using a real PostgreSQL-compatible test database for commit, rollback, exception handling, client release, and transaction-local setting reset after connection reuse.
 - Run two concurrent synthetic users through a deliberately constrained pool (one or two connections); prove identities never cross.
 - Test missing identity, empty identity, nested transaction rejection, and failure while setting identity.
 - Verify all queries in a protected transaction use the checked-out client, not the pool.
 
 ### Stage 3 — Better Auth and least privilege
-- Keep Better Auth's separate pool explicit in the design. Evaluate a separate server-only `BETTER_AUTH_DATABASE_URL` and dedicated role limited to its required auth tables.
+- Keep Better Auth's separate pool explicit in the design. The optional server-only `BETTER_AUTH_DATABASE_URL` precedence/fallback is implemented and unit-tested; the dedicated role and provider-backed auth workflow tests remain pending.
 - Capture actual Better Auth query needs for sign-up, sign-in, session lookup/refresh/revoke, account linking, verification and recovery.
 - Create distinct migration, learner-runtime, auth-runtime, cron and owner/admin responsibilities only after required grants are evidenced.
 - Remove broad all-data role memberships only in an isolated rehearsal after complete app and auth tests pass.
@@ -62,10 +62,10 @@ A transaction callback must not silently fall back to the pool-level query runne
 
 ## Release blockers
 
-- No verified exhaustive query-to-table ownership inventory.
-- A transaction-bound helper now supports both node-postgres PoolClient and PGlite transaction callbacks. Twenty centralized learner handlers in `src/lib/issb/api.ts` use the wrapper. PostgreSQL unit tests and PGlite transaction-context tests exist; they do not replace provider-backed PostgreSQL connection-reuse/concurrency/RLS tests.
+- No verified exhaustive query-to-table ownership/privilege inventory, and admin/owner/cron pool routing is not yet implemented.
+- A transaction-bound helper supports both node-postgres PoolClient and PGlite transaction callbacks. Twenty centralized learner handlers in `src/lib/issb/api.ts` use the wrapper. PostgreSQL mocked-Pool unit tests and PGlite transaction-context tests pass; the opt-in provider harness is present but has not executed against a disposable URL, so real PostgreSQL pool-reuse/concurrency/RLS verification remains open.
 - No cross-account integration tests against PostgreSQL RLS.
-- No separated Better Auth runtime role.
+- No separated Better Auth runtime role, and no dedicated admin/owner or cron pool routing.
 - Production role has broad global read/write memberships.
 - RLS remains disabled on all 20 public tables.
 
