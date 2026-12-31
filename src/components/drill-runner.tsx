@@ -404,7 +404,7 @@ export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "inter
     );
   }
 
-  if (!step) return null;
+  if (!step) return <Card><p className="font-semibold">These practice questions are no longer available.</p><p className="mt-2 text-sm text-muted">Return to the Practice Centre and choose an available subject or topic.</p><Link to="/practice" className="btn-secondary mt-4 w-full">Open Practice Centre</Link></Card>;
 
   return (
     <div>
