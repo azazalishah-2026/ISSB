@@ -50,7 +50,7 @@
 - [ ] Accessibility, reduced motion, keyboard and low-bandwidth checks.
 
 ## Deployment
-- [ ] Preview deployment for the current release candidate is READY. Current branch Vercel checks are blocked by the account build-rate limit; the previously READY Preview predates the current account/privacy and DB/security commits. Do not treat the older Preview as validation of this branch.
+- [~] Current-branch `issb-master-free` Preview is READY at commit `5c28c005de2474215c9b2d98f0291be557f7791a`: `https://issb-master-free-3shbpbanx-azazalishah168-5300.vercel.app`. The matching `issb-master-academy` Preview has no deployment yet; Vercel reports the build-rate limit. Preview SSO remains enabled, so authenticated browser QA is still open.
 - [x] SSO protection remains enabled for previews.
 - [ ] Production deployment reviewed and explicitly approved.
 - [ ] Rollback and post-deploy monitoring documented.
