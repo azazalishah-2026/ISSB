@@ -4,7 +4,7 @@
 **Last updated:** 2026-12-31
 
 ## Verified work in this cycle
-- Final branch-head verification on `0f549faed8147b2f25c8b681714d4d5148ea42b4`: push CI run `52943136963` and pull-request CI run `52943143424` both completed successfully. Each verify job passed `npm test`, TypeScript typecheck, production build and PGlite asset verification. Vercel deployment checks remain blocked by the account build-rate limit; no current-head Preview was produced.
+- Branch-head verification for commit `841dd716b6a01d6bf85eb0c2618a33e8a369e6da`: push CI run `52964270634` and pull-request CI run `52964280928` both completed successfully. Each verify job passed `npm test`, TypeScript typecheck, production build and PGlite asset verification. Both Academy and Free Vercel Preview deployments reached `READY`. Read-only browser QA confirmed the Preview URLs redirect unauthenticated visitors to Vercel Login because Preview SSO protection is enabled. A one-hour shareable bypass was tested with the cookie-setting query parameter; SSO still intercepted the request, so the temporary bypass was revoked. No protection settings were weakened. Preview build readiness is confirmed; learner-facing access and authenticated QA remain unverified.
 - Migrated 20 centralized learner-facing server functions to `withLearnerSql(context.userId, ...)`: profile reads/updates, attempts, activity records, PIQ, study plans/check-ins, course enrolment/progress, feedback, feature-state reads and AI Coach quota reservation.
 - Added an automated CI source audit that enumerates all exported server functions in the centralized ISSB API, requires explicit learner/global-read/admin/owner classification and verified-session middleware, and verifies admin/owner guards precede SQL. CI run `52844077917` passed all tests, TypeScript typecheck, production build and PGlite asset verification.
 - Extended the repository-wide TypeScript/TSX source inventory to cover `withDatabaseTransaction` and enforce that Current Affairs sync can only be invoked from its cron-gated route. Latest full CI run `52856492848` passed tests, typecheck, production build and PGlite asset verification.
@@ -47,9 +47,9 @@
 - The MCQ bank grew by approximately 20.3%; this narrower metric must not be confused with total project completion.
 
 ## Next priorities
-1. [x] Complete current 564-item bank tests, TypeScript typecheck, production build and PGlite asset verification on the latest content commits; latest CI run `52841958446` PASS. Full independent factual audit remains open.
-2. Automate repository-wide discovery of SQL/server-function access paths beyond the central ISSB API.
-3. Add provider-backed PostgreSQL tests using synthetic learners and a constrained pool, then migrate any remaining learner SQL paths.
-4. Design separate auth, learner, admin and owner database roles; only then write per-table RLS policies.
-5. Complete authenticated desktop/Android QA and ISSB curriculum/source audit.
-6. Resolve the exact Production database connection mapping and perform a non-Production recovery rehearsal before any Production migration.
+1. Provide a dedicated QA access path that preserves existing Preview SSO and Production protection; then complete authenticated desktop/Android learner-flow QA.
+2. Execute the actual application provider harness against an isolated disposable PostgreSQL URL, including pool reuse, concurrency and migration-runner checks.
+3. Finish generated/runtime data-access discovery and exhaustive query-to-table privilege mapping.
+4. Obtain provider-admin capability to provision isolated least-privilege auth, learner, admin/owner, cron and migration roles; validate all roles before considering RLS.
+5. Complete the ISSB curriculum/source audit and remaining Practice Centre, course, PIQ, account and dashboard error/loading-state QA.
+6. Resolve exact Production database connection mapping and perform a non-Production recovery rehearsal before any Production migration.
