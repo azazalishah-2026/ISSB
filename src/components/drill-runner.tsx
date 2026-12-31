@@ -20,7 +20,7 @@ import {
   type Mcq,
 } from "@/data/bank";
 import { saveAttempt } from "@/lib/issb/api";
-import { getPracticeTopics, getTopicFilteredQuestions } from "@/lib/issb/topic-practice";
+import { getPracticeTopics, getTopicFilteredQuestions, getQuestionsByIds } from "@/lib/issb/topic-practice";
 import { scoreSrt, scoreStory, scoreWat } from "@/lib/issb/score";
 import { Btn, Card } from "@/components/shell";
 import { useMe } from "@/components/me";
@@ -308,10 +308,10 @@ function StoryIllustration({ title }: { title: string }) {
   );
 }
 
-export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "intermediate" }: { kind: Kind; initialTopic?: string; initialMockLevel?: MockLevel }) {
+export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "intermediate", initialQuestionIds = [] }: { kind: Kind; initialTopic?: string; initialMockLevel?: MockLevel; initialQuestionIds?: string[] }) {
   const [topic, setTopic] = useState(initialTopic);
   const [mockLevel, setMockLevel] = useState<MockLevel>(initialMockLevel);
-  const steps = useMemo(() => buildSteps(kind, topic || undefined, mockLevel), [kind, topic, mockLevel]);
+  const steps = useMemo(() => buildSteps(kind, topic || undefined, mockLevel, initialQuestionIds), [kind, topic, mockLevel, initialQuestionIds]);
   const { signedIn } = useMe();
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
