@@ -1,6 +1,16 @@
 # Development Progress — ISSB Master Academy
 
 ## Latest implementation batch — 2026-12-31
+- Added topic-level performance summaries to the Progress page. Focused-topic attempt records now show average score, attempt count and latest score.
+- Added an incorrect-question retry path using the deterministic IDs already attached to original MCQs. A question remains in the retry set only when its latest saved outcome is incorrect or timed out; a later correct answer removes it.
+- Retry selection is read-only and bounded to 20 IDs, validated against the selected subject's original question bank, and displays a safe empty-state message if a question is no longer available. Retry mode cannot be changed accidentally through the topic picker.
+- Added regression coverage for topic averages, malformed history details, latest-result precedence with unordered attempts, subject isolation and bounded question lookup.
+- Code head: `5a72a73ab1182c6480e1fc172d32400ac253ccfc`. CI run `52981234759` passed tests, TypeScript typecheck, production build and PGlite asset verification.
+- Vercel Preview status remains blocked by the account's daily build-rate limit; no Preview is claimed for this code head. The earlier Vercel email failures were for older commits. Their syntax error was traced to a missing comma in the reasoning-course lesson list; the current branch contains the corrected list, and the later Academy Preview for commit `5678794cea77ab671ca18027ea657c02b516c5f4` reached READY.
+- Master Prompt completion remains 33%; visual item review and authenticated learner QA remain open.
+- Production schema, migration ledger, roles, grants, RLS, environment variables, secrets and learner data were not changed.
+
+## Latest implementation batch — 2026-12-31
 - Hardened the Courses catalog loader so a genuine empty published catalog is distinct from a load failure; catalog errors now have a retry action and no misleading empty state.
 - Added cancellation for stale catalog requests, preventing outdated responses or loading-state updates after a newer request or route exit.
 - Separated enrollment errors from catalog errors. If enrollment succeeds but navigation fails, the learner is told enrollment succeeded and can open the course or retry; concurrent enrollment actions are prevented.
