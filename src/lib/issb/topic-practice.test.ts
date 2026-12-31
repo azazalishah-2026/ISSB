@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getPracticeQuestionCount, getPracticeTopics, getTopicFilteredQuestions } from "./topic-practice.ts";
+import { getPracticeQuestionCount, getPracticeTopics, getTopicFilteredQuestions, getQuestionsByIds } from "./topic-practice.ts";
 
 test("topic lists are unique, sorted and limited to available question banks", () => {
   const topics = getPracticeTopics("english");
@@ -44,4 +44,14 @@ test("question counts reflect the selected bank and topic without leaking across
   assert.equal(cyberSafetyCount, getTopicFilteredQuestions("ict", "Cyber safety")?.length);
   assert.equal(getPracticeQuestionCount("ict", "not-a-real-topic"), 0);
   assert.equal(getPracticeQuestionCount("wat"), 0);
+});
+
+test("question ID retry lookup is restricted to the requested subject and bounded IDs", async () => {
+  const { VERBAL, NONVERBAL } = await import("../../data/bank.ts");
+  const target = VERBAL[0]!;
+  assert.ok(target.id);
+  assert.deepEqual(getQuestionsByIds("verbal", [target.id!, "invalid", target.id!]), [target]);
+  assert.deepEqual(getQuestionsByIds("nonverbal", [target.id!]), []);
+  assert.deepEqual(getQuestionsByIds("wat", [target.id!]), []);
+  assert.ok(NONVERBAL.length > 0);
 });
