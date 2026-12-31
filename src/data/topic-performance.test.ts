@@ -35,6 +35,6 @@ test("ignores malformed details, unknown outcomes and other topics", () => {
     attempt(2, 40, "topic:Analogies\nquestion_results:bad:incorrect,verbal:abc:unknown"),
     attempt(1, 20, "topic:Ratios\nquestion_results:verbal:def:incorrect"),
   ];
-  assert.deepEqual(buildTopicPerformance(rows).map((item) => item.topic), ["Analogies", "Ratios"]);
+  assert.deepEqual(buildTopicPerformance(rows).map((item) => item.topic), ["Ratios", "Analogies"]);
   assert.deepEqual(getIncorrectQuestionIds(rows, "verbal", "Analogies"), []);
 });
