@@ -14,7 +14,7 @@ Status labels describe implementation presence, not release certification.
 | Study plan/revision | Partial | 7/14/30/45-day pathways, check-ins, spaced revision and mistake notebook; full mastery recommendations incomplete. |
 | Biodata/PIQ | Partial | Private local worksheet and server-saved PIQ notes; account-switch isolation, load-failure overwrite protection, scoped PIQ clear and versioned learner JSON export implemented. Account-wide deletion remains gated by FK/auth retention review; not an official form. |
 | Courses/enrolments | Partial | Course catalogue, lessons, self-enrolment and lesson progress; full admin CMS and access expiry not implemented. |
-| Student analytics | Partial | Attempts, topic performance, bounded missed-question retry, progress and revision summaries; account-switch snapshot reset implemented; richer learning analytics incomplete. |
+| Student analytics | Partial | Attempts, topic performance, bounded missed-question retry, progress and revision summaries; account-switch isolation across Progress, Courses, Study Plan, Feedback and Account; learner JSON export added. Richer learning analytics and authenticated browser QA remain incomplete. |
 | Admin | Partial | Owner/admin allowlists, accounts, courses, section flags, feedback and audit log; full Super Admin/CMS/settings incomplete. |
 | Current Affairs | Partial / locked | Source-linked archive and feed pipeline; migration 0004 not production-applied, feature disabled pending owner activation. |
 | Authentication | Partial | Better Auth email/password and verified middleware; username availability is authenticated and duplicate-save races map through the database unique index; phone registration, account recovery UX and logout-all-devices incomplete. |
