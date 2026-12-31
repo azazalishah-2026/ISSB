@@ -42,8 +42,8 @@ type Step =
   | { mode: "wat"; title: string; word: string; hint: string; seconds: number }
   | { mode: "write"; title: string; prompt: string; teach: string; seconds: number; minWords: number; scorer: "story" | "srt" | "lines" };
 
-function buildSteps(kind: Kind, topic?: string, mockLevel: MockLevel = "intermediate"): Step[] {
-  const selected = topic ? getTopicFilteredQuestions(kind, topic) ?? [] : undefined;
+function buildSteps(kind: Kind, topic?: string, mockLevel: MockLevel = "intermediate", questionIds: string[] = []): Step[] {
+  const selected = questionIds.length ? getQuestionsByIds(kind, questionIds) : topic ? getTopicFilteredQuestions(kind, topic) ?? [] : undefined;
   if (kind === "verbal") {
     const questions = selected ?? VERBAL;
     return shuffle(questions).slice(0, topic ? questions.length : 10).map((q) => ({ mode: "mcq", title: "Verbal", q, seconds: 30 }));
