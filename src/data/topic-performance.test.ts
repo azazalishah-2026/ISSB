@@ -9,9 +9,9 @@ const attempt = (id: number, score: number, detail: string, kind = "verbal"): At
 
 test("builds topic averages and retains only latest outcomes per question", () => {
   const rows = [
-    attempt(3, 50, "topic:Analogies\\nquestion_results:verbal:abc:incorrect,verbal:def:correct"),
-    attempt(2, 60, "topic:Analogies\\nquestion_results:verbal:abc:correct"),
-    attempt(1, 80, "topic:Directions\\nquestion_results:verbal:xyz:timeout"),
+    attempt(3, 50, "topic:Analogies\nquestion_results:verbal:abc:incorrect,verbal:def:correct"),
+    attempt(2, 60, "topic:Analogies\nquestion_results:verbal:abc:correct"),
+    attempt(1, 80, "topic:Directions\nquestion_results:verbal:xyz:timeout"),
   ];
   const result = buildTopicPerformance(rows);
   assert.deepEqual(result.map(({ topic, attempts, averageScore, latestScore, incorrectQuestionIds }) => ({
@@ -24,16 +24,16 @@ test("builds topic averages and retains only latest outcomes per question", () =
 
 test("retry queue excludes questions answered correctly most recently", () => {
   const rows = [
-    attempt(3, 90, "topic:Analogies\\nquestion_results:verbal:abc:correct"),
-    attempt(2, 50, "topic:Analogies\\nquestion_results:verbal:abc:incorrect,verbal:def:timeout"),
+    attempt(3, 90, "topic:Analogies\nquestion_results:verbal:abc:correct"),
+    attempt(2, 50, "topic:Analogies\nquestion_results:verbal:abc:incorrect,verbal:def:timeout"),
   ];
   assert.deepEqual(getIncorrectQuestionIds(rows, "verbal", "Analogies"), ["verbal:def"]);
 });
 
 test("ignores malformed details, unknown outcomes and other topics", () => {
   const rows = [
-    attempt(2, 40, "topic:Analogies\\nquestion_results:bad:incorrect,verbal:abc:unknown"),
-    attempt(1, 20, "topic:Ratios\\nquestion_results:verbal:def:incorrect"),
+    attempt(2, 40, "topic:Analogies\nquestion_results:bad:incorrect,verbal:abc:unknown"),
+    attempt(1, 20, "topic:Ratios\nquestion_results:verbal:def:incorrect"),
   ];
   assert.deepEqual(buildTopicPerformance(rows).map((item) => item.topic), ["Analogies", "Ratios"]);
   assert.deepEqual(getIncorrectQuestionIds(rows, "verbal", "Analogies"), []);
