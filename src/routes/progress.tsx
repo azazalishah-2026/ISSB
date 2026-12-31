@@ -5,6 +5,7 @@ import { FeatureGate, Card, IconBadge, PageTitle, SectionHeading } from "@/compo
 import { useMe } from "@/components/me";
 import { getPiq, getStudyPlan, listAttempts, listPhysical, listCourses, type Attempt } from "@/lib/issb/api";
 import { buildAdaptiveRecommendations } from "@/data/adaptive-learning";
+import { loadProgressSnapshot } from "@/lib/issb/progress-snapshot";
 import { MistakeNotebook } from "@/components/mistake-notebook";
 import { SpacedRevision } from "@/components/spaced-revision";
 
@@ -17,19 +18,37 @@ function Progress() {
   const [planTitle, setPlanTitle] = useState("No active plan");
   const [courseCount, setCourseCount] = useState(0);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [reloadKey, setReloadKey] = useState(0);
   useEffect(() => {
-    if (!signedIn) return;
+    if (!signedIn) { setLoading(false); return; }
     let cancelled = false;
-    Promise.all([listAttempts(), listPhysical(), getPiq(), getStudyPlan(), listCourses()])
-      .then(([attempts, activity, piq, plan, courses]) => {
-        if (cancelled) return;
-        setRows(attempts); setActivityCount(activity.length); setPiqSaved(Boolean(piq.payload));
-        setPlanTitle(plan?.title ?? "No active plan"); setCourseCount(courses.filter((course) => course.enrolled).length);
-      })
-      .catch((reason: unknown) => { if (!cancelled) setError(reason instanceof Error ? reason.message : "Progress could not load."); });
+    setLoading(true);
+    setError("");
+    void loadProgressSnapshot({
+      attempts: listAttempts,
+      activity: listPhysical,
+      piq: getPiq,
+      plan: getStudyPlan,
+      courses: listCourses,
+    }).then((snapshot) => {
+      if (cancelled) return;
+      setRows(snapshot.attempts);
+      setActivityCount(snapshot.activity.length);
+      setPiqSaved(Boolean(snapshot.piq.payload));
+      setPlanTitle(snapshot.plan?.title ?? "No active plan");
+      setCourseCount(snapshot.courses.filter((course) => course.enrolled).length);
+      setError(snapshot.errors.length
+        ? `Some sections could not load: ${snapshot.errors.join(", ")}. Retry to refresh them.`
+        : "");
+    }).catch(() => {
+      if (!cancelled) setError("Progress could not load. Please retry.");
+    }).finally(() => {
+      if (!cancelled) setLoading(false);
+    });
     return () => { cancelled = true; };
-  }, [signedIn]);
-  if (authPending) return <div className="skeleton h-52 rounded-3xl" />;
+  }, [signedIn, reloadKey]);
+  if (authPending || (signedIn && loading)) return <div className="space-y-3"><div className="skeleton h-52 rounded-3xl" /><p role="status" className="text-sm text-muted">Loading your saved learning record…</p></div>;
   if (!signedIn) return <div><PageTitle kicker="LEARNING RECORD" title="Sign in to view your progress" lede="Your practice history, plan, course enrolments and activity notes are private to your account." /><Link to="/login" className="btn-primary">Sign in</Link></div>;
 
   const average = rows.length ? Math.round(rows.reduce((sum, row) => sum + row.score, 0) / rows.length) : 0;
@@ -39,7 +58,7 @@ function Progress() {
   const recommendations = buildAdaptiveRecommendations(rows);
   return <div className="space-y-7">
     <PageTitle kicker="YOUR LEARNING RECORD" title="Progress, not pressure" lede="Review what you have practised and choose the next topic. These figures are personal learning records, not official assessment scores or selection predictions." />
-    {error ? <p role="alert" className="text-sm text-bad">{error}</p> : null}
+    {error ? <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-bad/30 bg-bad/10 p-3 text-sm text-bad"><span>{error}</span><button type="button" className="btn-secondary min-h-9 px-3" onClick={() => setReloadKey((value) => value + 1)}>Retry loading</button></div> : null}
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{[
       [String(rows.length), "Practice attempts", Target], [`${average}%`, "Average practice score", ChartNoAxesCombined], [String(courseCount), "Courses enrolled", BookOpen], [String(coverage), "Workspace areas used", CheckCircle2],
     ].map(([value, label, Icon]) => { const Component = Icon as typeof Target; return <Card key={String(label)} className="flex items-center gap-3"><IconBadge><Component className="size-5" /></IconBadge><div><p className="metric-value">{String(value)}</p><p className="text-xs text-muted">{String(label)}</p></div></Card>; })}</div>
