@@ -12,7 +12,7 @@ Status labels describe implementation presence, not release certification.
 | Psychology preparation | Partial | WAT/TAT/SRT/SCT prompts and authentic reflection guidance; complete practice history/evaluation incomplete. |
 | Interview/communication | Partial | Interview guide, group discussion and lecturette material; interactive mock interview and voice not implemented. |
 | Study plan/revision | Partial | 7/14/30/45-day pathways, check-ins, spaced revision and mistake notebook; full mastery recommendations incomplete. |
-| Biodata/PIQ | Partial | Private preparation worksheet and saved PIQ notes; account-switch state reset and load-failure overwrite protection implemented; not an official form, deletion/export workflow incomplete. |
+| Biodata/PIQ | Partial | Private local worksheet and server-saved PIQ notes; account-switch isolation, load-failure overwrite protection, scoped PIQ clear and versioned learner JSON export implemented. Account-wide deletion remains gated by FK/auth retention review; not an official form. |
 | Courses/enrolments | Partial | Course catalogue, lessons, self-enrolment and lesson progress; full admin CMS and access expiry not implemented. |
 | Student analytics | Partial | Attempts, topic performance, bounded missed-question retry, progress and revision summaries; account-switch snapshot reset implemented; richer learning analytics incomplete. |
 | Admin | Partial | Owner/admin allowlists, accounts, courses, section flags, feedback and audit log; full Super Admin/CMS/settings incomplete. |
