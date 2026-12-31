@@ -24,10 +24,10 @@ test("builds topic averages and retains only latest outcomes per question", () =
 
 test("retry queue excludes questions answered correctly most recently", () => {
   const rows = [
-    attempt(3, 50, "topic:Analogies\\nquestion_results:verbal:abc:incorrect,verbal:def:timeout"),
-    attempt(2, 90, "topic:Analogies\\nquestion_results:verbal:abc:correct"),
+    attempt(3, 90, "topic:Analogies\\nquestion_results:verbal:abc:correct"),
+    attempt(2, 50, "topic:Analogies\\nquestion_results:verbal:abc:incorrect,verbal:def:timeout"),
   ];
-  assert.deepEqual(getIncorrectQuestionIds(rows, "verbal", "Analogies"), ["verbal:abc", "verbal:def"]);
+  assert.deepEqual(getIncorrectQuestionIds(rows, "verbal", "Analogies"), ["verbal:def"]);
 });
 
 test("ignores malformed details, unknown outcomes and other topics", () => {
