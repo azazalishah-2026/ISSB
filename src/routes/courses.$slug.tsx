@@ -74,8 +74,12 @@ function CourseDetail() {
   const completedKeys = useMemo(() => new Set(progress.filter((item) => item.completed).map((item) => item.lessonKey)), [progress]);
 
   useEffect(() => {
-    if (!signedIn || !userId || !curriculum) {
+    if (!signedIn || !userId) {
       setLoading(false); setLoadedUserId(null); setEnrolled(false); setCourseTitle(""); setProgress([]); setBusy("");
+      return;
+    }
+    if (!curriculum) {
+      setLoading(false); setLoadedUserId(userId); setEnrolled(false); setCourseTitle(""); setProgress([]); setBusy("");
       return;
     }
     let cancelled = false;
