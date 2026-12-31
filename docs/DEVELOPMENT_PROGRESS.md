@@ -1,5 +1,12 @@
 # Development Progress — ISSB Master Academy
 
+## Latest Courses security hardening — 2026-12-31
+- The Courses catalog loader previously returned raw `Error.message` text to the learner-facing page. It now returns a fixed safe message for all catalog failures, while still distinguishing a failed load from a genuinely empty catalog.
+- Enrollment errors now preserve only the explicit owner-assignment domain message. Unexpected server/database exceptions map to generic retry guidance; they are not exposed to the browser UI.
+- Added regression tests including a simulated private database endpoint and non-Error failures.
+- Code commit: `526d4e7d5942b6ca994ac9c26a8f8d58d1586765`. PR CI `52981732305` passed all four steps: tests, TypeScript typecheck, production build and PGlite asset verification.
+- Vercel deployment remains blocked by the account daily build-rate limit. No Production changes were made; PR #8 remains open and draft.
+
 ## Latest implementation batch — 2026-12-31
 - Added topic-level performance summaries to the Progress page. Focused-topic attempt records now show average score, attempt count and latest score.
 - Added an incorrect-question retry path using the deterministic IDs already attached to original MCQs. A question remains in the retry set only when its latest saved outcome is incorrect or timed out; a later correct answer removes it.
