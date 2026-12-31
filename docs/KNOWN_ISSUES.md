@@ -4,7 +4,7 @@
 
 1. Migration 0004 has not been cleared for Production. Vercel shows a Production-scoped sensitive `DATABASE_URL` whose comment says preview-only; resolve this target mismatch before any database operation. Provider-backed rehearsal, backup/restore and read-only migration history are outstanding.
 2. Latest migration-chain CI is green, but it runs in-memory PGlite, not a real provider database.
-3. Latest branch Preview checks are blocked by the Vercel daily build-rate limit; the last READY Preview predates current account/privacy and DB/security changes. Preview SSO remains enabled. Authenticated desktop and Android QA are not complete.
+3. Current-branch `issb-master-free` Preview is READY at `5c28c005de2474215c9b2d98f0291be557f7791a`; matching `issb-master-academy` Preview has no deployment yet due the Vercel build-rate limit. Preview SSO remains enabled. Authenticated desktop and Android QA are not complete.
 4. Phone number is not collected at registration; profile phone is nullable.
 5. Migrations do not currently evidence database RLS policies; application isolation relies on server middleware and scoped SQL.
 6. PIQ reflection is persisted server-side. Scoped Clear saved notes and a versioned learner JSON export are implemented and CI-verified. Account-wide deletion is not exposed until FK/auth cascade and retention requirements are fully inventoried and rehearsed.
