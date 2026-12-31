@@ -22,7 +22,7 @@ The new admin and cron URLs are optional and fall back to the existing applicati
 
 The `BETTER_AUTH_DATABASE_URL` seam also remains inactive until configured. Its role must be restricted to the exact Better Auth tables and operations after query requirements are tested. The admin and cron seams require the same disciplined per-table grants and workflow tests.
 
-Before any Production role switch, implement and test server-only pool routing for learner, auth, admin/owner, cron and migration responsibilities. The current identity-free admin transaction helper provides atomicity only; it is not a role boundary. Never give an ordinary learner request an admin/owner connection.
+Before any Production role switch, complete provider-backed integration tests for the existing server-only routing paths across learner, auth, admin/owner, cron and the controlled migration runner. The current identity-free admin transaction helper provides atomicity only; it is not a role boundary. Never give an ordinary learner request an admin/owner connection.
 
 ## Target responsibility matrix
 
@@ -43,7 +43,7 @@ The exact grants must be generated from a complete query-to-table inventory and 
 3. Ensure runtime roles are not members of `pg_read_all_data`, `pg_write_all_data`, or the migration role. Confirm they are not superusers and do not have `BYPASSRLS`.
 4. Grant schema `USAGE` and only the table/sequence/function privileges required by the audited query inventory. Keep migration ledger and DDL privileges exclusive to the migration workflow.
 5. Configure the app's dedicated auth connection only after Better Auth's real sign-up, sign-in, session, account-link, verification and recovery operations pass with the auth role.
-6. Configure learner, admin/owner and cron pool routing only after their integration tests pass. Keep each connection server-only and prevent client-controlled role selection.
+6. Configure the dedicated learner, auth, admin/owner and cron URLs only after their provider-backed integration tests pass. Keep each connection server-only and prevent client-controlled role selection. Keep migration credentials confined to the controlled migration process.
 7. Re-run effective-privilege and role-membership queries, then the full synthetic-account application provider harness, including pool-size-one reuse, concurrency, rollback, RLS and migration-runner checks.
 8. Review every RLS policy against the query inventory. Confirm cross-account SELECT/INSERT/UPDATE/DELETE denial on every learner-owned table, public course reads, admin/owner operations, recovery and Current Affairs cron behavior.
 9. Obtain explicit owner approval and schedule a controlled rollout with a tested rollback plan. Production migration, role changes, grants, policies and environment changes are separate approval gates.
@@ -59,4 +59,4 @@ The exact grants must be generated from a complete query-to-table inventory and 
 
 ## Current disposition
 
-Blocked pending (a) application pool routing and complete query/privilege inventory, and (b) provider-admin capability to provision roles in a disposable environment. No Production changes are authorised by this runbook.
+Blocked pending (a) provider-backed execution of the app harness and complete query/privilege inventory, and (b) provider-admin capability to provision roles in a disposable environment. Optional admin/cron routing code is implemented but not active without dedicated role URLs. No Production changes are authorised by this runbook.
