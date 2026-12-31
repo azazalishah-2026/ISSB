@@ -41,6 +41,7 @@ function PiqPage() {
     setForm({});
     setMessage("");
     setError("");
+    setBusy(false);
     setLoadError("");
     getPiq()
       .then((result) => { if (!cancelled) { setForm(parsePiqPayload(result.payload)); setLoadedAccountId(accountId); } })
