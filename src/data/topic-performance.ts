@@ -31,12 +31,21 @@ function readQuestionResults(detail: string): Array<{ id: string; outcome: "corr
 
 /** Summarise only explicit topic-tagged attempts; legacy attempts remain untouched. */
 export function buildTopicPerformance(attempts: Attempt[]): TopicPerformance[] {
-  const groups = new Map<string, { kind: string; topic: string; scores: number[]; latestScore: number; latestId: number; questionOutcomes: Map<string, { attemptId: number; outcome: "correct" | "incorrect" | "timeout" }> }>();
+  const groups = new Map<string, {
+    kind: string;
+    topic: string;
+    scores: number[];
+    latestScore: number;
+    latestId: number;
+    questionOutcomes: Map<string, { attemptId: number; outcome: "correct" | "incorrect" | "timeout" }>;
+  }>();
   for (const attempt of attempts) {
     const topic = readTopic(attempt.detail ?? "");
     if (!topic || !Number.isFinite(attempt.score) || attempt.score < 0 || attempt.score > 100) continue;
-    const key = `${attempt.kind}::${topic}`;
-    const group = groups.get(key) ?? { kind: attempt.kind, topic, scores: [], latestScore: attempt.score, latestId: -Infinity, questionOutcomes: new Map() };
+    const key = \`${attempt.kind}::${topic}\`;
+    const group = groups.get(key) ?? {
+      kind: attempt.kind, topic, scores: [], latestScore: attempt.score, latestId: -Infinity, questionOutcomes: new Map(),
+    };
     group.scores.push(attempt.score);
     if (attempt.id >= group.latestId) {
       group.latestId = attempt.id;
@@ -44,8 +53,9 @@ export function buildTopicPerformance(attempts: Attempt[]): TopicPerformance[] {
     }
     for (const result of readQuestionResults(attempt.detail ?? "")) {
       const previous = group.questionOutcomes.get(result.id);
-      // Attempt rows are ordered newest first. Keep the first recorded outcome per question.
-      if (!previous) group.questionOutcomes.set(result.id, result.outcome);
+      if (!previous || attempt.id >= previous.attemptId) {
+        group.questionOutcomes.set(result.id, { attemptId: attempt.id, outcome: result.outcome });
+      }
     }
     groups.set(key, group);
   }
@@ -62,14 +72,17 @@ export function buildTopicPerformance(attempts: Attempt[]): TopicPerformance[] {
   })).sort((a, b) => a.averageScore - b.averageScore || a.topic.localeCompare(b.topic));
 }
 
-/** Most recent result for each question wins; retries are bounded and read-only. */
+/** Most recent result for each question wins, independent of input ordering. */
 export function getIncorrectQuestionIds(attempts: Attempt[], kind: string, topic?: string): string[] {
-  const latest = new Map<string, "correct" | "incorrect" | "timeout">();
+  const latest = new Map<string, { attemptId: number; outcome: "correct" | "incorrect" | "timeout" }>();
   for (const attempt of attempts) {
     if (attempt.kind !== kind || (topic && readTopic(attempt.detail ?? "") !== topic)) continue;
     for (const result of readQuestionResults(attempt.detail ?? "")) {
-      if (!latest.has(result.id)) latest.set(result.id, result.outcome);
+      const previous = latest.get(result.id);
+      if (!previous || attempt.id >= previous.attemptId) {
+        latest.set(result.id, { attemptId: attempt.id, outcome: result.outcome });
+      }
     }
   }
-  return [...latest.entries()].filter(([, outcome]) => outcome !== "correct").map(([id]) => id).slice(0, 20);
+  return [...latest.entries()].filter(([, result]) => result.outcome !== "correct").map(([id]) => id).slice(0, 20);
 }
