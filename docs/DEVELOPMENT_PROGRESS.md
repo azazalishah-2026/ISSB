@@ -1,5 +1,13 @@
 # Development Progress — ISSB Master Academy
 
+## Non-verbal visual item audit — 2026-12-31
+- Reviewed all 11 visual-question renderer mappings in the non-verbal bank against the corresponding prompt, displayed diagram and answer key.
+- Found one inconsistency: the shape-sequence prompt already named the hexagon even though the diagram asked the learner to identify the missing shape. Reworded the prompt to show triangle, square and pentagon followed by a missing figure; the keyed answer remains Hexagon.
+- Added a regression test asserting that the stem describes the three shown shapes, explicitly identifies a missing shape, does not disclose "hexagon", and retains the correct answer.
+- Code commits: `e991cf37cc02e99215bcdc9b79f3e2134c998c8a`, `1893d2da87d4eb8c60b5107c963aaf1c39211892`. CI push run `52982808646` passed tests, typecheck, production build and PGlite asset verification.
+- Static content audit is complete for the 11 current visual items. Browser/device rendering QA is still open because Vercel Preview builds are rate-limited. No Production changes.
+- Overall Master Prompt completion remains 33%; this is a targeted quality correction, not a broad milestone.
+
 ## Latest Courses security hardening — 2026-12-31
 - The Courses catalog loader previously returned raw `Error.message` text to the learner-facing page. It now returns a fixed safe message for all catalog failures, while still distinguishing a failed load from a genuinely empty catalog.
 - Enrollment errors now preserve only the explicit owner-assignment domain message. Unexpected server/database exceptions map to generic retry guidance; they are not exposed to the browser UI.
