@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadCourseCatalog } from "./course-catalog.ts";
+import { COURSE_CATALOG_ERROR, COURSE_ENROLLMENT_ERROR, getCourseEnrollmentError, loadCourseCatalog } from "./course-catalog.ts";
 
 const sample = {
   id: 1, slug: "issb-foundations", title: "ISSB Foundations", description: "Core preparation",
@@ -15,11 +15,18 @@ test("course catalog returns published courses when loading succeeds", async () 
 test("course catalog distinguishes a real empty catalog from a load failure", async () => {
   const empty = await loadCourseCatalog(async () => []);
   assert.deepEqual(empty, { courses: [], error: "" });
-  const failed = await loadCourseCatalog(async () => { throw new Error("Temporary database issue"); });
-  assert.deepEqual(failed, { courses: [], error: "Temporary database issue" });
+  const failed = await loadCourseCatalog(async () => { throw new Error("postgres://private-host/password"); });
+  assert.deepEqual(failed, { courses: [], error: COURSE_CATALOG_ERROR });
+  assert.equal(failed.error.includes("private-host"), false);
 });
 
-test("course catalog provides a safe message for non-Error failures", async () => {
+test("catalog failure uses the same safe message for non-Error failures", async () => {
   const result = await loadCourseCatalog(async () => { throw "offline"; });
-  assert.deepEqual(result, { courses: [], error: "Courses could not be loaded. Please retry." });
+  assert.deepEqual(result, { courses: [], error: COURSE_CATALOG_ERROR });
+});
+
+test("enrollment exposes only the known owner-assignment rule", () => {
+  assert.equal(getCourseEnrollmentError(new Error("This course requires an owner assignment.")), "This course requires an owner assignment.");
+  assert.equal(getCourseEnrollmentError(new Error("SQLSTATE 08006: internal database endpoint")), COURSE_ENROLLMENT_ERROR);
+  assert.equal(getCourseEnrollmentError("unexpected failure"), COURSE_ENROLLMENT_ERROR);
 });
