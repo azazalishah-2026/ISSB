@@ -15,15 +15,16 @@ export const Route = createFileRoute("/drill")({
     const rawLevel = typeof search.level === "string" ? search.level : "intermediate";
     const level = rawLevel === "foundation" || rawLevel === "advanced" ? rawLevel : "intermediate";
     const questionIds = typeof search.questionIds === "string"
-      ? [...new Set(search.questionIds.split(",").filter((id) => /^[a-z]+:[a-z0-9]+$/.test(id)))].slice(0, 20)
-      : [];
-    return { kind, topic, level: level as MockLevel, questionIds };
+      ? [...new Set(search.questionIds.split(",").filter((id) => /^[a-z]+:[a-z0-9]+$/.test(id)))].slice(0, 20).join(",")
+      : undefined;
+    return { kind, topic, level: level as MockLevel, ...(questionIds ? { questionIds } : {}) };
   },
   component: DrillPageGated,
 });
 
 function DrillPage() {
-  const { kind, topic, level, questionIds } = Route.useSearch();
+  const { kind, topic, level, questionIds: rawQuestionIds } = Route.useSearch();
+  const questionIds = rawQuestionIds ? rawQuestionIds.split(",").slice(0, 20) : [];
   return (
     <div>
       <PageTitle kicker="DRILL" title={kind.toUpperCase()} lede="Read each prompt carefully. Choose an answer you can explain and review the feedback before continuing." />
