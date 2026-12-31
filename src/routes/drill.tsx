@@ -14,7 +14,10 @@ export const Route = createFileRoute("/drill")({
     const topic = typeof search.topic === "string" && getPracticeTopics(kind).includes(search.topic) ? search.topic : undefined;
     const rawLevel = typeof search.level === "string" ? search.level : "intermediate";
     const level = rawLevel === "foundation" || rawLevel === "advanced" ? rawLevel : "intermediate";
-    const questionIds = typeof search.questionIds === "string"\n      ? [...new Set(search.questionIds.split(",").filter((id) => /^[a-z]+:[a-z0-9]+$/.test(id)))].slice(0, 20)\n      : [];\n    return { kind, topic, level: level as MockLevel, questionIds };
+    const questionIds = typeof search.questionIds === "string"
+      ? [...new Set(search.questionIds.split(",").filter((id) => /^[a-z]+:[a-z0-9]+$/.test(id)))].slice(0, 20)
+      : [];
+    return { kind, topic, level: level as MockLevel, questionIds };
   },
   component: DrillPageGated,
 });
