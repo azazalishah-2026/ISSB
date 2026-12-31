@@ -55,6 +55,7 @@
 - [x] Confirm final CI and Preview status for UI commit `2a4ae18`: run `52780845412` PASS; Vercel Preview READY.
 - [ ] Complete Practice Centre, course, PIQ, account and dashboard error/loading-state QA.
 - [~] Independently verify Science/ICT references and improve source specificity: NASA sound-in-vacuum, CISA phishing, and Microsoft Excel/PowerPoint references now point to directly relevant official material; targeted source-mapping tests pass in CI `52846327432`. Full item-by-item audit of every ISSB lesson/question remains open.
+- [x] Add subject question counts and direct focused-topic shortcuts to Practice Centre; regression tests and CI runs `52973522640` / `52973529332` passed. This is topic navigation, not performance analytics.
 - [ ] Add topic-level performance, incorrect-question retry and visual item review.
 - [x] Expand original English and quantitative aptitude banks by 25 English, 25 Maths, 15 verbal, 15 science and 15 ICT questions (95 total); increase MCQ bank baseline from 469 to 564 and update structure/coverage tests.
 - [x] Create current-branch Vercel Preview deployments for commit `841dd716b6a01d6bf85eb0c2618a33e8a369e6da`; both Academy and Free deployments reached `READY`. Read-only browser QA then confirmed Preview SSO protection redirects unauthenticated visitors to Vercel Login. A one-hour shareable bypass was tested with the documented cookie parameter and still redirected to SSO; the temporary bypass was revoked. Build readiness is verified, but public/learner access is not.
