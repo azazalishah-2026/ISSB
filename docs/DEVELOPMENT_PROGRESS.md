@@ -1,6 +1,17 @@
 # Development Progress — ISSB Master Academy
 
 ## Latest implementation batch — 2026-12-31
+- Hardened the Courses catalog loader so a genuine empty published catalog is distinct from a load failure; catalog errors now have a retry action and no misleading empty state.
+- Added cancellation for stale catalog requests, preventing outdated responses or loading-state updates after a newer request or route exit.
+- Separated enrollment errors from catalog errors. If enrollment succeeds but navigation fails, the learner is told enrollment succeeded and can open the course or retry; concurrent enrollment actions are prevented.
+- Added course-catalog tests for success, empty catalog, Error failures and non-Error failures.
+- Code commits: `a92cd45413745b2c49074b95af4428904f9a93cf`, `235b35dfe5c52774d62d99bfbc9961a0730e7d3a`, `963da62bcec15e16e4eef1bf650728e04ed2c70a`, `8086e5460c2d7062c9be510bde4f3b5703d54225`, `8aefd5187c37b30ee58f2b4d328da1830b91895f`.
+- Push CI run `52978654701` completed successfully: `npm test`, TypeScript typecheck, production build and PGlite asset verification all passed.
+- Vercel Preview remains blocked by the daily build-rate limit; no current-commit Preview or authenticated learner QA is claimed.
+- Master Prompt completion remains 33%; topic-level performance and incorrect-question retry remain open.
+- Production schema, migration ledger, roles, grants, RLS, environment variables, secrets and learner data were not changed.
+
+## Latest implementation batch — 2026-12-31
 - Protected PIQ reflection notes against accidental overwrite: if the saved record cannot load, editing and saving remain disabled until a successful retry. The page now shows a clear load error and retry action.
 - Added a safe parser that accepts only plain objects with string-valued fields; malformed JSON, arrays, primitives and non-string values are handled without throwing.
 - Added three PIQ payload tests for valid data, malformed/incorrect shapes and filtering unexpected values.
