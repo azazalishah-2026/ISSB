@@ -7,7 +7,9 @@ import { getPiq, getStudyPlan, listAttempts, listPhysical, listCourses, type Att
 import { buildAdaptiveRecommendations } from "@/data/adaptive-learning";
 import { loadProgressSnapshot } from "@/lib/issb/progress-snapshot";
 import { MistakeNotebook } from "@/components/mistake-notebook";
-import { SpacedRevision } from "@/components/spaced-revision";\nimport { buildTopicPerformance } from "@/data/topic-performance";\nimport type { Kind } from "@/data/bank";
+import { SpacedRevision } from "@/components/spaced-revision";
+import { buildTopicPerformance } from "@/data/topic-performance";
+import type { Kind } from "@/data/bank";
 
 export const Route = createFileRoute("/progress")({ component: ProgressGated });
 function Progress() {
