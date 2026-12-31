@@ -11,12 +11,16 @@ The connected Prisma SQL workflow rejected a disposable `GRANT` with `restricted
 
 ## Important application prerequisite
 
-**Do not provision or switch Production connection strings yet.** The application currently has:
-- one shared learner/application pool in `src/lib/db.ts`;
-- one optional separate Better Auth pool in `src/lib/auth/server.ts`;
-- no separately routed admin/owner or cron pool.
+**Do not provision or switch Production connection strings yet.** The application now has server-only optional routing seams:
+- learner/application SQL uses `DATABASE_URL` in `src/lib/db.ts`;
+- Better Auth can use `BETTER_AUTH_DATABASE_URL` in `src/lib/auth/server.ts`;
+- admin/owner reads and six audited mutations use `ISSB_ADMIN_DATABASE_URL` through `getAdminSql` / `withAdminTransaction`;
+- Current Affairs sync uses `ISSB_CRON_DATABASE_URL` through `getCronSql`, while public archive reads remain on the application pool;
+- the controlled migration runner uses its process `DATABASE_URL` and the explicit migration approval guard.
 
-The `BETTER_AUTH_DATABASE_URL` seam exists, but it does not itself establish a secure boundary. A dedicated auth URL must point to the same database and intended schema, and its role must be restricted to the exact Better Auth tables and operations after its query requirements are tested.
+The new admin and cron URLs are optional and fall back to the existing application pool when unset. If configured, their resolver rejects URLs whose PostgreSQL host, port or database differs from `DATABASE_URL`. No dedicated admin/cron URLs or roles have been configured in Production. These code seams do not provision roles or prove least privilege; provider-backed tests and provider-admin role provisioning are still required.
+
+The `BETTER_AUTH_DATABASE_URL` seam also remains inactive until configured. Its role must be restricted to the exact Better Auth tables and operations after query requirements are tested. The admin and cron seams require the same disciplined per-table grants and workflow tests.
 
 Before any Production role switch, implement and test server-only pool routing for learner, auth, admin/owner, cron and migration responsibilities. The current identity-free admin transaction helper provides atomicity only; it is not a role boundary. Never give an ordinary learner request an admin/owner connection.
 
