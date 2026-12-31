@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getPracticeTopics, getTopicFilteredQuestions } from "./topic-practice.ts";
+import { getPracticeQuestionCount, getPracticeTopics, getTopicFilteredQuestions } from "./topic-practice.ts";
 
 test("topic lists are unique, sorted and limited to available question banks", () => {
   const topics = getPracticeTopics("english");
@@ -32,4 +32,16 @@ test("ICT topic lists and focused drills use only the dedicated ICT bank", async
   assert.ok(questions.every((question) => question.topic === "Cyber safety"));
   assert.equal(questions.length, ICT.filter((question) => question.topic === "Cyber safety").length);
   assert.deepEqual(getTopicFilteredQuestions("ict", "not-a-real-topic"), []);
+});
+
+
+test("question counts reflect the selected bank and topic without leaking across subjects", () => {
+  const englishCount = getPracticeQuestionCount("english");
+  assert.ok(englishCount > 0);
+  assert.equal(englishCount, getTopicFilteredQuestions("english")?.length ?? englishCount);
+  const cyberSafetyCount = getPracticeQuestionCount("ict", "Cyber safety");
+  assert.ok(cyberSafetyCount >= 2);
+  assert.equal(cyberSafetyCount, getTopicFilteredQuestions("ict", "Cyber safety")?.length);
+  assert.equal(getPracticeQuestionCount("ict", "not-a-real-topic"), 0);
+  assert.equal(getPracticeQuestionCount("wat"), 0);
 });
