@@ -140,7 +140,7 @@ test("reviewed SQL modules expose an exact query-to-table inventory for privileg
   const actual = new Set();
   for (const path of reviewed) {
     const source = sources.find((item) => item.path === path);
-    assert.ok(source, \`reviewed SQL module missing: \${path}\`);
+    assert.ok(source, `reviewed SQL module missing: ${path}`);
     for (const match of executableSource(source.content).matchAll(tablePattern)) {
       const table = match[1];
       if (!["of", "set", "this", "updating", "jsonb_to_recordset", "owned_lease"].includes(table)) {
