@@ -50,7 +50,7 @@
 - [ ] Accessibility, reduced motion, keyboard and low-bandwidth checks.
 
 ## Deployment
-- [ ] Preview deployment for final release candidate is READY. Latest branch Preview is READY at commit `7fd1a2a` (`https://issb-master-academy-mmy0b0jao-azazalishah168-5300.vercel.app`) but predates current DB/security commits. A new deployment request returned Vercel 402 `api-deployments-free-per-day` with `retryAfter=86400`; CLI fallback could not be used because no local project checkout or Vercel CLI is available.
+- [ ] Preview deployment for the current release candidate is READY. Current branch Vercel checks are blocked by the account build-rate limit; the previously READY Preview predates the current account/privacy and DB/security commits. Do not treat the older Preview as validation of this branch.
 - [x] SSO protection remains enabled for previews.
 - [ ] Production deployment reviewed and explicitly approved.
 - [ ] Rollback and post-deploy monitoring documented.
