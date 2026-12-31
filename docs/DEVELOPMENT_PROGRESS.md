@@ -4,6 +4,7 @@
 **Last updated:** 2026-12-31
 
 ## Verified work in this cycle
+- Final branch-head verification on `0f549faed8147b2f25c8b681714d4d5148ea42b4`: push CI run `52943136963` and pull-request CI run `52943143424` both completed successfully. Each verify job passed `npm test`, TypeScript typecheck, production build and PGlite asset verification. Vercel deployment checks remain blocked by the account build-rate limit; no current-head Preview was produced.
 - Migrated 20 centralized learner-facing server functions to `withLearnerSql(context.userId, ...)`: profile reads/updates, attempts, activity records, PIQ, study plans/check-ins, course enrolment/progress, feedback, feature-state reads and AI Coach quota reservation.
 - Added an automated CI source audit that enumerates all exported server functions in the centralized ISSB API, requires explicit learner/global-read/admin/owner classification and verified-session middleware, and verifies admin/owner guards precede SQL. CI run `52844077917` passed all tests, TypeScript typecheck, production build and PGlite asset verification.
 - Extended the repository-wide TypeScript/TSX source inventory to cover `withDatabaseTransaction` and enforce that Current Affairs sync can only be invoked from its cron-gated route. Latest full CI run `52856492848` passed tests, typecheck, production build and PGlite asset verification.
