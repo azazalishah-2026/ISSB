@@ -39,3 +39,10 @@ export function getPracticeQuestionCount(kind: Kind, topic?: string): number {
   const questions = BANKS[kind] ?? [];
   return topic ? questions.filter((question) => question.topic === topic).length : questions.length;
 }
+
+/** Resolve a bounded retry set from the current original question banks. */
+export function getQuestionsByIds(kind: Kind, ids: string[]): Mcq[] {
+  if (!BANKS[kind] || !Array.isArray(ids)) return [];
+  const wanted = new Set(ids.filter((id) => /^[a-z]+:[a-z0-9]+$/.test(id)).slice(0, 20));
+  return (BANKS[kind] ?? []).filter((question) => question.id && wanted.has(question.id));
+}
