@@ -132,3 +132,12 @@
 4. Obtain provider-admin capability to provision isolated least-privilege auth, learner, admin/owner, cron and migration roles; validate all roles before considering RLS.
 5. Complete the ISSB curriculum/source audit and remaining Practice Centre, course, PIQ, account and dashboard error/loading-state QA.
 6. Resolve exact Production database connection mapping and perform a non-Production recovery rehearsal before any Production migration.
+
+
+## Account-switch data isolation — 2026-12-31
+- Found that PIQ and Progress page effects depended on the signed-in boolean but not the authenticated user identity. When one signed-in account changed to another, prior-account form/analytics state could remain visible while new data was loading.
+- PIQ now keys its saved-data load to the resolved user ID, clears the form and transient messages before loading, and cancels stale requests.
+- Progress now keys its snapshot load to the resolved user ID, clears prior-account metrics immediately, and cancels stale requests.
+- The shared MeProvider now clears its previous profile object when the authenticated user changes, preventing consumers from treating the old profile as the new identity while getMe is pending.
+- Code commits: `2105cee777021d53caea9b2f7559559afd9000e3`, `fc93e47049a27a3d9779b8caa36229af85d8cdc2`, `e126a28a8664b714c71a41dd56b5fac24232dae6`.
+- CI for the latest head is pending; this work is not yet marked verified. No Production changes.
