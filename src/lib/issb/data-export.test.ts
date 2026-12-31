@@ -14,7 +14,7 @@ test("learner export is versioned and includes account learning records", () => 
     courses: [],
     courseProgress: {},
     feedback: [{ id: 3, category: "idea", message: "Add a lesson", status: "open", created_at: "2026-12-30" }],
-    localLearning: { mistakeNotebook: [{ id: "m1" }], spacedRevision: [] },
+    localLearning: { mistakeNotebook: [{ id: "m1" }], spacedRevision: [], biodataPractice: { education: "School" } },
     unavailableSections: ["course progress: course-a", "course progress: course-a"],
   });
   assert.equal(result.format, "issb-learner-data-export");
@@ -33,7 +33,7 @@ test("learner export discloses when bounded API result sets may be truncated", (
     attempts: Array.from({ length: 100 }, (_, id) => ({ id, kind: "english", score: 50, total: 10, detail: "", createdAt: "" })),
     activity: Array.from({ length: 40 }, (_, id) => ({ id, activityType: "other", durationMinutes: 0, note: "", createdAt: "" })),
     piq: { payload: "" }, plan: null, planCheckins: [], courses: [], courseProgress: {}, feedback: [],
-    localLearning: { mistakeNotebook: null, spacedRevision: null }, unavailableSections: [],
+    localLearning: { mistakeNotebook: null, spacedRevision: null, biodataPractice: null }, unavailableSections: [],
   });
   assert.equal(result.practice.mayBeTruncated, true);
   assert.equal(result.activity.mayBeTruncated, true);
