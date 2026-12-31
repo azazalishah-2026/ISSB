@@ -23,9 +23,14 @@ function Progress() {
   const [loading, setLoading] = useState(true);
   const [reloadKey, setReloadKey] = useState(0);
   useEffect(() => {
-    if (!signedIn) { setLoading(false); return; }
+    if (!signedIn || !me?.userId) { setLoading(false); setRows([]); setActivityCount(0); setPiqSaved(false); setPlanTitle("No active plan"); setCourseCount(0); return; }
     let cancelled = false;
     setLoading(true);
+    setRows([]);
+    setActivityCount(0);
+    setPiqSaved(false);
+    setPlanTitle("No active plan");
+    setCourseCount(0);
     setError("");
     void loadProgressSnapshot({
       attempts: listAttempts,
@@ -49,7 +54,7 @@ function Progress() {
       if (!cancelled) setLoading(false);
     });
     return () => { cancelled = true; };
-  }, [signedIn, reloadKey]);
+  }, [signedIn, me?.userId, reloadKey]);
   if (authPending || (signedIn && loading)) return <div className="space-y-3"><div className="skeleton h-52 rounded-3xl" /><p role="status" className="text-sm text-muted">Loading your saved learning record…</p></div>;
   if (!signedIn) return <div><PageTitle kicker="LEARNING RECORD" title="Sign in to view your progress" lede="Your practice history, plan, course enrolments and activity notes are private to your account." /><Link to="/login" className="btn-primary">Sign in</Link></div>;
 
