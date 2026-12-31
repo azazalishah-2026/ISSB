@@ -152,3 +152,18 @@
 - [x] Initial run `53037797979` passed tests (216 passed, 1 skipped) and exposed a nullable `userId` passed to the account biodata component. Added an explicit non-null render guard in commit `ad5469572e7ebd6aeb88e53f5c8d5cbee92d8e9e`. Corrected-head CI run `53037918740` passed tests, TypeScript, production build and PGlite asset verification.
 - Vercel checks for this commit are pending; no READY Preview is claimed. No Production changes.
 - Overall ISSB Master Prompt estimate remains **33%** pending verified release milestone.
+
+
+## Learner privacy, account isolation and export — 2027-01-01
+- [x] Closed remaining PIQ transition gaps: both short and long fields render blank until the exact active account's payload is loaded; Save and Clear remain disabled until then.
+- [x] Added a versioned learner JSON export on Progress. It gathers the current account profile, available practice attempts, activity, PIQ, study plan/check-ins, visible courses and enrolled-course lesson progress, submitted feedback, and this browser's Mistake Notebook, Spaced Revision and biodata worksheet.
+- [x] Export discloses API result caps (100 attempts, 40 activity entries, 30 feedback entries), potentially truncated result sets, unavailable sections and the fact that local records are only from this browser. Passwords, session tokens and secrets are excluded.
+- [x] Added export-model tests for versioning, included data, unavailable sections, truncation flags and credential exclusions; registered the test in `npm test`.
+- [x] Added `docs/LEARNER_DATA_EXPORT_AND_RETENTION.md` documenting export scope, local clear controls and the safeguards required before account-wide deletion.
+- [x] Extended account-switch isolation to Progress, Courses/catalog, course lesson progress, Study Plan/check-ins, Feedback history and Account profile/password forms. Async UI completions are scoped to the initiating account; course/plan/feedback state is cleared and reloaded on identity changes.
+- [x] Study Plan pending-checkin keys now include account ID so a stale completion from a previous account cannot clear a new account's same-task pending marker.
+- [x] Added retry for Feedback history loading and disabled submission until the history is available.
+- [ ] Latest full CI run `53039634349` is running for this batch; do not mark the batch release-verified until tests, typecheck, production build and PGlite asset checks all pass.
+- [ ] Authenticated browser/device account-switch QA remains open. Vercel Preview remains blocked by the configured daily build-rate limit; no READY Preview is claimed.
+- Account-wide hard deletion is intentionally not implemented. Current FK/cascade and auth identity retention inventory is incomplete; Production deletion is not safe to expose yet.
+- No Production changes; PR #8 remains draft and unmerged. Overall Master Prompt completion remains **33%** until a release milestone is independently verified.
