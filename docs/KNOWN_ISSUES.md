@@ -1,6 +1,6 @@
 # Known Issues and Verification Gaps
 
-**Last updated:** 2026-12-30
+**Last updated:** 2027-01-01
 
 1. Migration 0004 has not been cleared for Production. Vercel shows a Production-scoped sensitive `DATABASE_URL` whose comment says preview-only; resolve this target mismatch before any database operation. Provider-backed rehearsal, backup/restore and read-only migration history are outstanding.
 2. Latest migration-chain CI is green, but it runs in-memory PGlite, not a real provider database.
