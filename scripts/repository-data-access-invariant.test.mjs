@@ -72,7 +72,7 @@ test("Current Affairs sync can only be invoked by its cron-gated route", () => {
 
 
 test("database driver and query-builder imports remain in reviewed server adapters", () => {
-  const databaseImports = /from\\s+["'](?:pg|kysely|@electric-sql\\/pglite|@prisma\\/client|drizzle-orm|postgres|better-sqlite3|sqlite3|node:sqlite)(?:\\/[^"']*)?["']/;
+  const databaseImports = /(?:from\\s+|import\\s*\\()\\s*["'](?:pg|kysely|@electric-sql\\/pglite|@prisma\\/client|drizzle-orm|postgres|better-sqlite3|sqlite3|node:sqlite)(?:\\/[^"']*)?["']/;
   assert.deepEqual(
     pathsMatching(databaseImports),
     [
@@ -97,7 +97,8 @@ test("Better Auth PGlite query-builder adapter is the only direct Kysely/PGlite 
   assert.match(dialect.content, /from ["']kysely["']/);
   assert.match(dialect.content, /this\\.client\\.query\\(compiledQuery\\.sql/);
 });
-\ntest("Better Auth can use a separate server-only database URL without changing learner SQL", () => {
+
+test("Better Auth can use a separate server-only database URL without changing learner SQL", () => {
   const auth = sources.find(({ path }) => path === "src/lib/auth/server.ts");
   const db = sources.find(({ path }) => path === "src/lib/db.ts");
   assert.ok(auth);
