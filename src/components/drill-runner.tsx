@@ -326,7 +326,7 @@ export function DrillRunner({ kind, initialTopic = "", initialMockLevel = "inter
   const questionOutcomes = useRef<string[]>([]);
   const step = steps[i];
   const topics = getPracticeTopics(kind);
-  const canChooseTopic = topics.length > 0 && i === 0 && scores.length === 0 && picked === null && text.trim() === "" && !done;
+  const canChooseTopic = initialQuestionIds.length === 0 && topics.length > 0 && i === 0 && scores.length === 0 && picked === null && text.trim() === "" && !done;
 
   useEffect(() => {
     if (!step || done) return;
