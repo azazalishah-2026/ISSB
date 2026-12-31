@@ -76,7 +76,7 @@ function StudyPlanPage() {
   async function toggle(dayNumber: number, taskKey: string, completed: boolean) {
     const requestUserId = userId;
     if (!requestUserId || loadedUserId !== requestUserId || activeUserId.current !== requestUserId) return;
-    const pendingKey = `${dayNumber}:${taskKey}`;
+    const pendingKey = `${requestUserId}:${dayNumber}:${taskKey}`;
     if (pendingCheckinsRef.current.has(pendingKey)) return;
 
     pendingCheckinsRef.current.add(pendingKey);
@@ -128,7 +128,7 @@ function StudyPlanPage() {
           <div className="mt-4 space-y-2">{day.tasks.map((task) => {
             const completed = checkins.some((row) => row.dayNumber === day.day && row.taskKey === task.key && row.completed);
             return <div key={task.key} className="flex items-center gap-3 rounded-xl border border-line bg-bg-soft p-3">
-              <button type="button" aria-label={completed ? "Mark task incomplete" : "Mark task complete"} aria-busy={pendingCheckins.has(`${day.day}:${task.key}`)} disabled={loadedUserId !== userId || pendingCheckins.has(`${day.day}:${task.key}`)} onClick={() => toggle(day.day, task.key, !completed)} className="shrink-0 text-primary disabled:cursor-wait disabled:opacity-60">{completed ? <CheckCircle2 className="size-5" /> : <Circle className="size-5" />}</button>
+              <button type="button" aria-label={completed ? "Mark task incomplete" : "Mark task complete"} aria-busy={pendingCheckins.has(`${userId}:${day.day}:${task.key}`)} disabled={loadedUserId !== userId || pendingCheckins.has(`${day.day}:${task.key}`)} onClick={() => toggle(day.day, task.key, !completed)} className="shrink-0 text-primary disabled:cursor-wait disabled:opacity-60">{completed ? <CheckCircle2 className="size-5" /> : <Circle className="size-5" />}</button>
               <div className="min-w-0 flex-1"><p className={`text-sm font-semibold ${completed ? "text-muted line-through" : ""}`}>{task.label}</p><p className="mt-1 text-xs text-muted">{task.minutes} min · {task.kind}</p></div>
               <a href={task.href} className="btn-secondary min-h-9 px-3 text-xs">Open <ArrowRight className="size-3.5" /></a>
             </div>;
